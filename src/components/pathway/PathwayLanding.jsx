@@ -6,7 +6,7 @@ export default function PathwayLanding() {
   const bg = '#0d140f';
   const dim = 'rgba(237, 228, 207, 0.55)';
 
-  // The pathway cards. 1127: The Grave and the Gate retired; Torah Dismissal is Pathway B.
+  // The pathway cards. 1127: The Grave and the Gate retired; Torah Dismissal is Pathway B. 1129: A Pure Lip added as Pathway C.
   const pathways = [
     {
       slug: 'name-and-nature',
@@ -41,6 +41,18 @@ export default function PathwayLanding() {
       stops: [],
       status: 'active',
       route: '/pathway/torah-dismissal',
+      buttonText: 'Enter Pathway',
+    },
+    {
+      slug: 'a-pure-lip',
+      letter: 'C',
+      name: 'A Pure Lip',
+      tagline: 'Tongue Talking',
+      description:
+        'Babel confused the lip; Shavuot restored it; the pure lip calls on His Name. Many churches teach a heavenly prayer language as proof of the Spirit. Test it against Scripture, from Babel to Acts 2 to 1 Corinthians 14.',
+      stops: [],
+      status: 'active',
+      route: '/pathway/a-pure-lip',
       buttonText: 'Enter Pathway',
     },
   ];
