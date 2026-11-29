@@ -1,4 +1,5 @@
-// doctrine-v2 1022 V22.js
+// doctrine-v2 1129 V23.js
+// V23: Imputed Righteousness: added Who Carried It and Where Each Side Goes Wrong
 // V22: Communion doctrine brief 1022 V1: 20, text from its 1022 V1 preview — five word tabs (Anamnēsis open first)
 // V21: Clergy over the People doctrine brief 1022 V1: 19, text from its 1022 V1 preview — four word tabs (Episkopos open first; hiereus and laikos share one)
 // V20: Images in Worship doctrine brief 1022 V1: 18, text from its 1022 V1 preview — three word tabs (Stauros open first)
@@ -2607,8 +2608,21 @@ export const doctrineV2 = {
         {
           title: "What Scripture Says",
           paras: [
-            `Moses told Israel what righteousness is: "it shall be our righteousness, if we observe to do all these commandments" (Deuteronomy 6:25). The psalmist said the same: "all thy commandments are righteousness" (Psalm 119:172). Ezekiel said a man's righteousness is his own: "the righteousness of the righteous shall be upon him" (Ezekiel 18:20). John put it in one line: "he that doeth righteousness is righteous" (1 John 3:7).`,
-            `The door comes first. Abraham "believed in Yahuah; and he counted it to him for righteousness" (Genesis 15:6). Two chapters later Yahuah told him what came next: "walk before me, and be thou perfect" (Genesis 17:1). When Yahuah tested him, Abraham "rose up early in the morning" and went to Moriah (Genesis 22:3). James shows the two together: "faith wrought with his works," and so "the scripture was fulfilled" (James 2:22-23). The counting opened the door. The walking was the road. And Ezekiel warns that a man who turns back from the road loses what he had: "All his righteousness that he hath done shall not be mentioned" (Ezekiel 18:24).`,
+            `Moses told Israel what righteousness is: "it shall be our righteousness, if we observe to do all these commandments" (Deuteronomy 6:25). The psalmist said the same: "all thy commandments are righteousness" (Psalm 119:172). John put it in one line: "he that doeth righteousness is righteous" (1 John 3:7).`,
+            `But no man walking that road has ever walked it clean, and a man who owes a debt cannot pay it with tomorrow's wages. So the road has a door, and the door comes first. Abraham "believed in Yahuah; and he counted it to him for righteousness" (Genesis 15:6). David said the same of every man who comes in that way: he "describeth the blessedness of the man, unto whom God imputeth righteousness without works" (Romans 4:6).`,
+            `Two chapters after the counting, Yahuah told Abraham what came next: "walk before me, and be thou perfect" (Genesis 17:1). When Yahuah tested him, Abraham "rose up early in the morning" and went to Moriah (Genesis 22:3). James shows the two together: "faith wrought with his works," and so "the scripture was fulfilled" (James 2:22-23). The scripture James says was fulfilled is Genesis 15:6, the counting, spoken years before Moriah. The counting opened the door. The walking proved it was real.`,
+            `Salvation has two parts, and Scripture never lets go of either one. The door is credited. The walk is walked. Ezekiel says the walk is a man's own: "the righteousness of the righteous shall be upon him" (Ezekiel 18:20). He also warns that a man who turns back from the road loses what he had: "All his righteousness that he hath done shall not be mentioned" (Ezekiel 18:24).`,
+          ],
+        },
+        {
+          title: "Who Carried It",
+          paras: [
+            `Some object that sin cannot pass from one man to another, and they point to the law: "every man shall be put to death for his own sin" (Deuteronomy 24:16). That law was written for judges. A court may not put a son to death for his father's crime, and Amaziah kept that rule when he spared the children of his father's murderers (2 Kings 14:6). It was never a rule over Yahuah's own altar.`,
+            `At the altar, Torah moved sin every year. On Yom Kippur the high priest laid both hands on the goat's head and confessed "all the iniquities of the children of Israel ... putting them upon the head of the goat," and "the goat shall bear upon him all their iniquities" (Leviticus 16:21-22). Every sin offering began the same way: the man who sinned "shall lay his hand upon the head of the sin offering" (Leviticus 4:29).`,
+            `Moses once offered himself in Israel's place, and Yahuah refused: "Whosoever hath sinned against me, him will I blot out of my book" (Exodus 32:33). Moses could not carry Israel's sin, because he had sin of his own. The lamb had to be "without blemish" (Exodus 12:5).`,
+            `Isaiah named the One without blemish: "Yahuah hath laid on him the iniquity of us all" (Isaiah 53:6), and "by his knowledge shall my righteous servant justify many; for he shall bear their iniquities" (Isaiah 53:11). Paul says the same in both directions: "by the obedience of one shall many be made righteous" (Romans 5:19), and "he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him" (2 Corinthians 5:21).`,
+            `Notice who does the laying on. It is Yahuah. The Son was not a third party paying off an angry Father. Yahuah gave, and Yahushua was the price.`,
+            `Peter puts both parts of salvation in one sentence: Yahushua "his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness" (1 Peter 2:24). He bore the sins: that is the door. We live unto righteousness: that is the walk.`,
           ],
         },
         {
@@ -2616,6 +2630,14 @@ export const doctrineV2 = {
           paras: [
             `Israel came out of Egypt under the blood: "when I see the blood, I will pass over you" (Exodus 12:13). Only after that did they come to Sinai and receive the commandments. Deliverance first, then the walk. The order never changed.`,
             `Generations later, Zacharias and Elisabeth were "both righteous before God, walking in all the commandments and ordinances" of Yahuah, "blameless" (Luke 1:6). Scripture called them righteous because of how they walked.`,
+          ],
+        },
+        {
+          title: "Where Each Side Goes Wrong",
+          paras: [
+            `The modern church preaches the door as if it were the whole house. Say the prayer, receive the gift, and the Law was nailed to the cross. Romans 4:6 is quoted every Sunday, and James 2 is explained away. The door is held up, framed, and sung about, and nobody walks through it.`,
+            `Others see that error and run the other way. They keep the walk and throw out the door, as though a man could pay his own debt by obeying from here on. But Abraham was counted righteous before he walked, Israel was delivered by blood before Sinai, and Isaiah's servant bears iniquities that are not his own.`,
+            `Cut either part away and what is left is not the message. The door without the walk is a dead faith. The walk without the door is a debt no man can pay.`,
           ],
         },
         {
@@ -2630,9 +2652,9 @@ export const doctrineV2 = {
           ],
         },
       ],
-      closing: `Revelation names the people who stand at the end: "here are they that keep the commandments of God, and the faith of Yahushua" (Revelation 14:12). Both, together.`,
-      torah: ["Genesis 15:6", "Genesis 17:1", "Deuteronomy 6:25"],
-      witness: ["Psalm 119:172", "Ezekiel 18:20", "1 John 3:7", "James 2:23"],
+      closing: `Revelation names the people who stand at the end: "here are they that keep the commandments of God, and the faith of Yahushua" (Revelation 14:12). Both, together. The door and the walk.`,
+      torah: ["Genesis 15:6", "Genesis 17:1", "Exodus 12:5", "Leviticus 16:21-22", "Deuteronomy 6:25"],
+      witness: ["Psalm 119:172", "Isaiah 53:6, 11", "Ezekiel 18:20", "Romans 4:6", "Romans 5:19", "2 Corinthians 5:21", "James 2:23", "1 Peter 2:24", "1 John 3:7"],
       turn: {
         text: "But Christianity went another way. It turned righteousness into a record swapped in heaven, and left the life on earth untouched.",
         label: "The Departure: Imputed Righteousness",
