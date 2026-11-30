@@ -1,5 +1,15 @@
 ---
-// src/pages/peah/index.astro · 1017 V7
+// src/pages/peah/index.astro · 1130 V8
+// V8 (Pe'ah Book Scrolls 1130 V1): PICK A BOOK, GET ITS CHAPTERS. When the Book
+// menu names a book and the search box is empty, the cards give way to one
+// scroll bar per chapter that holds an entry — gold Roman numeral, "Chapter N",
+// the chapter's theme (src/data/peah-chapter-themes.js), a wax-seal count and a
+// turning arrow. A click unrolls that chapter to one-line rows (verse · title ·
+// deck), Bible order; one chapter open at a time. The Topic menu thins the rows
+// and hides chapters left empty; Sort stands aside (greyed) while the scrolls
+// show. A word in the search box brings back the card grid as before. A
+// one-chapter book opens unrolled. The open chapter lives in the address
+// (&ch=2). No script: every chapter shows unrolled.
 // V7 (Pe'ah Page Redesign 1017 V1): findable without knowing the verse. Under the
 // unchanged header: NEWEST IN THE FIELD — the ten latest entries by `added`
 // (else `date`), SeriesCards like the homepage Featured Picks; a WORD SEARCH over
@@ -48,6 +58,7 @@ import { getCollection } from 'astro:content';
 import { parsePeahRef, PEAH_TOPICS, slugify, peahAdded, isNewTestament } from '../../lib/peah.js';
 import { skinOf, symbolKeyOf } from '../../data/series-skins.js';
 import { showDate } from '../../lib/home-pieces.js';
+import { chapterTheme } from '../../data/peah-chapter-themes.js';
 
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const bibleSorted = (await getCollection('peah', ({ data }) => data.draft !== true))
@@ -74,6 +85,21 @@ const topics = PEAH_TOPICS
 
 // Newest in the Field: the ten most recently added, newest first.
 const newest = [...entries].sort((a, b) => b.added.localeCompare(a.added) || a.order - b.order).slice(0, 10);
+// Book scrolls: per book, one bar per chapter that holds an entry, Bible order.
+// A reference running across chapters files under its first chapter.
+const ROMAN = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+const roman = (n) => ROMAN.reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
+const shortRef = (x) => (x.e.data.reference || '').replace(x.ref.book, '').replace(/^\s*Psalms?\s*/, '').trim() || x.e.data.reference;
+const scrolls = books.map((b) => {
+  const chapters = [];
+  for (const x of b.items) {
+    const last = chapters[chapters.length - 1];
+    if (last && last.n === x.ref.chapter) last.items.push(x);
+    else chapters.push({ n: x.ref.chapter, roman: roman(x.ref.chapter), theme: chapterTheme(x.ref.book, x.ref.chapter), items: [x] });
+  }
+  return { ...b, chapters };
+});
+
 const skin = skinOf('peah');
 const symbol = symbolKeyOf('peah');
 ---
@@ -170,6 +196,46 @@ const symbol = symbolKeyOf('peah');
         </section>
       ))}
     </div>
+    <div id="peah-scrolls">
+      {scrolls.map((b) => (
+        <section class="peah-scrollset" data-book={b.slug} data-single={b.chapters.length === 1 ? '1' : ''} hidden>
+          <h2 class="peah-book-name">{b.name}</h2>
+          {b.chapters.map((c) => (
+            <div class="peah-ch is-open" data-ch={c.n}>
+              <button type="button" class="peah-ch-bar" aria-expanded="true" aria-controls={`peah-ch-${b.slug}-${c.n}`}>
+                <span class="peah-ch-num" aria-hidden="true">{c.roman}</span>
+                <span class="peah-ch-text">
+                  <span class="peah-ch-label">Chapter {c.n}</span>
+                  {c.theme && <span class="peah-ch-theme">{c.theme}</span>}
+                </span>
+                <span class="peah-ch-seal" title="Studies in this chapter">
+                  <span class="peah-ch-count">{c.items.length}</span>
+                </span>
+                <svg class="peah-ch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="peah-ch-body" id={`peah-ch-${b.slug}-${c.n}`}>
+                <div class="peah-ch-inner">
+                  <ol class="peah-rows">
+                    {c.items.map((x) => (
+                      <li class="peah-row" data-topic={x.e.data.topic ? slugify(x.e.data.topic) : ''}>
+                        <a href={`/peah/${x.e.slug}`}>
+                          <span class="peah-row-ref">{shortRef(x)}</span>
+                          <span class="peah-row-main">
+                            <span class="peah-row-title">{x.e.data.title}</span>
+                            {x.e.data.deck && <span class="peah-row-deck">{x.e.data.deck}</span>}
+                          </span>
+                          <span class="peah-row-go" aria-hidden="true">&rarr;</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
     <div id="peah-flat" class="peah-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5" hidden></div>
     <p class="peah-empty" id="peah-empty" hidden>
       No corner study matches that. <a href="/peah/" class="peah-clear-link">Clear all</a>
@@ -254,6 +320,108 @@ const symbol = symbolKeyOf('peah');
 
   .peah-empty { text-align: center; font-family: var(--font-family-serif); font-style: italic; font-size: 1.1rem; color: #6b5a45; margin: 2rem 0; }
   :global(.dark) .peah-empty { color: #b8a888; }
+
+  /* ── Book scrolls: one wooden scroll bar per chapter ── */
+  .peah-scrollset { max-width: 60rem; margin: 0 auto; }
+  .peah-scrollset[hidden], #peah-scrolls[hidden], .peah-ch[hidden], .peah-row[hidden] { display: none; }
+  .peah-ch { margin: 0 0 0.85rem; filter: drop-shadow(0 3px 5px rgba(40, 22, 6, 0.28)); }
+  .peah-ch-bar {
+    position: relative; width: 100%; display: flex; align-items: center; gap: 1.1rem;
+    padding: 0.85rem 1.25rem 0.85rem 1.1rem; cursor: pointer; text-align: left; border: 0;
+    border-radius: 10px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+      linear-gradient(180deg, #7a4a22 0%, #5a3214 38%, #3e2009 72%, #4e2a10 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 222, 160, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+    color: #f3e2bd; transition: box-shadow 0.25s, transform 0.15s;
+  }
+  /* the rod's turned knobs at each end */
+  .peah-ch-bar::before, .peah-ch-bar::after {
+    content: ''; position: absolute; top: 50%; width: 10px; height: 70%; transform: translateY(-50%);
+    border-radius: 5px; background: linear-gradient(180deg, #d9b46a, #8a6128 55%, #c79c4e);
+  }
+  .peah-ch-bar::before { left: -5px; }
+  .peah-ch-bar::after { right: -5px; }
+  .peah-ch-bar:hover { box-shadow: inset 0 1px 0 rgba(255, 222, 160, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px #c9a24a, 0 0 14px rgba(232, 201, 138, 0.45); }
+  .peah-ch-bar:active { transform: translateY(1px); }
+  .peah-ch-bar:focus-visible { outline: 2px solid #e8c98a; outline-offset: 3px; }
+  .peah-ch.is-open .peah-ch-bar { border-radius: 10px 10px 0 0; box-shadow: inset 0 1px 0 rgba(255, 222, 160, 0.35), 0 0 0 1px #c9a24a, 0 0 16px rgba(232, 201, 138, 0.5); }
+
+  .peah-ch-num {
+    flex: 0 0 3.6rem; text-align: center; font-family: 'Cinzel', Georgia, serif; font-weight: 900;
+    font-size: 1.7rem; line-height: 1; letter-spacing: 0.02em;
+    background: linear-gradient(180deg, #fbe7a8 0%, #e2b85c 50%, #b5852e 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.0);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+    padding-right: 1rem; border-right: 1px solid rgba(232, 201, 138, 0.35);
+  }
+  .peah-ch-text { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .peah-ch-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: #d9b46a; }
+  .peah-ch-theme { font-family: var(--font-family-serif); font-style: italic; font-size: 1.18rem; color: #fbf0d6; line-height: 1.25; }
+
+  /* the wax seal */
+  .peah-ch-seal {
+    flex: 0 0 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #b8432e 0%, #8a2617 45%, #5e140b 100%);
+    box-shadow: 0 0 0 3px rgba(122, 32, 18, 0.55), inset 0 0 0 2px rgba(255, 190, 150, 0.22), inset 0 -3px 4px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.45);
+  }
+  .peah-ch-count {
+    width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(255, 205, 160, 0.35);
+    font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.85rem; color: #fde6b0;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+  }
+  .peah-ch-arrow { flex: 0 0 1.4rem; width: 1.4rem; height: 1.4rem; color: #e8c98a; transition: transform 0.35s ease; }
+  .peah-ch.is-open .peah-ch-arrow { transform: rotate(180deg); }
+
+  /* the unrolled parchment */
+  .peah-ch-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
+  .peah-ch.is-open .peah-ch-body { grid-template-rows: 1fr; }
+  .peah-ch-inner { overflow: hidden; }
+  .peah-rows {
+    list-style: none; margin: 0; padding: 0.4rem 0.9rem 0.6rem;
+    background: linear-gradient(180deg, #f6ead0 0%, #fbf4e2 12%, #f4e6c6 100%);
+    border: 1px solid #c4a97d; border-top: 0; border-radius: 0 0 10px 10px;
+    box-shadow: inset 0 6px 8px -6px rgba(60, 32, 8, 0.45);
+  }
+  .peah-row + .peah-row { border-top: 1px dotted #c9ae80; }
+  .peah-row a {
+    display: flex; align-items: baseline; gap: 1rem; padding: 0.7rem 0.6rem; border-radius: 6px;
+    text-decoration: none; color: #2b1d11; transition: background 0.2s;
+  }
+  .peah-row a:hover, .peah-row a:focus-visible { background: rgba(232, 201, 138, 0.38); outline: none; }
+  .peah-row-ref {
+    flex: 0 0 4.6rem; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.82rem;
+    letter-spacing: 0.06em; color: #9a6b1f; white-space: nowrap;
+  }
+  .peah-row-main { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; row-gap: 0.1rem; min-width: 0; }
+  .peah-row-title { font-family: 'Cinzel', Georgia, serif; font-size: 0.98rem; font-variant: small-caps; color: #2b1608; }
+  .peah-row-deck { font-family: var(--font-family-serif); font-style: italic; font-size: 0.98rem; color: #6b5a45; }
+  .peah-row-go { color: #9a6b1f; transition: transform 0.2s; }
+  .peah-row a:hover .peah-row-go { transform: translateX(3px); color: #4a2808; }
+
+  @media (max-width: 640px) {
+    .peah-ch-bar { gap: 0.7rem; padding: 0.75rem 0.9rem; }
+    .peah-ch-num { flex-basis: 2.8rem; font-size: 1.35rem; padding-right: 0.6rem; }
+    .peah-ch-theme { font-size: 1.02rem; }
+    .peah-row a { flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+    .peah-row-ref { flex-basis: auto; }
+    .peah-row-main { flex-basis: 100%; order: 3; }
+    .peah-row-go { margin-left: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .peah-ch-body, .peah-ch-arrow { transition: none; }
+  }
+
+  :global(.dark) .peah-rows { background: linear-gradient(180deg, #1c140a, #150f07); border-color: #3a2510; box-shadow: inset 0 6px 8px -6px rgba(0, 0, 0, 0.8); }
+  :global(.dark) .peah-row + .peah-row { border-top-color: #3a2a16; }
+  :global(.dark) .peah-row a { color: #e8d9b8; }
+  :global(.dark) .peah-row a:hover { background: rgba(122, 84, 16, 0.35); }
+  :global(.dark) .peah-row-title { color: #f0dfb8; }
+  :global(.dark) .peah-row-deck { color: #b8a888; }
+  :global(.dark) .peah-row-ref, :global(.dark) .peah-row-go { color: #e8c98a; }
+  #peah-sort:disabled { opacity: 0.45; cursor: not-allowed; }
 </style>
 
 <style is:global>
@@ -280,6 +448,17 @@ const symbol = symbolKeyOf('peah');
   const cells = Array.from(document.querySelectorAll<HTMLElement>('.peah-cell'));
   const home = new Map(cells.map((c) => [c, c.parentElement!]));
   const total = cells.length;
+  const scrollWrap = document.getElementById('peah-scrolls')!;
+  const scrollSets = Array.from(document.querySelectorAll<HTMLElement>('.peah-scrollset'));
+  const chapters = Array.from(document.querySelectorAll<HTMLElement>('.peah-ch'));
+  let openCh = new URLSearchParams(location.search).get('ch') || '';
+
+  // Script is running: roll every chapter up (no-script readers keep them open).
+  function setOpen(ch: HTMLElement, open: boolean) {
+    ch.classList.toggle('is-open', open);
+    ch.querySelector('.peah-ch-bar')!.setAttribute('aria-expanded', String(open));
+  }
+  chapters.forEach((ch) => setOpen(ch, false));
 
   // Plain text per entry; also each card's own text, so title / deck /
   // reference match before the index arrives.
@@ -335,6 +514,42 @@ const symbol = symbolKeyOf('peah');
     const on = new Set(match);
     cells.forEach((c) => { c.hidden = !on.has(c); highlight(c, needle); });
 
+    // A book picked and no search word: that book's chapter scrolls.
+    const scrollMode = !!(book && !needle);
+    sortSel.disabled = scrollMode;
+    if (scrollMode) {
+      let shown = 0;
+      scrollSets.forEach((set) => {
+        const mine = set.dataset.book === book;
+        set.hidden = !mine;
+        if (!mine) return;
+        const chs = Array.from(set.querySelectorAll<HTMLElement>('.peah-ch'));
+        chs.forEach((ch) => {
+          let n = 0;
+          ch.querySelectorAll<HTMLElement>('.peah-row').forEach((r) => {
+            const ok = !topic || r.dataset.topic === topic;
+            r.hidden = !ok;
+            if (ok) n++;
+          });
+          ch.hidden = n === 0;
+          ch.querySelector('.peah-ch-count')!.textContent = String(n);
+          shown += n;
+        });
+        const visible = chs.filter((ch) => !ch.hidden);
+        if (!visible.some((ch) => ch.dataset.ch === openCh)) openCh = visible.length === 1 ? visible[0].dataset.ch! : '';
+        chs.forEach((ch) => setOpen(ch, ch.dataset.ch === openCh && !ch.hidden));
+      });
+      scrollWrap.hidden = false;
+      flat.hidden = true;
+      groups.forEach((g) => { g.hidden = true; });
+      showing.textContent = `Showing ${shown} of ${total}`;
+      clearWrap.hidden = false;
+      empty.hidden = shown > 0;
+      if (updateUrl) writeUrl();
+      return;
+    }
+    scrollWrap.hidden = true;
+
     if (anything) {
       const by = (a: HTMLElement, b: HTMLElement) => Number(a.dataset.order) - Number(b.dataset.order);
       const sorted = [...match].sort(sort === 'bible' ? by
@@ -354,12 +569,18 @@ const symbol = symbolKeyOf('peah');
     clearWrap.hidden = !anything;
     empty.hidden = match.length > 0;
 
-    if (updateUrl) {
+    if (updateUrl) writeUrl();
+  }
+
+  function writeUrl() {
+    {
+      const topic = topicSel.value, book = bookSel.value, sort = sortSel.value;
       const p = new URLSearchParams();
       if (q.value.trim()) p.set('q', q.value.trim());
       if (topic) p.set('topic', topic);
       if (book) p.set('book', book);
       if (sortPicked) p.set('sort', sort);
+      if (book && !q.value.trim() && openCh) p.set('ch', openCh);
       const qs = p.toString();
       history.replaceState(null, '', `${location.pathname}${qs ? '?' + qs : ''}${location.hash}`);
     }
@@ -386,6 +607,16 @@ const symbol = symbolKeyOf('peah');
       apply(true);
       if (!bodyText) loadIndex().then(() => apply(false));
     }, 120);
+  });
+  bookSel.addEventListener('change', () => { openCh = ''; });
+  chapters.forEach((ch) => {
+    ch.querySelector('.peah-ch-bar')!.addEventListener('click', () => {
+      const opening = !ch.classList.contains('is-open');
+      openCh = opening ? ch.dataset.ch! : '';
+      ch.closest('.peah-scrollset')!.querySelectorAll<HTMLElement>('.peah-ch')
+        .forEach((other) => setOpen(other, other === ch && opening));
+      writeUrl();
+    });
   });
   [topicSel, bookSel].forEach((sel) => sel.addEventListener('change', () => apply(true)));
   sortSel.addEventListener('change', () => { sortPicked = true; apply(true); });
