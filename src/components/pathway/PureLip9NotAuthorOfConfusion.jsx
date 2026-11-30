@@ -84,41 +84,44 @@ const SERVICE_ITEMS = [
   { id: "s10", text: "“The spirits of the prophets are subject to the prophets”", ref: "14:32", bucket: "paul" },
 ];
 
-const CONFUSION_OPTIONS = [
-  {
-    text: "At Sinai, when the mountain shook.",
-    correct: false,
-    feedback: "Sinai was fearful, but every word was plain — Israel heard and said, “All that Yahuah hath spoken we will do” (Exodus 19:8).",
-  },
-  {
-    text: "At Babel, when He confounded their language.",
-    correct: true,
-    feedback:
-      "Right. “Therefore is the name of it called Babel; because Yahuah did there confound the language of all the earth” (Genesis 11:9). Confused speech is Babel’s mark. Yahuah used it as a judgment on proud men — and He healed it at Shavuot. He does not plant it back in His own assembly.",
-  },
-  {
-    text: "At the Red Sea, when the Egyptians panicked.",
-    correct: false,
-    feedback: "Yahuah troubled the Egyptian army there (Exodus 14:24), but the speech that was confounded was at Babel.",
-  },
+const FORBID_PIECES = [
+  "Wherefore, brethren,",
+  "covet to prophesy,",
+  "and forbid not to speak with tongues.",
+  "Let all things be done",
+  "decently and in order.",
 ];
 
-const MAD_OPTIONS = [
+const ORDER_ROUNDS = [
   {
-    text: "That the Spirit is moving powerfully.",
-    correct: false,
-    feedback: "That’s what the modern service hopes he’ll think. Paul says the opposite.",
+    prompt: "Three of these are Paul’s rules for tongues in the assembly. Which one is not?",
+    items: [
+      { text: "Two, or at the most three" },
+      { text: "Each one in turn" },
+      { text: "Everyone together, so the Spirit can move freely", odd: true },
+      { text: "One interprets, or the speaker keeps silent" },
+    ],
+    note: "Paul’s rules are limits — a number, an order, an interpreter, and silence without one (14:27–28). He never tells the whole room to speak at once.",
   },
   {
-    text: "That he should start speaking in tongues too.",
-    correct: false,
-    feedback: "Paul says he’ll walk out thinking something very different.",
+    prompt: "Three of these are clear speech Yahuah gave. Which one is confusion?",
+    items: [
+      { text: "Sinai — “All that Yahuah hath spoken we will do”" },
+      { text: "Babel — “Yahuah did there confound the language”", odd: true },
+      { text: "Shavuot — “every man heard them speak in his own language”" },
+      { text: "Corinth — “Let all things be done decently and in order”" },
+    ],
+    note: "Confused speech has one home in Scripture: Babel, where Yahuah used it as a judgment on proud men (Genesis 11:9). He healed it at Shavuot. “Elohim is not the author of confusion, but of peace” (1 Corinthians 14:33).",
   },
   {
-    text: "That they are mad.",
-    correct: true,
-    feedback:
-      "Right. “Will they not say that ye are mad?” Paul contrasts it with prophecy in plain language, where the outsider is “convinced of all… and so falling down on his face he will worship Elohim” (14:24–25). Plain words reach the outsider. Confusion drives him away.",
+    prompt: "Paul says what an outsider will think if all speak in tongues at once (14:23). Three of these fit Paul’s point. Which one doesn’t?",
+    items: [
+      { text: "“Will they not say that ye are mad?”" },
+      { text: "The outsider is driven away" },
+      { text: "Plain prophecy convinces him, and he worships Elohim (14:24–25)" },
+      { text: "The outsider is drawn in by the power of the sounds", odd: true },
+    ],
+    note: "Paul says the opposite of the modern hope. Confusion drives the outsider away; plain words reach him, and “falling down on his face he will worship Elohim.”",
   },
 ];
 
@@ -166,6 +169,23 @@ function getSteps() {
       ),
     },
     {
+      label: "Forbid Not",
+      eyebrow: "Waymark 9 — 1 Corinthians 14:39–40",
+      heading: "“Forbid not” is half a sentence.",
+      body: (
+        <p style={S.p}>
+          “Forbid not to speak with tongues” is often used to shut down any
+          question about what happens in a service. Rebuild the whole sentence.
+        </p>
+      ),
+      game: {
+        type: "builder",
+        pieces: FORBID_PIECES,
+        refText: "1 Corinthians 14:39–40",
+        note: "The sentence finishes with “decently and in order.” Paul never forbade real tongues — and he never allowed them to break the order he just wrote.",
+      },
+    },
+    {
       label: "Scripture or Service?",
       eyebrow: "Waymark 9 — 1 Corinthians 14",
       heading: "Hold the modern service up to Paul’s order.",
@@ -180,29 +200,11 @@ function getSteps() {
       ),
     },
     {
-      label: "Confusion Has a History",
-      eyebrow: "Waymark 9 — 1 Corinthians 14:33",
+      label: "Confusion",
+      eyebrow: "Waymark 9 — 1 Corinthians 14:23, 33",
       heading: "Confused speech has a home in Scripture — and it isn’t the assembly.",
-      body: (
-        <BlockQuote cite="1 Corinthians 14:33">
-          For Elohim is not the author of confusion, but of peace, as in all
-          churches of the saints.
-        </BlockQuote>
-      ),
-      game: { type: "question", prompt: "Where in Scripture did Yahuah first deal with confused speech?", options: CONFUSION_OPTIONS },
-    },
-    {
-      label: "Ye Are Mad",
-      eyebrow: "Waymark 9 — 1 Corinthians 14:23",
-      heading: "Paul tells you what an outsider will think.",
-      body: (
-        <BlockQuote cite="1 Corinthians 14:23">
-          If therefore the whole church be come together into one place, and all
-          speak with tongues, and there come in those that are unlearned, or
-          unbelievers, will they not say that ye are mad?
-        </BlockQuote>
-      ),
-      game: { type: "question", prompt: "What does Paul say the outsider will conclude?", options: MAD_OPTIONS },
+      body: <p style={S.p}>Three rounds. Tap the one that doesn’t belong.</p>,
+      game: { type: "odd", rounds: ORDER_ROUNDS },
     },
     {
       label: "Recap",
@@ -351,6 +353,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1039,6 +1046,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1054,6 +1345,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1156,5 +1449,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

@@ -60,23 +60,36 @@ function Finish() {
   );
 }
 
-const WHY_OPTIONS = [
+const ODD_ROUNDS = [
   {
-    text: "To watch the church be born on a new Christian holiday.",
-    correct: false,
-    feedback:
-      "Nobody in Jerusalem had heard of such a day. Luke says they were “devout men” — men who kept Yahuah’s commandments, in town for His feast.",
+    prompt: "Deuteronomy 16:16 names three feasts every man must appear for. Which one is not among them?",
+    items: [
+      { text: "Hag HaMatzot — the feast of unleavened bread" },
+      { text: "Yom Teruah — the day of blowing", odd: true },
+      { text: "Shavuot — the feast of weeks" },
+      { text: "Sukkot — the feast of tabernacles" },
+    ],
+    note: "Unleavened bread, weeks, and tabernacles. Shavuot is one of the three. Every devout man was commanded to be in Jerusalem that day — which is why the city was full.",
   },
   {
-    text: "To keep Shavuot, a feast Torah commanded every man to attend.",
-    correct: true,
-    feedback:
-      "Right. “Three times in a year shall all thy males appear before Yahuah thy Elohim… in the feast of weeks” (Deuteronomy 16:16). The Ruach came on a day of Torah, to a crowd that was keeping Torah.",
+    prompt: "Luke lists where the crowd came from (Acts 2:9–11). Which of these is not on his list?",
+    items: [
+      { text: "Parthians, Medes, and Elamites" },
+      { text: "Cretes and Arabians" },
+      { text: "Gauls from the far west", odd: true },
+      { text: "Strangers of Rome, Jews and proselytes" },
+    ],
+    note: "Gaul isn’t named — but about fifteen peoples are, from Persia to Rome to Libya. Every one of them had its own language, and every one heard in it.",
   },
   {
-    text: "Because a famous preacher had called a revival meeting.",
-    correct: false,
-    feedback: "The crowd didn’t come for Peter. Peter only stood up after the crowd had already gathered.",
+    prompt: "Which of these did the crowd not say?",
+    items: [
+      { text: "“How hear we every man in our own tongue, wherein we were born?”" },
+      { text: "“We can’t understand a word they’re saying.”", odd: true },
+      { text: "“We do hear them speak in our tongues the wonderful works of Elohim.”" },
+      { text: "“What meaneth this?”" },
+    ],
+    note: "The crowd was amazed because they understood (2:8, 11–12). Only the mockers said “these men are full of new wine” (2:13) — and Peter answered them at once.",
   },
 ];
 
@@ -111,38 +124,19 @@ const ACTS2_VERSES = [
   },
 ];
 
-const CONFOUND_OPTIONS = [
-  {
-    word: "συγχέω",
-    translit: "suncheō",
-    gloss: "to confound, to mix up — the Babel word",
-    correct: true,
-    feedback:
-      "Luke wrote sunechuthē, from suncheō — the same word the Greek Old Testament used for Babel: “let us confound their language” (Genesis 11:7). The crowd was confounded, the way Babel was — and then each man heard in his own language. Babel, turned around.",
-  },
-  {
-    word: "ἔκστασις",
-    translit: "ekstasis",
-    gloss: "a trance, being carried out of one’s mind",
-    correct: false,
-    feedback: "",
-  },
+const ACTS26_PIECES = [
+  "Now when this was noised abroad,",
+  "the multitude came together,",
+  "and were confounded,",
+  "because that every man heard them speak",
+  "in his own language.",
 ];
 
-const BABEL_BUCKETS = [
-  { id: "babel", label: "Babel", sub: "Genesis 11", color: C.red },
-  { id: "shavuot", label: "Shavuot", sub: "Acts 2", color: C.olive },
-];
-
-const BABEL_ITEMS = [
-  { id: "b1", text: "Men going up to make a name for themselves", ref: "Genesis 11:4", bucket: "babel" },
-  { id: "b2", text: "The Ruach coming down from heaven", ref: "Acts 2:2–4", bucket: "shavuot" },
-  { id: "b3", text: "One language turned into many", ref: "Genesis 11:7", bucket: "babel" },
-  { id: "b4", text: "Many languages, every one understood", ref: "Acts 2:8", bucket: "shavuot" },
-  { id: "b5", text: "The people scattered abroad", ref: "Genesis 11:8", bucket: "babel" },
-  { id: "b6", text: "Men from every nation gathered in one place", ref: "Acts 2:5", bucket: "shavuot" },
-  { id: "b7", text: "“That they may not understand one another’s speech”", ref: "Genesis 11:7", bucket: "babel" },
-  { id: "b8", text: "“The wonderful works of Elohim”", ref: "Acts 2:11", bucket: "shavuot" },
+const BABEL_FLIP = [
+  { id: "f1", a: "Babel: men went up", b: "Shavuot: the Ruach came down" },
+  { id: "f2", a: "Babel: a name for themselves", b: "Shavuot: the wonderful works of Elohim" },
+  { id: "f3", a: "Babel: scattered abroad", b: "Shavuot: gathered from every nation" },
+  { id: "f4", a: "Babel: could not understand one another", b: "Shavuot: every man heard in his own language" },
 ];
 
 const SPIRIT_CARDS = [
@@ -202,14 +196,35 @@ function getSteps() {
           of every nation under heaven.
         </BlockQuote>
       ),
-      game: { type: "question", prompt: "Why were devout men from every nation in Jerusalem that day?", options: WHY_OPTIONS },
+      game: { type: "odd", rounds: ODD_ROUNDS },
       after: (
         <p style={S.p}>
+          The Ruach came on a day of Torah, to a crowd that was keeping Torah.
           Calling it “the birthday of the church” cuts the day off from the Torah
           feast it already was. Shavuot was Yahuah’s appointed time before Acts 2,
           and it still was after. Luke never gives the day a new name.
         </p>
       ),
+    },
+    {
+      label: "Word Hunt",
+      eyebrow: "Waymark 3 — Acts 2:4–11",
+      heading: "Find every word Luke uses for what they spoke.",
+      body: (
+        <p style={S.p}>
+          Tap every word in this passage that names what the disciples were
+          speaking in. Wrong taps shake. Find them all.
+        </p>
+      ),
+      game: {
+        type: "hunt",
+        passage:
+          "And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance… the multitude came together, and were confounded, because that every man heard them speak in his own language. And they were all amazed and marvelled, saying one to another, Behold, are not all these which speak Galilaeans? And how hear we every man in our own tongue, wherein we were born?… we do hear them speak in our tongues the wonderful works of Elohim.",
+        refText: "Acts 2:4–11",
+        targets: ["tongues", "language", "tongue"],
+        findLabel: "Words for what they spoke",
+        note: "Four times — tongues, language, tongue, tongues. Every one is something the hearers recognized as their own.",
+      },
     },
     {
       label: "Tongue or Dialect?",
@@ -235,27 +250,25 @@ function getSteps() {
       label: "The Babel Word",
       eyebrow: "Waymark 3 — Acts 2:6",
       heading: "Luke tells Shavuot with the word from Babel.",
-      body: (
-        <p style={S.p}>
-          When the sound came, the crowd ran together. One word describes what
-          happened to them. Guess which word Luke used.
-        </p>
-      ),
+      body: <p style={S.p}>Rebuild Acts 2:6. Tap the phrases in order.</p>,
       game: {
-        type: "guess",
-        before: "Now when this was noised abroad, the multitude came together, and were ",
-        after: ", because that every man heard them speak in his own language.",
+        type: "builder",
+        pieces: ACTS26_PIECES,
         refText: "Acts 2:6",
-        fill: "confounded (suncheō)",
-        options: CONFOUND_OPTIONS,
+        note: "“Confounded” is suncheō — the same word the Greek Old Testament uses for Babel: “let us confound their language” (Genesis 11:7). The crowd was confounded the way Babel was, and then every man heard in his own language. Babel, turned around.",
       },
     },
     {
       label: "Side by Side",
       eyebrow: "Waymark 3 — Genesis 11 and Acts 2",
       heading: "Shavuot undoes what Babel did.",
-      body: <p style={S.p}>Sort each line into the story it belongs to.</p>,
-      game: { type: "buckets", items: BABEL_ITEMS, buckets: BABEL_BUCKETS },
+      body: (
+        <p style={S.p}>
+          Every Babel card has a Shavuot card that answers it. Flip two at a time
+          to find the pairs.
+        </p>
+      ),
+      game: { type: "flip", pairs: BABEL_FLIP },
       after: (
         <p style={S.p}>
           At Babel men went up and the lip was confounded. At Shavuot the Ruach
@@ -424,6 +437,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1112,6 +1130,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1127,6 +1429,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1229,5 +1533,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

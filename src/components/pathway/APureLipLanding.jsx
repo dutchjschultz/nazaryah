@@ -61,17 +61,17 @@ const PATHWAY = {
 };
 
 const WAYMARKS = [
-  { n: 1, title: "The Lip at Babel", blurb: "One language became many real ones.", key: "pathway_c_waymark1_lip_at_babel", steps: 5, live: true },
+  { n: 1, title: "The Lip at Babel", blurb: "One language became many real ones.", key: "pathway_c_waymark1_lip_at_babel", steps: 4, live: true },
   { n: 2, title: "A Tongue Is a People’s Language", blurb: "Lashon and glōssa, verse by verse.", key: "pathway_c_waymark2_peoples_language", steps: 5, live: true },
-  { n: 3, title: "Shavuot: Babel Turned Around", blurb: "Acts 2, told with the words of Genesis 11.", key: "pathway_c_waymark3_babel_turned_around", steps: 6, live: true },
-  { n: 4, title: "Every Time Tongues Came", blurb: "Caesarea and Ephesus — the like gift.", key: "pathway_c_waymark4_every_time_tongues_came", steps: 5, live: true },
-  { n: 5, title: "“Interpret” Means Translate", blurb: "Cephas, Tabitha, and the interpreter at Corinth.", key: "pathway_c_waymark5_interpret_means_translate", steps: 5, live: true },
-  { n: 6, title: "A Sign to Whom?", blurb: "Isaiah 28 and 1 Corinthians 14:22.", key: "pathway_c_waymark6_sign_to_whom", steps: 5, live: true },
-  { n: 7, title: "The Church’s Best Verses", blurb: "Tongues of angels and the word in italics.", key: "pathway_c_waymark7_churchs_best_verses", steps: 5, live: true },
+  { n: 3, title: "Shavuot: Babel Turned Around", blurb: "Acts 2, told with the words of Genesis 11.", key: "pathway_c_waymark3_babel_turned_around", steps: 7, live: true },
+  { n: 4, title: "Every Time Tongues Came", blurb: "Caesarea and Ephesus — the like gift.", key: "pathway_c_waymark4_every_time_tongues_came", steps: 4, live: true },
+  { n: 5, title: "“Interpret” Means Translate", blurb: "Cephas, Tabitha, and the interpreter at Corinth.", key: "pathway_c_waymark5_interpret_means_translate", steps: 4, live: true },
+  { n: 6, title: "A Sign to Whom?", blurb: "Isaiah 28 and 1 Corinthians 14:22.", key: "pathway_c_waymark6_sign_to_whom", steps: 4, live: true },
+  { n: 7, title: "The Church’s Best Verses", blurb: "Tongues of angels and the word in italics.", key: "pathway_c_waymark7_churchs_best_verses", steps: 4, live: true },
   { n: 8, title: "Do All Speak with Tongues?", blurb: "The question with its answer built in.", key: "pathway_c_waymark8_do_all_speak", steps: 5, live: true },
   { n: 9, title: "Not the Author of Confusion", blurb: "Paul’s order against the modern service.", key: "pathway_c_waymark9_not_author_of_confusion", steps: 5, live: true },
-  { n: 10, title: "Where the Babble Came From", blurb: "Topeka, Azusa Street, and a definition that changed.", key: "pathway_c_waymark10_where_the_babble_came_from", steps: 5, live: true },
-  { n: 11, title: "The Pure Lip", blurb: "Zephaniah 3:9 answers Babel.", key: "pathway_c_waymark11_the_pure_lip", steps: 6, live: true },
+  { n: 10, title: "Where the Babble Came From", blurb: "Topeka, Azusa Street, and a definition that changed.", key: "pathway_c_waymark10_where_the_babble_came_from", steps: 4, live: true },
+  { n: 11, title: "The Pure Lip", blurb: "Zephaniah 3:9 answers Babel.", key: "pathway_c_waymark11_the_pure_lip", steps: 7, live: true },
   { n: 12, title: "A Pure Lip", blurb: "The whole pathway, walked back through.", key: "pathway_c_waymark12_a_pure_lip", steps: 13, live: true },
 ];
 

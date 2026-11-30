@@ -61,63 +61,58 @@ function Finish() {
   );
 }
 
-const R1_EVENTS = [
-  { id: "a", text: "The whole earth speaks one language", reward: "Genesis 11:1" },
-  { id: "b", text: "“Let us make us a name”", reward: "Genesis 11:4" },
-  { id: "c", text: "Yahuah confounds their language", reward: "Genesis 11:7, 9" },
-  { id: "d", text: "Nations scattered, “every one after his tongue”", reward: "Genesis 10:5; 11:9" },
+const R1_PASSAGE =
+  "Every one after his tongue, after their families, in their nations… Therefore is the name of it called Babel; because Yahuah did there confound the language of all the earth.";
+
+const R2_PAIRS = [
+  { id: "a", a: "“A new commandment”", b: "“Love thy neighbour” — Leviticus 19:18" },
+  { id: "b", a: "“New tongues”", b: "“Every man heard… in his own language”" },
+  { id: "c", a: "“A new covenant”", b: "“I will put my law in their inward parts”" },
 ];
 
-const R2_OPTIONS = [
-  { text: "A heavenly sound no nation speaks", correct: false, feedback: "Not once in Scripture. Every tongue belongs to a people." },
-  { text: "A language spoken by a people on earth", correct: true, feedback: "Right — lashon in Hebrew, glōssa in Greek, every time." },
-  { text: "Whatever the speaker feels in the moment", correct: false, feedback: "Scripture’s tongues can be studied, translated, and understood." },
-];
-
-const R3_BUCKETS = [
-  { id: "babel", label: "Babel", sub: "Genesis 11", color: C.red },
-  { id: "shavuot", label: "Shavuot", sub: "Acts 2", color: C.olive },
-];
-
-const R3_ITEMS = [
-  { id: "b1", text: "A name for themselves", bucket: "babel" },
-  { id: "b2", text: "The wonderful works of Elohim", bucket: "shavuot" },
-  { id: "b3", text: "Scattered abroad", bucket: "babel" },
-  { id: "b4", text: "Every man heard in his own language", bucket: "shavuot" },
-  { id: "b5", text: "Men going up", bucket: "babel" },
-  { id: "b6", text: "The Ruach coming down", bucket: "shavuot" },
+const R3_PIECES = [
+  "the multitude came together,",
+  "and were confounded,",
+  "because that every man heard them speak",
+  "in his own language.",
 ];
 
 const R4_OPTIONS = [
-  { text: "A brand-new kind of tongue", correct: false, feedback: "Peter said “the like gift” — the same." },
-  { text: "A private prayer language", correct: false, feedback: "Peter compared it to the beginning, where every man understood." },
-  { text: "The like gift, as at the beginning", correct: true, feedback: "Right — Acts 11:15–17." },
+  { id: "house", label: "Cornelius’s household" },
+  { id: "peter", label: "Peter’s companions" },
 ];
 
-const R5_OPTIONS = [
-  { word: "ἑρμηνεύω", translit: "hermēneuō (diermēneuō)", gloss: "to translate into another language", correct: true, feedback: "Right. Tabitha is Aramaic, Dorcas is Greek. Interpreting is translating — and Paul uses the same word for tongues." },
-  { word: "ἀποκαλύπτω", translit: "apokalyptō", gloss: "to reveal something hidden", correct: false, feedback: "" },
-];
-
-const R6_OPTIONS = [
-  { text: "To them that believe not", correct: true, feedback: "Right — 1 Corinthians 14:22, straight out of Isaiah 28." },
-  { text: "To them that believe", correct: false, feedback: "Paul says “not to them that believe.”" },
-  { text: "To the speaker himself", correct: false, feedback: "Paul gives the sign to unbelievers." },
-];
-
-const R7_OPTIONS = [
-  { id: "greek", label: "In the Greek" },
-  { id: "added", label: "Added by translators" },
-];
-
-const R7_SEGMENTS = [
-  "“For he that speaketh in an ",
-  { id: "u1", text: "unknown", answer: "added", note: "In italics in the KJV — the translators added it." },
+const R4_SEGMENTS = [
+  "“For ",
+  { id: "x1", text: "they heard", answer: "peter", note: "Peter’s companions — the doubters who needed the sign." },
   " ",
-  { id: "u2", text: "tongue", answer: "greek", note: "Glōssa — a language." },
-  " speaketh not unto men, but unto Elohim: for ",
-  { id: "u3", text: "no man understandeth him", answer: "greek", note: "Paul’s words — nobody in the room knows the language." },
-  ".”",
+  { id: "x2", text: "them speak with tongues", answer: "house", note: "The gentiles speaking — the like gift, as at the beginning." },
+  ", and magnify Elohim.”",
+];
+
+const R5_VERSES = [
+  { ref: "Acts 9:36", before: "Tabitha, which by ", after: " is called Dorcas.", answer: "interpretation", note: "Aramaic into Greek — a translation." },
+  { ref: "1 Corinthians 2:10", before: "Elohim hath ", after: " them unto us by his Spirit.", answer: "revealed", note: "Revealing is a different word." },
+  { ref: "John 9:7", before: "The pool of Siloam, (which is by ", after: ", Sent.)", answer: "interpretation", note: "A word carried into another language." },
+];
+
+const R6_EVENTS = [
+  { id: "a", text: "Drunken leaders mock: “precept upon precept, line upon line”", reward: "Isaiah 28:7–10" },
+  { id: "b", text: "Yahuah answers: “with stammering lips and another tongue”", reward: "Isaiah 28:11" },
+  { id: "c", text: "“Yet they would not hear”", reward: "Isaiah 28:12" },
+  { id: "d", text: "They “fall backward, and be broken, and snared, and taken”", reward: "Isaiah 28:13" },
+];
+
+const R7_BUCKETS = [
+  { id: "even", label: "“Even if”", sub: "said to make a point", color: C.amber },
+  { id: "fact", label: "Plain fact", sub: "it happened", color: C.olive },
+];
+
+const R7_ITEMS = [
+  { id: "a", text: "“Though we, or an angel from heaven, preach any other gospel”", ref: "Galatians 1:8", bucket: "even" },
+  { id: "b", text: "“Five times received I forty stripes save one”", ref: "2 Corinthians 11:24", bucket: "fact" },
+  { id: "c", text: "“Though I speak with the tongues of men and of angels”", ref: "1 Corinthians 13:1", bucket: "even" },
+  { id: "d", text: "“I speak with tongues more than ye all”", ref: "1 Corinthians 14:18", bucket: "fact" },
 ];
 
 const R8_OPTIONS = [
@@ -125,23 +120,29 @@ const R8_OPTIONS = [
   { word: "οὐ", translit: "ou", gloss: "expects the answer “yes”", correct: false, feedback: "" },
 ];
 
-const R9_EVENTS = [
-  { id: "a", text: "Two, or at the most three", reward: "14:27" },
-  { id: "b", text: "Each one in turn", reward: "“by course” · 14:27" },
-  { id: "c", text: "One interprets", reward: "14:27" },
-  { id: "d", text: "No interpreter? Keep silence", reward: "14:28" },
+const R9_ROUNDS = [
+  {
+    prompt: "Which of these is not one of Paul’s rules for tongues?",
+    items: [
+      { text: "Two, or at the most three" },
+      { text: "One interprets" },
+      { text: "Everyone at once", odd: true },
+      { text: "No interpreter? Keep silence" },
+    ],
+    note: "Paul’s order is a set of limits — “decently and in order” (14:40).",
+  },
 ];
 
-const R10_OPTIONS = [
-  { text: "A heavenly prayer language", correct: false, feedback: "That came later, after the missionary languages failed." },
-  { text: "Real foreign languages for preaching", correct: true, feedback: "Right — the Scripture definition. The practice stayed; the definition changed." },
-  { text: "The tongues of angels", correct: false, feedback: "Parham taught real earthly languages." },
+const R10_PAIRS = [
+  { id: "a", top: "“My doctrine shall drop as the rain”", topRef: "Deuteronomy 32:2", bottom: "His teaching" },
+  { id: "b", top: "“So shall my word be”", topRef: "Isaiah 55:10–11", bottom: "His word" },
+  { id: "c", top: "“Rain righteousness upon you”", topRef: "Hosea 10:12", bottom: "His righteousness" },
 ];
 
 const R11_PAIRS = [
-  { id: "z1", top: "One language", topRef: "Genesis 11:1", bottom: "A pure language", bottomRef: "Zephaniah 3:9" },
-  { id: "z2", top: "Let us make us a name", topRef: "Genesis 11:4", bottom: "Call upon the name of Yahuah", bottomRef: "Zephaniah 3:9" },
-  { id: "z3", top: "Scattered abroad", topRef: "Genesis 11:9", bottom: "From beyond the rivers of Ethiopia… shall bring mine offering", bottomRef: "Zephaniah 3:10" },
+  { id: "a", a: "Babel: “one language”", b: "Zephaniah: “a pure language”" },
+  { id: "b", a: "Babel: “let us make us a name”", b: "Zephaniah: “call upon the name of Yahuah”" },
+  { id: "c", a: "Babel: “scattered abroad”", b: "Zephaniah: “from beyond the rivers of Ethiopia”" },
 ];
 
 const GREAT_BUCKETS = [
@@ -202,66 +203,58 @@ function getSteps() {
     {
       recap: 1,
       label: "Babel",
-      eyebrow: "Genesis 11",
-      heading: "One lip, confounded.",
-      body: <p style={S.p}>Put Babel back in order.</p>,
-      game: { type: "timeline", events: R1_EVENTS },
+      eyebrow: "Genesis 10–11",
+      heading: "Every tongue belonged to a people.",
+      body: <p style={S.p}>Tap every word for language.</p>,
+      game: { type: "hunt", passage: R1_PASSAGE, refText: "Genesis 10:5; 11:9", targets: ["tongue", "language"], findLabel: "Words for language" },
     },
     {
       recap: 2,
-      label: "A Tongue",
-      eyebrow: "Lashon and glōssa",
-      heading: "What a tongue is.",
-      game: { type: "question", prompt: "Every time Scripture uses “tongue” for speech, it means…", options: R2_OPTIONS },
+      label: "New Tongues",
+      eyebrow: "Mark 16:17 and kainos",
+      heading: "“New” means new to the one receiving it.",
+      body: <p style={S.p}>Flip two at a time to pair each “new” thing with where it was already known.</p>,
+      game: { type: "flip", pairs: R2_PAIRS },
     },
     {
       recap: 3,
       label: "Shavuot",
-      eyebrow: "Genesis 11 and Acts 2",
+      eyebrow: "Acts 2:6",
       heading: "Babel turned around.",
-      body: <p style={S.p}>Sort each line into its story.</p>,
-      game: { type: "buckets", items: R3_ITEMS, buckets: R3_BUCKETS },
+      body: <p style={S.p}>Rebuild the verse.</p>,
+      game: { type: "builder", pieces: R3_PIECES, refText: "Acts 2:6", note: "Confounded — the Babel word, healed in the hearing." },
     },
     {
       recap: 4,
-      label: "The Like Gift",
-      eyebrow: "Acts 10–11",
-      heading: "Caesarea was the same as Jerusalem.",
-      game: { type: "question", prompt: "What did Peter call the gift that fell on Cornelius’s house?", options: R4_OPTIONS },
+      label: "The Sign",
+      eyebrow: "Acts 10:46",
+      heading: "Who needed the sign?",
+      body: <p style={S.p}>Tap each phrase and say which group it describes.</p>,
+      game: { type: "spot", segments: R4_SEGMENTS, options: R4_OPTIONS, restoredNote: "The gentiles spoke; the doubters heard." },
     },
     {
       recap: 5,
       label: "Interpret",
-      eyebrow: "Acts 9:36",
+      eyebrow: "Interpreted or revealed",
       heading: "To interpret is to translate.",
-      game: {
-        type: "guess",
-        before: "A certain disciple named Tabitha, which by ",
-        after: " is called Dorcas.",
-        refText: "Acts 9:36",
-        fill: "interpretation (diermēneuō)",
-        options: R5_OPTIONS,
-      },
+      body: <p style={S.p}>Which word belongs in each blank?</p>,
+      game: { type: "sort", items: R5_VERSES, options: ["interpretation", "revealed"] },
     },
     {
       recap: 6,
-      label: "The Sign",
-      eyebrow: "Isaiah 28:11 and 1 Corinthians 14:22",
-      heading: "A sign, but for whom?",
-      game: { type: "question", prompt: "Tongues are a sign to whom?", options: R6_OPTIONS },
+      label: "Isaiah 28",
+      eyebrow: "Read the whole passage",
+      heading: "“Precept upon precept” in its own chapter.",
+      body: <p style={S.p}>Put Isaiah 28 back in order.</p>,
+      game: { type: "timeline", events: R6_EVENTS },
     },
     {
       recap: 7,
-      label: "The Added Word",
-      eyebrow: "1 Corinthians 14:2 (KJV)",
-      heading: "Find the word the translators added.",
-      body: <p style={S.p}>Tap each highlighted phrase and say where it comes from.</p>,
-      game: {
-        type: "spot",
-        segments: R7_SEGMENTS,
-        options: R7_OPTIONS,
-        restoredNote: "Paul wrote “a tongue.” The doctrine of an “unknown” tongue rests on a word in italics.",
-      },
+      label: "Though I",
+      eyebrow: "Let Paul explain Paul",
+      heading: "Tongues of angels — an “even if.”",
+      body: <p style={S.p}>Sort Paul’s lines.</p>,
+      game: { type: "buckets", items: R7_ITEMS, buckets: R7_BUCKETS },
     },
     {
       recap: 8,
@@ -280,25 +273,25 @@ function getSteps() {
     {
       recap: 9,
       label: "Order",
-      eyebrow: "1 Corinthians 14:27–28",
-      heading: "Paul’s order for the assembly.",
-      body: <p style={S.p}>Put Paul’s rules in order.</p>,
-      game: { type: "timeline", events: R9_EVENTS },
+      eyebrow: "1 Corinthians 14:27–40",
+      heading: "Decently and in order.",
+      game: { type: "odd", rounds: R9_ROUNDS },
     },
     {
       recap: 10,
-      label: "The Record",
-      eyebrow: "Topeka, 1901",
-      heading: "Where the modern practice began.",
-      game: { type: "question", prompt: "What did Charles Parham first teach that tongues were?", options: R10_OPTIONS },
+      label: "The Rain",
+      eyebrow: "Joel 2:23 and the “Latter Rain”",
+      heading: "Rain is His teaching.",
+      body: <p style={S.p}>Match each verse with what its rain is.</p>,
+      game: { type: "match", pairs: R10_PAIRS, topLabel: "The verse", bottomLabel: "Tap what the rain is" },
     },
     {
       recap: 11,
       label: "The Pure Lip",
       eyebrow: "Genesis 11 and Zephaniah 3",
       heading: "Zephaniah answers Babel.",
-      body: <p style={S.p}>Match each line of Babel to Zephaniah’s answer.</p>,
-      game: { type: "match", pairs: R11_PAIRS, topLabel: "Babel", bottomLabel: "Tap Zephaniah’s answer" },
+      body: <p style={S.p}>Flip two at a time to find each Babel line and its answer.</p>,
+      game: { type: "flip", pairs: R11_PAIRS },
     },
     {
       label: "The Great Sort",
@@ -486,6 +479,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1174,6 +1172,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1189,6 +1471,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1291,5 +1575,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

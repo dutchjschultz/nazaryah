@@ -66,75 +66,48 @@ function Finish() {
   );
 }
 
-const LIP_OPTIONS = [
+const GEN_PASSAGE =
+  "By these were the isles of the Gentiles divided in their lands; every one after his tongue, after their families, in their nations… These are the sons of Ham, after their families, after their tongues, in their countries, and in their nations… These are the sons of Shem, after their families, after their tongues, in their lands, after their nations… And the whole earth was of one language, and of one speech… And Yahuah said, Behold, the people is one, and they have all one language… Go to, let us go down, and there confound their language, that they may not understand one another’s speech… Therefore is the name of it called Babel; because Yahuah did there confound the language of all the earth.";
+
+const BABEL_ROUNDS = [
   {
-    word: "קוֹל",
-    hebrew: true,
-    translit: "qol",
-    gloss: "a sound, a noise, a voice",
-    correct: false,
-    feedback: "",
+    prompt: "Genesis 10 says the nations were divided four ways. Which one is not on Moses’ list?",
+    items: [
+      { text: "After their families" },
+      { text: "After their tongues" },
+      { text: "A heavenly prayer language", odd: true },
+      { text: "In their lands and nations" },
+    ],
+    note: "Families, tongues, lands, nations (Genesis 10:5, 20, 31). Every tongue after Babel belonged to a family living on real land. None of them was a sound from heaven.",
   },
   {
-    word: "שָׂפָה",
-    hebrew: true,
-    translit: "saphah",
-    gloss: "lip — and so, a language",
-    correct: true,
-    feedback:
-      "Moses wrote saphah — lip. In Hebrew your lip is your language. The whole earth had one lip, one way of speaking that everyone understood. Remember this word. It comes back at the end of the pathway.",
+    prompt: "Every tongue in Genesis 10 traces back to someone. Which of these is not in the chapter?",
+    items: [
+      { text: "The sons of Japheth" },
+      { text: "The angels", odd: true },
+      { text: "The sons of Ham" },
+      { text: "The sons of Shem" },
+    ],
+    note: "Japheth (10:5), Ham (10:20), Shem (10:31) — Noah’s three sons. Every language on earth comes down from a human family.",
+  },
+  {
+    prompt: "Three of these are reasons the builders gave. Which one is not?",
+    items: [
+      { text: "“Let us build us a city and a tower”" },
+      { text: "“Let us make us a name”" },
+      { text: "“Lest we be scattered abroad”" },
+      { text: "“That we may call upon the name of Yahuah”", odd: true },
+    ],
+    note: "Yahuah’s Name is nowhere in their plan (Genesis 11:4). One lip, all of it spent on their own name. Hold on to that — Zephaniah 3:9 answers it.",
   },
 ];
 
-const BABEL_EVENTS = [
-  { id: "one", text: "The whole earth has one language", reward: "Genesis 11:1" },
-  { id: "shinar", text: "Men travel and settle on a plain in Shinar", reward: "Genesis 11:2" },
-  { id: "name", text: "“Let us build us a city and a tower… and let us make us a name”", reward: "Genesis 11:4" },
-  { id: "down", text: "Yahuah comes down to see the city and the tower", reward: "Genesis 11:5" },
-  { id: "confound", text: "Their language is confounded — balal", reward: "Genesis 11:7, 9" },
-  { id: "scatter", text: "They are scattered over the face of the earth", reward: "Genesis 11:8–9" },
-];
-
-const WHY_CARDS = [
-  {
-    title: "To call on Yahuah",
-    body: "They built a tower so they could reach Yahuah and worship Him together.",
-    correct: false,
-    feedback: "Read the verse again. Yahuah’s Name isn’t in it. The tower was built for their own glory.",
-  },
-  {
-    title: "To escape another flood",
-    body: "They built high so the waters could never reach them again.",
-    correct: false,
-    feedback: "That’s a later story people tell. Genesis 11 doesn’t say it. Moses gives their own reason: a name for themselves.",
-  },
-  {
-    title: "To make a name for themselves",
-    body: "“Let us make us a name, lest we be scattered abroad.”",
-    correct: true,
-    feedback:
-      "That’s what they said. One lip, all of it used to lift up their own name. Keep that in mind — when Yahuah finally gives the nations a pure lip, it will be for calling on His Name instead (Zephaniah 3:9).",
-  },
-];
-
-const AFTER_OPTIONS = [
-  {
-    text: "Real languages — each family and nation with its own tongue.",
-    correct: true,
-    feedback:
-      "Right. Genesis 10 tells it three times: “every one after his tongue, after their families, in their nations” (10:5, 20, 31). Babel didn’t produce babbling. It produced nations.",
-  },
-  {
-    text: "Sounds with no meaning — that’s why they couldn’t understand each other.",
-    correct: false,
-    feedback:
-      "Each group understood itself just fine — that’s why they could move off together and become nations. What they lost was the one lip they shared. Genesis 10 calls the result “tongues” of real families and nations.",
-  },
-  {
-    text: "A secret holy language only a few could speak.",
-    correct: false,
-    feedback: "Nothing like that is in the text. Genesis 10 lists families, lands, and nations, “every one after his tongue.”",
-  },
+const GEN114_PIECES = [
+  "And they said, Go to, let us build us a city",
+  "and a tower, whose top may reach unto heaven;",
+  "and let us make us a name,",
+  "lest we be scattered abroad",
+  "upon the face of the whole earth.",
 ];
 
 const RECAP_QUESTIONS = [
@@ -167,82 +140,65 @@ const RECAP_QUESTIONS = [
 function getSteps() {
   return [
     {
-      label: "One Lip",
-      eyebrow: "Waymark 1 — Genesis 11:1",
-      heading: "Before Babel, the whole earth spoke with one lip.",
+      label: "Every Tongue",
+      eyebrow: "Waymark 1 — Genesis 10–11",
+      heading: "Find every word Moses uses for what people spoke.",
       body: (
         <p style={S.p}>
-          One word is missing from the first verse of the story. Moses had two
-          Hebrew words he could have used. Pick the one you think he wrote.
+          Here is Moses’ account of the nations and of Babel. Tap every word that
+          names a language or the way people spoke. Wrong taps shake. Then look at
+          what each one sits next to.
         </p>
       ),
       game: {
-        type: "guess",
-        before: "And the whole earth was of one ",
-        after: ", and of one speech.",
-        refText: "Genesis 11:1",
-        fill: "language (saphah — lip)",
-        options: LIP_OPTIONS,
+        type: "hunt",
+        passage: GEN_PASSAGE,
+        refText: "Genesis 10:5, 20, 31; 11:1, 6, 7, 9",
+        targets: ["tongue", "tongues", "language", "speech"],
+        findLabel: "Words for how people spoke",
+        note: "Every one sits beside families, lands, countries, or nations. In Genesis a tongue is the speech of a people.",
       },
       after: (
-        <p style={S.p}>
-          A lip is how a man speaks to be understood. Scripture never uses it for
-          noise. Every time you see “tongue” or “language” in this pathway, ask
-          the same thing: could someone listening understand it?
-        </p>
-      ),
-    },
-    {
-      label: "The Tower",
-      eyebrow: "Waymark 1 — Genesis 11:1–9",
-      heading: "Babel happened in a clear order.",
-      body: (
-        <p style={S.p}>
-          Put the story together. Tap the events from first to last. Get one
-          right and it locks into the timeline.
-        </p>
-      ),
-      game: { type: "timeline", events: BABEL_EVENTS },
-      after: (
-        <p style={S.p}>
-          The Hebrew word for “confound” is <em style={S.em}>balal</em> — to mix,
-          to jumble. Babel is named for it (11:9). Remember the word{" "}
-          <em style={S.em}>confound</em>. Luke uses the very same word in Acts 2,
-          and it is not an accident.
-        </p>
-      ),
-    },
-    {
-      label: "Why They Built",
-      eyebrow: "Waymark 1 — Genesis 11:4",
-      heading: "One lip, all of it spent on their own name.",
-      body: <p style={S.p}>Why did they build the tower? Pick the answer the verse gives.</p>,
-      game: { type: "cards", cards: WHY_CARDS },
-    },
-    {
-      label: "Confused, Not Erased",
-      eyebrow: "Waymark 1 — Genesis 10:5, 20, 31",
-      heading: "Babel produced nations with real languages.",
-      body: (
         <>
           <p style={S.p}>
-            Genesis 10 tells what the world looked like after the scattering. It
-            repeats one phrase three times:
+            The word for “language” in 11:1 is <em style={S.em}>saphah</em> — lip.
+            In Hebrew your lip is your language. And the place got its name from
+            what Yahuah did there: Babel comes from <em style={S.em}>balal</em>, to
+            mix or confound (11:9). Moses tied the city’s name to the confused lip.
           </p>
-          <BlockQuote cite="Genesis 10:5">
-            By these were the isles of the Gentiles divided in their lands; every
-            one after his tongue, after their families, in their nations.
-          </BlockQuote>
+          <p style={S.p}>
+            Remember <em style={S.em}>saphah</em> and <em style={S.em}>balal</em>.
+            Both come back — one in Acts 2, one in Zephaniah.
+          </p>
         </>
       ),
-      game: { type: "question", prompt: "After Babel, what did people speak?", options: AFTER_OPTIONS },
+    },
+    {
+      label: "What Babel Made",
+      eyebrow: "Waymark 1 — Genesis 10–11",
+      heading: "Babel produced nations, not noise.",
+      body: <p style={S.p}>Three rounds. In each one, tap the item that doesn’t belong.</p>,
+      game: { type: "odd", rounds: BABEL_ROUNDS },
       after: (
         <p style={S.p}>
-          So from the very first time Scripture talks about tongues, a tongue is a
-          nation’s language. The church will later teach that a “tongue” is
-          something no nation on earth speaks. Keep testing that against the Word.
+          Some teachers say tongues bring back a lost heavenly language from before
+          Babel. But the one lip of Genesis 11:1 was a human language, used by
+          proud men to make a name for themselves. Nobody in Scripture is told to
+          go looking for it again.
         </p>
       ),
+    },
+    {
+      label: "Their Own Name",
+      eyebrow: "Waymark 1 — Genesis 11:4",
+      heading: "Rebuild the builders’ plan.",
+      body: <p style={S.p}>Tap the phrases of Genesis 11:4 in order.</p>,
+      game: {
+        type: "builder",
+        pieces: GEN114_PIECES,
+        refText: "Genesis 11:4",
+        note: "A name for themselves. Keep this line in mind. At the end of this pathway, Yahuah answers it word for word.",
+      },
     },
     {
       label: "Recap",
@@ -391,6 +347,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1079,6 +1040,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1094,6 +1339,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1196,5 +1443,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

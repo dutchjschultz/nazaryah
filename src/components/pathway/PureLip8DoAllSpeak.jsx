@@ -75,64 +75,62 @@ const ME_OPTIONS = [
   },
 ];
 
-const EVIDENCE_BUCKETS = [
-  { id: "scripture", label: "Scripture", sub: "what Paul wrote", color: C.olive },
-  { id: "tradition", label: "Tradition", sub: "what is taught today", color: C.amber },
+const ALL_PIECES = [
+  "I would that ye all spake with tongues,",
+  "but rather that ye prophesied:",
+  "for greater is he that prophesieth",
+  "than he that speaketh with tongues,",
+  "except he interpret,",
+  "that the church may receive edifying.",
 ];
 
-const EVIDENCE_ITEMS = [
-  { id: "e1", text: "Every Spirit-filled believer speaks in tongues", bucket: "tradition" },
-  { id: "e2", text: "“Dividing to every man severally as he will”", ref: "1 Corinthians 12:11", bucket: "scripture" },
-  { id: "e3", text: "Tongues are the first evidence that you’ve received the Spirit", bucket: "tradition" },
-  { id: "e4", text: "“Greater is he that prophesieth than he that speaketh with tongues”", ref: "1 Corinthians 14:5", bucket: "scripture" },
-  { id: "e5", text: "Keep seeking until you speak in tongues", bucket: "tradition" },
-  { id: "e6", text: "“Covet earnestly the best gifts”", ref: "1 Corinthians 12:31", bucket: "scripture" },
-  { id: "e7", text: "If you don’t speak in tongues, something is missing in your walk", bucket: "tradition" },
-  { id: "e8", text: "“To one is given… to another… to another”", ref: "1 Corinthians 12:8–10", bucket: "scripture" },
+const WISH_VERSES = [
+  {
+    ref: "1 Corinthians 7:7",
+    before: "“For I would that all men were even as I myself.” Paul is stating a ",
+    after: ".",
+    answer: "wish",
+    note: "Paul was unmarried. He goes on: “every man hath his proper gift… one after this manner, and another after that.” Nobody teaches that every believer must stay single.",
+  },
+  {
+    ref: "1 Corinthians 14:27",
+    before: "“And let one interpret.” Paul is giving a ",
+    after: ".",
+    answer: "command",
+    note: "This one is an order for the assembly — Paul calls these “the commandments of the Master” (14:37).",
+  },
+  {
+    ref: "1 Corinthians 14:5",
+    before: "“I would that ye all spake with tongues.” Paul is stating a ",
+    after: ".",
+    answer: "wish",
+    note: "The same words as 7:7 — “I would that.” A wish, and in the same breath he says he’d rather they prophesied.",
+  },
+  {
+    ref: "1 Corinthians 14:28",
+    before: "“If there be no interpreter, let him keep silence in the church.” Paul is giving a ",
+    after: ".",
+    answer: "command",
+    note: "Plain instruction: no translator, no tongue.",
+  },
+  {
+    ref: "Acts 26:29",
+    before: "“I would to Elohim, that… all that hear me this day, were… such as I am, except these bonds.” Paul is stating a ",
+    after: ".",
+    answer: "wish",
+    note: "Paul wished King Agrippa and the whole court believed as he did. Wishing it didn’t make it so.",
+  },
+  {
+    ref: "1 Corinthians 14:40",
+    before: "“Let all things be done decently and in order.” Paul is giving a ",
+    after: ".",
+    answer: "command",
+    note: "The last word of the chapter is an order, and it governs everything before it.",
+  },
 ];
 
-const LIST_OPTIONS = [
-  {
-    text: "First — the most important gift.",
-    correct: false,
-    feedback: "Read the list again. Paul numbers it: first apostles, secondarily prophets, thirdly teachers…",
-  },
-  {
-    text: "In the middle, alongside teaching.",
-    correct: false,
-    feedback: "Teaching is third. Tongues come after helps and governments.",
-  },
-  {
-    text: "Last.",
-    correct: true,
-    feedback:
-      "Right. “Diversities of tongues” closes the list (12:28), and Paul ranks prophecy above it in plain words (14:5). The gift the modern teaching puts first, Paul put last.",
-  },
-];
-
-const MARK_CARDS = [
-  {
-    title: "A walk",
-    body: "You know the Ruach is in you because He causes you to walk in Yahuah’s ways and bear His fruit.",
-    correct: true,
-    feedback:
-      "Right. “I will put my spirit within you, and cause you to walk in my statutes, and ye shall keep my judgments, and do them” (Ezekiel 36:27). Paul names the fruit: love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance (Galatians 5:22–23). Fruit, not syllables.",
-  },
-  {
-    title: "A sound",
-    body: "You know the Ruach is in you because you speak in tongues.",
-    correct: false,
-    feedback:
-      "Scripture never gives that test. Paul says the opposite: not all speak with tongues, yet all who belong to Messiah have His Spirit (Romans 8:9).",
-  },
-  {
-    title: "A feeling",
-    body: "You know the Ruach is in you because of what you feel during worship.",
-    correct: false,
-    feedback:
-      "Feelings come and go. Scripture ties the Ruach to what He causes you to do — walk in Yahuah’s statutes (Ezekiel 36:27).",
-  },
-];
+const EZEK_PASSAGE =
+  "A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh. And I will put my spirit within you, and cause you to walk in my statutes, and ye shall keep my judgments, and do them.";
 
 const RECAP_QUESTIONS = [
   {
@@ -164,14 +162,50 @@ const RECAP_QUESTIONS = [
 function getSteps() {
   return [
     {
+      label: "The Whole Verse",
+      eyebrow: "Waymark 8 — 1 Corinthians 14:5",
+      heading: "The verse quoted to make everyone speak in tongues has a second half.",
+      body: (
+        <p style={S.p}>
+          “I would that ye all spake with tongues” is quoted to say every believer
+          should. Rebuild the whole verse.
+        </p>
+      ),
+      game: {
+        type: "builder",
+        pieces: ALL_PIECES,
+        refText: "1 Corinthians 14:5",
+        note: "The sentence goes on — “but rather that ye prophesied: for greater is he that prophesieth.” Quoting the first line alone turns Paul’s point upside down.",
+      },
+    },
+    {
+      label: "Wish or Command?",
+      eyebrow: "Waymark 8 — Paul’s “I would that”",
+      heading: "Paul says “I would that” when he is wishing, not commanding.",
+      body: (
+        <p style={S.p}>
+          Paul uses the same words, “I would that all,” in other places. For each
+          line, decide: is Paul stating a wish, or giving a command?
+        </p>
+      ),
+      game: { type: "sort", items: WISH_VERSES, options: ["wish", "command"] },
+      after: (
+        <p style={S.p}>
+          Paul wished all men were single like him, and he wished all who heard him
+          believed. He wished all the Corinthians spoke with tongues. None of these
+          wishes is a command — and his commands about tongues are all limits.
+        </p>
+      ),
+    },
+    {
       label: "The Built-In Answer",
       eyebrow: "Waymark 8 — 1 Corinthians 12:29–30",
       heading: "Paul’s question already holds its answer.",
       body: (
         <p style={S.p}>
           Greek has two little words that can start a question. One expects “yes,”
-          the other expects “no.” Paul used one of them seven times in a row.
-          Guess which.
+          the other expects “no.” Paul used one of them seven times in a row. Guess
+          which.
         </p>
       ),
       game: {
@@ -184,38 +218,30 @@ function getSteps() {
       },
       after: (
         <p style={S.p}>
-          Read it the way a Greek reader heard it: “Not all speak with tongues, do
-          they?” Paul’s answer is built into the sentence. The “initial evidence”
-          teaching needs the answer to be yes.
+          “Not all speak with tongues, do they?” The answer is built into the
+          sentence. Yahuah’s Ruach divides gifts “to every man severally as he
+          will” (12:11), and Paul lists tongues last (12:28).
         </p>
       ),
     },
     {
-      label: "Scripture or Tradition?",
-      eyebrow: "Waymark 8 — 1 Corinthians 12–14",
-      heading: "Sort what Paul wrote from what is taught.",
-      body: <p style={S.p}>Tap each line, then tap where it comes from.</p>,
-      game: { type: "buckets", items: EVIDENCE_ITEMS, buckets: EVIDENCE_BUCKETS },
-    },
-    {
-      label: "Last on the List",
-      eyebrow: "Waymark 8 — 1 Corinthians 12:28",
-      heading: "Paul numbered the gifts.",
+      label: "What the Ruach Causes",
+      eyebrow: "Waymark 8 — Ezekiel 36:26–27",
+      heading: "Scripture names the evidence of Yahuah’s Ruach.",
       body: (
-        <BlockQuote cite="1 Corinthians 12:28">
-          And Elohim hath set some in the church, first apostles, secondarily
-          prophets, thirdly teachers, after that miracles, then gifts of healings,
-          helps, governments, diversities of tongues.
-        </BlockQuote>
+        <p style={S.p}>
+          If tongues aren’t the proof, what is? Yahuah tells you what His Ruach
+          will cause. Tap every action He says His people will do.
+        </p>
       ),
-      game: { type: "question", prompt: "Where does Paul put tongues?", options: LIST_OPTIONS },
-    },
-    {
-      label: "What Marks the Ruach?",
-      eyebrow: "Waymark 8 — Ezekiel 36:27, Galatians 5:22–23",
-      heading: "Scripture gives one mark of Yahuah’s Ruach in a life.",
-      body: <p style={S.p}>How does Scripture say you can tell the Ruach is at work in someone?</p>,
-      game: { type: "cards", cards: MARK_CARDS },
+      game: {
+        type: "hunt",
+        passage: EZEK_PASSAGE,
+        refText: "Ezekiel 36:26–27",
+        targets: ["walk", "keep", "do"],
+        findLabel: "What the Ruach causes",
+        note: "Walk, keep, do. Not one sound. The evidence of the Ruach is a life that walks in Yahuah’s statutes — and Paul names its fruit: love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance (Galatians 5:22–23).",
+      },
       after: (
         <p style={S.p}>
           This is where the tongues teaching and the “Law is done away” teaching
@@ -371,6 +397,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1059,6 +1090,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1074,6 +1389,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1176,5 +1493,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

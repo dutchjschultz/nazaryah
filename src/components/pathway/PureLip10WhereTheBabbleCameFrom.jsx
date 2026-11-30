@@ -71,23 +71,6 @@ const HISTORY_EVENTS = [
   { id: "bennett", text: "The practice spreads into mainline churches through the charismatic renewal", reward: "1960 onward · Van Nuys, California" },
 ];
 
-const PARHAM_CARDS = [
-  {
-    title: "Real languages for missions",
-    body: "Parham taught that tongues were known earthly languages, given so missionaries could preach without learning them.",
-    correct: true,
-    feedback:
-      "Right — the same definition Scripture gives. Parham even claimed his students spoke Chinese and other languages. When A. G. Garr reached India expecting to preach in the local language, he couldn’t, and later he studied Chinese the ordinary way. Nearly the whole movement then dropped the missionary-language teaching — but kept the practice.",
-  },
-  {
-    title: "A private prayer language",
-    body: "Parham taught that tongues were a heavenly language for personal prayer, not for preaching.",
-    correct: false,
-    feedback:
-      "That came later. In 1901 Parham taught the opposite: tongues were real foreign languages to reach the nations. The prayer-language idea took hold after the missionary languages failed.",
-  },
-];
-
 const ORACLE_BUCKETS = [
   { id: "pagan", label: "The pagan oracle", sub: "Greek “mania”", color: C.red },
   { id: "word", label: "Acts and Corinth", sub: "what Scripture shows", color: C.olive },
@@ -104,23 +87,11 @@ const ORACLE_ITEMS = [
   { id: "o8", text: "Translated so the whole assembly is built up", ref: "1 Corinthians 14:5", bucket: "word" },
 ];
 
-const LED_OPTIONS = [
-  {
-    text: "Whether a man is carried away in the spirit.",
-    correct: false,
-    feedback: "Being carried away is what Paul says the Corinthians knew from their idol days. That’s the old life, not the test.",
-  },
-  {
-    text: "What a man says about Yahushua.",
-    correct: true,
-    feedback:
-      "Right. “No man speaking by the Spirit of Elohim calleth Yahushua accursed: and that no man can say that Yahushua is the Master, but by the Holy Ghost” (12:3). The test is what is said, in words everyone can understand — not how carried away the speaker gets.",
-  },
-  {
-    text: "How loudly a man prays.",
-    correct: false,
-    feedback: "Volume isn’t in the passage. Paul’s test is what the man says about Yahushua.",
-  },
+const RAIN_PAIRS = [
+  { id: "r1", top: "“My doctrine shall drop as the rain”", topRef: "Deuteronomy 32:2", bottom: "Rain is His doctrine — His teaching", bottomRef: "Moses’ song" },
+  { id: "r2", top: "“As the rain cometh down… so shall my word be”", topRef: "Isaiah 55:10–11", bottom: "Rain is His word going out and not returning empty", bottomRef: "Isaiah" },
+  { id: "r3", top: "“Till he come and rain righteousness upon you”", topRef: "Hosea 10:12", bottom: "Rain is righteousness poured on His people", bottomRef: "Hosea" },
+  { id: "r4", top: "“He hath given you the former rain moderately”", topRef: "Joel 2:23", bottom: "KJV margin: “a teacher of righteousness” — moreh, from the same root as torah", bottomRef: "the Hebrew behind the English" },
 ];
 
 const RECAP_QUESTIONS = [
@@ -141,11 +112,11 @@ const RECAP_QUESTIONS = [
     ],
   },
   {
-    prompt: "In 1 Corinthians 12:2–3, what test does Paul give?",
+    prompt: "Every time Scripture explains its rain, the rain is…",
     options: [
-      { text: "How carried away a man gets", correct: false, feedback: "That was the idol-worship experience." },
-      { text: "Whether he speaks in tongues", correct: false, feedback: "Paul’s test is what he says about Yahushua." },
-      { text: "What he says about Yahushua", correct: true, feedback: "Right — 12:3." },
+      { text: "A sound of revival", correct: false, feedback: "Scripture ties rain to doctrine, word, and righteousness." },
+      { text: "Yahuah’s teaching coming down", correct: true, feedback: "Right — Deuteronomy 32:2, Isaiah 55:10–11, Hosea 10:12." },
+      { text: "A sign that tongues are coming", correct: false, feedback: "Scripture ties rain to His teaching, not to tongues." },
     ],
   },
 ];
@@ -175,13 +146,6 @@ function getSteps() {
       ),
     },
     {
-      label: "What Parham Expected",
-      eyebrow: "Waymark 10 — Topeka, 1901",
-      heading: "The movement started with the Scripture definition.",
-      body: <p style={S.p}>What did Charles Parham, who started the modern movement, teach that tongues were?</p>,
-      game: { type: "cards", cards: PARHAM_CARDS },
-    },
-    {
       label: "Pagan or Scripture?",
       eyebrow: "Waymark 10 — The oracle and the assembly",
       heading: "The two experiences look nothing alike.",
@@ -189,16 +153,30 @@ function getSteps() {
       game: { type: "buckets", items: ORACLE_ITEMS, buckets: ORACLE_BUCKETS },
     },
     {
-      label: "Even As Ye Were Led",
-      eyebrow: "Waymark 10 — 1 Corinthians 12:2–3",
-      heading: "Paul reminds Corinth where being carried away comes from.",
+      label: "The Latter Rain",
+      eyebrow: "Waymark 10 — Joel 2:23",
+      heading: "The movement named itself after a verse about teaching.",
       body: (
-        <BlockQuote cite="1 Corinthians 12:2">
-          Ye know that ye were Gentiles, carried away unto these dumb idols, even
-          as ye were led.
-        </BlockQuote>
+        <>
+          <p style={S.p}>
+            The early tongues movement called itself the “Latter Rain,” from Joel
+            2:23 — the outpouring of the last days, they said, was the sound in
+            their meetings. But Scripture tells you what rain stands for. Match
+            each verse with what the rain is.
+          </p>
+        </>
       ),
-      game: { type: "question", prompt: "What test does Paul give right after this verse?", options: LED_OPTIONS },
+      game: { type: "match", pairs: RAIN_PAIRS, topLabel: "The verse", bottomLabel: "Tap what the rain stands for" },
+      after: (
+        <p style={S.p}>
+          Doctrine, word, righteousness, a teacher — every time Scripture explains
+          its rain, the rain is Yahuah’s teaching coming down on His people. The
+          word behind “former rain” in Joel 2:23, <em style={S.em}>moreh</em>,
+          comes from <em style={S.em}>yarah</em>, the same root as{" "}
+          <em style={S.em}>torah</em>. The latter rain is not a sound. It is His
+          instruction.
+        </p>
+      ),
     },
     {
       label: "Recap",
@@ -347,6 +325,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1035,6 +1018,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1050,6 +1317,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1152,5 +1421,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

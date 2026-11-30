@@ -58,21 +58,20 @@ function Finish() {
   );
 }
 
-const THOUGH_CARDS = [
-  {
-    title: "A claim Paul is making",
-    body: "Paul is telling the Corinthians that he really speaks the language of angels.",
-    correct: false,
-    feedback:
-      "Then the next lines are claims too: that Paul understands all mysteries, has all knowledge, can remove mountains, and has given his body to be burned. He was still alive when he wrote it.",
-  },
-  {
-    title: "An “even if” — a row of exaggerations",
-    body: "Paul stacks up the biggest things he can imagine to show that without love, even they are nothing.",
-    correct: true,
-    feedback:
-      "Right. “Though I… though I… though I…” — even if I could do all of these, without love I am only “sounding brass”. The chapter is about love, not about a second language angels speak.",
-  },
+const PAUL_BUCKETS = [
+  { id: "even", label: "“Even if” — said to make a point", sub: "exaggeration", color: C.amber },
+  { id: "fact", label: "Plain fact", sub: "something that happened", color: C.olive },
+];
+
+const PAUL_ITEMS = [
+  { id: "p1", text: "“Though we, or an angel from heaven, preach any other gospel unto you… let him be accursed”", ref: "Galatians 1:8", bucket: "even" },
+  { id: "p2", text: "“Of the Jews five times received I forty stripes save one”", ref: "2 Corinthians 11:24", bucket: "fact" },
+  { id: "p3", text: "“Though ye have ten thousand instructers in Messiah, yet have ye not many fathers”", ref: "1 Corinthians 4:15", bucket: "even" },
+  { id: "p4", text: "“Circumcised the eighth day, of the stock of Israel”", ref: "Philippians 3:5", bucket: "fact" },
+  { id: "p5", text: "“If it had been possible, ye would have plucked out your own eyes, and have given them to me”", ref: "Galatians 4:15", bucket: "even" },
+  { id: "p6", text: "“Brought up in this city at the feet of Gamaliel”", ref: "Acts 22:3", bucket: "fact" },
+  { id: "p7", text: "“Than ten thousand words in a tongue”", ref: "1 Corinthians 14:19", bucket: "even" },
+  { id: "p8", text: "“I speak with tongues more than ye all”", ref: "1 Corinthians 14:18", bucket: "fact" },
 ];
 
 const ANGEL_PAIRS = [
@@ -101,27 +100,6 @@ const UNKNOWN_SEGMENTS = [
   "” (14:4)… “I had rather speak five words with my understanding… than ten thousand words in an ",
   { id: "u5", text: "unknown", answer: "added", note: "Italics in 14:19 too. Paul’s Greek is “ten thousand words in a tongue.”" },
   " tongue” (14:19).",
-];
-
-const UNTO_OPTIONS = [
-  {
-    text: "Because it’s a secret heavenly language only Elohim speaks.",
-    correct: false,
-    feedback:
-      "Then the interpreter of verse 27 couldn’t exist. Paul assumes the tongue can be translated — so it’s a language somebody on earth speaks.",
-  },
-  {
-    text: "Because Paul wanted believers to pray in tongues instead of their own language.",
-    correct: false,
-    feedback:
-      "Paul says the opposite a few verses later: “I will pray with the understanding also” (14:15), and he’d rather speak five words people understand than ten thousand they don’t (14:19).",
-  },
-  {
-    text: "Because no one in the room knows that language — only Elohim does.",
-    correct: true,
-    feedback:
-      "Right. “No man understandeth him” — nobody present. Elohim understands every language there is, so the speaker is talking to Him alone. That’s why verse 28 says: no interpreter, keep silence in the church, and speak to yourself and to Elohim.",
-  },
 ];
 
 const RECAP_QUESTIONS = [
@@ -155,18 +133,33 @@ function getSteps() {
   return [
     {
       label: "Though I",
-      eyebrow: "Waymark 7 — 1 Corinthians 13:1–3",
-      heading: "“Tongues of angels” sits in a row of exaggerations.",
+      eyebrow: "Waymark 7 — 1 Corinthians 13:1",
+      heading: "Paul says “though I” the way people say “even if.”",
       body: (
-        <BlockQuote cite="1 Corinthians 13:1–3">
-          Though I speak with the tongues of men and of angels, and have not
-          charity… And though I have the gift of prophecy, and understand all
-          mysteries, and all knowledge; and though I have all faith, so that I
-          could remove mountains… And though I bestow all my goods to feed the
-          poor, and though I give my body to be burned… it profiteth me nothing.
-        </BlockQuote>
+        <>
+          <BlockQuote cite="1 Corinthians 13:1–3">
+            Though I speak with the tongues of men and of angels, and have not
+            charity… and though I have all faith, so that I could remove
+            mountains… and though I give my body to be burned… it profiteth me
+            nothing.
+          </BlockQuote>
+          <p style={S.p}>
+            This verse is used to say Paul spoke a heavenly angel language. Let
+            Paul show you how he talks. Sort his statements: is each an “even if”
+            said to make a point, or a plain fact about his life?
+          </p>
+        </>
       ),
-      game: { type: "cards", cards: THOUGH_CARDS },
+      game: { type: "buckets", items: PAUL_ITEMS, buckets: PAUL_BUCKETS },
+      after: (
+        <p style={S.p}>
+          Galatians 1:8 settles it. Paul puts an angel from heaven in an “even if”
+          sentence — no angel ever preached Paul a different gospel. 1 Corinthians
+          13 does the same thing: even if I could speak like angels, move
+          mountains, and give my body to be burned, without love I am only
+          “sounding brass.” The chapter is about love, not a second language.
+        </p>
+      ),
     },
     {
       label: "When Angels Spoke",
@@ -183,8 +176,10 @@ function getSteps() {
       after: (
         <p style={S.p}>
           Every hearer understood — well enough to answer back, repeat it word for
-          word, or get up and obey. Not one needed an interpreter. Whatever “tongues of angels” means, it was
-          never a language the angels themselves used with men.
+          word, or get up and obey. And at the end of the Book, John sees an angel
+          preaching “unto them that dwell on the earth, and to every nation, and
+          kindred, and tongue, and people” (Revelation 14:6). Angels speak to men
+          in men’s languages.
         </p>
       ),
     },
@@ -203,26 +198,16 @@ function getSteps() {
         type: "spot",
         segments: UNKNOWN_SEGMENTS,
         options: SOURCE_OPTIONS,
-        restoredNote: "The struck-through word is the translators’. Paul wrote “a tongue” — a language. “Unknown” was a guess at what the reader needed, and a whole doctrine was built on the guess.",
+        restoredNote: "The struck-through word is the translators’. Paul wrote “a tongue” — a language.",
       },
-    },
-    {
-      label: "Unto Elohim",
-      eyebrow: "Waymark 7 — 1 Corinthians 14:2, 28",
-      heading: "Paul explains why nobody understands.",
-      body: (
-        <BlockQuote cite="1 Corinthians 14:2, 28">
-          For he that speaketh in a tongue speaketh not unto men, but unto Elohim:
-          for no man understandeth him… But if there be no interpreter, let him
-          keep silence in the church; and let him speak to himself, and to Elohim.
-        </BlockQuote>
-      ),
-      game: { type: "question", prompt: "Why does no man understand him?", options: UNTO_OPTIONS },
       after: (
         <p style={S.p}>
-          “Speaketh unto Elohim” is not praise for a prayer language. It’s Paul
-          pointing out that a tongue nobody in the room knows does the room no
-          good. His fix is not “do it more.” It’s “interpret it, or be quiet.”
+          With the added word gone, 14:2 reads plainly: “he that speaketh in a
+          tongue speaketh not unto men, but unto Elohim: for no man understandeth
+          him.” No one in the room knows that language — only Elohim does. That’s
+          why Paul says, “if there be no interpreter, let him keep silence in the
+          church” (14:28). His fix isn’t “do it more.” It’s “translate it, or be
+          quiet.”
         </p>
       ),
     },
@@ -373,6 +358,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1061,6 +1051,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1076,6 +1350,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1178,5 +1454,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

@@ -95,41 +95,60 @@ const COAL_EVENTS = [
   { id: "send", text: "“Whom shall I send?” — “Here am I; send me.”", reward: "Isaiah 6:8" },
 ];
 
-const LIP_BUCKETS = [
-  { id: "delight", label: "What Yahuah delights in", sub: "the pure lip", color: C.olive },
-  { id: "hates", label: "What He will not have", sub: "the unclean lip", color: C.red },
+const BARAR_PASSAGE =
+  "For then will I turn to the people a pure language, that they may all call upon the name of Yahuah… With the merciful thou wilt shew thyself merciful… With the pure thou wilt shew thyself pure… Many shall be purified, and made white, and tried.";
+
+const ROM8_OPTIONS = [
+  { id: "spirit", label: "The Spirit" },
+  { id: "believer", label: "The believer" },
 ];
 
-const LIP_ITEMS = [
-  { id: "l1", text: "“They that deal truly are his delight”", ref: "Proverbs 12:22", bucket: "delight" },
-  { id: "l2", text: "“Lying lips are abomination to Yahuah”", ref: "Proverbs 12:22", bucket: "hates" },
-  { id: "l3", text: "“A wholesome tongue is a tree of life”", ref: "Proverbs 15:4", bucket: "delight" },
-  { id: "l4", text: "“Thy lips from speaking guile”", ref: "Psalm 34:13", bucket: "hates" },
-  { id: "l5", text: "“That which is good to the use of edifying”", ref: "Ephesians 4:29", bucket: "delight" },
-  { id: "l6", text: "“Let no corrupt communication proceed out of your mouth”", ref: "Ephesians 4:29", bucket: "hates" },
-  { id: "l7", text: "“He that… speaketh the truth in his heart”", ref: "Psalm 15:2", bucket: "delight" },
-  { id: "l8", text: "“Neither shall a deceitful tongue be found in their mouth”", ref: "Zephaniah 3:13", bucket: "hates" },
-  { id: "l9", text: "“The tongue of the just is as choice silver”", ref: "Proverbs 10:20", bucket: "delight" },
-  { id: "l10", text: "“Out of the same mouth proceedeth blessing and cursing… these things ought not so to be”", ref: "James 3:10", bucket: "hates" },
+const ROM8_SEGMENTS = [
+  "“Likewise the Spirit also ",
+  { id: "r1", text: "helpeth", answer: "spirit", note: "The Spirit is the one helping." },
+  " ",
+  { id: "r2", text: "our infirmities", answer: "believer", note: "The weakness is ours." },
+  ": for ",
+  { id: "r3", text: "we know not what we should pray for", answer: "believer", note: "The believer doesn’t know what to say — Paul admits it plainly." },
+  " as we ought: but ",
+  { id: "r4", text: "the Spirit itself maketh intercession", answer: "spirit", note: "The Spirit does the interceding, not the believer’s mouth." },
+  " for us with ",
+  { id: "r5", text: "groanings which cannot be uttered", answer: "spirit", note: "These are the Spirit’s groanings — alalētos, wordless, never spoken at all." },
+  ". And he that searcheth the hearts knoweth what is the mind of the Spirit, because ",
+  { id: "r6", text: "he maketh intercession for the saints", answer: "spirit", note: "Again the Spirit — according to the will of Elohim." },
+  " according to the will of Elohim.”",
 ];
 
-const NAME_OPTIONS = [
+const LIP_ROUNDS = [
   {
-    text: "Any name for God — it doesn’t matter which.",
-    correct: false,
-    feedback:
-      "Joel wrote the Name itself, YHWH — Yahuah. “Whosoever shall call on the name of Yahuah shall be delivered.” It is one Name, and it’s His.",
+    prompt: "Three of these are what Yahuah delights in. Which one will He not have?",
+    items: [
+      { text: "“They that deal truly” — Proverbs 12:22" },
+      { text: "“A wholesome tongue” — Proverbs 15:4" },
+      { text: "“Lips speaking guile” — Psalm 34:13", odd: true },
+      { text: "“Speaketh the truth in his heart” — Psalm 15:2" },
+    ],
+    note: "Guile — deceit — is the opposite of the pure lip. “Keep thy tongue from evil, and thy lips from speaking guile.”",
   },
   {
-    text: "The Name of Yahuah.",
-    correct: true,
-    feedback:
-      "Right. Joel 2:32 reads “whosoever shall call on the name of Yahuah shall be delivered,” and Peter quoted it on the very day of Shavuot (Acts 2:21). The first message preached with the restored lips was a call to the Name — the same Name Zephaniah says the pure lip will call on.",
+    prompt: "Three of these are the unclean lip. Which one is the pure lip?",
+    items: [
+      { text: "“Lying lips” — Proverbs 12:22" },
+      { text: "“A deceitful tongue” — Zephaniah 3:13" },
+      { text: "“Corrupt communication” — Ephesians 4:29" },
+      { text: "“The tongue of the just is as choice silver” — Proverbs 10:20", odd: true },
+    ],
+    note: "Choice silver — the best, valued and worth keeping. The tongue of the just is the pure lip at work.",
   },
   {
-    text: "Only the name of the church you belong to.",
-    correct: false,
-    feedback: "Joel names Yahuah, not a church. Peter quoted it to men from every nation.",
+    prompt: "Zephaniah says what the pure lip is for. Which of these is not on his list?",
+    items: [
+      { text: "To call upon the name of Yahuah" },
+      { text: "To serve Him with one consent" },
+      { text: "To speak no lies" },
+      { text: "To pray in a language no one understands", odd: true },
+    ],
+    note: "Calling on His Name, serving Him together, telling the truth (Zephaniah 3:9, 13). The pure lip is a lip everyone can hear.",
   },
 ];
 
@@ -177,6 +196,26 @@ function getSteps() {
       },
     },
     {
+      label: "The Root of Pure",
+      eyebrow: "Waymark 11 — barar",
+      heading: "“Pure” comes from a root that means sifted and cleaned.",
+      body: (
+        <p style={S.p}>
+          The Hebrew behind “pure” in Zephaniah 3:9 is <em style={S.em}>berurah</em>,
+          from the root <em style={S.em}>barar</em> — to purify, to sift out. Here
+          are three places that root appears. Tap every word that comes from it.
+        </p>
+      ),
+      game: {
+        type: "hunt",
+        passage: BARAR_PASSAGE,
+        refText: "Zephaniah 3:9; Psalm 18:25–26; Daniel 12:10",
+        targets: ["pure", "purified"],
+        findLabel: "Words from the root barar",
+        note: "Zephaniah’s pure lip, David’s “with the pure thou wilt shew thyself pure,” and Daniel’s people who are “purified, and made white.” The pure lip is a lip Yahuah has sifted and cleaned — the same work He does on the whole person.",
+      },
+    },
+    {
       label: "Babel and Zephaniah",
       eyebrow: "Waymark 11 — Genesis 11 and Zephaniah 3",
       heading: "Zephaniah answers Babel line by line.",
@@ -184,10 +223,37 @@ function getSteps() {
       game: { type: "match", pairs: ZEPH_PAIRS, topLabel: "Babel", bottomLabel: "Tap Zephaniah’s answer" },
       after: (
         <p style={S.p}>
-          One lip for man’s name becomes a pure lip for Yahuah’s Name. Scattered
-          people become worshippers bringing offerings from the ends of the earth.
-          Shavuot was a first taste of it — every nation hearing in its own
-          language. Zephaniah is the whole meal.
+          One lip for man’s name becomes a pure lip for Yahuah’s Name. Shavuot was
+          a first taste of it — every nation hearing in its own language — and the
+          first message preached that day called the nations to “call on the name
+          of Yahuah” (Joel 2:32; Acts 2:21).
+        </p>
+      ),
+    },
+    {
+      label: "Groanings",
+      eyebrow: "Waymark 11 — Romans 8:26–27",
+      heading: "The groanings belong to the Spirit, and they are never spoken.",
+      body: (
+        <p style={S.p}>
+          “Groanings which cannot be uttered” is often used to prove a tongues
+          prayer language. Read who is doing what. Tap each highlighted phrase and
+          mark it: the Spirit, or the believer?
+        </p>
+      ),
+      game: {
+        type: "spot",
+        segments: ROM8_SEGMENTS,
+        options: ROM8_OPTIONS,
+        restoredNote: "The believer is weak and doesn’t know what to pray. The Spirit intercedes, with groanings that are never put into words at all.",
+      },
+      after: (
+        <p style={S.p}>
+          The word is <em style={S.em}>alalētos</em> — unspeakable, wordless. A
+          groaning that “cannot be uttered” is not uttered. It cannot be a language
+          anyone speaks out loud, in the church or in private. It is the Spirit
+          “itself” interceding — the Father’s own Ruach, searched by the One “that
+          searcheth the hearts.”
         </p>
       ),
     },
@@ -201,40 +267,23 @@ function getSteps() {
         <p style={S.p}>
           The coal came from the altar — the place of sacrifice. Isaiah’s lips were
           cleansed by what was offered there, and then he was sent to speak. The
-          door first, then the walk. The tongue gets cleaned before it gets used.
+          door first, then the walk.
         </p>
       ),
     },
     {
       label: "What a Pure Lip Speaks",
-      eyebrow: "Waymark 11 — Psalms, Proverbs, Zephaniah, Ephesians, James",
+      eyebrow: "Waymark 11 — Proverbs, Psalms, Zephaniah, Ephesians",
       heading: "Scripture says exactly what Yahuah wants from your tongue.",
-      body: (
-        <p style={S.p}>
-          Each line is about what comes out of the mouth. Sort them: is it what
-          Yahuah delights in, or what He will not have?
-        </p>
-      ),
-      game: { type: "buckets", items: LIP_ITEMS, buckets: LIP_BUCKETS },
+      body: <p style={S.p}>Three rounds. Tap the one that doesn’t belong.</p>,
+      game: { type: "odd", rounds: LIP_ROUNDS },
       after: (
         <p style={S.p}>
           Not one of these verses asks for a special sound. Every one asks for
-          honest, clean, kind, useful words — or warns against the opposite. That is the gift Yahuah wants to give every
-          tongue.
+          honest, clean, useful words that call on His Name. That is the gift
+          Yahuah wants to give every tongue.
         </p>
       ),
-    },
-    {
-      label: "The Name on the Lip",
-      eyebrow: "Waymark 11 — Joel 2:32, Acts 2:21",
-      heading: "The first thing the restored lips proclaimed was the Name.",
-      body: (
-        <BlockQuote cite="Joel 2:32, quoted by Peter in Acts 2:21">
-          And it shall come to pass, that whosoever shall call on the name of
-          Yahuah shall be delivered.
-        </BlockQuote>
-      ),
-      game: { type: "question", prompt: "On Shavuot, what Name did Peter call the nations to call on?", options: NAME_OPTIONS },
     },
     {
       label: "Recap",
@@ -383,6 +432,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1071,6 +1125,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1086,6 +1424,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1188,5 +1528,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

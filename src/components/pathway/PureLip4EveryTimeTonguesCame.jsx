@@ -67,47 +67,23 @@ const ACTS_EVENTS = [
   { id: "eph", text: "About twelve disciples of John in Ephesus are baptized and receive the Ruach", reward: "Acts 19 · further still" },
 ];
 
-const LIKE_OPTIONS = [
-  {
-    text: "A new and different kind of tongue — a private prayer language.",
-    correct: false,
-    feedback: "Peter says the opposite. He uses the words “as on us at the beginning” and “the like gift.” Same gift, same kind.",
-  },
-  {
-    text: "The same gift as Acts 2 — real languages.",
-    correct: true,
-    feedback:
-      "Right. “The Holy Ghost fell on them, as on us at the beginning… Elohim gave them the like gift as he did unto us” (Acts 11:15, 17). Whatever happened in Caesarea was what happened in Jerusalem, and in Jerusalem every man heard in his own language.",
-  },
-  {
-    text: "Nobody can know — Peter didn’t say.",
-    correct: false,
-    feedback: "Peter did say. He compared it directly to the beginning, twice.",
-  },
+const WHO_OPTIONS = [
+  { id: "house", label: "Cornelius’s household" },
+  { id: "peter", label: "Peter’s Jewish companions" },
 ];
 
-const SIGN_CARDS = [
-  {
-    title: "A sign for the doubting witnesses",
-    body: "The Jewish believers with Peter needed proof that gentiles could receive the same Ruach.",
-    correct: true,
-    feedback:
-      "Right. “They of the circumcision which believed were astonished… because that on the Gentiles also was poured out the gift… For they heard them speak with tongues” (Acts 10:45–46). The sign was for the ones watching. It settled the question so firmly that Jerusalem “held their peace, and glorified Elohim” (11:18).",
-  },
-  {
-    title: "A prayer life for Cornelius",
-    body: "Cornelius received a private language so he could pray better from then on.",
-    correct: false,
-    feedback:
-      "Acts never says Cornelius used tongues to pray in private, then or ever. The text tells who was astonished and why: the believers who came with Peter.",
-  },
-  {
-    title: "Proof Cornelius was finally saved",
-    body: "Without the tongues, Cornelius could not have been saved.",
-    correct: false,
-    feedback:
-      "Peter answers that: Elohim, “which knoweth the hearts,” bore them witness, “purifying their hearts by faith” (Acts 15:8–9). Yahuah saw the heart. The tongues were for the men who couldn’t.",
-  },
+const ACTS10_SEGMENTS = [
+  "“While Peter yet spake these words, the Holy Ghost fell on all ",
+  { id: "w1", text: "them which heard the word", answer: "house", note: "Cornelius and his household — the gentiles listening to Peter." },
+  ". And ",
+  { id: "w2", text: "they of the circumcision which believed", answer: "peter", note: "The Jewish believers who came with Peter from Joppa (10:23)." },
+  " were astonished, as many as came with Peter, because that on ",
+  { id: "w3", text: "the Gentiles", answer: "house", note: "Cornelius’s house — the first gentiles to receive the Ruach." },
+  " also was poured out the gift of the Holy Ghost. For ",
+  { id: "w4", text: "they heard", answer: "peter", note: "The ones hearing are Peter’s companions. The sign was given to their ears." },
+  " ",
+  { id: "w5", text: "them speak with tongues", answer: "house", note: "The gentiles speaking — so the doubters could hear it for themselves." },
+  ", and magnify Elohim.”",
 ];
 
 const TONGUE_BUCKETS = [
@@ -157,14 +133,63 @@ const RECAP_QUESTIONS = [
 function getSteps() {
   return [
     {
+      label: "Count Them",
+      eyebrow: "Waymark 4 — Belief across Acts",
+      heading: "Most people who believe in Acts never speak in tongues.",
+      body: (
+        <p style={S.p}>
+          Many churches teach that tongues always follow receiving the Spirit,
+          pointing to Acts 10:46 and 19:6. Test it. Here are the people who come to
+          belief in Acts. Sort them: does Luke say they spoke in tongues, or not?
+        </p>
+      ),
+      game: { type: "buckets", items: TONGUE_ITEMS, buckets: TONGUE_BUCKETS },
+      after: (
+        <p style={S.p}>
+          Three out of nine. Three thousand people were baptized on the very day
+          tongues began, and Luke doesn’t say one of them spoke in tongues. Paul
+          spoke in tongues later (1 Corinthians 14:18), but Luke says nothing about
+          tongues when he received the Ruach. The teaching that every believer
+          must show this sign does not come from Acts.
+        </p>
+      ),
+    },
+    {
+      label: "Who Needed It?",
+      eyebrow: "Waymark 4 — Acts 10:44–46",
+      heading: "Luke tells you exactly who the sign was for.",
+      body: (
+        <p style={S.p}>
+          Two groups are in Cornelius’s house. Tap each highlighted phrase and say
+          which group it describes.
+        </p>
+      ),
+      game: {
+        type: "spot",
+        segments: ACTS10_SEGMENTS,
+        options: WHO_OPTIONS,
+        restoredNote: "The gentiles spoke; Peter’s companions heard and were astonished. The sign was aimed at the doubters in the room.",
+      },
+      after: (
+        <>
+          <p style={S.p}>
+            Peter explains it himself back in Jerusalem: “the Holy Ghost fell on
+            them, as on us at the beginning… Elohim gave them the like gift as he
+            did unto us” (Acts 11:15, 17). The like gift — the same thing as Acts
+            2, real languages. It settled the question so firmly that Jerusalem
+            “held their peace, and glorified Elohim” (11:18).
+          </p>
+        </>
+      ),
+    },
+    {
       label: "The Order",
       eyebrow: "Waymark 4 — Acts 1:8",
       heading: "The Ruach moved out in the exact order Yahushua gave.",
       body: (
         <>
           <BlockQuote cite="Acts 1:8">
-            Ye shall receive power, after that the Holy Ghost is come upon you: and
-            ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and
+            Ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and
             in Samaria, and unto the uttermost part of the earth.
           </BlockQuote>
           <p style={S.p}>Put these four scenes from Acts in order.</p>
@@ -173,51 +198,9 @@ function getSteps() {
       game: { type: "timeline", events: ACTS_EVENTS },
       after: (
         <p style={S.p}>
-          Each scene is a new line being crossed — Jews, then Samaritans, then
-          gentiles, then believers far from Jerusalem. Watch for which of these
-          scenes Luke says had tongues. It isn’t all four.
-        </p>
-      ),
-    },
-    {
-      label: "The Like Gift",
-      eyebrow: "Waymark 4 — Acts 11:15–17",
-      heading: "Peter says Caesarea was the same as Jerusalem.",
-      body: (
-        <BlockQuote cite="Acts 11:15, 17">
-          And as I began to speak, the Holy Ghost fell on them, as on us at the
-          beginning… Forasmuch then as Elohim gave them the like gift as he did unto
-          us, who believed on the Master Yahushua Messiah; what was I, that I could
-          withstand Elohim?
-        </BlockQuote>
-      ),
-      game: { type: "question", prompt: "What kind of tongues did Cornelius’s household speak?", options: LIKE_OPTIONS },
-    },
-    {
-      label: "Who Needed It?",
-      eyebrow: "Waymark 4 — Acts 10:44–47",
-      heading: "The sign was for the people watching.",
-      body: <p style={S.p}>Who was the sign in Caesarea really for?</p>,
-      game: { type: "cards", cards: SIGN_CARDS },
-    },
-    {
-      label: "Count Them",
-      eyebrow: "Waymark 4 — Belief across Acts",
-      heading: "Most people who believe in Acts never speak in tongues.",
-      body: (
-        <p style={S.p}>
-          Here are the people who come to belief in Acts. Sort them: does Luke say
-          they spoke in tongues, or not?
-        </p>
-      ),
-      game: { type: "buckets", items: TONGUE_ITEMS, buckets: TONGUE_BUCKETS },
-      after: (
-        <p style={S.p}>
-          Three out of nine. Three thousand people were baptized on the very day
-          tongues began, and Luke doesn’t say one of them spoke in tongues. Paul
-          himself spoke in tongues later (1 Corinthians 14:18), but Luke says
-          nothing about tongues when he received the Ruach. The teaching that
-          tongues are the sign every believer must show does not come from Acts.
+          Each scene crossed a new line — Jews, Samaritans, gentiles, believers far
+          from Jerusalem. Tongues came at the turning points, so the witnesses
+          could see Yahuah had accepted the people on the other side of the line.
         </p>
       ),
     },
@@ -368,6 +351,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1056,6 +1044,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1071,6 +1343,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1173,5 +1447,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };

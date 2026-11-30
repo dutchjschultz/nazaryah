@@ -86,39 +86,23 @@ const WORD_PAIRS = [
   { id: "p4", top: "dialektos (Greek)", topRef: "Acts 2:6", bottom: "the speech of a region or people", bottomRef: "our word “dialect”" },
 ];
 
-const REV_OPTIONS = [
-  {
-    text: "A private prayer language between a believer and Elohim.",
-    correct: false,
-    feedback: "Look at the list it sits in: nations, kindreds, people. Those are groups of people on earth. So is a tongue.",
-  },
-  {
-    text: "The language angels use in heaven.",
-    correct: false,
-    feedback: "The multitude is made of people from the earth. John is naming where they came from — every nation and every language.",
-  },
-  {
-    text: "A language group — people who share one way of speaking.",
-    correct: true,
-    feedback:
-      "Right. John lists the ways the human race is divided, and a tongue is one of them. The multitude is gathered from every one of the languages Babel produced.",
-  },
+const NEW_PAIRS = [
+  { id: "n1", a: "“A new commandment” — John 13:34", b: "“Thou shalt love thy neighbour as thyself” — Leviticus 19:18" },
+  { id: "n2", a: "“A new song” — Revelation 5:9", b: "“Thou art worthy” — words every hearer understood" },
+  { id: "n3", a: "“A new covenant” — Hebrews 8:8", b: "“I will put my law in their inward parts” — Jeremiah 31:33" },
+  { id: "n4", a: "“New tongues” — Mark 16:17", b: "“Every man heard them speak in his own language” — Acts 2:6" },
 ];
 
-const DEF_CARDS = [
+const MS_ROUNDS = [
   {
-    title: "A private heavenly language",
-    body: "A tongue is a prayer language no nation speaks, given to the believer as a sign of the Spirit.",
-    correct: false,
-    feedback:
-      "That’s the definition taught in many churches today. But you just went through the Hebrew and the Greek, and not one verse used the word that way.",
-  },
-  {
-    title: "A people’s real language",
-    body: "A tongue is the language of a nation — strange to outsiders, plain to its own speakers.",
-    correct: true,
-    feedback:
-      "That’s how Scripture uses it every time. Before anyone opens Acts 2, the word already has a fixed meaning. Any new meaning would have to be proven from the text — and the next waymarks test exactly that.",
+    prompt: "Four tongues passages. One is missing from the two oldest complete Greek Bibles. Which one?",
+    items: [
+      { text: "Acts 2:1–11 — Shavuot" },
+      { text: "Acts 10:44–46 — Cornelius" },
+      { text: "Mark 16:9–20 — “new tongues”", odd: true },
+      { text: "1 Corinthians 14 — Paul’s order" },
+    ],
+    note: "Codex Sinaiticus and Codex Vaticanus, both copied in the 300s, end Mark at 16:8. The verse the “new tongues” teaching leans on stands on the weakest ground of any tongues verse — and even read as it stands, “new” means new to the speaker.",
   },
 ];
 
@@ -140,11 +124,11 @@ const RECAP_QUESTIONS = [
     ],
   },
   {
-    prompt: "In Revelation 7:9, a tongue is listed alongside…",
+    prompt: "In Scripture, a “new” (kainos) thing is…",
     options: [
-      { text: "Prophecies and visions", correct: false, feedback: "It’s listed with nations, kindreds, and people." },
-      { text: "Nations, kindreds, and people", correct: true, feedback: "Right — a tongue is a language group." },
-      { text: "Angels and spirits", correct: false, feedback: "It’s listed with groups of people on earth." },
+      { text: "Something never heard of before", correct: false, feedback: "The “new commandment” was in Leviticus 19:18." },
+      { text: "Something only angels know", correct: false, feedback: "Kainos means fresh — new to the one receiving it." },
+      { text: "New to the people receiving it", correct: true, feedback: "Right — like the new commandment that was already old (1 John 2:7–8)." },
     ],
   },
 ];
@@ -195,24 +179,45 @@ function getSteps() {
       ),
     },
     {
-      label: "Every Tongue at the End",
-      eyebrow: "Waymark 2 — Revelation 7:9",
-      heading: "At the end of the Book, a tongue is still a people.",
+      label: "New Tongues",
+      eyebrow: "Waymark 2 — Mark 16:17",
+      heading: "Every “new” thing in Scripture was already known.",
       body: (
-        <BlockQuote cite="Revelation 7:9">
-          After this I beheld, and, lo, a great multitude, which no man could
-          number, of all nations, and kindreds, and people, and tongues, stood
-          before the throne.
-        </BlockQuote>
+        <>
+          <BlockQuote cite="Mark 16:17">
+            And these signs shall follow them that believe; In my name shall they
+            cast out devils; they shall speak with new tongues.
+          </BlockQuote>
+          <p style={S.p}>
+            “New tongues” is read as a language nobody on earth has ever spoken.
+            The Greek word is <em style={S.em}>kainos</em> — new, fresh. See how it
+            is used elsewhere. Every card has a partner. Flip two at a time to find
+            each pair.
+          </p>
+        </>
       ),
-      game: { type: "question", prompt: "What is a “tongue” in that list?", options: REV_OPTIONS },
+      game: { type: "flip", pairs: NEW_PAIRS },
+      after: (
+        <p style={S.p}>
+          John even says it outright: “I write no new commandment unto you, but an
+          old commandment… Again, a new commandment I write unto you” (1 John
+          2:7–8). <em style={S.em}>Kainos</em> means new to the people receiving
+          it, not unheard of in the world. New tongues were languages new to the
+          speaker — exactly what Acts 2 shows.
+        </p>
+      ),
     },
     {
-      label: "The Church’s Definition",
-      eyebrow: "Waymark 2 — Two definitions",
-      heading: "Only one definition comes from Scripture.",
-      body: <p style={S.p}>You’ve seen the Hebrew, the Greek, and the last book of the Bible. Which definition holds up?</p>,
-      game: { type: "cards", cards: DEF_CARDS },
+      label: "The Oldest Copies",
+      eyebrow: "Waymark 2 — The manuscripts",
+      heading: "One tongues verse stands on weaker ground than the rest.",
+      body: (
+        <p style={S.p}>
+          Scripture is the authority, and the old manuscripts are witnesses to
+          what Scripture said. Here is what they show.
+        </p>
+      ),
+      game: { type: "odd", rounds: MS_ROUNDS },
     },
     {
       label: "Recap",
@@ -361,6 +366,11 @@ function Game({ spec, onComplete }) {
   if (type === "cards") return <ChoiceCards cards={p.cards} onComplete={onComplete} />;
   if (type === "question") return <Question prompt={p.prompt} options={p.options} onComplete={onComplete} />;
   if (type === "recap") return <RecapQuiz questions={p.questions} onComplete={onComplete} />;
+  if (type === "builder") return <VerseBuilder pieces={p.pieces} refText={p.refText} note={p.note} onComplete={onComplete} />;
+  if (type === "odd") return <OddOneOut rounds={p.rounds} onComplete={onComplete} />;
+  if (type === "hunt")
+    return <WordHunt passage={p.passage} refText={p.refText} targets={p.targets} findLabel={p.findLabel} note={p.note} onComplete={onComplete} />;
+  if (type === "flip") return <FlipMatch pairs={p.pairs} onComplete={onComplete} />;
   return null;
 }
 
@@ -1049,6 +1059,290 @@ function SpotTheName({ segments, options, onComplete, restoredNote }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   New game components (11/29): VerseBuilder, OddOneOut,
+   WordHunt, FlipMatch. All tap-only, same palette and motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* VerseBuilder — tap the scrambled phrases in order to rebuild a verse. */
+function VerseBuilder({ pieces, refText, note, onComplete }) {
+  const [pool] = useState(() => {
+    let s = shuffle(pieces.map((p, i) => ({ i, text: p })));
+    let tries = 0;
+    while (s.every((x, k) => x.i === k) && tries < 10) {
+      s = shuffle(s);
+      tries++;
+    }
+    return s;
+  });
+  const [placed, setPlaced] = useState([]);
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = placed.length === pieces.length;
+  useOnce(complete, onComplete);
+
+  const tap = (p, e) => {
+    e.currentTarget.blur();
+    if (complete) return;
+    if (p.i === placed.length) {
+      setPlaced((x) => [...x, p.i]);
+    } else {
+      setMisses((m) => m + 1);
+      setShake(p.i);
+      setTimeout(() => setShake(null), 500);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={{ ...S.verseText, minHeight: "3.2rem" }}>
+        {placed.length === 0 && <span style={{ opacity: 0.5 }}>Tap the first phrase…</span>}
+        {placed.map((i) => (
+          <span key={i} className="wm-fade" style={{ color: C.cream }}>
+            {pieces[i]}{" "}
+          </span>
+        ))}
+      </div>
+      {complete && <div style={S.verseRef}>{refText}</div>}
+      {!complete && (
+        <div style={{ ...S.chipPool, marginTop: "1rem" }}>
+          {pool
+            .filter((p) => !placed.includes(p.i))
+            .map((p) => (
+              <button
+                key={p.i}
+                className={"wm-chip" + (shake === p.i ? " wm-shake wm-wrong" : "")}
+                style={{ ...S.chip, borderColor: "rgba(212,168,106,0.45)", background: "transparent", textAlign: "left" }}
+                onClick={(e) => tap(p, e)}
+              >
+                {p.text}
+              </button>
+            ))}
+        </div>
+      )}
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          Verse rebuilt{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* OddOneOut — each round shows four items; tap the one that doesn't belong. */
+function OddOneOut({ rounds, onComplete }) {
+  const [round, setRound] = useState(0);
+  const [wrong, setWrong] = useState({});
+  const [solved, setSolved] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [firstTry, setFirstTry] = useState(0);
+  useOnce(finished, onComplete);
+  const r = rounds[round];
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (solved || wrong[i]) return;
+    if (r.items[i].odd) {
+      setSolved(true);
+      if (Object.keys(wrong).length === 0) setFirstTry((n) => n + 1);
+    } else {
+      setWrong((w) => ({ ...w, [i]: true }));
+    }
+  };
+
+  const next = (e) => {
+    e.currentTarget.blur();
+    if (round + 1 >= rounds.length) {
+      setFinished(true);
+    } else {
+      setRound((n) => n + 1);
+      setWrong({});
+      setSolved(false);
+    }
+  };
+
+  if (finished) {
+    return (
+      <div style={S.gameBox}>
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          {firstTry} of {rounds.length} spotted on the first try.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        Round {round + 1} of {rounds.length}
+      </div>
+      <div key={round} className="wm-fade">
+        <div style={S.questionPrompt}>{r.prompt}</div>
+        <div style={S.oddGrid}>
+          {r.items.map((it, i) => {
+            const isOdd = solved && it.odd;
+            return (
+              <button
+                key={i}
+                className={"wm-option" + (wrong[i] ? " wm-shake" : "")}
+                disabled={solved || wrong[i]}
+                style={{
+                  ...S.oddCard,
+                  borderColor: isOdd ? C.green : wrong[i] ? C.red : "rgba(212,168,106,0.45)",
+                  color: wrong[i] ? C.red : C.cream,
+                  opacity: solved && !it.odd ? 0.5 : 1,
+                }}
+                onClick={(e) => tap(i, e)}
+              >
+                {it.text}
+              </button>
+            );
+          })}
+        </div>
+        {solved && (
+          <div className="wm-fade">
+            <div style={{ ...S.feedback, color: C.green }}>
+              {Object.keys(wrong).length === 0 ? "Spotted it. " : "There it is. "}
+              <span style={{ color: C.cream, opacity: 0.9 }}>{r.note}</span>
+            </div>
+            <button className="wm-btn" style={{ marginTop: "1rem" }} onClick={next}>
+              {round + 1 >= rounds.length ? "See your score" : "Next round"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* WordHunt — every word in a passage is tappable; find every target word. */
+function WordHunt({ passage, refText, targets, findLabel, note, onComplete }) {
+  const tokens = passage.split(/(\s+)/);
+  const clean = (w) => w.toLowerCase().replace(/[^a-z֐-׿Ͱ-Ͽ’']/g, "");
+  const targetIdx = tokens.map((t, i) => (targets.includes(clean(t)) ? i : -1)).filter((i) => i >= 0);
+  const [found, setFound] = useState({});
+  const [shake, setShake] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const complete = Object.keys(found).length === targetIdx.length;
+  useOnce(complete, onComplete);
+
+  const tap = (i, e) => {
+    e.currentTarget.blur();
+    if (complete || found[i]) return;
+    if (targetIdx.includes(i)) {
+      setFound((f) => ({ ...f, [i]: true }));
+    } else {
+      setMisses((m) => m + 1);
+      setShake(i);
+      setTimeout(() => setShake(null), 450);
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {findLabel} · {Object.keys(found).length} of {targetIdx.length} found
+      </div>
+      <div style={{ ...S.verseText, fontStyle: "normal", fontFamily: "'Spectral', serif" }}>
+        {tokens.map((t, i) =>
+          /^\s+$/.test(t) ? (
+            <span key={i}>{t}</span>
+          ) : (
+            <button
+              key={i}
+              className={"wm-word" + (shake === i ? " wm-shake" : "")}
+              style={{
+                ...S.word,
+                color: found[i] ? C.bg : shake === i ? C.red : C.cream,
+                background: found[i] ? C.green : "transparent",
+              }}
+              onClick={(e) => tap(i, e)}
+            >
+              {t}
+            </button>
+          )
+        )}
+      </div>
+      <div style={S.verseRef}>{refText}</div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {targetIdx.length} found{misses === 0 ? " — not a single miss." : "."}{" "}
+          {note && <span style={{ color: C.cream, opacity: 0.9 }}>{note}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* FlipMatch — memory game. Cards start face down; flip two at a time to find pairs. */
+function FlipMatch({ pairs, onComplete }) {
+  const [cards] = useState(() =>
+    shuffle(pairs.flatMap((p) => [{ key: p.id + "a", id: p.id, text: p.a }, { key: p.id + "b", id: p.id, text: p.b }]))
+  );
+  const [open, setOpen] = useState([]);
+  const [matched, setMatched] = useState({});
+  const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const complete = Object.keys(matched).length === pairs.length;
+  useOnce(complete, onComplete);
+
+  const flip = (c, e) => {
+    e.currentTarget.blur();
+    if (busy || matched[c.id] || open.includes(c.key)) return;
+    const now = [...open, c.key];
+    setOpen(now);
+    if (now.length === 2) {
+      setTries((t) => t + 1);
+      const [x, y] = now.map((k) => cards.find((q) => q.key === k));
+      if (x.id === y.id) {
+        setMatched((m) => ({ ...m, [x.id]: true }));
+        setOpen([]);
+      } else {
+        setBusy(true);
+        setTimeout(() => {
+          setOpen([]);
+          setBusy(false);
+        }, 1100);
+      }
+    }
+  };
+
+  return (
+    <div style={S.gameBox}>
+      <div style={S.progressLabel}>
+        {Object.keys(matched).length} of {pairs.length} pairs · {tries} turns
+      </div>
+      <div style={S.flipGrid}>
+        {cards.map((c) => {
+          const up = matched[c.id] || open.includes(c.key);
+          return (
+            <button
+              key={c.key}
+              className="wm-option"
+              style={{
+                ...S.flipCard,
+                borderColor: matched[c.id] ? C.green : up ? C.cream : "rgba(212,168,106,0.45)",
+                background: up ? "rgba(237,228,207,0.06)" : "rgba(212,168,106,0.08)",
+                color: matched[c.id] ? C.green : C.cream,
+              }}
+              onClick={(e) => flip(c, e)}
+            >
+              {up ? c.text : <span style={S.flipBack}>?</span>}
+            </button>
+          );
+        })}
+      </div>
+      {complete && (
+        <div className="wm-fade" style={{ ...S.feedback, color: C.green }}>
+          All {pairs.length} pairs found in {tries} turns.
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Styles
    ───────────────────────────────────────────────────────────── */
 
@@ -1064,6 +1358,8 @@ const CSS = `
 .wm-btn:disabled { cursor: default; }
 .wm-btn-quiet { opacity: 0.7; font-size: 0.92rem; }
 .wm-spot:disabled { cursor: default; }
+.wm-word { font: inherit; cursor: pointer; border: none; border-radius: 4px; padding: 0 0.12rem; transition: background 0.2s, color 0.2s; }
+.wm-word:hover { background: rgba(212,168,106,0.12); }
 .wm-option, .wm-card, .wm-chip, .wm-bucket { font-family: 'Spectral', serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .wm-option:hover:not(:disabled), .wm-card:hover:not(:disabled), .wm-chip:hover, .wm-bucket:hover { background: rgba(212,168,106,0.08); }
 .wm-option:disabled, .wm-card:disabled { cursor: default; }
@@ -1166,5 +1462,11 @@ const S = {
   nextLink: { display: "inline-block", marginTop: "0.3rem", fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: C.amber, textDecoration: "none" },
   footer: { marginTop: "3rem", textAlign: "center" },
   recapTag: { display: "inline-block", marginTop: "0.6rem", padding: "0.15rem 0.6rem", border: "1px solid rgba(169,178,122,0.6)", borderRadius: "999px", color: "#a9b27a", fontSize: "0.8rem", fontStyle: "italic" },
+  oddGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  oddCard: { minHeight: "4.2rem", padding: "0.7rem 0.8rem", borderRadius: "12px", border: "1px solid", background: "transparent", fontSize: "0.98rem", lineHeight: 1.45, textAlign: "center" },
+  word: { display: "inline", lineHeight: 2 },
+  flipGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" },
+  flipCard: { minHeight: "5rem", padding: "0.6rem", borderRadius: "12px", border: "1px solid", fontSize: "0.95rem", lineHeight: 1.4, textAlign: "center" },
+  flipBack: { fontFamily: "'Fraunces', serif", fontSize: "1.6rem", color: C.amber, opacity: 0.7 },
   speaker: { fontFamily: "'Fraunces', serif", fontStyle: "italic", fontSize: "1.12rem", lineHeight: 1.75, color: C.cream, margin: "0 0 0.9rem" },
 };
