@@ -1,4 +1,6 @@
-// watchmans-desk 1130 V23.js
+// watchmans-desk 1130 V24.js
+// V24 (Dutch 1130): Hidden in the Dark strapline -> "There is nothing covered, that shall not be revealed"
+// (Luke 12:2), and law -> new canonical "Taking a gift" (Exodus 23:8), a THIRTEENTH string, added to the V12 list.
 // V23: loaded "Hidden in the Dark, Shouted from the Housetops" (weekly-letter, week-ending, 30 November,
 // standalone), Etsy Watchman's Desk Load 1130 V1. Body word for word from the lesson file; no epigraph supplied.
 // Strapline as supplied ("The Watchman's Desk"). No `law` supplied; left off (optional), flagged for Dutch.
@@ -70,6 +72,7 @@
 //   Hating thy brother in thine heart  (added V15)
 //   Following a multitude to do evil  (added V19)
 //   No likeness of male or female  (added V20)
+//   Taking a gift  (added V24)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -138,7 +141,8 @@ export const entries = [
     title: "Hidden in the Dark, Shouted from the Housetops",
     deck: "The world says the files stay shut and the guilty walk free. Yahuah says every secret thing comes to judgment.",
     body: "This week the talk ran down one road. Tucker Carlson pressed for the Epstein files, saying millions of them are still held back from the people they belong to. He raised the old FBI reports on the \"dancing Israelis\" and asked why no one ever answered for them. Candace Owens spent hours with Steve Baker on what he says was kept from the public about January 5th and 6th. Fox's Hannity panel aired released USAID files said to show tax money spent to silence speech. And when Nvidia's board brought Jensen Huang back after an alleged affair with a Chinese spy, the satire channel AwakenWithJP mocked the reason in one line: the stock fell, so moral character stopped mattering.",
-    strapline: "The Watchman's Desk",
+    strapline: "There is nothing covered, that shall not be revealed",
+    law: "Taking a gift",
     source: "standalone",
   },
   {
