@@ -1,4 +1,8 @@
-// watchmans-desk 1128 V22.js
+// watchmans-desk 1130 V23.js
+// V23: loaded "Hidden in the Dark, Shouted from the Housetops" (weekly-letter, week-ending, 30 November,
+// standalone), Etsy Watchman's Desk Load 1130 V1. Body word for word from the lesson file; no epigraph supplied.
+// Strapline as supplied ("The Watchman's Desk"). No `law` supplied; left off (optional), flagged for Dutch.
+// Card: Dutch's supplied 1200x630 (truecolor RGB) at /og/watchmans-desk/<slug>.v2.png; thumb not committed.
 // V22 (Dutch 1128): "In the Likeness of Men" moved to Berean Studies -> Buried in Plain Sight as a study
 // (/blog/in-the-likeness-of-men; 301 from the old Desk address in netlify.toml). Its entry and its
 // src/content/watchmans-desk file are gone. Its law "No likeness of male or female" now has no Desk
@@ -126,6 +130,17 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "hidden-in-the-dark",
+    kind: "weekly-letter", status: "week-ending", date: "30 November 2026",
+    sortDate: "2026-11-30",
+    eyebrow: "",
+    title: "Hidden in the Dark, Shouted from the Housetops",
+    deck: "The world says the files stay shut and the guilty walk free. Yahuah says every secret thing comes to judgment.",
+    body: "This week the talk ran down one road. Tucker Carlson pressed for the Epstein files, saying millions of them are still held back from the people they belong to. He raised the old FBI reports on the \"dancing Israelis\" and asked why no one ever answered for them. Candace Owens spent hours with Steve Baker on what he says was kept from the public about January 5th and 6th. Fox's Hannity panel aired released USAID files said to show tax money spent to silence speech. And when Nvidia's board brought Jensen Huang back after an alleged affair with a Chinese spy, the satire channel AwakenWithJP mocked the reason in one line: the stock fell, so moral character stopped mattering.",
+    strapline: "The Watchman's Desk",
+    source: "standalone",
+  },
   {
     slug: "the-built-crowd",
     kind: "weekly-letter", status: "week-ending", date: "25 November 2026",
