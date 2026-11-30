@@ -1,4 +1,5 @@
-// trilogies 1105 V4.js
+// trilogies 1130 V5.js
+// V5 (associations batch 79): Blessing and Cursing added first (the-tree-between-the-mountains, cursed-while-claiming-the-blessing, the-law-that-carries-his-name).
 // V4 (Etsy Batch 1105 V1): The Serpent and the Lamb added first (king-over-the-proud, behold-now-behemoth, behold-the-lamb).
 // V3: The Making of Lucifer's subtitle line (Dutch 1023). Every trilogy now has one.
 // V2 (trilogy-subtitles 1023 V1): stage subtitle lines for ten trilogies.
@@ -28,6 +29,16 @@
 // study, and on a trilogy without exactly three studies (src/lib/trilogies.js).
 
 export const TRILOGIES = [
+  {
+    id: "blessing-and-cursing",
+    title: "Blessing and Cursing",
+    line: "Where the blessing and the curse were set, the half the pulpit claims, and the Name the Law carries.",
+    studies: [
+      { slug: "the-tree-between-the-mountains", deck: "One valley, two mountains, and the teacher’s tree where Israel chose." },
+      { slug: "cursed-while-claiming-the-blessing", deck: "The pulpit claims Deuteronomy 28. The chapter before it ends in a curse." },
+      { slug: "the-law-that-carries-his-name", deck: "Doing the Law and fearing the Name were never two duties — always one." },
+    ],
+  },
   {
     id: "the-serpent-and-the-lamb",
     title: "The Serpent and the Lamb",

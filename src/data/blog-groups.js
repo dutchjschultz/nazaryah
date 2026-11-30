@@ -1,4 +1,5 @@
-// blog-groups 1130 V95.js
+// blog-groups 1130 V96.js
+// V96 (associations batch 79): the-tree-between-the-mountains joins the-law-and-the-feasts (category The Law & The Feasts). Map total 250 -> 251.
 // V95 (associations batch 78): cursed-while-claiming-the-blessing joins the-law-and-the-feasts (category The Law & The Feasts). Map total 249 -> 250.
 // V94 (Dutch 1128): in-the-likeness-of-men (moved from the Watchman's Desk) joins buried-in-plain-sight. Map total 248 -> 249.
 // V93 (Etsy, 1127): the Pathways jump-out leaves BLOG_JUMPOUTS (Pathway moved to Restored Truth); The Trinity Files stays.
@@ -433,6 +434,7 @@ export const POST_GROUP = {
   'a-city-set-on-a-hill': 'the-law-and-the-feasts',
   'not-one-jot': 'the-law-and-the-feasts',
   'cursed-while-claiming-the-blessing': 'the-law-and-the-feasts',
+  'the-tree-between-the-mountains': 'the-law-and-the-feasts',
   'ye-have-heard': 'the-law-and-the-feasts',
   'this-is-the-law-and-the-prophets': 'the-law-and-the-feasts',
   'enter-into-thy-closet': 'the-law-and-the-feasts',
