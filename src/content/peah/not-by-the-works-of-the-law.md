@@ -3,8 +3,8 @@ title: "Not by the Works of the Law"
 reference: "Galatians 2:15-16"
 deck: "Justification by belief is an Old Testament truth, not a new one."
 topic: "Law"
-keyVerse: "We who are Jews by nature, and not sinners of the Gentiles,"
-keyVerseRef: "Galatians 2:15"
+keyVerse: "Knowing that a man is not justified by the works of the law, but by the faith of Yahushua Messiah, even we have believed in Yahushua Messiah, that we might be justified by the faith of Messiah, and not by the works of the law: for by the works of the law shall no flesh be justified."
+keyVerseRef: "Galatians 2:16"
 verses: "Galatians 2:15–16 · Psalm 143:2 · Habakkuk 2:4 · John 6:29 · Romans 3:31 · Romans 5:9 · Revelation 14:12"
 date: 2026-11-30
 added: 2026-11-30
