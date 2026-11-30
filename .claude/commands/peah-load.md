@@ -9,7 +9,11 @@ Standing procedure for loading Pe'ah entries onto nazaryah.com. It applies to ev
 
 ## Source and schema
 1. Use the same Pe'ah data source and schema already used for the Jude and Galatians loads. Do not create a new data file or a new schema.
-2. Map the JSON fields onto the existing field names: id, title, reference, book, chapter, verse, verseEnd, group, dateAdded, body (paragraph array). Do not add new fields. Leave out "set" and "wordCount" if the schema has no place for them.
+2. Map the JSON fields onto the existing field names: id, title, reference, book, chapter, verse, verseEnd, group, dateAdded, deck, keyVerse, verses, body (paragraph array). Do not add new fields. Leave out "set" and "wordCount" if the schema has no place for them.
+2a. When the JSON carries deck, keyVerse, or verses, use them exactly as given. When it does not, fill them the way the Galatians loads did, without stopping to ask:
+   - deck: one sentence copied word for word from the study.
+   - keyVerse: the KJV text of the verse that carries the study's point, with LORD/GOD to Yahuah, Jesus to Yahushua, and Christ to Messiah. If that verse is only half a sentence in the KJV, use the next verse in the range that completes the thought.
+   - verses: the study's own citations, in the order they appear.
 3. "verse" carries the first verse of a range so entries sort in Bible order. "verseEnd" carries the last verse.
 
 ## Duplicates and existing entries
@@ -38,4 +42,4 @@ Standing procedure for loading Pe'ah entries onto nazaryah.com. It applies to ev
 16. Short list: entries added, entries skipped as duplicates, anything held for a question, and the live link to the book's Pe'ah list.
 
 ## If something does not fit
-17. If the schema needs a field the JSON does not have, stop and ask Dutch with plain choices he can paste back. Do not invent content.
+17. If the schema needs a field the JSON does not have and rule 2a does not cover, stop and ask Dutch with plain choices he can paste back. Do not invent content.
