@@ -478,9 +478,9 @@ function toneOf(s){
 }
 const ONS=['khr','khl','khw','phr','phl','kr','kl','kw','pr','pl','tr','ph','th','kh','ng','ch','k','p','t','j','b','d','f','h','l','m','n','r','s','w','y'];
 const ONMAP={ph:'p',th:'t',kh:'k',k:'g',p:'bp',t:'dt',j:'dj'};
-const NUC=[['oei','erry'],['aaeo','aew'],['aawy','awwy'],['aai','ahy'],['aao','ahw'],['aae','aae'],['aaw','aww'],['aa','ah'],['ae','ae'],['ai','ai'],['ao','ao'],['awy','awy'],['aw','aw'],['ay','ay'],['a','uh'],
+const NUC=[['oei','erry'],['aaeo','aew'],['aawy','awwy'],['aai','ahhy'],['aao','ahhw'],['aae','aae'],['aaw','aww'],['aa','ahh'],['ae','ae'],['ai','ai'],['ao','ao'],['awy','awy'],['aw','aw'],['ay','ayy'],['a','ah'],
  ['ueay','euay'],['uea','eua'],['uue','euu'],['ue','eu'],['uay','ooay'],['ua','ooa'],['ui','ooey'],['oo','ooo'],['u','oo'],['iao','eeow'],['ia','eea'],['iu','ew'],['ee','ee'],['i','i'],
- ['oh','ohh'],['o','oh'],['err','err'],['er','er'],['eo','ehw'],['e','eh']];
+ ['oh','ohh'],['o','oh'],['err','err'],['er','er'],['eo','ayw'],['e','ay']];
 function plainSyl(p){
   let w=p.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), out='';
   const on=ONS.find(o=>w.startsWith(o));
@@ -1719,7 +1719,7 @@ V.start=()=>{
   <div class="rule"><div class="mk">ee</div><div><h3>Smile at the end</h3><p>Some sounds need wide lips. Words ending in ee, i, ai, ue or a soft y come out right when the mouth widens into a smile at the end. Words ending in oo, oh, aw or a soft w need round lips, so the smile does not apply to them.</p></div></div>
  </section>
  <section class="stack"><h2>How to read the spelling</h2>
-  <div class="keyrow"><b class="plain" style="font-size:18px">Say</b><span>The gold line under every spelling uses plain English sounds. In it, ph, th and kh become plain p, t and k. A letter written one extra time means hold the sound longer: uh is short, ah is long, oh is short, ohh is long.</span></div>
+  <div class="keyrow"><b class="plain" style="font-size:18px">Say</b><span>The gold line under every spelling uses plain English sounds. In it, ph, th and kh become plain p, t and k. A letter written one extra time means hold the sound longer: ah is short, ahh is long, ay is short, ayy is long, oh is short, ohh is long.</span></div>
   <div class="keyrow"><b>h</b><span>After k, p, t or c it marks a puff of air. It is never the English "th" or "ph."</span></div>
   <div class="keyrow"><b>aa</b><span>A doubled vowel is held long. So are ee, oo, ay and oh.</span></div>
   <div class="keyrow"><b>à á â ǎ</b><span>The mark on a vowel gives the tone. No mark means mid tone.</span></div>
@@ -1729,7 +1729,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 41</p>`;
+ <p class="score">App version 42</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
