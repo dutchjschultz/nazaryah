@@ -526,16 +526,16 @@ const CONS = [
  {k:'(catch)',th:'อ',like:'The small catch in the throat in the middle of "uh-oh."',w:['อ่าน','àan','to read'],m:'gl',f:['Already in place for the vowel.','Apart.','Open.','The voice box snaps shut, then opens. This letter also serves as a silent seat for a vowel.']}
 ];
 const VOW = [
- {k:'a',th:'กะ',like:'The u in "cut." Short.',w:['กับ','kàp','with'],m:'a',f:['Low in the mouth, in the center.','Well apart. The jaw drops.','Open and relaxed.','Cut off quickly.']},
- {k:'aa',th:'กา',like:'The a in "father." Long.',w:['มา','maa','to come'],m:'a',f:['Low in the mouth, in the center.','Well apart. The jaw drops.','Open and relaxed.','Held about twice as long as short a.']},
+ {k:'a',th:'กะ',like:'ah · like the a in father, cut short, like the "ha" in a laugh',w:['กับ','kàp','with'],m:'a',f:['Low in the mouth, in the center.','Well apart. The jaw drops.','Open and relaxed.','Cut off quickly.']},
+ {k:'aa',th:'กา',like:'ah · like the a in father, held long',w:['มา','maa','to come'],m:'a',f:['Low in the mouth, in the center.','Well apart. The jaw drops.','Open and relaxed.','Held about twice as long as short a.']},
  {k:'i',th:'กิ',like:'A very short "ee."',w:['กิน','kin','to eat'],m:'i',f:['Front of the tongue high, just under the hard roof.','Nearly closed.','Spread as in a smile.','Cut off quickly.']},
  {k:'ee',th:'กี',like:'The ee in "see." Long.',w:['ปี','pee','year'],m:'i',f:['Front of the tongue high, just under the hard roof.','Nearly closed.','Spread as in a smile.','Held long.']},
  {k:'ue',th:'กึ',like:'An "oo" said with smiling lips. English has no match. Short.',w:['ขึ้น','khûen','to go up'],m:'ue',f:['Back of the tongue high, the same place as oo.','Nearly closed.','Spread flat. No rounding at all.','Cut off quickly.']},
  {k:'uue',th:'กือ',like:'The same sound as ue, held long.',w:['มือ','muue','hand'],m:'ue',f:['Back of the tongue high, the same place as oo.','Nearly closed.','Spread flat. No rounding at all.','Held long.']},
  {k:'u',th:'กุ',like:'The u in "put." Short.',w:['คุณ','khun','you'],m:'u',f:['Back of the tongue high.','Nearly closed.','Rounded.','Cut off quickly.']},
  {k:'oo',th:'กู',like:'The oo in "food." Long.',w:['ดู','doo','to look'],m:'u',f:['Back of the tongue high.','Nearly closed.','Rounded and pushed forward.','Held long.']},
- {k:'e',th:'เกะ',like:'The e in "pen." Short.',w:['เย็น','yen','cool'],m:'e',f:['Front of the tongue at middle height.','A little apart.','Slightly spread.','Cut off quickly.']},
- {k:'ay',th:'เก',like:'The ay in "say," with no slide into ee at the end. Long.',w:['ทะเล','thá-lay','sea'],m:'e',f:['Front of the tongue at middle height, held still.','A little apart.','Slightly spread.','Held long on one steady sound.']},
+ {k:'e',th:'เกะ',like:'e · like the ay in say, cut off before the end (the short form of ay)',w:['เย็น','yen','cool'],m:'e',f:['Front of the tongue at middle height.','A little apart.','Slightly spread.','Cut off quickly.']},
+ {k:'ay',th:'เก',like:'ay · like the ay in say, day, held long',w:['ทะเล','thá-lay','sea'],m:'e',f:['Front of the tongue at middle height, held still.','A little apart.','Slightly spread.','Held long on one steady sound.']},
  {k:'ae',th:'แกะ',like:'The a in "cat." Short.',w:['แข็ง','khǎeng','hard'],m:'ae',f:['Front of the tongue low.','Apart. The jaw drops more than for e.','Spread and open.','Cut off quickly.']},
  {k:'aae',th:'แก',like:'The a in "bad," drawn out. Long.',w:['แม่','mâae','mother'],m:'ae',f:['Front of the tongue low.','Apart. The jaw drops more than for e.','Spread and open.','Held long.']},
  {k:'o',th:'โกะ',like:'The o in "go," cut short. Never the o in "hot."',w:['คน','khon','person'],m:'o',f:['Back of the tongue at middle height.','A little apart.','Rounded.','Cut off quickly.']},
@@ -1729,7 +1729,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 40</p>`;
+ <p class="score">App version 41</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -1828,18 +1828,18 @@ function vowelSyl(l,vk){
 let lvOpen={}; try{lvOpen=JSON.parse(store.get('lvOpen','{}'))||{}}catch(e){}
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.lv;if(k){lvOpen[k]=e.target.open;store.set('lvOpen',JSON.stringify(lvOpen))}},true);
 const lv=(k,n,title,body)=>`<details class="lvl" data-lv="${k}"${lvOpen[k]?' open':''}><summary><span class="lvn">${n}</span>${title}</summary>${body}</details>`;
-const ASIN={a:'uh, as in "cut." Short.',aa:'ah, as in "father." Long.',i:'ee, as in "feet," cut short.',ee:'ee, as in "see." Long.',
+const ASIN={a:'ah · like the a in father, cut short, like the "ha" in a laugh',aa:'ah · like the a in father, held long',i:'ee, as in "feet," cut short.',ee:'ee, as in "see." Long.',
  ue:'No English word has this sound. The closest is the oo in "good" said with a wide smile, lips flat. Short.',uue:'The same smiling oo as in "good," held long. No English word has it.',
- u:'oo, as in "put." Short.',oo:'oo, as in "food." Long.',e:'eh, as in "pen." Short.',ay:'ay, as in "say," held still. Long.',ae:'a, as in "cat." Short.',aae:'a, as in "bad," drawn out. Long.',
+ u:'oo, as in "put." Short.',oo:'oo, as in "food." Long.',e:'e · like the ay in say, cut off before the end (the short form of ay)',ay:'ay · like the ay in say, day, held long',ae:'a, as in "cat." Short.',aae:'a, as in "bad," drawn out. Long.',
  o:'oh, as in "go," cut short.',oh:'oh, as in "go," held still. Long.',aw:'aw, as in "saw," cut short.',aaw:'aw, as in "saw." Long.',er:'er, as in "her," with no r. Short.',err:'er, as in "her," with no r, held long.',
  ai:'eye, as in "my."',aai:'eye, as in "my," with the ah drawn out.',ao:'ow, as in "cow."',aao:'ow, as in "how," with the ah drawn out.',ia:'ee-ah, as in the name "Mia."',ua:'oo-ah, as in the end of "Joshua."',
  uea:'No English word has it. The smiling oo of "good" sliding into "ah."',iu:'ee-oo, close to "few."',aaeo:'The a in "bad" sliding into oo, close to "meow." The Thai word for cat is said just that way.',aawy:'oy, as in "boy."',ui:'oo-ee, as in "gooey."'};
 // Vowel tile hints: English examples spelled with the same letters as the sound spelling (Dutch 1123).
-// Short a is the exception: no English a word has its sound, so the u in cut is used (Dutch 1124).
+// a/aa and e/ay use the fixed wording of Vowel Fix Handoff 1201 V1: one sound per pair, held long or cut short.
 // Where English has no such spelling (ue, uue, uea, ae, aae, iu, aaeo, aawy, ui) the closest sound is named instead.
-const VHINT={a:'like the u in cut, but, sun',aa:'like the a in father, spa',i:'like the i in taxi, visa',ee:'like the i in machine, police, ski',
+const VHINT={a:'like the a in father, cut short, like the "ha" in a laugh',aa:'like the a in father, held long',i:'like the i in taxi, visa',ee:'like the i in machine, police, ski',
  ue:'no English match: oo said with a smile',uue:'no English match: oo said with a smile, held long',u:'like the u in flu, tuna',oo:'like the oo in food, moon',
- e:'like the e in café, said quick',ay:'like the ay in say, day',ae:'like the a in cat, said quick',aae:'like the a in bad, held long',
+ e:'like the ay in say, cut off before the end (the short form of ay)',ay:'like the ay in say, day, held long',ae:'like the a in cat, said quick',aae:'like the a in bad, held long',
  o:'like the o in obey, photo',oh:'like the oh in oh, ohm',aw:'like the aw in saw, said quick',aaw:'like the aw in saw, law',
  er:'like the er in her, said quick, no r',err:'like the er in her, fern, held long, no r',
  ai:'like the ai in Thai, aisle',aai:'like the ai in aisle, held long',ao:'like the ao in ciao, Mao',aao:'like the ao in ciao, held long',
@@ -1851,9 +1851,8 @@ function vTile(x){const vi=VOW.indexOf(x);
  const hint=VHINT[x.k];
  return VLONGONLY.includes(x.k)?`<span>${x.k} · <b>LONG</b></span><span>${hint}</span>`:`<span>${x.k} · ${hint}</span>`}
 function sameLine(v){const vi=VOW.indexOf(v);if(vi<0)return '';const p=VOW[vi^1];
- if(v.k==='a')return `<p class="sameln">Same sound as <span lang="th">${dv(p.th)}</span> aa, cut off short. To English ears it sounds most like the u in "cut."</p>`;
  return `<p class="sameln">Same sound as <span lang="th">${dv(p.th)}</span> ${p.k}; the only difference is how long you hold it. In Thai, length can change the meaning of the word.</p>`}
-const GW={a:'cut',aa:'father',i:'feet',ee:'see',ue:'smile oo',uue:'smile oo',u:'put',oo:'food',e:'pen',ay:'say',ae:'cat',aae:'bad',o:'go',oh:'go',aw:'saw',aaw:'saw',er:'her',err:'her',ai:'my',aai:'my',ao:'cow',aao:'how',ia:'Mia',ua:'Joshua',uea:'smile oo-ah',iu:'few',aaeo:'meow',aawy:'boy',ui:'gooey'};
+const GW={a:'father',aa:'father',i:'feet',ee:'see',ue:'smile oo',uue:'smile oo',u:'put',oo:'food',e:'say',ay:'say',ae:'cat',aae:'bad',o:'go',oh:'go',aw:'saw',aaw:'saw',er:'her',err:'her',ai:'my',aai:'my',ao:'cow',aao:'how',ia:'Mia',ua:'Joshua',uea:'smile oo-ah',iu:'few',aaeo:'meow',aawy:'boy',ui:'gooey'};
 const VPOS2={ai:'before the letter',aai:'after the letter, as า then ย',ao:'around it: เ before, า after',aao:'after the letter, as า then ว',ia:'around it: เ before, ี on top, ย after',ua:'on top and after: ั on top, ว after',uea:'around it: เ before, ื on top, อ after',iu:'on top and after: ิ on top, ว after',aaeo:'around it: แ before, ว after',aawy:'after the letter, as อ then ย',ui:'under and after: ุ under, ย after'};
 const ONSET=['khr','khl','khw','phr','phl','kr','kl','kw','pr','pl','tr','ph','th','kh','ng','ch','k','p','t','j','b','d','f','h','l','m','n','r','s','w','y',''];
 const CLOSED={a:['◌ั','the ะ turns into a small curved mark on top',['กับ','kàp','with']],
@@ -2628,8 +2627,12 @@ function cStart(n){
 }
 function cOpts(){
  const it=cix()[C.q[C.i]], same=[...new Set(Object.values(cix()).filter(o=>o.t===it.t&&o.ans!==it.ans).map(o=>o.ans))];
- C.opts=shuffle([it.ans,...shuffle(same).slice(0,2)]); C.picked=null;
+ // Vowel Fix 1201: a pair's partner is always offered, so the choices differ only by held long / cut short.
+ const fixed=it.t==='V'?(QPAIR[it.v.k]||[]).map(vlab):[];
+ const rest=shuffle(same.filter(o=>!fixed.includes(o))).slice(0,2-fixed.length);
+ C.opts=shuffle([it.ans,...fixed,...rest]); C.picked=null;
 }
+const QPAIR={a:['aa'],aa:['a'],e:['ay','ae'],ay:['e']};
 function cAnswer(i){
  const k=C.q[C.i], it=cix()[k]; C.picked=i;
  const ok=C.opts[i]===it.ans; if(ok)C.right++;else C.miss.push(k);
@@ -2821,8 +2824,9 @@ function cVowelCard(k){
   ${cl?(k==='o'?`<p style="margin:0"><b>Short form:</b> no mark at all. When a letter follows, the short o is hidden: two letters side by side are read with o between them.</p>${HIDDEN_O}`
    :`<p style="margin:0"><b>Short form:</b> <span lang="th" style="font:500 26px var(--f-thai)">${cl[0]}</span>, used when a letter follows: ${cl[1]}.</p>`):''}
   ${k==='ai'?'<p style="margin:0">Also written <span lang="th" style="font:500 26px var(--f-thai)">ใ◌</span> in twenty common words, said the same.</p>':''}
-  ${sameLine(v)}</section>`;
+  ${sameLine(v)}${PAIRNOTE.includes(k)?'<p class="sameln">Thai vowels come in pairs. The short one and the long one are the same sound. The short one is cut off quick, and the long one is held.</p>':''}</section>`;
 }
+const PAIRNOTE=['a','e']; // Vowel Fix Handoff 1201 V1: lessons 1 and 6 first teach these short vowels
 function cColorRow(th,phs,en){return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,phs)}</span><span style="font-size:18px">${ph(phs)}</span>${endNote(th,phs)}<span class="en">${en}</span>${silNote(th,phs)}</div><div class="acts">${spBtn(th,phs,en)}${sayBtn(th,en)}</div></div>`}
 function cPhraseRow(p){const f=fill(p);return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(f[0],f[1])}</span><span style="font-size:18px">${ph(f[1])}</span><span class="en">${p[2]}</span>${silNote(f[0],f[1])}</div><div class="acts">${sayBtn(f[0],p[2])}</div></div>`}
 function cLearnView(){
