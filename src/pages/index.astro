@@ -1,5 +1,13 @@
 ---
-// src/pages/index.astro · 1021 V28
+// src/pages/index.astro · 1202 V29
+// V29 (Front Page Rotation Brief 1202 V1): Featured Picks is nine slots. Eight
+// rotate every 2 days — Investigations, Counterfeit, Lexicon, Hebrew Tongue,
+// Calendar, Pathway, Book Chapters, Berean Studies (Trinity → Parable → Trilogy
+// → Quick Scroll) — worked out from the date (src/lib/front-rotation.js,
+// src/lib/rotation-math.js); the ninth, Pe'ah, keeps its daily newest entry.
+// The pins/auto-fill picks are gone from this page. The page carries the next
+// 30 days of turns, so the browser corrects a stale build on its own; ?rotation=
+// YYYY-MM-DD previews a date, and ROTATION_DATE=YYYY-MM-DD fixes a test build.
 // V28 (Last 30 Days Two Columns 1021 V1): the section dropdowns sit two across
 // (left to right, then down; one column under 720px). Each row is one line —
 // chevron at the left (right-pointing, turns down when open), symbol, name,
@@ -106,7 +114,8 @@ import Symbol from '../components/Symbol.astro';
 import FeastHero from '../components/FeastHero.jsx';
 import { sortedEntries, KINDS } from '../data/watchmans-desk.js';
 import { latestVideos, CHANNEL_URL } from '../lib/youtube-feed.js';
-import { homePieces, featuredPicks, recentGroups, showDate } from '../lib/home-pieces.js';
+import { homePieces, recentGroups, showDate } from '../lib/home-pieces.js';
+import { frontSlots, thinPools } from '../lib/front-rotation.js';
 
 // ── SCRIPTURE INSIGHT (strip) — the single latest posted insight, read at build
 // time from the same JSON the /close-to-the-hip insights lane uses, with the SAME
@@ -144,11 +153,20 @@ const VIDEO_SEATS = 6;
 const blankFrames = Math.max(0, VIDEO_SEATS - videos.length);
 
 
-// ── FEATURED PICKS + LAST 30 DAYS — one pool (src/lib/home-pieces.js). Picks
-// come first so Last 30 Days can leave them out; nothing shows twice.
+// ── FEATURED PICKS (rotation, V29) + LAST 30 DAYS. The Pe'ah card stays out of
+// Last 30 Days, as the picks did; the rotating cards are not new work.
 const pieces = await homePieces();
-const picks = featuredPicks(pieces);
-const recent = recentGroups(pieces, picks);
+const testDate = process.env.ROTATION_DATE;
+const rotationNow = testDate ? Date.parse(`${testDate}T13:00:00Z`) : Date.now();
+const rotation = await frontSlots(pieces, rotationNow);
+const rotationPayload = { ...rotation.payload, fixed: Boolean(testDate) };
+{
+  const P = rotation.pools;
+  console.log(`[front-rotation] pools: Investigations ${P.investigations.length} · Counterfeit ${P.counterfeit.length} (${P.counterfeitCategories.map((c) => `${c.name} ${c.items.length}`).join(', ')}) · Lexicon ${P.lexicon.length} · Hebrew ${P.hebrew.length} · Calendar ${P.calendar.length} · Pathway ${P.pathway.length} · Book Chapters ${P.bookChapters.length} · Berean ${P.berean.map((b) => b.length).join('/')}`);
+}
+for (const t of thinPools(rotation.pools)) console.warn(`[front-rotation] thin pool: ${t}`);
+if (rotation.pools.missingBooks.length) console.warn(`[front-rotation] no chapters on the site: ${rotation.pools.missingBooks.join(', ')}`);
+const recent = recentGroups(pieces, rotation.peah ? [rotation.peah] : []);
 ---
 
 <BaseLayout
@@ -506,27 +524,73 @@ const recent = recentGroups(pieces, picks);
   </style>
 
 
-  {picks.length > 0 && (
-    <section class="home-band" aria-labelledby="featured-picks">
-      <div class="home-shell home-shell--wide">
-        <h2 id="featured-picks" class="home-h2">Featured Picks</h2>
-        <div class="home-picks">
-          {picks.map((p) => (
+  <section class="home-band" aria-labelledby="featured-picks">
+    <div class="home-shell home-shell--wide">
+      <h2 id="featured-picks" class="home-h2">Featured Picks</h2>
+      <div class="home-picks">
+        {rotation.slots.filter((s) => s.card).map((s) => (
+          <div class="home-pick" data-rot-slot={s.id}>
             <SeriesCard
-              skin={p.skin}
-              href={p.href}
-              title={p.title}
-              description={p.deck}
-              cta={p.cta}
-              date={showDate(p.date)}
-              location={p.location}
-              symbol={p.symbol}
+              skin={s.skin}
+              href={s.card.href}
+              title={s.card.title}
+              description={s.card.deck || '\u00a0'}
+              cta={s.card.cta}
+              location={s.card.location}
+              symbol={s.symbol}
             />
-          ))}
-        </div>
+          </div>
+        ))}
+        {rotation.peah && (
+          <div class="home-pick">
+            <SeriesCard
+              skin={rotation.peah.skin}
+              href={rotation.peah.href}
+              title={rotation.peah.title}
+              description={rotation.peah.deck}
+              cta={rotation.peah.cta}
+              date={showDate(rotation.peah.date)}
+              location={rotation.peah.location}
+              symbol={rotation.peah.symbol}
+            />
+          </div>
+        )}
       </div>
-    </section>
-  )}
+    </div>
+    <script type="application/json" id="home-rotation" set:html={JSON.stringify(rotationPayload).replace(/</g, '\\u003c')}></script>
+  </section>
+  <script>
+    // Front Page Rotation (V29): the build shows the turn in force when it ran;
+    // the page carries the next 30 days of turns, so a visitor always sees the
+    // turn for today even if no build has run since. ?rotation=YYYY-MM-DD shows
+    // the turn for that date (a preview; nothing is stored).
+    const el = document.getElementById('home-rotation');
+    if (el) {
+      const data = JSON.parse(el.textContent || '{}');
+      const q = new URLSearchParams(location.search).get('rotation');
+      const t = q ? Date.parse(`${q}T13:00:00Z`) : data.fixed ? NaN : Date.now();
+      const i = Number.isNaN(t) ? 0 : Math.max(0, Math.floor((t - data.epoch) / data.period)) - data.start;
+      if (i > 0 || (q && i === 0)) {
+        for (const slot of data.slots) {
+          const card = data.items[slot.seq[Math.min(i, slot.seq.length - 1)]];
+          const box = document.querySelector(`[data-rot-slot="${slot.id}"]`);
+          if (!card || !box || i >= slot.seq.length) continue;
+          const a = box.querySelector('a.series-card');
+          a.setAttribute('href', card.href);
+          a.querySelector('.series-card-title').textContent = card.title;
+          a.querySelector('.series-card-desc').textContent = card.deck || '\u00a0';
+          const cta = a.querySelector('.series-card-cta');
+          if (cta && cta.firstChild) cta.firstChild.textContent = `${card.cta} `;
+          const loc = a.querySelector('.series-card-loc');
+          if (loc) {
+            const parts = [...loc.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+            if (parts.length === card.location.length) parts.forEach((n, k) => { n.textContent = card.location[k]; });
+            else loc.textContent = card.location.join(' › ');
+          }
+        }
+      }
+    }
+  </script>
 
   {recent.length > 0 && (
     <section class="home-band" aria-labelledby="last-30-days">
@@ -764,7 +828,10 @@ const recent = recentGroups(pieces, picks);
     /* Featured Picks: up to ten compact cards, rows of five (1013 V20);
        rows of three on a tablet, one column on a phone. */
     .home-shell--wide { max-width: 80rem; }
-    .home-picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; row-gap: 1.1rem; grid-auto-rows: 1fr; }
+    /* V29: nine cards — rows of five, the short row centred. */
+    .home-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 0.9rem; }
+    .home-pick { flex: 0 0 calc((100% - 4 * 0.9rem) / 5); min-width: 0; display: flex; }
+    .home-pick > :global(.series-card) { width: 100%; }
 
     /* Last 30 Days row symbol, in the section's own colour. */
     .home-group-symbol { display: inline-flex; margin-right: 0.2rem; color: var(--grp-accent); }
@@ -938,8 +1005,8 @@ const recent = recentGroups(pieces, picks);
       .wr-row-title { font-size: 1.08rem; }
       .yt-frame { flex-basis: 72%; }
     }
-    @media (max-width: 1100px) { .home-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .home-picks { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) { .home-pick { flex-basis: calc((100% - 2 * 0.9rem) / 3); } }
+    @media (max-width: 640px) { .home-pick { flex-basis: 100%; } }
     @media (max-width: 600px) {
       .home-shell, .wr-container, .yt-inner { padding: 0 1rem; }
       .wr-section { padding: 1.5rem 0 1.75rem; }

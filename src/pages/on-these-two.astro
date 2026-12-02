@@ -1,5 +1,7 @@
 ---
-// on-these-two 0831 V6.astro
+// on-these-two 1202 V7.astro
+// V7 (Front Page Rotation Brief 1202 V1): /on-these-two#<chain id> opens on that
+// chain, so the front page's Counterfeit slot can link one chain directly.
 // V6. Carries a REAL .lt-card-deck element at last. backfill-social-images has
 // listed this page under that class since its V8, but no such element existed, so
 // the card silently fell back to the long og:description — the exact merge that
@@ -433,6 +435,19 @@ const hTorah = hinges.find((h) => h.id === 'torah');
 
     syncTiles();
     refresh(false);
+
+    // V7: a link to /on-these-two#<chain id> (the front page's Counterfeit slot)
+    // opens on that chain. No filters are set on load, so every chain is listed.
+    function openFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const c = id && DATA.chains.find((x) => x.id === id);
+      if (!c) return;
+      elPick.value = c.id;
+      render(c);
+      elPick.scrollIntoView({ block: 'center' });
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
   </script>
 
   <!--
