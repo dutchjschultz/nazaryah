@@ -1,4 +1,5 @@
-// blog-groups 1130 V96.js
+// blog-groups 1202 V97.js
+// V97 (associations batch 80): the-salt-of-the-earth joins scripture-unfiltered (category Scripture Unfiltered). Map total 251 -> 252.
 // V96 (associations batch 79): the-tree-between-the-mountains joins the-law-and-the-feasts (category The Law & The Feasts). Map total 250 -> 251.
 // V95 (associations batch 78): cursed-while-claiming-the-blessing joins the-law-and-the-feasts (category The Law & The Feasts). Map total 249 -> 250.
 // V94 (Dutch 1128): in-the-likeness-of-men (moved from the Watchman's Desk) joins buried-in-plain-sight. Map total 248 -> 249.
@@ -542,6 +543,7 @@ export const POST_GROUP = {
   'behold-now-behemoth': 'scripture-unfiltered',
   'behold-the-lamb': 'scripture-unfiltered',
   'rain-on-the-seed': 'scripture-unfiltered',
+  'the-salt-of-the-earth': 'scripture-unfiltered',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
