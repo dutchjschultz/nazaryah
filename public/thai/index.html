@@ -1787,7 +1787,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 51</p>`;
+ <p class="score">App version 52</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -2700,13 +2700,22 @@ function entryCard(e){
 const keyOf=t=>t.replace(/\.\.\./g,'').replace(/~./g,'').replace(/[· ]/g,'');
 function entryByTh(t){const k=keyOf(t);return ALLW.find(e=>keyOf(e.thSplit)===k)}
 function findWords(q){
- q=q.trim().toLowerCase(); if(!q)return [];
+ q=q.trim().toLowerCase().replace(/(?<=[\d\u0E50-\u0E59]),(?=[\d\u0E50-\u0E59])/g,''); if(!q)return [];
+ // Thai typed in: ignore spaces, and let {I} stand for ผม or ฉัน, so a phrase is found however it is typed (Dutch 1202).
+ if(/[ก-๏]/.test(q)){const qt=q.replace(/\s|\.\.\./g,'');
+  const thv=e=>{const t=e.th.replace(/\.\.\./g,'');return t.includes('{I}')?[t.replace('{I}','ผม'),t.replace('{I}','ฉัน'),t.replace('{I}','')]:[t]};
+  const rk=e=>{const v=thv(e);return v.includes(qt)?0:v.some(t=>t.startsWith(qt))?3:v.some(t=>t.includes(qt))?4:9};
+  return ALLW.map(e=>[rk(e),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].th.length-b[1].th.length).map(x=>x[1]);}
  const esc=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const rank=e=>{const en=e.en.toLowerCase(), t=(en+', '+(e.also||'')).toLowerCase();
   if(en===q||(e.also||'').toLowerCase().split(',').map(s=>s.trim()).includes(q))return 0;
-  if(new RegExp('\\b'+esc+'\\b').test(t))return 1+(e.cat==='phrase'?1:0); if(en.startsWith(q))return 3; if(t.includes(q)||e.th.includes(q))return 4; return 9};
+  if(new RegExp('(^|[^\\w])'+esc+'($|[^\\w])').test(t))return 1+(e.cat==='phrase'?1:0); if(en.startsWith(q))return 3; if(t.includes(q)||e.th.includes(q))return 4; return 9};
  return ALLW.map(e=>[rank(e),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].en.length-b[1].en.length).map(x=>x[1]);
 }
+// The Phrases section's own English (and the numbers' digits, 1 and ๑) also find each phrase.
+PHRASES&&Object.entries(PHRASES).forEach(([k,L])=>L.forEach(p=>{const e=entryByTh(p[0]);if(!e)return;
+ const add=[p[2].replace(/(?<=[\d\u0E50-\u0E59]),/g,''),...(k==='Numbers'?p[2].replace(/,/g,'').split(' '):[])].filter(x=>x&&x.toLowerCase()!==e.en.toLowerCase());
+ e.also=[e.also,...add].filter(Boolean).join(', ')}));
 let findSel=null;
 function findOut(){
  if(findSel){const e=entryByTh(findSel); if(e)return entryCard(e)}
