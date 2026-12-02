@@ -266,6 +266,45 @@ p { margin: 0; }
 /* Trirong has no dotted circle (◌): any Thai shown on one is drawn in Noto Serif Thai so the mark sits on the circle (Dutch 1123). */
 .dc, .dc * { font-family: "Noto Serif Thai", var(--f-thai) !important; }
 .ltile.locked { opacity: .5; cursor: default; }
+.shbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sheet { display: grid; gap: 10px; }
+.sheet h1 { margin: 0; }
+.shl { display: grid; gap: 6px; padding-top: 10px; border-top: 2px solid var(--line); }
+.shl h2 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.shl h2 [lang="th"] { font: 500 34px/1.5 var(--f-thai); }
+.shl h3 { margin: 4px 0 0; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.shit { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; align-items: center; break-inside: avoid; }
+.shit p, .shw p { margin: 0; }
+.shit b { font-weight: 700; }
+.shit [lang="th"], .shw [lang="th"] { font: 500 24px/1.5 var(--f-thai); }
+.shit .shbig { font: 500 44px/1.5 var(--f-thai); text-align: center; }
+.shw p { break-inside: avoid; }
+.shg { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 20px; }
+.shl h2, .shl h3 { break-after: avoid; }
+.shfoot { margin: 8px 0 0; color: var(--soft); font-size: 13px; text-align: center; }
+@media print {
+  @page { size: letter; margin: .45in .5in .6in; @bottom-center { content: "Say It in Thai · nazaryah.com"; font: 10pt sans-serif; color: #444; } }
+  html, body { background: #fff !important; color: #000 !important; }
+  .top, .tabs, .shbar, .bigv, #zoomv, .toast { display: none !important; }
+  .wrap { padding: 0 !important; max-width: none !important; }
+  .sheet, .sheet * { color: #000 !important; }
+  .sheet h1 { font-size: 22px; }
+  .shl { border-top-color: #999; padding-top: 6px; gap: 3px; }
+  .shl h3 { color: #444 !important; }
+  .shit [lang="th"], .shw [lang="th"] { font-size: 21px; }
+  .shit .shbig { font-size: 36px; }
+  .shit [lang="th"], .shw [lang="th"] { line-height: 1.3; }
+  .shit .shbig { line-height: 1.2; }
+  .shl h2 [lang="th"] { font-size: 28px; line-height: 1.3; }
+  .shl h2 { font-size: 20px; }
+  .shl h3 { margin: 2px 0 0; font-size: 11px; }
+  .sheet { gap: 6px; }
+  .shit p, .shw p { font-size: 12.5px; }
+  html, body { height: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
+  .shg { grid-template-columns: 1fr 1fr; gap: 2px 20px; }
+  .shl { break-inside: auto; }
+  .shfoot { display: none; }
+}
 .crow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .wxbtn { background: var(--leaf); border: 1px solid var(--line); border-radius: 6px; color: var(--gold); font: 600 14px/1.2 var(--f-body); padding: 8px 10px; width: 92px; cursor: pointer; }
 .wxl { display: grid; }
@@ -1729,7 +1768,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 42</p>`;
+ <p class="score">App version 43</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -2869,8 +2908,9 @@ function cEndView(){
 }
 const CSECT=[[1,'Vowels and letters, part one'],[11,'Vowels and letters, part two'],[21,'Words'],[31,'Phrases'],[41,'Tests']];
 /* Word Examples (Word Examples Handoff 1129 V1): real words for each numbered lesson, using only letters and
-   vowels taught up to that lesson. Data as handed over; add lessons 6+ here in the same format. */
-const WORDEX={"wordExamples": {"1": [{"thai": "กา", "sound": "gaa", "tone": "mid", "meaning": "crow; kettle"}, {"thai": "นา", "sound": "naa", "tone": "mid", "meaning": "rice field"}, {"thai": "นะ", "sound": "na", "tone": "high", "meaning": "softening word at the end of a sentence (\"okay?\")"}, {"thai": "กะ", "sound": "ga", "tone": "low", "meaning": "to estimate; a work shift"}, {"thai": "นาน", "sound": "naan", "tone": "mid", "meaning": "a long time", "note": "น at the end of a word still sounds n."}, {"thai": "นาก", "sound": "naak", "tone": "falling", "meaning": "otter", "note": "ก at the end of a word is a cut-off k, with no puff of air."}, {"thai": "กาก", "sound": "gaak", "tone": "low", "meaning": "leftover dregs; scraps"}, {"thai": "นานา", "sound": "naa-naa", "tone": "mid, mid", "meaning": "various; all sorts"}], "2": [{"thai": "มา", "sound": "maa", "tone": "mid", "meaning": "to come"}, {"thai": "มี", "sound": "mii", "tone": "mid", "meaning": "to have"}, {"thai": "ดี", "sound": "dii", "tone": "mid", "meaning": "good"}, {"thai": "นม", "sound": "nom", "tone": "mid", "meaning": "milk", "note": "No vowel is written. Two letters alone carry the short o from this lesson, hidden between them."}, {"thai": "ดม", "sound": "dom", "tone": "mid", "meaning": "to sniff; to smell", "note": "Hidden short o, the same as นม."}, {"thai": "มด", "sound": "mot", "tone": "high", "meaning": "ant", "note": "Hidden short o. ด at the end of a word sounds as a cut-off t."}, {"thai": "กด", "sound": "got", "tone": "low", "meaning": "to press (a button)", "note": "Hidden short o. Final ด sounds t."}, {"thai": "มาก", "sound": "maak", "tone": "falling", "meaning": "very; a lot"}, {"thai": "มีด", "sound": "miit", "tone": "falling", "meaning": "knife", "note": "Final ด sounds t."}, {"thai": "ดีด", "sound": "diit", "tone": "low", "meaning": "to flick; to pluck (a string)", "note": "Final ด sounds t."}], "3": [{"thai": "ตา", "sound": "dtaa", "tone": "mid", "meaning": "eye; grandfather (mother's father)"}, {"thai": "ตี", "sound": "dtii", "tone": "mid", "meaning": "to hit"}, {"thai": "ไต", "sound": "dtai", "tone": "mid", "meaning": "kidney", "note": "ไ is written first but said after the letter."}, {"thai": "ไห", "sound": "hai", "tone": "rising", "meaning": "clay jar"}, {"thai": "หา", "sound": "haa", "tone": "rising", "meaning": "to look for"}, {"thai": "หมา", "sound": "maa", "tone": "rising", "meaning": "dog", "note": "ห in front of ม is silent. It only changes the tone to rising."}, {"thai": "หมี", "sound": "mii", "tone": "rising", "meaning": "bear", "note": "Silent ห, rising tone."}, {"thai": "ไหม", "sound": "mai", "tone": "rising", "meaning": "question word at the end of a sentence; silk", "note": "Silent ห, rising tone."}, {"thai": "ไหน", "sound": "nai", "tone": "rising", "meaning": "where; which", "note": "Silent ห, rising tone."}, {"thai": "ตก", "sound": "dtok", "tone": "low", "meaning": "to fall", "note": "Hidden short o from Lesson 2."}], "4": [{"thai": "งา", "sound": "ngaa", "tone": "mid", "meaning": "sesame", "note": "ง is the ng in \"sing,\" said at the start of the word."}, {"thai": "งอ", "sound": "ngoo", "tone": "mid", "meaning": "to bend"}, {"thai": "ลอง", "sound": "loong", "tone": "mid", "meaning": "to try"}, {"thai": "มอง", "sound": "moong", "tone": "mid", "meaning": "to look at"}, {"thai": "ลง", "sound": "long", "tone": "mid", "meaning": "to go down", "note": "Hidden short o from Lesson 2."}, {"thai": "เมือง", "sound": "mueang", "tone": "mid", "meaning": "city; country"}, {"thai": "เดือน", "sound": "duean", "tone": "mid", "meaning": "month; moon"}, {"thai": "เลือก", "sound": "lueak", "tone": "falling", "meaning": "to choose"}, {"thai": "เลือด", "sound": "lueat", "tone": "falling", "meaning": "blood", "note": "Final ด sounds t."}, {"thai": "เหลือง", "sound": "lueang", "tone": "rising", "meaning": "yellow", "note": "Silent ห from Lesson 3 makes the tone rising."}], "5": [{"thai": "บัว", "sound": "bua", "tone": "mid", "meaning": "lotus"}, {"thai": "ตัว", "sound": "dtua", "tone": "mid", "meaning": "body; counting word for animals and clothes"}, {"thai": "หัว", "sound": "hua", "tone": "rising", "meaning": "head"}, {"thai": "สวน", "sound": "suan", "tone": "rising", "meaning": "garden", "note": "When a letter follows, the ua vowel drops its top mark and only ว is written."}, {"thai": "สวม", "sound": "suam", "tone": "rising", "meaning": "to put on; to wear", "note": "Same short-form ua as สวน."}, {"thai": "บวก", "sound": "buak", "tone": "low", "meaning": "plus; to add", "note": "Short-form ua."}, {"thai": "ลวด", "sound": "luat", "tone": "falling", "meaning": "wire", "note": "Short-form ua. Final ด sounds t."}, {"thai": "สี", "sound": "sii", "tone": "rising", "meaning": "color"}, {"thai": "สอง", "sound": "soong", "tone": "rising", "meaning": "two"}, {"thai": "บอก", "sound": "book", "tone": "low", "meaning": "to tell", "note": "Said \"bawk,\" not like the English word \"book.\""}]}}.wordExamples;
+   vowels taught up to that lesson. 1-5 as handed over; 6-10 written to the same rules (Cheat Sheets Handoff 1201 V1),
+   checked against the lesson letters, no tone marks, tone rule via anaSyl. Add lessons 11+ here in the same format. */
+const WORDEX={"wordExamples": {"1": [{"thai": "กา", "sound": "gaa", "tone": "mid", "meaning": "crow; kettle"}, {"thai": "นา", "sound": "naa", "tone": "mid", "meaning": "rice field"}, {"thai": "นะ", "sound": "na", "tone": "high", "meaning": "softening word at the end of a sentence (\"okay?\")"}, {"thai": "กะ", "sound": "ga", "tone": "low", "meaning": "to estimate; a work shift"}, {"thai": "นาน", "sound": "naan", "tone": "mid", "meaning": "a long time", "note": "น at the end of a word still sounds n."}, {"thai": "นาก", "sound": "naak", "tone": "falling", "meaning": "otter", "note": "ก at the end of a word is a cut-off k, with no puff of air."}, {"thai": "กาก", "sound": "gaak", "tone": "low", "meaning": "leftover dregs; scraps"}, {"thai": "นานา", "sound": "naa-naa", "tone": "mid, mid", "meaning": "various; all sorts"}], "2": [{"thai": "มา", "sound": "maa", "tone": "mid", "meaning": "to come"}, {"thai": "มี", "sound": "mii", "tone": "mid", "meaning": "to have"}, {"thai": "ดี", "sound": "dii", "tone": "mid", "meaning": "good"}, {"thai": "นม", "sound": "nom", "tone": "mid", "meaning": "milk", "note": "No vowel is written. Two letters alone carry the short o from this lesson, hidden between them."}, {"thai": "ดม", "sound": "dom", "tone": "mid", "meaning": "to sniff; to smell", "note": "Hidden short o, the same as นม."}, {"thai": "มด", "sound": "mot", "tone": "high", "meaning": "ant", "note": "Hidden short o. ด at the end of a word sounds as a cut-off t."}, {"thai": "กด", "sound": "got", "tone": "low", "meaning": "to press (a button)", "note": "Hidden short o. Final ด sounds t."}, {"thai": "มาก", "sound": "maak", "tone": "falling", "meaning": "very; a lot"}, {"thai": "มีด", "sound": "miit", "tone": "falling", "meaning": "knife", "note": "Final ด sounds t."}, {"thai": "ดีด", "sound": "diit", "tone": "low", "meaning": "to flick; to pluck (a string)", "note": "Final ด sounds t."}], "3": [{"thai": "ตา", "sound": "dtaa", "tone": "mid", "meaning": "eye; grandfather (mother's father)"}, {"thai": "ตี", "sound": "dtii", "tone": "mid", "meaning": "to hit"}, {"thai": "ไต", "sound": "dtai", "tone": "mid", "meaning": "kidney", "note": "ไ is written first but said after the letter."}, {"thai": "ไห", "sound": "hai", "tone": "rising", "meaning": "clay jar"}, {"thai": "หา", "sound": "haa", "tone": "rising", "meaning": "to look for"}, {"thai": "หมา", "sound": "maa", "tone": "rising", "meaning": "dog", "note": "ห in front of ม is silent. It only changes the tone to rising."}, {"thai": "หมี", "sound": "mii", "tone": "rising", "meaning": "bear", "note": "Silent ห, rising tone."}, {"thai": "ไหม", "sound": "mai", "tone": "rising", "meaning": "question word at the end of a sentence; silk", "note": "Silent ห, rising tone."}, {"thai": "ไหน", "sound": "nai", "tone": "rising", "meaning": "where; which", "note": "Silent ห, rising tone."}, {"thai": "ตก", "sound": "dtok", "tone": "low", "meaning": "to fall", "note": "Hidden short o from Lesson 2."}], "4": [{"thai": "งา", "sound": "ngaa", "tone": "mid", "meaning": "sesame", "note": "ง is the ng in \"sing,\" said at the start of the word."}, {"thai": "งอ", "sound": "ngoo", "tone": "mid", "meaning": "to bend"}, {"thai": "ลอง", "sound": "loong", "tone": "mid", "meaning": "to try"}, {"thai": "มอง", "sound": "moong", "tone": "mid", "meaning": "to look at"}, {"thai": "ลง", "sound": "long", "tone": "mid", "meaning": "to go down", "note": "Hidden short o from Lesson 2."}, {"thai": "เมือง", "sound": "mueang", "tone": "mid", "meaning": "city; country"}, {"thai": "เดือน", "sound": "duean", "tone": "mid", "meaning": "month; moon"}, {"thai": "เลือก", "sound": "lueak", "tone": "falling", "meaning": "to choose"}, {"thai": "เลือด", "sound": "lueat", "tone": "falling", "meaning": "blood", "note": "Final ด sounds t."}, {"thai": "เหลือง", "sound": "lueang", "tone": "rising", "meaning": "yellow", "note": "Silent ห from Lesson 3 makes the tone rising."}], "5": [{"thai": "บัว", "sound": "bua", "tone": "mid", "meaning": "lotus"}, {"thai": "ตัว", "sound": "dtua", "tone": "mid", "meaning": "body; counting word for animals and clothes"}, {"thai": "หัว", "sound": "hua", "tone": "rising", "meaning": "head"}, {"thai": "สวน", "sound": "suan", "tone": "rising", "meaning": "garden", "note": "When a letter follows, the ua vowel drops its top mark and only ว is written."}, {"thai": "สวม", "sound": "suam", "tone": "rising", "meaning": "to put on; to wear", "note": "Same short-form ua as สวน."}, {"thai": "บวก", "sound": "buak", "tone": "low", "meaning": "plus; to add", "note": "Short-form ua."}, {"thai": "ลวด", "sound": "luat", "tone": "falling", "meaning": "wire", "note": "Short-form ua. Final ด sounds t."}, {"thai": "สี", "sound": "sii", "tone": "rising", "meaning": "color"}, {"thai": "สอง", "sound": "soong", "tone": "rising", "meaning": "two"}, {"thai": "บอก", "sound": "book", "tone": "low", "meaning": "to tell", "note": "Said \"bawk,\" not like the English word \"book.\""}], "6": [{"thai": "เรียน", "sound": "rian", "tone": "mid", "meaning": "to study; to learn", "note": "ย here is part of the vowel เ◌ีย, not a y sound."}, {"thai": "เรียก", "sound": "riak", "tone": "falling", "meaning": "to call", "note": "Final ก is a cut-off k."}, {"thai": "เสีย", "sound": "sia", "tone": "rising", "meaning": "broken; to lose"}, {"thai": "เมีย", "sound": "mia", "tone": "mid", "meaning": "wife (casual word)"}, {"thai": "วัน", "sound": "wan", "tone": "mid", "meaning": "day", "note": "ั is the short a, written this way when a letter follows."}, {"thai": "รัก", "sound": "rak", "tone": "high", "meaning": "to love", "note": "Short a written ั because a letter follows."}, {"thai": "วัด", "sound": "wat", "tone": "high", "meaning": "temple", "note": "Final ด sounds t."}, {"thai": "รวม", "sound": "ruam", "tone": "mid", "meaning": "to combine; all together", "note": "Short-form ua from Lesson 5: only ว is written when a letter follows."}, {"thai": "เตะ", "sound": "dte", "tone": "low", "meaning": "to kick"}, {"thai": "เด็ก", "sound": "dek", "tone": "low", "meaning": "child", "note": "The short e takes the small mark ็ in place of ะ when a letter follows. Final ก is a cut-off k."}], "7": [{"thai": "แดง", "sound": "daaeng", "tone": "mid", "meaning": "red"}, {"thai": "แขน", "sound": "kaaen", "tone": "rising", "meaning": "arm", "note": "ข has a puff of air."}, {"thai": "แกง", "sound": "gaaeng", "tone": "mid", "meaning": "curry"}, {"thai": "แสง", "sound": "saaeng", "tone": "rising", "meaning": "light; a ray of light"}, {"thai": "แบบ", "sound": "baaep", "tone": "low", "meaning": "style; pattern", "note": "Final บ sounds as a cut-off p."}, {"thai": "ขา", "sound": "kaa", "tone": "rising", "meaning": "leg"}, {"thai": "ขอ", "sound": "koo", "tone": "rising", "meaning": "to ask for"}, {"thai": "ขับ", "sound": "kap", "tone": "low", "meaning": "to drive", "note": "Final บ sounds p."}, {"thai": "ผม", "sound": "pom", "tone": "rising", "meaning": "hair; I (man speaking)", "note": "Hidden short o. ผ is a p with a puff of air, never f."}, {"thai": "ผัก", "sound": "pak", "tone": "low", "meaning": "vegetable", "note": "Short a written ั because a letter follows."}], "8": [{"thai": "ไป", "sound": "bpai", "tone": "mid", "meaning": "to go", "note": "ป is between b and p, with no puff of air."}, {"thai": "ปลา", "sound": "bplaa", "tone": "mid", "meaning": "fish", "note": "ป and ล blend into one sound, with no vowel between."}, {"thai": "ดู", "sound": "duu", "tone": "mid", "meaning": "to look; to watch"}, {"thai": "ปู", "sound": "bpuu", "tone": "mid", "meaning": "crab"}, {"thai": "หมู", "sound": "muu", "tone": "rising", "meaning": "pig; pork", "note": "Silent ห from Lesson 3 makes the tone rising."}, {"thai": "จาน", "sound": "jaan", "tone": "mid", "meaning": "plate"}, {"thai": "จีน", "sound": "jiin", "tone": "mid", "meaning": "China; Chinese"}, {"thai": "กิน", "sound": "gin", "tone": "mid", "meaning": "to eat"}, {"thai": "ปิด", "sound": "bpit", "tone": "low", "meaning": "to close; to turn off", "note": "Final ด sounds t."}, {"thai": "สิบ", "sound": "sip", "tone": "low", "meaning": "ten", "note": "Final บ sounds p."}], "9": [{"thai": "เรา", "sound": "rao", "tone": "mid", "meaning": "we; us"}, {"thai": "เขา", "sound": "kao", "tone": "high", "meaning": "he; she; they", "note": "The spelling gives a rising tone, but in everyday speech it is said with a high tone."}, {"thai": "เอา", "sound": "ao", "tone": "mid", "meaning": "to take; to want", "note": "อ at the start holds the vowel and is not said."}, {"thai": "เทา", "sound": "tao", "tone": "mid", "meaning": "gray"}, {"thai": "เบา", "sound": "bao", "tone": "mid", "meaning": "light (not heavy); soft (not loud)"}, {"thai": "ชา", "sound": "chaa", "tone": "mid", "meaning": "tea"}, {"thai": "ยา", "sound": "yaa", "tone": "mid", "meaning": "medicine"}, {"thai": "ทาง", "sound": "taang", "tone": "mid", "meaning": "way; road", "note": "ท has a puff of air."}, {"thai": "ยัง", "sound": "yang", "tone": "mid", "meaning": "still; not yet", "note": "Short a written ั because a letter follows."}, {"thai": "ชอบ", "sound": "choop", "tone": "falling", "meaning": "to like", "note": "Final บ sounds p."}], "10": [{"thai": "มือ", "sound": "muue", "tone": "mid", "meaning": "hand"}, {"thai": "คือ", "sound": "kuue", "tone": "mid", "meaning": "is; that is"}, {"thai": "คืน", "sound": "kuuen", "tone": "mid", "meaning": "night; to give back", "note": "When a letter follows, the อ of ◌ือ drops away and only ◌ื is written."}, {"thai": "หรือ", "sound": "ruue", "tone": "rising", "meaning": "or", "note": "Silent ห makes the tone rising."}, {"thai": "คน", "sound": "kon", "tone": "mid", "meaning": "person", "note": "Hidden short o."}, {"thai": "ครู", "sound": "kruu", "tone": "mid", "meaning": "teacher", "note": "ค and ร blend into one sound, with no vowel between."}, {"thai": "พอ", "sound": "poo", "tone": "mid", "meaning": "enough", "note": "พ is a p with a puff of air, never f."}, {"thai": "พบ", "sound": "pop", "tone": "high", "meaning": "to meet; to find", "note": "Hidden short o. Final บ sounds p."}, {"thai": "ไฟ", "sound": "fai", "tone": "mid", "meaning": "fire; light; electricity"}, {"thai": "ฟัง", "sound": "fang", "tone": "mid", "meaning": "to listen", "note": "Short a written ั because a letter follows."}]}}.wordExamples;
 function wxView(n){
  const L=WORDEX[n]||[];
  return `<div class="in wx"><h2>Lesson ${n} · Word Examples</h2>
@@ -2882,6 +2922,42 @@ function wxView(n){
   <button class="next" data-unbig="1" style="justify-self:start">Close</button></div>`;
 }
 const wxSet=(r,on)=>{const a=r.querySelector('.wxa'),b=r.querySelector('[data-wxi]');a.hidden=!on;b.textContent=on?'Hide answer':'Show answer';b.setAttribute('aria-expanded',on)};
+
+/* ---------- Cheat sheets (Cheat Sheets Handoff 1201 V1) ----------
+   Built from the lesson data (CL, LET, VOW/GLD, ASIN, WORDEX), so a sheet always matches what its lessons teach.
+   A = lessons 1-3, B = 4-6, C = 7-10. No tables; Print and Save as PDF both open the browser's print window. */
+const SHEETS={A:[1,3],B:[4,6],C:[7,10]};
+const SAYC={'ก':'g','ข':'k','ค':'k','ง':'ng','จ':'j','ช':'ch','ด':'d','ต':'dt','ท':'t','น':'n','บ':'b','ป':'bp','ผ':'p','พ':'p','ฟ':'f','ม':'m','ย':'y','ร':'r','ล':'l','ว':'w','ส':'s','ห':'h','อ':'no sound'};
+const PUFF='ขคผพทฉฐฑฒถธภฆฌ';
+const VSP={a:'a',aa:'aa',ee:'ii',o:'o',ai:'ai',aaw:'oo',uea:'uea',ua:'ua',ia:'ia',e:'e',aae:'aae',oo:'uu',i:'i',ao:'ao',uue:'uue'};
+function shLetter(c){
+ const l=LET.find(x=>x[0]===c), st=SAYC[c]||l[5], e=l[6];
+ const end=e==='—'?'not used at the end':e==='vowel'?'part of a vowel at the end':/^[ktp]$/.test(e)?e+' (cut off)':e;
+ return `<div class="shit"><span class="shbig" lang="th">${c}</span><div>
+  <p><b>Name</b> <span lang="th">${c}อ ${l[2]}</span></p>
+  <p><b>Start</b> ${st}${PUFF.includes(c)?' (with a puff of air)':''}${end!==st?` · <b>End</b> ${end}`:''}</p>
+  <p><b>Key word</b> <span lang="th">${l[2]}</span> "${l[3]}"</p></div></div>`;
+}
+function shVowel(k){
+ const v=vOf(k), vi=VOW.indexOf(v), p=vi>=0?VOW[vi^1]:null;
+ return `<div class="shit"><span class="shbig" lang="th">${dv(v.th)}</span><div>
+  <p><b>${VSP[k]||k}:</b> ${ASIN[k]}</p>
+  ${p?`<p><span lang="th">${dv(p.th)}</span> ${VSP[p.k]||p.k}: same sound, ${vi%2?'cut short':'held long'}</p>`:''}
+  ${k==='o'?'<p>Often not written: two letters side by side carry a hidden o, as in <span lang="th">นม</span> nom.</p>':''}</div></div>`;
+}
+function V_sheet(id){
+ const [a,b]=SHEETS[id], ns=Array.from({length:b-a+1},(_,i)=>a+i);
+ return `<div class="shbar"><button class="back" data-go="course">‹ Numbered Lessons</button>
+  <div class="chips"><button class="chip" data-shprint="1">Print</button><button class="chip" data-shprint="pdf">Save as PDF</button></div></div>
+ <article class="sheet"><h1>Cheat Sheet ${id} · Lessons ${a}–${b}</h1>
+ ${ns.map(n=>{const c=CL[n-1], vs=c[1].split(' ');
+  return `<section class="shl"><h2>Lesson ${n} <span lang="th">${[...c[0]].join(' ')} · ${vs.map(k=>dv(vOf(k).th)).join(' ')}</span></h2>
+   <h3>Letters</h3><div class="shg">${[...c[0]].map(shLetter).join('')}</div>
+   <h3>Vowels</h3><div class="shg">${vs.map(shVowel).join('')}</div>
+   <h3>Words</h3><div class="shw shg">${(WORDEX[n]||[]).map(w=>`<p><span lang="th">${w.thai}</span> ${w.sound} · ${w.tone} · ${w.meaning}</p>`).join('')}</div></section>`}).join('')}
+ <p class="shfoot">Say It in Thai · nazaryah.com</p></article>`;
+}
+V.sheetA=()=>V_sheet('A'); V.sheetB=()=>V_sheet('B'); V.sheetC=()=>V_sheet('C');
 V.course=()=>{
  if(C){if(C.stage==='learn')return cLearnView();if(C.stage==='end')return cEndView();return cQuizView()}
  const n=Object.keys(CS.done).length, next=Array.from({length:50},(_,i)=>i+1).find(i=>CS.done[i]==null);
@@ -2889,6 +2965,8 @@ V.course=()=>{
  <p class="lede">50 lessons in order, from the first letters to full phrases. Each lesson opens when the one before it is finished. Every lesson starts with a short review, and anything missed comes back more often.</p>
  <p class="score">Finished: ${n} of 50</p>
  ${next?`<button class="next" data-cgo="${next}" style="justify-self:start">${n?'Continue with':'Start'} lesson ${next}</button>`:''}
+ <section class="note"><h3>Cheat sheets</h3><p>One printable page or two for each group of lessons: the letters, vowels and practice words.</p>
+ <div class="chips">${Object.entries(SHEETS).map(([id,[a,b]])=>`<button class="chip" data-go="sheet${id}">Cheat Sheet ${id} · Lessons ${a}–${b}</button>`).join('')}</div></section>
  ${CSECT.map(([a,h])=>`<h2 style="margin-bottom:0">${a}–${a+9} · ${h}</h2><div class="lessons">${Array.from({length:10},(_,j)=>{const i=a+j,L=cLesson(i),open=cOpen(i),d=CS.done[i];
   return `<div class="crow"><button class="ltile ctile${open?'':' locked'}" data-cgo="${i}" ${open?'':'disabled'}><span class="nm">Lesson ${i}</span><span class="thn" lang="th">${L.kind==='lv'?L.c[0]:L.kind==='w'?L.l.th:L.kind==='p'?'พูด':'สอบ'}</span><span class="sub">${L.title}${d!=null?` · <span class="st">Finished, ${d}%</span>`:open?'':' · Locked'}</span></button><button class="wxbtn" data-wx="${i}">Word Examples</button></div>`}).join('')}</div>`).join('')}
  <section class="card"><h2>Your progress</h2><p>Progress is saved on this device only. Save a backup file to keep it safe or to move it to another phone or computer.</p>
@@ -3287,6 +3365,7 @@ document.addEventListener('click',e=>{
  if(d.ltest){T={i:0,right:0,order:shuffle(lesson.w)};testOpts();render();return}
  if(d.lpick){T.picked=+d.lpick;if(T.opts[T.picked]===T.order[T.i])T.right++;render(true);return}
  if(d.lnext){T.i++;if(T.i<T.order.length){testOpts();render()}else{donej[lesson.id]=Math.max(donej[lesson.id]||0,T.right);store.set('done',JSON.stringify(donej));render()}return}
+ if(d.shprint){if(d.shprint==='pdf')toast('In the print window, choose Save as PDF as the printer.');setTimeout(()=>window.print(),d.shprint==='pdf'?600:0);return}
  if(d.wx){const b=document.getElementById('bigv');b.innerHTML=wxView(d.wx);markTh(b);b.hidden=false;b.scrollTop=0;return}
  if(d.wxi!=null){const r=b.closest('.wxr');wxSet(r,r.querySelector('.wxa').hidden);return}
  if(d.wxall!=null){document.querySelectorAll('#bigv .wxr').forEach(r=>wxSet(r,d.wxall==='1'));return}
