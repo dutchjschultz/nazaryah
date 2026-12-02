@@ -1,4 +1,7 @@
-// rotation-math 1202 V1.js
+// rotation-math 1202 V2.js
+// V2 (Dutch 1202, "rotate them to the next rotation"): EPOCH moves back one
+// turn, 2 Dec → 30 Nov, so the slots stand on their second item from today and
+// keep turning every 2 days from there.
 // V1 (Front Page Rotation Brief 1202 V1): the date math behind the eight
 // rotating front-page slots. Pure — no Astro, no data files — so the build,
 // the browser and scripts/test-rotation.mjs all run the same code.
@@ -6,7 +9,7 @@
 // THE CLOCK. Every slot turns together every 2 days, on the same boundary the
 // Pe'ah slot already uses: the daily build at 12:00 UTC (netlify/functions/
 // rotate-featured.mjs). Turns are counted from one fixed start, EPOCH (noon UTC,
-// 2 December 2026), so every visitor sees the same item on the same day and
+// 30 November 2026), so every visitor sees the same item on the same day and
 // nothing is stored anywhere. Before EPOCH the slots hold their first turn.
 //
 // THE WALK. A pool walks in its own fixed order. Each turn shows the first item
@@ -22,7 +25,7 @@
 
 export const PERIOD_DAYS = 2;
 export const PERIOD_MS = PERIOD_DAYS * 864e5;
-export const EPOCH_ISO = '2026-12-02T12:00:00Z';
+export const EPOCH_ISO = '2026-11-30T12:00:00Z';
 export const EPOCH_MS = Date.parse(EPOCH_ISO);
 
 /** The turn number in force at time `t` (ms). Never below 0. */

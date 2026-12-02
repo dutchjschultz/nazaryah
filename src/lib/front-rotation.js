@@ -1,4 +1,7 @@
-// front-rotation 1202 V1.js
+// front-rotation 1202 V2.js
+// V2 (Dutch 1202): ten slots — The Watchman's Desk is back as slot 9 (its
+// newest letter, as before the rotation); Pe'ah is slot 10. `peah` is now
+// `fixedCards` [desk, peah].
 // V1 (Front Page Rotation Brief 1202 V1): the front page's nine featured slots.
 // Eight rotate every 2 days (the date math is src/lib/rotation-math.js); the
 // ninth, Pe'ah, keeps its daily turn — the newest Pe'ah entry, picked exactly as
@@ -14,7 +17,8 @@
 //   6 Pathway         every active pathway (pathways.js)
 //   7 Book Chapters   chapters of the books in BOOK_CHAPTER_BOOKS (books.js)
 //   8 Berean Studies  Trinity → Parable → Trilogy → Quick Scroll, one category per turn
-//   9 Pe'ah           unchanged
+//   9 Watchman's Desk the newest letter, as before
+//  10 Pe'ah           unchanged
 //
 // A card is { key, date, href, title, deck, location, cta }: small-caps
 // location line, title, italic deck (the piece's own deck where it has one).
@@ -234,11 +238,13 @@ export async function frontSlots(homeList, now = Date.now()) {
   slots.push({ id: 'berean', skin: skinOf('berean-studies'), symbol: 'studies', card: bSched[0] });
   seqs.push({ id: 'berean', seq: bSched.map(ref) });
 
-  // 9 Pe'ah — the existing daily mechanism, unchanged.
-  const peah = featuredPicks(homeList.filter((p) => p.section === 'peah'))[0] ?? null;
+  // 9 The Watchman's Desk and 10 Pe'ah — the newest entry of each, picked as
+  // before (a pin first, else the newest); they turn when a new one is loaded.
+  const newest = (section) => featuredPicks(homeList.filter((p) => p.section === section))[0] ?? null;
+  const fixedCards = [newest('watchmans-desk'), newest('peah')].filter(Boolean);
 
   const payload = { epoch: EPOCH_MS, period: PERIOD_MS, start: p0, slots: seqs, items };
-  return { slots, peah, payload, pools };
+  return { slots, fixedCards, payload, pools };
 }
 
 /** Pools that came up empty or with one item — reported to Dutch. */

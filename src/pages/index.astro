@@ -1,5 +1,7 @@
 ---
-// src/pages/index.astro · 1202 V29
+// src/pages/index.astro · 1202 V30
+// V30 (Dutch 1202): ten Featured Picks — The Watchman's Desk (newest letter)
+// back as the ninth card, Pe'ah tenth; two rows of five.
 // V29 (Front Page Rotation Brief 1202 V1): Featured Picks is nine slots. Eight
 // rotate every 2 days — Investigations, Counterfeit, Lexicon, Hebrew Tongue,
 // Calendar, Pathway, Book Chapters, Berean Studies (Trinity → Parable → Trilogy
@@ -166,7 +168,7 @@ const rotationPayload = { ...rotation.payload, fixed: Boolean(testDate) };
 }
 for (const t of thinPools(rotation.pools)) console.warn(`[front-rotation] thin pool: ${t}`);
 if (rotation.pools.missingBooks.length) console.warn(`[front-rotation] no chapters on the site: ${rotation.pools.missingBooks.join(', ')}`);
-const recent = recentGroups(pieces, rotation.peah ? [rotation.peah] : []);
+const recent = recentGroups(pieces, rotation.fixedCards);
 ---
 
 <BaseLayout
@@ -541,20 +543,20 @@ const recent = recentGroups(pieces, rotation.peah ? [rotation.peah] : []);
             />
           </div>
         ))}
-        {rotation.peah && (
+        {rotation.fixedCards.map((c) => (
           <div class="home-pick">
             <SeriesCard
-              skin={rotation.peah.skin}
-              href={rotation.peah.href}
-              title={rotation.peah.title}
-              description={rotation.peah.deck}
-              cta={rotation.peah.cta}
-              date={showDate(rotation.peah.date)}
-              location={rotation.peah.location}
-              symbol={rotation.peah.symbol}
+              skin={c.skin}
+              href={c.href}
+              title={c.title}
+              description={c.deck}
+              cta={c.cta}
+              date={showDate(c.date)}
+              location={c.location}
+              symbol={c.symbol}
             />
           </div>
-        )}
+        ))}
       </div>
     </div>
     <script type="application/json" id="home-rotation" set:html={JSON.stringify(rotationPayload).replace(/</g, '\\u003c')}></script>
@@ -828,7 +830,7 @@ const recent = recentGroups(pieces, rotation.peah ? [rotation.peah] : []);
     /* Featured Picks: up to ten compact cards, rows of five (1013 V20);
        rows of three on a tablet, one column on a phone. */
     .home-shell--wide { max-width: 80rem; }
-    /* V29: nine cards — rows of five, the short row centred. */
+    /* V29/V30: ten cards — rows of five (a short row centres). */
     .home-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 0.9rem; }
     .home-pick { flex: 0 0 calc((100% - 4 * 0.9rem) / 5); min-width: 0; display: flex; }
     .home-pick > :global(.series-card) { width: 100%; }
