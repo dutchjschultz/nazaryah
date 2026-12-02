@@ -281,11 +281,15 @@ p { margin: 0; }
 .shw p { break-inside: avoid; }
 .shg { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 20px; }
 .shl h2, .shl h3 { break-after: avoid; }
+.shpick { display: grid; gap: 4px; max-width: 420px; }
+.shpick span { color: var(--soft); font-size: 14px; }
+.shpick select { font: 500 16px var(--f-body); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--leaf); color: inherit; }
+.shn { margin: 0; font-size: 15px; color: var(--soft); }
 .shfoot { margin: 8px 0 0; color: var(--soft); font-size: 13px; text-align: center; }
 @media print {
   @page { size: letter; margin: .45in .5in .6in; @bottom-center { content: "Say It in Thai · nazaryah.com"; font: 10pt sans-serif; color: #444; } }
   html, body { background: #fff !important; color: #000 !important; }
-  .top, .tabs, .shbar, .bigv, #zoomv, .toast { display: none !important; }
+  .top, .tabs, .shbar, .shpick, .bigv, #zoomv, .toast { display: none !important; }
   .wrap { padding: 0 !important; max-width: none !important; }
   .sheet, .sheet * { color: #000 !important; }
   .sheet h1 { font-size: 22px; }
@@ -299,7 +303,7 @@ p { margin: 0; }
   .shl h2 { font-size: 20px; }
   .shl h3 { margin: 2px 0 0; font-size: 11px; }
   .sheet { gap: 6px; }
-  .shit p, .shw p { font-size: 12.5px; }
+  .shit p, .shw p, .shn { font-size: 12.5px; }
   html, body { height: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
   .shg { grid-template-columns: 1fr 1fr; gap: 2px 20px; }
   .shl { break-inside: auto; }
@@ -326,7 +330,7 @@ p { margin: 0; }
 .ltile .thn { grid-row: 1 / span 2; grid-column: 2; font: 500 24px/1.3 var(--f-thai); color: var(--ink); text-align: right; }
 .ltile .st { color: var(--good); font-weight: 600; }
 .back { background: none; border: 0; padding: 6px 0; min-height: 40px; color: var(--gold); font-weight: 700; justify-self: start; }
-.findbox { width: 100%; font: 400 19px/1.3 var(--f-body); padding: 12px; border: 2px solid var(--lac); border-radius: 4px; background: var(--leaf); color: var(--ink); }
+.findbox { width: 100%; font: 400 19px/1.3 var(--f-body); padding: 12px; border: 2px solid var(--lac); border-radius: 4px; background: var(--leaf); color: inherit; }
 .bigw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; }
 .bigw .tw { font: 500 54px/1.3 var(--f-thai); }
 .toneline { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -1772,7 +1776,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 48</p>`;
+ <p class="score">App version 49</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -2940,13 +2944,16 @@ const wxSet=(r,on)=>{const a=r.querySelector('.wxa'),b=r.querySelector('[data-wx
 
 /* ---------- Cheat sheets (Cheat Sheets Handoff 1201 V1) ----------
    Built from the lesson data (CL, LET, VOW/GLD, ASIN, WORDEX), so a sheet always matches what its lessons teach.
-   A = lessons 1-3, B = 4-6, C = 7-10. No tables; Print and Save as PDF both open the browser's print window. */
-const SHEETS={A:[1,3],B:[4,6],C:[7,10]};
+   Three lessons a sheet (the last of each ten takes four): A-C letters 1-10, D-F letters 11-20, G-I words 21-30, J-L phrases 31-40.
+   Lessons 41-50 are tests with nothing new, so they get no sheet. Chosen from a dropdown (Dutch 1202). No tables; Print and Save as PDF both open the browser's print window. */
+const SHEETS={A:[1,3],B:[4,6],C:[7,10],D:[11,13],E:[14,16],F:[17,20],G:[21,23],H:[24,26],I:[27,30],J:[31,33],K:[34,36],L:[37,40]};
+const SHKIND={A:'Letters',B:'Letters',C:'Letters',D:'Letters',E:'Letters',F:'Letters',G:'Words',H:'Words',I:'Words',J:'Phrases',K:'Phrases',L:'Phrases'};
+const shStart=l=>SAYC[l[0]]||({k:'g',t:'dt',p:'bp',kh:'k',th:'t',ph:'p'})[l[5]]||l[5];
 const SAYC={'ก':'g','ข':'k','ค':'k','ง':'ng','จ':'j','ช':'ch','ด':'d','ต':'dt','ท':'t','น':'n','บ':'b','ป':'bp','ผ':'p','พ':'p','ฟ':'f','ม':'m','ย':'y','ร':'r','ล':'l','ว':'w','ส':'s','ห':'h','อ':'no sound'};
-const PUFF='ขคผพทฉฐฑฒถธภฆฌ';
-const VSP={a:'a',aa:'aa',ee:'ii',o:'o',ai:'ai',aaw:'oo',uea:'uea',ua:'ua',ia:'ia',e:'e',aae:'aae',oo:'uu',i:'i',ao:'ao',uue:'uue'};
+const PUFF='ขฃคฅผพทฉฐฑฒถธภฆฌ';
+const VSP={a:'a',aa:'aa',ee:'ii',o:'o',ai:'ai',aaw:'oo',uea:'uea',ua:'ua',ia:'ia',e:'e',aae:'aae',oo:'uu',i:'i',ao:'ao',uue:'uue',aawy:'ooy'};
 function shLetter(c){
- const l=LET.find(x=>x[0]===c), st=SAYC[c]||l[5], e=l[6];
+ const l=LET.find(x=>x[0]===c), st=shStart(l), e=l[6];
  const end=e==='—'?'not used at the end':e==='vowel'?'part of a vowel at the end':/^[ktp]$/.test(e)?e+' (cut off)':e;
  return `<div class="shit"><span class="shbig" lang="th">${c}</span><div>
   <p><b>Name</b> <span lang="th">${c}อ ${l[2]}</span></p>
@@ -2960,19 +2967,37 @@ function shVowel(k){
   ${p?`<p><span lang="th">${dv(p.th)}</span> ${VSP[p.k]||p.k}: same sound, ${vi%2?'cut short':'held long'}</p>`:''}
   ${k==='o'?'<p>Often not written: two letters side by side carry a hidden o, as in <span lang="th">นม</span> nom.</p>':''}</div></div>`;
 }
+const shPh=p=>{const [t,r]=fill(p);return `<p><span lang="th">${t}</span> ${r} · ${p[2]}</p>`};
+const shEx=w=>`<p><span lang="th">${w.thai}</span> ${w.sound} · ${w.tone} · ${w.meaning}</p>`;
+function shSection(n){
+ const L=cLesson(n), X=WORDEX[n]||[];
+ if(L.kind==='lv'){const c=L.c, vs=L.vs;
+  return `<section class="shl"><h2>Lesson ${n} <span lang="th">${[...c[0]].join(' ')} · ${vs.map(k=>dv(vOf(k).th)).join(' ')}</span></h2>
+   <h3>Letters</h3><div class="shg">${[...c[0]].map(shLetter).join('')}</div>
+   <h3>Vowels</h3><div class="shg">${vs.map(shVowel).join('')}</div>
+   <h3>Words</h3><div class="shw shg">${X.map(shEx).join('')}</div></section>`}
+ if(L.kind==='w'){const l=L.l;
+  return `<section class="shl"><h2>Lesson ${n} · ${l.title} <span lang="th">${l.th}</span></h2>
+   <h3>Words</h3><div class="shw shg">${l.w.map(w=>`<p><span lang="th">${w[0]}</span> ${w[1]} · ${w[2]}</p>`).join('')}</div>
+   ${l.note?`<p class="shn">${l.note}</p>`:''}
+   <h3>Phrases</h3><div class="shw shg">${shPh(l.use)}${X.map(shEx).join('')}</div></section>`}
+ const P=PHRASES[L.k], talk=X.filter(w=>w.kind==='talk'), swap=X.filter(w=>w.kind==='swap');
+ return `<section class="shl"><h2>Lesson ${n} · ${L.k}</h2>
+  <h3>Phrases</h3><div class="shw shg">${P.map(shPh).join('')}</div>
+  ${talk.length?`<h3>Conversations</h3><div class="shw shg">${talk.map(w=>`<p><span lang="th">${w.thai}</span> ${w.sound} · ${w.meaning}<br>→ <span lang="th">${w.reply.thai}</span> ${w.reply.sound} · ${w.reply.meaning}</p>`).join('')}</div>`:''}
+  ${swap.length?`<h3>Swap a word</h3><div class="shw shg">${swap.map(shEx).join('')}</div>`:''}</section>`;
+}
+const shPick=cur=>`<label class="shpick"><span>Cheat sheets</span><select data-shpick="1">${cur?'':'<option value="">Choose a cheat sheet…</option>'}${['Letters','Words','Phrases'].map(g=>`<optgroup label="${g}">${Object.entries(SHEETS).filter(([id])=>SHKIND[id]===g).map(([id,[a,b]])=>`<option value="${id}"${id===cur?' selected':''}>Cheat Sheet ${id} · Lessons ${a}–${b}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
 function V_sheet(id){
  const [a,b]=SHEETS[id], ns=Array.from({length:b-a+1},(_,i)=>a+i);
  return `<div class="shbar"><button class="back" data-go="course">‹ Numbered Lessons</button>
   <div class="chips"><button class="chip" data-shprint="1">Print</button><button class="chip" data-shprint="pdf">Save as PDF</button></div></div>
- <article class="sheet"><h1>Cheat Sheet ${id} · Lessons ${a}–${b}</h1>
- ${ns.map(n=>{const c=CL[n-1], vs=c[1].split(' ');
-  return `<section class="shl"><h2>Lesson ${n} <span lang="th">${[...c[0]].join(' ')} · ${vs.map(k=>dv(vOf(k).th)).join(' ')}</span></h2>
-   <h3>Letters</h3><div class="shg">${[...c[0]].map(shLetter).join('')}</div>
-   <h3>Vowels</h3><div class="shg">${vs.map(shVowel).join('')}</div>
-   <h3>Words</h3><div class="shw shg">${(WORDEX[n]||[]).map(w=>`<p><span lang="th">${w.thai}</span> ${w.sound} · ${w.tone} · ${w.meaning}</p>`).join('')}</div></section>`}).join('')}
+ ${shPick(id)}
+ <article class="sheet"><h1>Cheat Sheet ${id} · Lessons ${a}–${b} · ${SHKIND[id]}</h1>
+ ${ns.map(shSection).join('')}
  <p class="shfoot">Say It in Thai · nazaryah.com</p></article>`;
 }
-V.sheetA=()=>V_sheet('A'); V.sheetB=()=>V_sheet('B'); V.sheetC=()=>V_sheet('C');
+Object.keys(SHEETS).forEach(id=>V['sheet'+id]=()=>V_sheet(id));
 V.course=()=>{
  if(C){if(C.stage==='learn')return cLearnView();if(C.stage==='end')return cEndView();return cQuizView()}
  const n=Object.keys(CS.done).length, next=Array.from({length:50},(_,i)=>i+1).find(i=>CS.done[i]==null);
@@ -2980,8 +3005,8 @@ V.course=()=>{
  <p class="lede">50 lessons in order, from the first letters to full phrases. Each lesson opens when the one before it is finished. Every lesson starts with a short review, and anything missed comes back more often.</p>
  <p class="score">Finished: ${n} of 50</p>
  ${next?`<button class="next" data-cgo="${next}" style="justify-self:start">${n?'Continue with':'Start'} lesson ${next}</button>`:''}
- <section class="note"><h3>Cheat sheets</h3><p>One printable page or two for each group of lessons: the letters, vowels and practice words.</p>
- <div class="chips">${Object.entries(SHEETS).map(([id,[a,b]])=>`<button class="chip" data-go="sheet${id}">Cheat Sheet ${id} · Lessons ${a}–${b}</button>`).join('')}</div></section>
+ <section class="note"><h3>Cheat sheets</h3><p>One printable page or two for each group of lessons, 1 to 40: the letters and vowels, the words, or the phrases.</p>
+ ${shPick('')}</section>
  ${CSECT.map(([a,h])=>`<h2 style="margin-bottom:0">${a}–${a+9} · ${h}</h2><div class="lessons">${Array.from({length:10},(_,j)=>{const i=a+j,L=cLesson(i),open=cOpen(i),d=CS.done[i];
   return `<div class="crow"><button class="ltile ctile${open?'':' locked'}" data-cgo="${i}" ${open?'':'disabled'}><span class="nm">Lesson ${i}</span><span class="thn" lang="th">${L.kind==='lv'?L.c[0]:L.kind==='w'?L.l.th:L.kind==='p'?'พูด':'สอบ'}</span><span class="sub">${L.title}${d!=null?` · <span class="st">Finished, ${d}%</span>`:open?'':' · Locked'}</span></button><button class="wxbtn" data-wx="${i}">${wxLabel(i)}</button></div>`}).join('')}</div>`).join('')}
  <section class="card"><h2>Your progress</h2><p>Progress is saved on this device only. Save a backup file to keep it safe or to move it to another phone or computer.</p>
@@ -3407,7 +3432,7 @@ function setRate(r){rate=r;store.set('rate',r);document.getElementById('spd-n').
 document.getElementById('spd-n').onclick=()=>setRate('0.9');
 document.getElementById('spd-s').onclick=()=>setRate('0.55');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeZoom();return}const z=e.target.closest&&e.target.closest('.thz');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openZoom(z)}});
-document.addEventListener('change',e=>{if(e.target.id==='c-file'&&e.target.files[0])cRestore(e.target.files[0])});
+document.addEventListener('change',e=>{if(e.target.id==='c-file'&&e.target.files[0])cRestore(e.target.files[0]);if(e.target.dataset.shpick&&e.target.value)go('sheet'+e.target.value)});
 document.addEventListener('input',e=>{if(e.target.id==='find-q'){findQ=e.target.value;findSel=null;{const fo=document.getElementById('find-out');fo.innerHTML=findOut();markTh(fo)}}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==view){view=h;render()}});
 if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{loadVoice();const n=document.getElementById('voice-note');if(n)n.textContent=voiceNote()});
