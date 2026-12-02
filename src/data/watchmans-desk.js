@@ -1,4 +1,8 @@
-// watchmans-desk 1130 V24.js
+// watchmans-desk 1202 V25.js
+// V25: loaded "The Official Story" (weekly-letter, week-ending, 2 December, standalone),
+// Etsy Watchman's Desk Load 1202 V1. Body word for word, ending "nazaryah.com". Strapline Proverbs 12:22;
+// law -> new canonical "False report" (Exodus 23:1), a FOURTEENTH string, added to the V12 list.
+// No share images this week (Dutch): no card on disk, page uses the site default.
 // V24 (Dutch 1130): Hidden in the Dark strapline -> "There is nothing covered, that shall not be revealed"
 // (Luke 12:2), and law -> new canonical "Taking a gift" (Exodus 23:8), a THIRTEENTH string, added to the V12 list.
 // V23: loaded "Hidden in the Dark, Shouted from the Housetops" (weekly-letter, week-ending, 30 November,
@@ -73,6 +77,7 @@
 //   Following a multitude to do evil  (added V19)
 //   No likeness of male or female  (added V20)
 //   Taking a gift  (added V24)
+//   False report  (added V25)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -133,6 +138,18 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "the-official-story",
+    kind: "weekly-letter", status: "week-ending", date: "2 December 2026",
+    sortDate: "2026-12-02",
+    eyebrow: "",
+    title: "The Official Story",
+    deck: "The world says the official story stands because officials tell it. Yahuah says a false report is forbidden and every matter must stand on two or three witnesses.",
+    body: "This week a sixty-three-year-old case came back to the front page. Fox's Hannity aired a new House task force report that says the CIA tracked Lee Harvey Oswald for years, then gave the Warren Commission a cover story calling him an unknown quantity. The report does not accuse the agency of the killing. It does call for a formal rebuke for alleged misleading statements and destroyed records. Candace Owens read on air a letter said to be from Jack Ruby, claiming he had been \"framed.\" She also asked whether the CIA was the only party with a motive. On Fox's Ingraham Angle, President Trump vouched for Jensen Huang while a Justice Department inquiry is still open: \"Based on information and belief, I believe he's absolutely fine.\" The satire channel AwakenWithJP played Nvidia's board voting him out for poor character and back in a week later for the stock price. And Tucker Carlson's guests talked about using AI to audit the whole federal government, admitting that the usual excuse is \"to blame someone else.\"",
+    strapline: "Lying lips are abomination to Yahuah: but they that deal truly are his delight",
+    law: "False report",
+    source: "standalone",
+  },
   {
     slug: "hidden-in-the-dark",
     kind: "weekly-letter", status: "week-ending", date: "30 November 2026",
