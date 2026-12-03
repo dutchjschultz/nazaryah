@@ -55,6 +55,10 @@ SOURCES = [
      "cap": 5, "role": "source", "lag_hours": 0, "enabled": True},
     {"name": "AwakenWithJP", "kind": "channel", "id": "UCwUizOU8pPWXdXNniXypQEQ",
      "cap": 5, "role": "source", "lag_hours": 0, "enabled": True},
+    {"name": "The Young Turks", "kind": "channel", "id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+     "cap": 5, "role": "source", "lag_hours": 0, "enabled": True},
+    {"name": "MeidasTouch", "kind": "channel", "id": "UC9r9HYFxEQOBXSopFS61ZWg",
+     "cap": 5, "role": "source", "lag_hours": 0, "enabled": True},
 
     {"name": "Fox — The Ingraham Angle", "kind": "playlist", "id": "PLlTLHnxSVuIwmOvGQydmAe8UcdfTvMvQr",
      "cap": 2, "role": "specimen", "lag_hours": 12, "enabled": True},
