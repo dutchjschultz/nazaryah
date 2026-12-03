@@ -1,4 +1,5 @@
-// blog-groups 1202 V97.js
+// blog-groups 1203 V98.js
+// V98 (Kept by Appointment 1203 V2): kept-by-appointment joins the-law-and-the-feasts (category The Law & The Feasts). Map total 252 -> 253.
 // V97 (associations batch 80): the-salt-of-the-earth joins scripture-unfiltered (category Scripture Unfiltered). Map total 251 -> 252.
 // V96 (associations batch 79): the-tree-between-the-mountains joins the-law-and-the-feasts (category The Law & The Feasts). Map total 250 -> 251.
 // V95 (associations batch 78): cursed-while-claiming-the-blessing joins the-law-and-the-feasts (category The Law & The Feasts). Map total 249 -> 250.
@@ -436,6 +437,7 @@ export const POST_GROUP = {
   'not-one-jot': 'the-law-and-the-feasts',
   'cursed-while-claiming-the-blessing': 'the-law-and-the-feasts',
   'the-tree-between-the-mountains': 'the-law-and-the-feasts',
+  'kept-by-appointment': 'the-law-and-the-feasts',
   'ye-have-heard': 'the-law-and-the-feasts',
   'this-is-the-law-and-the-prophets': 'the-law-and-the-feasts',
   'enter-into-thy-closet': 'the-law-and-the-feasts',
