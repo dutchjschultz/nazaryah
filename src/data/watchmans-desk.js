@@ -1,4 +1,9 @@
-// watchmans-desk 1202 V25.js
+// watchmans-desk 1203 V26.js
+// V26: loaded "The Other Side of the Road" (weekly-letter, week-ending, 3 December, standalone),
+// Etsy Load The Other Side of the Road 1203 V1. Body word for word from the docx, starting "This week settlers
+// came into Taybeh"; three h2 sections (Passed By on the Other Side / Who Is My Neighbor? / Go and Do).
+// Strapline "Taybeh, a burned church, and Luke 10" as supplied. No law given, so no law chip (shows under All).
+// Card at public/og/watchmans-desk/the-other-side-of-the-road.png (resolved by BaseLayout, no ogImage). Thumb not committed.
 // V25: loaded "The Official Story" (weekly-letter, week-ending, 2 December, standalone),
 // Etsy Watchman's Desk Load 1202 V1. Body word for word, ending "nazaryah.com". Strapline Proverbs 12:22;
 // law -> new canonical "False report" (Exodus 23:1), a FOURTEENTH string, added to the V12 list.
@@ -138,6 +143,17 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "the-other-side-of-the-road",
+    kind: "weekly-letter", status: "week-ending", date: "3 December 2026",
+    sortDate: "2026-12-03",
+    eyebrow: "",
+    title: "The Other Side of the Road",
+    deck: "A church burned on the road this week. The pulpits passed by on the other side.",
+    body: "This week settlers came into Taybeh, the last all-Christian town in the West Bank, and set its church on fire. A church in the nearby village of Aboud was hit the same night. On the wall they sprayed \"religious war\" in Hebrew beside a Star of David blotting out a cross. Taybeh's fifth-century church of St. George has been attacked more than once in the past year. Many hold Taybeh to be the town called Ephraim, where Yahushua withdrew with His disciples (John 11:54). Asked why it keeps happening, one villager answered simply: they want the Christians out.",
+    strapline: "Taybeh, a burned church, and Luke 10",
+    source: "standalone",
+  },
   {
     slug: "the-official-story",
     kind: "weekly-letter", status: "week-ending", date: "2 December 2026",
