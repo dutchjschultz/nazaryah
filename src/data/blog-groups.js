@@ -1,4 +1,5 @@
-// blog-groups 1203 V98.js
+// blog-groups 1204 V99.js
+// V99 (associations batch 81): the-sea joins scripture-unfiltered (category Scripture Unfiltered). Map total 253 -> 254.
 // V98 (Kept by Appointment 1203 V2): kept-by-appointment joins the-law-and-the-feasts (category The Law & The Feasts). Map total 252 -> 253.
 // V97 (associations batch 80): the-salt-of-the-earth joins scripture-unfiltered (category Scripture Unfiltered). Map total 251 -> 252.
 // V96 (associations batch 79): the-tree-between-the-mountains joins the-law-and-the-feasts (category The Law & The Feasts). Map total 250 -> 251.
@@ -546,6 +547,7 @@ export const POST_GROUP = {
   'behold-the-lamb': 'scripture-unfiltered',
   'rain-on-the-seed': 'scripture-unfiltered',
   'the-salt-of-the-earth': 'scripture-unfiltered',
+  'the-sea': 'scripture-unfiltered',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
