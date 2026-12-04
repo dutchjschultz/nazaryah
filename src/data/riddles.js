@@ -1,4 +1,6 @@
-// riddles 1021 V11.js
+// riddles 1204 V12.js
+// V12 (Etsy Riddle 25 1204 V1): Riddle 25, The Week That Stopped the Offering, added under
+// doctrine 06 (The Seven-Year Tribulation) beside Riddle 9; its next link opens Pathway 06.
 // V11 (Communion package 1021 V2): Riddle 24, The Remembrance (pair 20, Communion).
 // It carries a hint line with no nudge verse and no chain (both now optional,
 // Riddle V8); its answer is the package's full paragraph.
@@ -77,6 +79,33 @@
 // ================================================================
 
 export const riddles = [
+  {
+    number: 25,
+    doctrines: ['06'],
+    slug: 'the-week-that-stopped-the-offering',
+    title: 'The Week That Stopped the Offering',
+    teaser: "Mainstream Christianity teaches that Daniel’s seventieth week is still future. An antichrist will make a seven-year treaty with Israel, and halfway through he will stop the sacrifices in a rebuilt temple.",
+    tiles: [
+      { ref: 'Daniel 9:27', text: "And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate." },
+      { ref: 'Matthew 27:50-51', text: "Jesus [Yahushua], when he had cried again with a loud voice, yielded up the ghost. And, behold, the veil of the temple was rent in twain from the top to the bottom; and the earth did quake, and the rocks rent;" },
+      { ref: 'Hebrews 10:18', text: "Now where remission of these is, there is no more offering for sin." },
+    ],
+    nudgeLine: "He said it Himself as He died.",
+    nudge: { ref: 'John 19:30', text: "When Jesus [Yahushua] therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost." },
+    chain: [
+      ["In the midst of the week the sacrifice was to cease.", 'Daniel 9:27'],
+      ["When Messiah died, the veil of the temple tore.", 'Matthew 27:50-51'],
+      ["Since then there is no more offering for sin.", 'Hebrews 10:18'],
+    ],
+    verdict: "The sacrifice ceased at the tree, in the midst of Daniel’s last week. Messiah confirmed the covenant in His own blood, and His one offering ended the offering for sin. The seventieth week is not waiting for an antichrist.",
+    next: { href: '/pathway/one-unbroken-week', label: 'Walk the pathway: One Unbroken Week' },
+    why: [
+      "The church teaches that Daniel 9:27 belongs to a future antichrist, who will sign a seven-year treaty with Israel and stop sacrifices in a rebuilt temple. But the verse sits in a prophecy about \"Messiah the Prince\" (Daniel 9:25), who is \"cut off, but not for himself\" (9:26). Gabriel said that in the middle of the last week the sacrifice would cease. Yahushua's ministry ran about three and a half years, half a week, and He died at Pesach. The veil tore (Matthew 27:51), and Hebrews says plainly, \"there is no more offering for sin\" (10:18).",
+      "The word for \"cease\" in Daniel 9:27 is *shabath*, the verb of Genesis 2:2, where Elohim rested from His work. On the tree Yahushua said, \"It is finished\" (John 19:30). The rest of creation and the rest of redemption use the same word.",
+      "Nothing in the verse speaks of a treaty or a temple to be rebuilt. The verb \"confirm\" is *gabar*, to make strong, not to make something new. Messiah strengthened the covenant Yahuah had already made, and Paul says He came \"to confirm the promises made unto the fathers\" (Romans 15:8). The idea of a two-thousand-year gap before the last week was put together in the last four hundred years, from the Jesuit Francisco Ribera (about 1590) to John Nelson Darby (1830s).",
+      "Revelation shows the Lamb in the midst of the throne, \"as it had been slain\" (Revelation 5:6). The offering is finished, and heaven worships the One who made it.",
+    ],
+  },
   {
     number: 24,
     doctrines: ['20'],

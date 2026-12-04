@@ -5,6 +5,7 @@
 // status 'active' is published and joins the front-page Pathway pool.
 // History: 1127 The Grave and the Gate retired; Torah Dismissal is Pathway B.
 // 1129 A Pure Lip added as Pathway C.
+// 1204 One Unbroken Week added as Pathway 06 (The Seven-Year Tribulation).
 
 export const PATHWAYS = [
   {
@@ -52,6 +53,18 @@ export const PATHWAYS = [
     stops: [],
     status: 'active',
     route: '/pathway/a-pure-lip',
+    buttonText: 'Enter Pathway',
+  },
+  {
+    slug: 'one-unbroken-week',
+    letter: '06',
+    name: 'One Unbroken Week',
+    tagline: 'The Seven-Year Tribulation',
+    description:
+      "Daniel's seventy weeks ran as one unbroken count, and the last week was fulfilled in Messiah. Most believers have been taught a future seven-year tribulation. Count the weeks yourself, from the decree to the cross, and see where the saints stand when trouble comes.",
+    stops: [],
+    status: 'active',
+    route: '/pathway/one-unbroken-week',
     buttonText: 'Enter Pathway',
   },
 ];
