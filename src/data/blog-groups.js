@@ -1,4 +1,5 @@
-// blog-groups 1204 V100.js
+// blog-groups 1204 V101.js
+// V101 (Why Was He Sent Etsy Package 1204 V1): why-was-he-sent joins buried-in-plain-sight (category Buried in Plain Sight). Map total 255 -> 256.
 // V100 (Gold Silver and Clay Etsy Package 1204 V1): gold-silver-and-clay joins scripture-unfiltered (category Scripture Unfiltered). Map total 254 -> 255.
 // V99 (associations batch 81): the-sea joins scripture-unfiltered (category Scripture Unfiltered). Map total 253 -> 254.
 // V98 (Kept by Appointment 1203 V2): kept-by-appointment joins the-law-and-the-feasts (category The Law & The Feasts). Map total 252 -> 253.
@@ -550,6 +551,7 @@ export const POST_GROUP = {
   'the-salt-of-the-earth': 'scripture-unfiltered',
   'the-sea': 'scripture-unfiltered',
   'gold-silver-and-clay': 'scripture-unfiltered',
+  'why-was-he-sent': 'buried-in-plain-sight',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
