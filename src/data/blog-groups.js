@@ -1,4 +1,5 @@
-// blog-groups 1204 V99.js
+// blog-groups 1204 V100.js
+// V100 (Gold Silver and Clay Etsy Package 1204 V1): gold-silver-and-clay joins scripture-unfiltered (category Scripture Unfiltered). Map total 254 -> 255.
 // V99 (associations batch 81): the-sea joins scripture-unfiltered (category Scripture Unfiltered). Map total 253 -> 254.
 // V98 (Kept by Appointment 1203 V2): kept-by-appointment joins the-law-and-the-feasts (category The Law & The Feasts). Map total 252 -> 253.
 // V97 (associations batch 80): the-salt-of-the-earth joins scripture-unfiltered (category Scripture Unfiltered). Map total 251 -> 252.
@@ -548,6 +549,7 @@ export const POST_GROUP = {
   'rain-on-the-seed': 'scripture-unfiltered',
   'the-salt-of-the-earth': 'scripture-unfiltered',
   'the-sea': 'scripture-unfiltered',
+  'gold-silver-and-clay': 'scripture-unfiltered',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
