@@ -1,4 +1,5 @@
-// nav 1127 V17.js
+// nav 1205 V18.js
+// V18 (Dutch 1205): new COMMENTARY panel tab (/commentary) after Berean Studies, holding The Quick Scroll and Pe'ah. Both leave Berean Studies.
 // V17 (Etsy, 1127): Pathway (/pathway) moves from Berean Studies to Restored Truth, last in the panel. Label, href, desc unchanged.
 // V16 (Etsy Handoff Counterfeit 1102 V1): Counterfeits gains Counterfeit (/counterfeit), label = its h1, last in the panel.
 // V15 (Quick Scroll Book Page 1029 V1): Berean Studies gains The Quick Scroll (/quick-scroll), after Studies.
@@ -109,8 +110,6 @@ export const mainNav = [
     trilogies: true,
     links: [
       { label: 'Studies', href: '/blog/topics', desc: 'Full Bible studies, one subject at a time, sorted by topic.' },
-      { label: 'The Quick Scroll', href: '/quick-scroll', desc: 'The Holy Scriptures, book by book.' },
-      { label: "Pe'ah", href: '/peah', desc: 'A short read on one verse, one point. Fits with morning coffee.' },
       { label: 'Trilogies', href: '/trilogies', desc: 'Three studies that belong together. Each one opens the other two wider.' },
       { label: 'Collections', href: '/blog/collections', desc: 'Studies that outgrew the page.' },
       { label: 'The Parables', href: '/parables', desc: 'Yahushua’s parables read from the Law and the Prophets, not the pulpit.' },
@@ -118,6 +117,16 @@ export const mainNav = [
       { label: 'Hidden Gems of Scripture', href: '/hidden-gems', desc: 'The verses the pulpit flips past, and what they actually say.' },
       { label: 'Close to the Hip', href: '/close-to-the-hip', desc: 'Short answers and quick insights to carry into any conversation.' },
       { label: 'Riddles', href: '/riddles', desc: 'Three verses, one logical answer. Can you find it?' },
+    ],
+  },
+  {
+    label: 'Commentary',
+    sublabel: 'Book by book, verse by verse',
+    glyph: '✦',
+    href: '/commentary',
+    links: [
+      { label: 'The Quick Scroll', href: '/quick-scroll', desc: 'The Holy Scriptures, book by book.' },
+      { label: "Pe'ah", href: '/peah', desc: 'A short read on one verse, one point. Fits with morning coffee.' },
     ],
   },
   {

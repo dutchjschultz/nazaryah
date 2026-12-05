@@ -1,5 +1,8 @@
 ---
-// StudiesMap.astro · 1029 V7
+// StudiesMap.astro · 1205 V8
+// V8 (Dutch 1205): The Quick Scroll and Pe'ah move to the Commentary section (/commentary). The Quick Scroll
+// topic card and the Pe'ah card no longer show here; the-quick-scroll group stays in blog-groups.js so
+// /blog/c/the-quick-scroll still builds. COMMENTARY_GROUPS is the one switch.
 // V7 (Quick Scroll Book Page 1029 V1): a topic card opens its group's `href` when it has one
 // (The Quick Scroll -> /quick-scroll), else /blog/c/<key>.
 // V6 (associations batch 70): a topic's count leaves out book study series companions,
@@ -18,7 +21,7 @@
 // strip (RecentStudies.astro) sits between All Studies and the topic cards.
 // The Berean Studies landing, lifted out of src/pages/blog/index.astro so three
 // pages can share it. `show` decides what renders:
-//   'all'          /blog              — studies, Pe'ah + Trilogies cards, collections
+//   'all'          /blog              — studies, the Trilogies card, collections
 //   'studies'      /blog/topics       — All Studies + the topic cards only
 //   'collections'  /blog/collections  — the collection cards only
 // The Studies dropdown in Header.astro points at these addresses.
@@ -29,6 +32,10 @@ import { isSeriesCompanion } from '../lib/study-series.js';
 import { READING_SETS } from '../data/reading-sets.js';
 import CollectionCard from './CollectionCard.astro';
 import RecentStudies from './RecentStudies.astro';
+
+// Topic groups that now live under Commentary, not Berean Studies.
+const COMMENTARY_GROUPS = new Set(['the-quick-scroll']);
+const studyGroups = BLOG_GROUPS.filter((g) => !COMMENTARY_GROUPS.has(g.key));
 
 const { show = 'all', lead = false } = Astro.props;
 const showStudies = show === 'all' || show === 'studies';
@@ -46,7 +53,6 @@ const collections = COLLECTIONS.map((c) => ({
   collection: c,
   count: c.entries ? entryCount(c) : collectionSlugs(c).filter((s) => slugSet.has(s)).length,
 }));
-const peahCount = (await getCollection('peah', ({ data }) => data.draft !== true)).length;
 const trilogyCount = READING_SETS.length;
 ---
 
@@ -78,7 +84,7 @@ const trilogyCount = READING_SETS.length;
 
         <p class="blog-map-eyebrow">Studies · browse by topic</p>
         <div class="blog-group-grid">
-          {BLOG_GROUPS.map((g) => (
+          {studyGroups.map((g) => (
             <a href={g.href ?? `/blog/c/${g.key}`} class="blog-group-card">
               <span class="bg-name">{g.name}</span>
               {g.subtitle && <span class="bg-sub">{g.subtitle}</span>}
@@ -92,14 +98,8 @@ const trilogyCount = READING_SETS.length;
 
     {showShort && (
       <>
-        <p class="blog-map-eyebrow">A short read · a set of three</p>
+        <p class="blog-map-eyebrow">A set of three</p>
         <div class="blog-feature-grid">
-          <a href="/peah" class="blog-feature-card">
-            <span class="bf-label">Pe'ah</span>
-            <span class="bf-name">The Corner of the Field</span>
-            <span class="bf-blurb">A short read on one verse, one point. Fits with morning coffee.</span>
-            <span class="bf-count">{peahCount} {peahCount === 1 ? 'entry' : 'entries'} &rarr;</span>
-          </a>
           <a href="/trilogies" class="blog-feature-card">
             <span class="bf-label">Trilogies</span>
             <span class="bf-name">Studies That Belong Together</span>

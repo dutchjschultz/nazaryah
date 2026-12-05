@@ -1,0 +1,68 @@
+---
+// src/pages/commentary.astro · 1205 V1
+// V1 (Dutch 1205): the Commentary section front. Two shelves, kept separate:
+// The Quick Scroll (/quick-scroll, whole books) and Pe'ah (/peah, one verse).
+// Counts climb on their own: the Quick Scroll count is the-quick-scroll topic
+// count (main studies only, companions left out, same rule as its topic card);
+// the Pe'ah count is every published Pe'ah entry.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { groupOf, inFeed } from '../data/blog-groups.js';
+import { leavesTopic } from '../data/collections.js';
+import { isSeriesCompanion } from '../lib/study-series.js';
+
+const posts = (await getCollection('posts', ({ data }) => data.draft !== true)).filter(inFeed);
+const scrollCount = posts.filter(
+  (p) => groupOf(p.slug) === 'the-quick-scroll' && !leavesTopic(p.slug) && !isSeriesCompanion(p)
+).length;
+const peahCount = (await getCollection('peah', ({ data }) => data.draft !== true)).length;
+---
+
+<BaseLayout
+  title="Commentary - Nazaryah"
+  description="Commentary on the Holy Scriptures: The Quick Scroll, book by book, and Pe'ah, one verse at a time."
+>
+  <section class="cm-map">
+    <div class="cm-inner">
+      <header class="cm-head">
+        <h1 class="cm-title">Commentary</h1>
+        <p class="cm-sub">The Scriptures read two ways: a whole book at a glance, or one verse in the corner of the field.</p>
+      </header>
+
+      <div class="cm-grid">
+        <a href="/quick-scroll" class="cm-card">
+          <span class="cm-label">The Quick Scroll</span>
+          <span class="cm-name">Book by Book</span>
+          <span class="cm-blurb">The Holy Scriptures, book by book. Each walkthrough gives the whole book in one sitting.</span>
+          <span class="cm-count">{scrollCount} {scrollCount === 1 ? 'study' : 'studies'} &rarr;</span>
+        </a>
+        <a href="/peah" class="cm-card">
+          <span class="cm-label">Pe'ah</span>
+          <span class="cm-name">The Corner of the Field</span>
+          <span class="cm-blurb">A short read on one verse, one point. Fits with morning coffee.</span>
+          <span class="cm-count">{peahCount} {peahCount === 1 ? 'entry' : 'entries'} &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cm-map { background: #0a0a0a; padding: 3rem 1.5rem 4rem; border-top: 3px solid #b89150; min-height: 60vh; }
+  .cm-inner { max-width: 60rem; margin: 0 auto; }
+  .cm-head { text-align: center; margin-bottom: 2.25rem; }
+  .cm-title { font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 0.18em; text-transform: uppercase; color: #c9a961; margin: 0 0 0.6rem; }
+  .cm-sub { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: #cbbd9a; margin: 0 auto; max-width: 36rem; }
+
+  .cm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.1rem; }
+  .cm-card {
+    display: flex; flex-direction: column; gap: 0.45rem; text-decoration: none; padding: 1.3rem 1.5rem 1.2rem;
+    border-radius: 6px; background: #e8d9b3; border: 1px solid #c9a961; border-left: 4px solid #a0451c;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .cm-card:hover { transform: translateY(-3px); background: #efe1c0; }
+  .cm-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: #a0451c; }
+  .cm-name { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.35rem; color: #2b1d11; line-height: 1.15; }
+  .cm-blurb { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1rem; line-height: 1.45; color: #4a3520; flex: 1; }
+  .cm-count { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: #7d3414; padding-top: 0.5rem; border-top: 1px solid rgba(122,79,40,0.25); }
+</style>
