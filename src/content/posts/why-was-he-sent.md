@@ -6,7 +6,7 @@ description: "The church answers with one word. Scripture gives eight reasons fo
 kicker: "AN INVESTIGATION · EIGHT WITNESSES"
 verse: "Galatians 4:4"
 date: 2026-12-04
-category: "Buried in Plain Sight"
+category: "Scripture Unfiltered"
 author: "Nazaryah"
 featured: false
 draft: false
