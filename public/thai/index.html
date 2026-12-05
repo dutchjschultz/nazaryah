@@ -1796,7 +1796,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 53</p>`;
+ <p class="score">App version 54</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -2107,7 +2107,7 @@ function learnView(){
  const l=lesson, s=ALL.find(x=>x.k===l.tip), u=fill(l.use);
  return `<button class="back" data-lback="1">‹ All lessons</button><h1>${l.title}</h1><p class="lede">${l.note}</p>
  <div>${l.w.map(w=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(w[0],w[1])}</span><span style="font-size:18px">${ph(w[1])}</span>${endNote(w[0],w[1])}<span class="en">${w[2]}</span>${silNote(w[0],w[1])}</div><div class="acts">${spBtn(w[0],w[1],w[2])}<button class="wlink" data-open="${w[0]}">Letters</button>${sayBtn(w[0],w[2])}</div></div>`).join('')}</div>
- <section class="card"><h3>Use it in a sentence</h3><div class="word"><span class="tw" lang="th">${tsy(u[0],u[1])}</span></div><div class="staffed">${sayBtn(u[0],l.use[2])}<span style="font-size:18px">${ph(u[1])}</span></div><p style="color:var(--soft)">${l.use[2]}</p></section>
+ <section class="card"><h3>Use it in a sentence</h3><div class="word"><span class="tw" lang="th">${tsy(u[0],u[1])}</span></div><div class="staffed">${sayBtn(u[0],l.use[2])}<span style="font-size:18px">${ph(u[1])}</span><button class="wlink" data-open="${l.use[0]}">Word by word</button></div><p style="color:var(--soft)">${l.use[2]}</p></section>
  <section class="card"><h3>Sound to watch: ${s.k}</h3><p class="like">${s.like}</p>${footnote(s)}</section>
  <button class="next" data-ltest="1" style="justify-self:start">Take the test</button>`;
 }
@@ -2339,6 +2339,15 @@ Today it is raining, and it is windy.|วัน·นี้ ฝน ตก แล�
 Tomorrow at six in the morning we will go to the airport.|พรุ่ง·นี้ หก โมง เช้า เรา จะ ไป ส·นาม·บิน|phrûng-née hòk mohng cháao rao jà pai sà-nǎam-bin|tomorrow;six (written ๖);o'clock;morning;we;will;go;airport
 Grandma says, "Safe travels."|ยาย บอก ว่า เดิน·ทาง ปลอด·ภัย|yaai bàawk wâa derrn-thaang plàawt-phai|grandmother;say;that;travel;safe
 We say, "Thank you. May you be happy."|เรา บอก ว่า ขอบ·คุณ ขอ ให้ มี ความ·สุข|rao bàawk wâa khàawp-khun khǎaw hâi mee khwaam-sùk|we;say;that;thank you;ask;that;have;happiness
+// Each word lesson's "Use it in a sentence" phrase (Dutch 1205).
+Two people|สอง คน|sǎawng khon|two;people||
+Go to the airport|ไป ส·นาม·บิน|pai sà-nǎam-bin|go;airport||s
+Where is the train station?|ส·ถา·นี รถ·ไฟ อยู่ ที่·ไหน|sà-thǎa-nee rót-fai yòo thêe-nǎi|station;train;be at;where||q
+This is my mother|นี่ แม่ ของ {I}|nêe mâae khǎawng {I}|this;mother;of;I||s
+Chicken fried rice, please|ขอ ข้าว·ผัด·ไก่|khǎaw khâao-phàt-kài|ask for;chicken fried rice||s
+What day is today?|วัน·นี้ วัน อะ·ไร|wan-née wan à-rai|today;day;what||q
+Go later|ไป ที·หลัง|pai thee-lǎng|go;later||s
+I will take the red one|เอา สี แดง|ao sěe daaeng|take;color;red||s
 `;
 const EXW=parseWords(EXW_RAW), ALLW=WORDS.concat(EXW);
 const EXOPEN={"๘๐ บาท": "แปด·สิบ บาท", "๗ โมงแล้ว": "เจ็ด โมง แล้ว", "๓๐ คน": "สาม·สิบ คน", "๒๕ บาท": "ยี่·สิบ·ห้า บาท", "พรุ่งนี้ ๖ โมงเช้า เราจะไปสนามบิน": "พรุ่ง·นี้ หก โมง เช้า เรา จะ ไป ส·นาม·บิน"};
@@ -2720,7 +2729,7 @@ function findWords(q){
   return ALLW.map(e=>[rk(e),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].th.length-b[1].th.length).map(x=>x[1]);}
  const esc=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const rank=e=>{const en=e.en.toLowerCase(), t=(en+', '+(e.also||'')).toLowerCase();
-  if(en===q||(e.also||'').toLowerCase().split(',').map(s=>s.trim()).includes(q))return 0;
+  if(en===q)return 0; if((e.also||'').toLowerCase().split(',').map(s=>s.trim()).includes(q))return 0.5;
   if(new RegExp('(^|[^\\w])'+esc+'($|[^\\w])').test(t))return 1+(e.cat==='phrase'?1:0); if(en.startsWith(q))return 3; if(t.includes(q)||e.th.includes(q))return 4; return 9};
  return ALLW.map(e=>[rank(e),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].en.length-b[1].en.length).map(x=>x[1]);
 }
