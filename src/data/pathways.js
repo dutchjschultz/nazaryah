@@ -6,6 +6,7 @@
 // History: 1127 The Grave and the Gate retired; Torah Dismissal is Pathway B.
 // 1129 A Pure Lip added as Pathway C.
 // 1204 One Unbroken Week added as Pathway 06 (The Seven-Year Tribulation).
+// 1204 The Wicked Consumed added as Pathway 04 (Hell card).
 
 export const PATHWAYS = [
   {
@@ -65,6 +66,18 @@ export const PATHWAYS = [
     stops: [],
     status: 'active',
     route: '/pathway/one-unbroken-week',
+    buttonText: 'Enter Pathway',
+  },
+  {
+    slug: 'the-wicked-consumed',
+    letter: '04',
+    name: 'The Wicked Consumed',
+    tagline: 'Hell',
+    description:
+      'The wages of sin is death; the fire finishes its work; life forever is a gift only Yahuah can give. Most believers were taught that the lost burn forever. Walk it back through the Law, the Prophets, and the Greek words the New Testament borrowed.',
+    stops: [],
+    status: 'active',
+    route: '/pathway/the-wicked-consumed',
     buttonText: 'Enter Pathway',
   },
 ];
