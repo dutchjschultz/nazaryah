@@ -7,6 +7,7 @@
 // 1129 A Pure Lip added as Pathway C.
 // 1204 One Unbroken Week added as Pathway 06 (The Seven-Year Tribulation).
 // 1204 The Wicked Consumed added as Pathway 04 (Hell card).
+// 1205 The Garment Kept added as Pathway 15 (Imputed Righteousness).
 
 export const PATHWAYS = [
   {
@@ -78,6 +79,18 @@ export const PATHWAYS = [
     stops: [],
     status: 'active',
     route: '/pathway/the-wicked-consumed',
+    buttonText: 'Enter Pathway',
+  },
+  {
+    slug: 'the-garment-kept',
+    letter: '15',
+    name: 'The Garment Kept',
+    tagline: 'Imputed Righteousness',
+    description:
+      "Belief is counted at the door; the walk keeps the garment clean. Most believers were taught that Messiah's record is posted to their account so their own life no longer counts. Follow the garment from Zechariah's high priest to the bride's fine linen and see what Scripture says.",
+    stops: [],
+    status: 'active',
+    route: '/pathway/the-garment-kept',
     buttonText: 'Enter Pathway',
   },
 ];
