@@ -1,0 +1,14 @@
+---
+// src/pages/peah/print/[book]/[chapter].astro · 1205 V1
+// V1 (Dutch 1205): one chapter, every Pe'ah entry in it, laid out for paper
+// (src/components/PeahPrint.astro). One page per chapter that holds an entry.
+import PeahPrint from '../../../../components/PeahPrint.astro';
+import { peahBooks } from '../../../../lib/peah-print.js';
+
+export async function getStaticPaths() {
+  return (await peahBooks()).flatMap((b) =>
+    b.chapters.map((c) => ({ params: { book: b.slug, chapter: String(c.n) }, props: { b, c } })));
+}
+const { b, c } = Astro.props;
+---
+<PeahPrint book={b.name} bookSlug={b.slug} chapters={[c]} />

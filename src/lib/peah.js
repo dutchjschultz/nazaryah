@@ -1,4 +1,12 @@
-// peah 1017 V6.js
+// peah 1205 V7.js
+// V7 (Dutch 1205, Pe'ah as a commentary): coverage is back, as COMPLETE MARKS, not
+// percentages. peahCoverage(entries) reads each entry's main reference (the part
+// before any semicolon, the same passage it files under) and marks every verse
+// in its range covered, across chapters when the range runs on. A chapter is
+// complete when every verse in it is covered; a book is complete when every one
+// of its chapters is. Verse totals come from src/data/bible/verse-counts.json
+// (the pinned KJV, generated, never hand-edited). Nothing to maintain by hand:
+// a chapter marks itself complete the day its last verse gets an entry.
 // V6 (Dutch 1017, the twelve topics): PEAH_SUBJECTS becomes PEAH_TOPICS — twelve
 // values, approved by Dutch — and the entry field is `topic` (was `group`). Every
 // entry carries exactly one; the content schema fails the build on a blank or an
@@ -26,6 +34,7 @@
 //   slugify(s)            "1 John" -> "1-john", "Calendar and Feasts" ->
 //                         "calendar-and-feasts" (the ?book= / ?subject= values).
 import { BIBLE_BOOKS, BOOK_ALIAS, SINGLE_CHAPTER, bookHeading } from '../data/bible-books.js';
+import VERSE_COUNTS from '../data/bible/verse-counts.json' with { type: 'json' };
 
 // THE PE'AH TOPICS, in Topic-menu order. Every entry's `topic` is exactly one
 // of these, REUSED CHARACTER FOR CHARACTER — any change of case, spacing or
@@ -96,4 +105,39 @@ export function parsePeahRef(entry) {
     book, heading, bookIndex, bookSlug: slugify(heading),
     chapter, verse, chapterEnd, verseEnd, crossChapter: chapterEnd !== chapter,
   };
+}
+
+// ── Coverage (V7) ──────────────────────────────────────────────────────────
+// verse-counts.json names books as the /peah headings do ("Psalms").
+const countsFor = (book) => VERSE_COUNTS.books[bookHeading(book)] || [];
+export const chaptersIn = (book) => countsFor(book).length;
+export const versesIn = (book, chapter) => countsFor(book)[chapter - 1] || 0;
+
+// entries: Pe'ah collection entries. Returns
+//   coverage.chapter(book, n) -> { covered, total, complete }
+//   coverage.book(book)       -> { chaptersComplete, chapters, complete }
+export function peahCoverage(entries) {
+  const seen = new Map(); // "Book|chapter" -> Set of verse numbers
+  for (const e of entries) {
+    const r = parsePeahRef(e);
+    for (let ch = r.chapter; ch <= r.chapterEnd; ch++) {
+      const from = ch === r.chapter ? r.verse : 1;
+      const to = Math.min(ch === r.chapterEnd ? r.verseEnd : versesIn(r.book, ch), versesIn(r.book, ch));
+      const key = `${r.book}|${ch}`;
+      if (!seen.has(key)) seen.set(key, new Set());
+      for (let v = from; v <= to; v++) seen.get(key).add(v);
+    }
+  }
+  const chapter = (book, n) => {
+    const total = versesIn(book, n);
+    const covered = seen.get(`${book}|${n}`)?.size ?? 0;
+    return { covered, total, complete: total > 0 && covered >= total };
+  };
+  const book = (b) => {
+    const chapters = chaptersIn(b);
+    let chaptersComplete = 0;
+    for (let n = 1; n <= chapters; n++) if (chapter(b, n).complete) chaptersComplete++;
+    return { chaptersComplete, chapters, complete: chapters > 0 && chaptersComplete === chapters };
+  };
+  return { chapter, book };
 }

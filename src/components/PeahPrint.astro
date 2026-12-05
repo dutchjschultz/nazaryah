@@ -1,0 +1,143 @@
+---
+// PeahPrint.astro · 1205 V1
+// V1 (Dutch 1205): the printable Pe'ah page — one chapter, or one whole book —
+// served at /peah/print/<book>/<chapter> and /peah/print/<book>. A bare page,
+// not the site frame: no header, menu or footer, so it prints clean. On screen a
+// thin bar at the top carries "Back to Pe'ah" and "Print or save as PDF" (the
+// browser's own print box, where "Save as PDF" is one of the printers); the bar
+// never prints. Every entry is set in full, in Bible order: the composed title
+// (reference — title), the key verse, the body, the Verses line. In a whole-book
+// print each chapter after the first starts a new sheet. Each sheet carries
+// nazaryah.com at its foot. The page is noindex: the entry pages are the ones
+// search engines should find.
+//
+// Props: book (heading, e.g. "Galatians"), bookSlug, chapters: [{ n, theme,
+// cov: { covered, total, complete }, items: [Pe'ah collection entries] }],
+// whole (true for the whole-book print), bookComplete.
+import { peahTitle } from '../lib/peah.js';
+
+const { book, bookSlug, chapters, whole = false, bookComplete = false } = Astro.props;
+const rendered = await Promise.all(
+  chapters.map(async (c) => ({
+    ...c,
+    items: await Promise.all(c.items.map(async (e) => ({ e, Content: (await e.render()).Content }))),
+  }))
+);
+const single = !whole && chapters.length === 1 ? chapters[0] : null;
+const heading = single ? `${book} ${single.n}` : book;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const backHref = single ? `/peah/?bk=${bookSlug}&ch=${single.n}` : `/peah/?bk=${bookSlug}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{heading} — Pe'ah Commentary | Nazaryah</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="pp-bar">
+      <a href={backHref}>&larr; Back to Pe'ah</a>
+      <button type="button" id="pp-print">Print or save as PDF</button>
+    </div>
+
+    <main class="pp-page">
+      <header class="pp-head">
+        <p class="pp-label">Pe'ah — The Corner of the Field</p>
+        <h1 class="pp-title">{heading}</h1>
+        {single?.theme && <p class="pp-theme">{single.theme}</p>}
+        <p class="pp-meta">
+          {single
+            ? <>{plural(single.items.length, 'entry', 'entries')} · {single.cov.covered} of {single.cov.total} verses{single.cov.complete && ' · complete'}</>
+            : <>{plural(chapters.length, 'chapter', 'chapters')} · {plural(chapters.reduce((n, c) => n + c.items.length, 0), 'entry', 'entries')}{bookComplete && ' · complete'}</>}
+        </p>
+      </header>
+
+      {rendered.map((c, ci) => (
+        <section class:list={['pp-chapter', { 'pp-newsheet': whole && ci > 0 }]}>
+          {whole && (
+            <header class="pp-ch-head">
+              <h2 class="pp-ch-title">{book} {c.n}</h2>
+              {c.theme && <p class="pp-theme">{c.theme}</p>}
+              <p class="pp-meta">{c.cov.covered} of {c.cov.total} verses{c.cov.complete && ' · complete'}</p>
+            </header>
+          )}
+          {c.items.map(({ e, Content }) => (
+            <article class="pp-entry">
+              <h3 class="pp-entry-title">{peahTitle(e.data)}</h3>
+              {e.data.keyVerse && (
+                <blockquote class="pp-key">
+                  <p>{e.data.keyVerse}</p>
+                  {e.data.keyVerseRef && <cite>{e.data.keyVerseRef}</cite>}
+                </blockquote>
+              )}
+              <div class="pp-body"><Content /></div>
+              {e.data.verses && <p class="pp-verses"><span>Verses:</span> {e.data.verses}</p>}
+            </article>
+          ))}
+        </section>
+      ))}
+
+      <footer class="pp-foot">nazaryah.com</footer>
+    </main>
+
+    <script>
+      document.getElementById('pp-print')?.addEventListener('click', () => window.print());
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  html, body { margin: 0; background: #f4ecd8; color: #1e1610; }
+  body { font-family: Georgia, 'Times New Roman', serif; }
+
+  .pp-bar {
+    position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; padding: 0.7rem 1.25rem; background: #2a1404; border-bottom: 2px solid #b8893a;
+  }
+  .pp-bar a { color: #e8c98a; text-decoration: none; font-size: 0.95rem; }
+  .pp-bar a:hover { text-decoration: underline; }
+  .pp-bar button {
+    font: inherit; font-size: 0.95rem; cursor: pointer; padding: 0.45rem 0.95rem; border-radius: 4px;
+    border: 1px solid #7a5418; color: #2a1404; background: linear-gradient(180deg, #fbe7a8, #e2b85c 55%, #b5852e);
+  }
+
+  .pp-page { max-width: 42rem; margin: 2rem auto 3rem; padding: 2.5rem 2.75rem; background: #fffdf7; box-shadow: 0 2px 10px rgba(40, 22, 6, 0.18); }
+  .pp-head { text-align: center; border-bottom: 1px solid #b8955f; padding-bottom: 1rem; margin-bottom: 1.6rem; }
+  .pp-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6b3010; margin: 0 0 0.5rem; }
+  .pp-title { font-size: 2rem; font-weight: 700; color: #1b2a4a; margin: 0; }
+  .pp-theme { font-style: italic; font-size: 1.1rem; color: #4a3520; margin: 0.35rem 0 0; }
+  .pp-meta { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a4f28; margin: 0.6rem 0 0; }
+
+  .pp-ch-head { text-align: center; margin: 0 0 1.4rem; padding-bottom: 0.7rem; border-bottom: 1px solid #d8c4a0; }
+  .pp-ch-title { font-size: 1.5rem; color: #1b2a4a; margin: 0; }
+  .pp-chapter + .pp-chapter { margin-top: 2.5rem; }
+
+  .pp-entry { margin: 0 0 2rem; }
+  .pp-entry + .pp-entry { padding-top: 1.6rem; border-top: 1px dotted #c9ae80; }
+  .pp-entry-title { font-size: 1.2rem; color: #1b2a4a; margin: 0 0 0.8rem; break-after: avoid; page-break-after: avoid; }
+  .pp-key { margin: 0 0 1rem; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid #b5852e; break-inside: avoid; }
+  .pp-key p { font-style: italic; font-size: 1.05rem; line-height: 1.55; margin: 0 0 0.3rem; }
+  .pp-key cite { font-style: normal; font-size: 0.85rem; color: #6b5a45; }
+  .pp-body p { font-size: 1.05rem; line-height: 1.65; margin: 0 0 0.85rem; orphans: 3; widows: 3; }
+  .pp-verses { font-size: 0.85rem; color: #5a4a35; margin: 0.4rem 0 0; }
+  .pp-verses span { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; }
+  .pp-foot { text-align: center; font-size: 0.8rem; letter-spacing: 0.12em; color: #7a4f28; margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid #d8c4a0; }
+
+  @media (max-width: 640px) {
+    .pp-page { margin: 0; padding: 1.5rem 1.1rem; box-shadow: none; }
+  }
+
+  @page { size: letter; margin: 0.75in 0.8in 0.85in; }
+  @media print {
+    html, body { background: #fff; }
+    .pp-bar { display: none; }
+    .pp-page { max-width: none; margin: 0; padding: 0; box-shadow: none; background: #fff; }
+    .pp-newsheet { break-before: page; page-break-before: always; margin-top: 0 !important; }
+    .pp-foot { position: fixed; bottom: -0.55in; left: 0; right: 0; border: 0; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>

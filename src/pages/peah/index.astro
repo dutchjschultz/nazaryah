@@ -1,5 +1,19 @@
 ---
-// src/pages/peah/index.astro · 1130 V9
+// src/pages/peah/index.astro · 1205 V10
+// V10 (Dutch 1205, Pe'ah as a commentary): the page now opens on a short intro —
+// what Pe'ah is (the corner of the field, Leviticus 19:9–10), that each entry is
+// a small harvest from one verse and not a full study, and that gathered chapter
+// by chapter they make a full commentary. NEWEST IN THE FIELD (ten full rows) is
+// gone; in its place LATELY IN THE FIELD — one line of the last eight chapters
+// to gain an entry ("Jude 1 · Galatians 3"), each opening that chapter's scroll.
+// COMPLETE MARKS: a chapter whose every verse has an entry carries a gold
+// "Complete" mark on its rod, and each chapter rod reads "N of M verses"; a book
+// whose every chapter is complete carries the mark on its rod, a gold edge, and
+// "complete" in the Book menu (peahCoverage in src/lib/peah.js, nothing kept by
+// hand). PRINTING: each chapter ends with "Print this chapter" and each book tray
+// with "Print the whole book" — /peah/print/<book>/<chapter> and
+// /peah/print/<book>, every entry in full, laid out for paper. The back link
+// reads Commentary (/commentary).
 // V9 (Pe'ah Book Scrolls 1130 V2): NO CARDS ON /peah. All books now shows as
 // scrolls too: an Old / New Testament heading, then one heavy book rod per book
 // (gold name, chapter count, wax-seal study count) that unrolls onto a tray of
@@ -64,7 +78,7 @@
 // (separate collection, never read by inFeed or study-pool.js).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { parsePeahRef, PEAH_TOPICS, slugify, peahAdded, isNewTestament } from '../../lib/peah.js';
+import { parsePeahRef, PEAH_TOPICS, slugify, peahAdded, isNewTestament, peahCoverage } from '../../lib/peah.js';
 import { showDate } from '../../lib/home-pieces.js';
 import { chapterTheme } from '../../data/peah-chapter-themes.js';
 
@@ -83,17 +97,18 @@ const entries = bibleSorted.map((x, i) => ({ ...x, order: i, topicSlug: x.e.data
 const ROMAN = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
 const roman = (n) => ROMAN.reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
 const shortRef = (x) => (x.e.data.reference || '').replace(x.ref.book, '').trim() || x.e.data.reference;
+const coverage = peahCoverage(entries.map((x) => x.e));
 const books = [];
 for (const x of entries) {
   let b = books[books.length - 1];
   if (!b || b.slug !== x.ref.bookSlug) {
-    b = { slug: x.ref.bookSlug, name: x.ref.heading, nt: isNewTestament(x.ref.bookIndex), items: [], chapters: [] };
+    b = { slug: x.ref.bookSlug, name: x.ref.heading, book: x.ref.book, nt: isNewTestament(x.ref.bookIndex), cov: coverage.book(x.ref.book), items: [], chapters: [] };
     books.push(b);
   }
   b.items.push(x);
   const c = b.chapters[b.chapters.length - 1];
   if (c && c.n === x.ref.chapter) c.items.push(x);
-  else b.chapters.push({ n: x.ref.chapter, roman: roman(x.ref.chapter), theme: chapterTheme(x.ref.book, x.ref.chapter), items: [x] });
+  else b.chapters.push({ n: x.ref.chapter, roman: roman(x.ref.chapter), theme: chapterTheme(x.ref.book, x.ref.chapter), cov: coverage.chapter(x.ref.book, x.ref.chapter), items: [x] });
 }
 const testaments = [['Old Testament', 'ot', false], ['New Testament', 'nt', true]]
   .map(([label, key, nt]) => ({ label, key, books: books.filter((b) => b.nt === nt) }))
@@ -104,8 +119,15 @@ const topics = PEAH_TOPICS
   .map((t) => ({ name: t, slug: slugify(t), count: entries.filter((x) => x.e.data.topic === t).length }))
   .filter((t) => t.count > 0);
 
-// Newest in the Field: the ten most recently added, newest first.
-const newest = [...entries].sort((a, b) => b.added.localeCompare(a.added) || a.order - b.order).slice(0, 10);
+// Lately in the Field: the last eight chapters to gain an entry, newest first.
+const latest = [];
+for (const x of [...entries].sort((a, b) => b.added.localeCompare(a.added) || a.order - b.order)) {
+  if (latest.some((l) => l.bk === x.ref.bookSlug && l.ch === x.ref.chapter)) continue;
+  latest.push({ bk: x.ref.bookSlug, ch: x.ref.chapter, label: `${x.ref.heading} ${x.ref.chapter}`, complete: coverage.chapter(x.ref.book, x.ref.chapter).complete });
+  if (latest.length === 8) break;
+}
+const chaptersDone = books.reduce((n, b) => n + b.chapters.filter((c) => c.cov.complete).length, 0);
+const booksDone = books.filter((b) => b.cov.complete).length;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 ---
 
@@ -114,44 +136,42 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   description="Short reads gathered from the edges of the field — “Thou shalt leave them for the poor and stranger” (Leviticus 19:10)."
 >
   <section class="peah-head">
-    <a href="/blog" class="peah-back">&larr; Studies</a>
+    <a href="/commentary" class="peah-back">&larr; Commentary</a>
     <h1 class="peah-title">Pe'ah</h1>
     <p class="peah-sub">The Corner of the Field</p>
-    <p class="peah-intro">
-      Short reads gathered from the edges of the field — “Thou shalt leave them for the poor
-      and stranger” (Leviticus 19:10).
+    <div class="peah-about">
+      <p>
+        <em>Pe'ah</em> is the Hebrew word for <strong>corner</strong>. The Law told the farmer not to reap
+        the corners of his field, but to leave them for the poor and the stranger to gather
+        (Leviticus 19:9–10).
+      </p>
+      <p>
+        Each Pe'ah here is a small harvest from the corner of one verse. It is not a full study. It is one
+        handful, gathered and set down. Laid side by side, chapter by chapter and book by book, these
+        handfuls become a full commentary on the Scriptures, verse by verse.
+      </p>
+    </div>
+    <p class="peah-count">
+      {plural(entries.length, 'read', 'reads')}
+      {chaptersDone > 0 && <> · {plural(chaptersDone, 'chapter', 'chapters')} complete</>}
+      {booksDone > 0 && <> · {plural(booksDone, 'book', 'books')} complete</>}
     </p>
-    <p class="peah-count">{entries.length} {entries.length === 1 ? 'read' : 'reads'}</p>
   </section>
 
   <div class="peah-wrap">
-    <!-- Newest in the Field: one scroll, unrolled on arrival. -->
-    <section class="peah-ch peah-newest is-open" aria-label="Newest in the Field">
-      <button type="button" class="peah-ch-bar peah-bk-bar" aria-expanded="true" aria-controls="peah-newest-body">
-        <span class="peah-bk-name">Newest in the Field</span>
-        <span class="peah-bk-meta">The ten latest entries</span>
-        <svg class="peah-ch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </button>
-      <div class="peah-ch-body" id="peah-newest-body">
-        <div class="peah-ch-inner">
-          <ol class="peah-rows">
-            {newest.map((x) => (
-              <li class="peah-row">
-                <a href={`/peah/${x.e.slug}`}>
-                  <span class="peah-row-ref peah-row-ref-full">{x.e.data.reference}</span>
-                  <span class="peah-row-main">
-                    <span class="peah-row-title">{x.e.data.title}</span>
-                    {x.e.data.deck && <span class="peah-row-deck">{x.e.data.deck}</span>}
-                  </span>
-                  <span class="peah-row-date">{showDate(x.added)}</span>
-                  <span class="peah-row-go" aria-hidden="true">&rarr;</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
+    <!-- Lately in the Field: the last chapters to gain an entry, one line. -->
+    <nav class="peah-latest" aria-label="Lately in the Field">
+      <span class="peah-latest-label">Lately in the Field</span>
+      <ul class="peah-latest-list">
+        {latest.map((l) => (
+          <li>
+            <a href={`/peah/?bk=${l.bk}&ch=${l.ch}`} data-bk={l.bk} data-ch={l.ch} class:list={['peah-latest-link', { 'is-complete': l.complete }]}>
+              {l.label}{l.complete && <span class="peah-latest-done" title="Chapter complete"> ✦</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <div class="peah-find">
       <label class="peah-search">
@@ -173,7 +193,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
             <option value="">All books ({entries.length})</option>
             {testaments.map((t) => (
               <optgroup label={t.label}>
-                {t.books.map((b) => <option value={b.slug}>{b.name} ({b.items.length})</option>)}
+                {t.books.map((b) => <option value={b.slug}>{b.name} ({b.items.length}){b.cov.complete ? ' — complete' : ''}</option>)}
               </optgroup>
             ))}
           </select>
@@ -199,10 +219,11 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
         <section class="peah-testament" data-testament={t.key}>
           <h2 class="peah-book-name">{t.label}</h2>
           {t.books.map((b) => (
-            <div class="peah-bk is-open" data-book={b.slug}>
+            <div class:list={['peah-bk', 'is-open', { 'is-complete': b.cov.complete }]} data-book={b.slug}>
               <button type="button" class="peah-bk-bar" aria-expanded="true" aria-controls={`peah-bk-${b.slug}`}>
                 <span class="peah-bk-name">{b.name}</span>
                 <span class="peah-bk-meta"><span class="peah-bk-chs">{plural(b.chapters.length, 'chapter', 'chapters')}</span></span>
+                {b.cov.complete && <span class="peah-done" title="Every verse in this book has a Pe'ah">✦ Complete</span>}
                 <span class="peah-ch-seal" title="Studies in this book"><span class="peah-ch-count peah-bk-count">{b.items.length}</span></span>
                 <svg class="peah-ch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
@@ -210,13 +231,15 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
                 <div class="peah-ch-inner">
                   <div class="peah-bk-tray">
                     {b.chapters.map((c) => (
-                      <div class="peah-ch is-open" data-ch={c.n}>
+                      <div class:list={['peah-ch', 'is-open', { 'is-complete': c.cov.complete }]} data-ch={c.n}>
                         <button type="button" class="peah-ch-bar" aria-expanded="true" aria-controls={`peah-ch-${b.slug}-${c.n}`}>
                           <span class="peah-ch-num" aria-hidden="true">{c.roman}</span>
                           <span class="peah-ch-text">
                             <span class="peah-ch-label">{b.name} {c.n}</span>
                             {c.theme && <span class="peah-ch-theme">{c.theme}</span>}
+                            <span class="peah-ch-verses">{c.cov.covered} of {c.cov.total} verses</span>
                           </span>
+                          {c.cov.complete && <span class="peah-done" title="Every verse in this chapter has a Pe'ah">✦ Complete</span>}
                           <span class="peah-ch-seal" title="Studies in this chapter"><span class="peah-ch-count">{c.items.length}</span></span>
                           <svg class="peah-ch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
                         </button>
@@ -235,11 +258,15 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
                                   </a>
                                 </li>
                               ))}
+                              <li class="peah-print-row">
+                                <a href={`/peah/print/${b.slug}/${c.n}`} target="_blank" rel="noopener">Print this chapter</a>
+                              </li>
                             </ol>
                           </div>
                         </div>
                       </div>
                     ))}
+                    <p class="peah-print-book"><a href={`/peah/print/${b.slug}`} target="_blank" rel="noopener">Print the whole book</a></p>
                   </div>
                 </div>
               </div>
@@ -280,10 +307,43 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   .peah-title { font-size: 2.3rem; font-weight: 900; color: #1e1208; font-variant: small-caps; letter-spacing: 0.03em; margin: 0; }
   .peah-sub { font-family: 'Cinzel', Georgia, serif; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: #6b3010; margin: 0.35rem 0 0.9rem; }
   /* italic -> the body serif, never Cinzel */
-  .peah-intro { font-family: var(--font-family-serif); font-size: 1.05rem; font-style: italic; color: #4a3520; max-width: 44rem; margin: 0 auto 0.6rem; line-height: 1.55; }
+  .peah-about { max-width: 42rem; margin: 0 auto 0.9rem; text-align: left; }
+  .peah-about p { font-family: var(--font-family-serif); font-size: 1.08rem; color: #3a2a18; line-height: 1.6; margin: 0 0 0.7rem; }
+  .peah-about strong { color: #6b3010; }
   .peah-count { font-family: 'Cinzel', Georgia, serif; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: #7a4f28; margin: 0; }
 
   .peah-wrap { padding: 2.25rem 1.5rem 3rem; max-width: 62rem; margin: 0 auto; }
+
+  /* ── Lately in the Field: one line of chapter links ── */
+  .peah-latest { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.4rem 0.9rem; padding: 0.8rem 1rem; border-top: 1px solid #c4a97d; border-bottom: 1px solid #c4a97d; }
+  .peah-latest-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6b3010; }
+  .peah-latest-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; justify-content: center; }
+  .peah-latest-list li + li::before { content: '·'; color: #a08a6a; margin-right: 0.5rem; }
+  .peah-latest-link { font-family: var(--font-family-serif); font-size: 1.02rem; color: #2b1d11; text-decoration: none; border-bottom: 1px dotted #a07850; }
+  .peah-latest-link:hover { color: #6b3010; border-bottom-style: solid; }
+  .peah-latest-done { color: #b5852e; }
+  :global(.dark) .peah-latest { border-color: #3a2510; }
+  :global(.dark) .peah-latest-label { color: #c4a46b; }
+  :global(.dark) .peah-latest-link { color: #e8d9b8; }
+
+  /* ── Complete marks ── */
+  .peah-done {
+    flex: 0 0 auto; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.62rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #2a1404; padding: 0.3rem 0.65rem; border-radius: 3px; white-space: nowrap;
+    background: linear-gradient(180deg, #fbe7a8 0%, #e2b85c 55%, #b5852e 100%);
+    box-shadow: 0 0 0 1px #7a5418, 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  .peah-bk.is-complete > .peah-bk-bar { border-top-color: #f0cf7a; border-bottom-color: #d9b46a; box-shadow: inset 0 1px 0 rgba(255, 222, 160, 0.35), 0 0 0 2px #d9b46a; }
+  .peah-ch.is-complete > .peah-ch-bar { box-shadow: inset 0 1px 0 rgba(255, 222, 160, 0.3), 0 0 0 2px #d9b46a; }
+  .peah-ch-verses { font-family: var(--font-family-serif); font-size: 0.85rem; color: #d9c49a; }
+
+  /* ── Print links ── */
+  .peah-print-row { border-top: 1px dotted #c9ae80; text-align: right; padding: 0.55rem 0.6rem 0.2rem; }
+  .peah-print-row a, .peah-print-book a { font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6b3010; text-decoration: none; }
+  .peah-print-row a::before, .peah-print-book a::before { content: '⎙ '; }
+  .peah-print-row a:hover, .peah-print-book a:hover { color: #3a1a04; text-decoration: underline; }
+  .peah-print-book { text-align: right; margin: 0.2rem 0.2rem 0.8rem; }
+  :global(.dark) .peah-print-row a, :global(.dark) .peah-print-book a { color: #e8c98a; }
 
   /* ── Search, three menus, results line ── */
   .peah-find { margin: 2.2rem 0 2rem; }
@@ -329,7 +389,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   [hidden] { display: none !important; }
 
   /* ── Scroll bars: wooden rods with turned gold knobs at each end ── */
-  .peah-bk, .peah-ch { margin: 0 0 0.85rem; filter: drop-shadow(0 3px 5px rgba(40, 22, 6, 0.28)); }
+  .peah-bk, .peah-ch { scroll-margin-top: 110px; margin: 0 0 0.85rem; filter: drop-shadow(0 3px 5px rgba(40, 22, 6, 0.28)); }
   .peah-bk-bar, .peah-ch-bar {
     position: relative; width: 100%; display: flex; align-items: center; gap: 1.1rem;
     padding: 0.85rem 1.25rem 0.85rem 1.1rem; cursor: pointer; text-align: left; border: 0;
@@ -441,6 +501,9 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
     .peah-bk-bar, .peah-ch-bar { gap: 0.7rem; padding: 0.75rem 0.9rem; }
     .peah-bk-name { font-size: 1.05rem; }
     .peah-bk-meta { display: none; }
+    .peah-done { font-size: 0.55rem; padding: 0.25rem 0.45rem; }
+    .peah-ch-bar .peah-done { display: none; }
+    .peah-ch.is-complete .peah-ch-verses::after { content: ' · complete'; color: #f0cf7a; }
     .peah-bk-tray { padding: 0.7rem 0.6rem 0.2rem; }
     .peah-ch-num { flex-basis: 2.8rem; font-size: 1.35rem; padding-right: 0.6rem; }
     .peah-ch-theme { font-size: 1.02rem; }
@@ -502,9 +565,6 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
     b.querySelectorAll<HTMLElement>('.peah-ch').forEach((c) => setOpen(c, false));
   });
 
-  // Newest in the Field rolls up and down on its own.
-  const newestEl = document.querySelector<HTMLElement>('.peah-newest')!;
-  newestEl.querySelector('button')!.addEventListener('click', () => setOpen(newestEl, !newestEl.classList.contains('is-open')));
 
   // Plain text per entry for search: the row's own text now, the full body once
   // the index arrives.
@@ -666,6 +726,25 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   q.value = params.get('q') || '';
   apply(false);
   if (q.value.trim()) loadIndex().then(() => apply(false));
+
+  // Bring the open chapter (or book) into view: on arrival with ?bk=&ch=, and
+  // from a Lately in the Field link.
+  function revealOpen() {
+    const bk = bookEls.find((x) => x.dataset.book === openBook && !x.hidden);
+    const target = bk?.querySelector<HTMLElement>(`.peah-ch[data-ch="${openCh}"]`) || bk;
+    // wait for the rods to finish unrolling (0.4s) so the page has its final height
+    if (target) window.setTimeout(() => target.scrollIntoView({ block: 'start', behavior: 'smooth' }), 450);
+  }
+  if (openBook && !q.value.trim()) revealOpen();
+  document.querySelectorAll<HTMLAnchorElement>('.peah-latest-link').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      q.value = ''; topicSel.value = ''; bookSel.value = ''; sortSel.value = 'bible';
+      openBook = a.dataset.bk!; openCh = a.dataset.ch!;
+      apply(true);
+      revealOpen();
+    });
+  });
 
   let timer = 0;
   q.addEventListener('focus', () => { loadIndex(); });

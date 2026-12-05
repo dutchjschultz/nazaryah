@@ -1,5 +1,11 @@
 ---
-// src/pages/peah/[slug].astro · 1002 V2
+// src/pages/peah/[slug].astro · 1205 V3
+// V3 (Dutch 1205): a "Print or save as PDF" button above the back link (the
+// browser's print box), and a print sheet: the site header, footer and search
+// leave the paper, the page prints black on white with nazaryah.com at the foot,
+// and dark mode never reaches the paper. A "Print the whole chapter" link sits
+// beside it (/peah/print/<book>/<chapter>). The back link opens this entry's
+// chapter on /peah.
 // V2: the heading, the <title> and og:/twitter:title carry the composed title
 // `reference — title` (peahTitle in src/lib/peah.js); the file's title stays plain.
 // One Pe'ah entry — a lighter page than a study. In order: the small-caps
@@ -22,8 +28,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const d = entry.data;
-parsePeahRef(entry); // fails the build on a reference that will not parse
+// parsePeahRef below fails the build on a reference that will not parse
 const shown = peahTitle(d);
+const ref = parsePeahRef(entry);
 ---
 
 <BaseLayout title={`${shown} — Pe'ah | Nazaryah`} description={d.deck} ogTitle={shown}>
@@ -46,9 +53,19 @@ const shown = peahTitle(d);
 
     {d.verses && <p class="pe-verses"><span>Verses:</span> {d.verses}</p>}
 
-    <a href="/peah" class="pe-back">&larr; All Pe'ah</a>
+    <div class="pe-print-tools">
+      <button type="button" class="pe-print" id="pe-print">Print or save as PDF</button>
+      <a href={`/peah/print/${ref.bookSlug}/${ref.chapter}`} class="pe-print-ch" target="_blank" rel="noopener">Print the whole chapter</a>
+    </div>
+    <p class="pe-print-foot">nazaryah.com</p>
+
+    <a href={`/peah/?bk=${ref.bookSlug}&ch=${ref.chapter}`} class="pe-back">&larr; All Pe'ah</a>
   </article>
 </BaseLayout>
+
+<script>
+  document.getElementById('pe-print')?.addEventListener('click', () => window.print());
+</script>
 
 <style>
   .peah-entry {
@@ -143,4 +160,29 @@ const shown = peahTitle(d);
   .pe-back:hover { color: #4a2808; }
   :global(.dark) .pe-back { color: #ba7517; }
   :global(.dark) .pe-back:hover { color: #f0e0bf; }
+
+  /* ── Print (V3) ── */
+  .pe-print-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin: 2rem 0 0; }
+  .pe-print {
+    font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; padding: 0.5rem 0.95rem; border-radius: 4px; border: 1px solid #7a5418; color: #2a1404;
+    background: linear-gradient(180deg, #fbe7a8, #e2b85c 55%, #b5852e);
+  }
+  .pe-print-ch { font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6b3010; }
+  :global(.dark) .pe-print-ch { color: #e8c98a; }
+  .pe-print-foot { display: none; }
+
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(#search-modal), :global(#burnt-edge), .pe-print-tools, .pe-back, .pe-card-deck { display: none !important; }
+    :global(html), :global(body), :global(html.dark), :global(html.dark body) { background: #fff !important; background-image: none !important; color: #000 !important; }
+    .peah-entry { padding: 0; max-width: none; color: #000 !important; }
+    .peah-entry :global(*) { color: #000 !important; }
+    .pe-key { border-left-color: #888 !important; }
+    .pe-print-foot { display: block; text-align: center; font-size: 0.8rem; letter-spacing: 0.12em; margin-top: 2rem; }
+  }
+</style>
+
+<style is:global>
+  /* the paper margins for a single Pe'ah (global: @page cannot be scoped) */
+  @page { size: letter; margin: 0.75in 0.8in 0.85in; }
 </style>
