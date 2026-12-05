@@ -1,4 +1,7 @@
-// investigations 1022 V14.js
+// investigations 1204 V15.js
+// V15: Why Was He Sent? goes live — nucleus + eight witnesses, the columns shape
+// (four left, four right), placed after The Tree in the Midst. Witness blurbs are
+// the hub's own "Eight Answers, One Work" lines; anchors are each study's epigraph.
 // V14: The Tree in the Midst goes live — nucleus + five witnesses, the columns shape
 // (three left, two right), placed after The Trees of Judges. Witness blurbs are the
 // hub's own "Five Witnesses" lines; card lines as Dutch gave them.
@@ -638,6 +641,102 @@ export const INVESTIGATIONS = [
         status: 'live',
         href: '/blog/the-watching-tree',
         blurb: 'The almond’s own name explains the pattern: Yahuah watches over His word to perform it.',
+      },
+    ],
+  },
+  {
+    slug: 'why-was-he-sent',
+    title: 'Why Was He Sent?',
+    shortTitle: 'Why Was He Sent?',
+    deck: 'Eight reasons Scripture gives for sending the Son',
+    // Eight witnesses: the columns shape, four left, four right.
+    layout: 'columns',
+    enterLabel: 'Enter the case',
+    orderNote: 'Numbered as the hub lists them · read in any order',
+    teaching:
+      'Jesus came down from heaven to earth to die on the cross — the cross is the reason He came.',
+    question:
+      'Why did Yahuah send His Son? The pulpit answers with one word. Scripture gives eight reasons, and each one holds up the others. Eight witnesses answer.',
+    soon: false,
+    nucleus: {
+      label: 'The Nucleus',
+      title: 'Why Was He Sent?',
+      href: '/blog/why-was-he-sent',
+      passage: 'Galatians 4:4',
+      blurb: 'Born of a woman, then sent. Scripture gives eight reasons Yahuah sent His Son, and not one can be pulled out without the others falling with it.',
+    },
+    witnesses: [
+      {
+        tag: 'Witness One · Planned',
+        name: 'To Fulfill the Prophets',
+        passage: 'Acts 2:23; 1 Peter 1:20',
+        anchor: 'Isaiah 46:10',
+        status: 'live',
+        href: '/blog/to-fulfill-the-prophets',
+        blurb: 'The Father wrote the plan long before the Son was born, then sent Him to carry it out.',
+      },
+      {
+        tag: 'Witness Two · Preached',
+        name: 'To Preach the Kingdom',
+        passage: 'Luke 4:43; Mark 1:15',
+        anchor: 'Luke 4:43',
+        status: 'live',
+        href: '/blog/to-preach-the-kingdom',
+        blurb: 'In His own words, “for therefore am I sent” — to announce the kingdom and call people to turn back.',
+      },
+      {
+        tag: 'Witness Three · Walked',
+        name: 'To Show How the Law Is Walked',
+        passage: 'John 15:10; 1 John 2:6',
+        anchor: 'Deuteronomy 18:18',
+        status: 'live',
+        href: '/blog/to-show-how-the-law-is-walked',
+        blurb: 'He kept His Father’s commandments and left a pattern to follow.',
+      },
+      {
+        tag: 'Witness Four · Offered',
+        name: 'To Be the Spotless Lamb',
+        passage: 'Hebrews 5:8-9; 1 Peter 1:19',
+        anchor: 'Exodus 12:5',
+        status: 'live',
+        href: '/blog/to-be-the-spotless-lamb',
+        blurb: 'A lamb had to live without blemish before it could be offered.',
+      },
+      {
+        tag: 'Witness Five · Undone',
+        name: 'To Destroy the Works of the Devil',
+        passage: '1 John 3:4-8',
+        anchor: 'Genesis 3:15',
+        status: 'live',
+        href: '/blog/to-destroy-the-works-of-the-devil',
+        blurb: 'Those works are sin, and sin is the transgression of the Law.',
+      },
+      {
+        tag: 'Witness Six · Gathered',
+        name: 'To Gather Yahuah’s Scattered Sheep',
+        passage: 'Matthew 15:24; John 10:16',
+        anchor: 'Ezekiel 34:23',
+        status: 'live',
+        href: '/blog/to-gather-yahuahs-scattered-sheep',
+        blurb: '“I am not sent but unto the lost sheep of the house of Israel.”',
+      },
+      {
+        tag: 'Witness Seven · Shown',
+        name: 'To Show What the Father Is Like',
+        passage: 'John 14:9-10; John 17:6',
+        anchor: 'Exodus 34:6',
+        status: 'live',
+        href: '/blog/to-show-what-the-father-is-like',
+        blurb: 'He made the Father’s name and character known.',
+      },
+      {
+        tag: 'Witness Eight · Last',
+        name: 'To Be the Last Messenger',
+        passage: 'Mark 12:1-9; Hebrews 1:1-2',
+        anchor: 'Isaiah 5:7',
+        status: 'live',
+        href: '/blog/to-be-the-last-messenger',
+        blurb: 'After servant upon servant, the owner of the vineyard “sent him also last.”',
       },
     ],
   },
