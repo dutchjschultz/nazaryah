@@ -1,4 +1,5 @@
-// trilogies 1130 V5.js
+// trilogies 1206 V6.js
+// V6 (Deep and the Pit Etsy Package 1206 V1): The Sea, the Deep, and the Dragon added first (the-sea, the-deep-and-the-pit, king-over-the-proud).
 // V5 (associations batch 79): Blessing and Cursing added first (the-tree-between-the-mountains, cursed-while-claiming-the-blessing, the-law-that-carries-his-name).
 // V4 (Etsy Batch 1105 V1): The Serpent and the Lamb added first (king-over-the-proud, behold-now-behemoth, behold-the-lamb).
 // V3: The Making of Lucifer's subtitle line (Dutch 1023). Every trilogy now has one.
@@ -29,6 +30,16 @@
 // study, and on a trilogy without exactly three studies (src/lib/trilogies.js).
 
 export const TRILOGIES = [
+  {
+    id: "the-sea-the-deep-and-the-dragon",
+    title: "The Sea, the Deep, and the Dragon",
+    line: "The world’s restless waters, the deep beneath them, and the king who rules from them.",
+    studies: [
+      { slug: "the-sea", deck: "The sea is the world. Hold the word steady and Revelation opens." },
+      { slug: "the-deep-and-the-pit", deck: "The deep of Genesis is Revelation’s bottomless pit. One word, start to finish." },
+      { slug: "king-over-the-proud", deck: "Leviathan is no loose end. He is the old serpent, king of the proud." },
+    ],
+  },
   {
     id: "blessing-and-cursing",
     title: "Blessing and Cursing",

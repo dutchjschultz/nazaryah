@@ -1,4 +1,5 @@
-// blog-groups 1205 V102.js
+// blog-groups 1206 V103.js
+// V103 (Deep and the Pit Etsy Package 1206 V1): the-deep-and-the-pit joins scripture-unfiltered (category Scripture Unfiltered). Map total 256 -> 257.
 // V102 (Dutch 1205): why-was-he-sent moves buried-in-plain-sight -> scripture-unfiltered (category Scripture Unfiltered; strictly biblical, not a current-world subject). Map total stays 256.
 // V101 (Why Was He Sent Etsy Package 1204 V1): why-was-he-sent joins buried-in-plain-sight (category Buried in Plain Sight). Map total 255 -> 256.
 // V100 (Gold Silver and Clay Etsy Package 1204 V1): gold-silver-and-clay joins scripture-unfiltered (category Scripture Unfiltered). Map total 254 -> 255.
@@ -552,6 +553,7 @@ export const POST_GROUP = {
   'the-salt-of-the-earth': 'scripture-unfiltered',
   'the-sea': 'scripture-unfiltered',
   'gold-silver-and-clay': 'scripture-unfiltered',
+  'the-deep-and-the-pit': 'scripture-unfiltered',
   'why-was-he-sent': 'scripture-unfiltered',
 };
 
