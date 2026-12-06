@@ -1,5 +1,10 @@
 ---
-// src/pages/quick-scroll/index.astro · 1130 V5
+// src/pages/quick-scroll/index.astro · 1205 V6
+// V6 (Dutch 1205): every book stands alone (canon V3: 66 books, no twenty-two count, no note). For every book,
+// written or not, the page now hands QuickScrollBook its facts: chapters and verses (the pinned KJV counts in
+// src/data/bible/verse-counts.json), how many Pe'ah entries it holds (with the /peah address that opens it), and
+// `studies` — the Quick Scroll plus its companions. The count line reads "N of 66 books have a Quick Scroll".
+// The page title reads Commentary, its new home.
 // V5 (Quick Scroll Upload 1130 V1): `scrollRole: "companion"` posts sort by `order` ascending (no `order` after, in collection order).
 // V4 (Genesis Quick Scroll 1102): a canon section's `intro` slug becomes an opening-study card (`intros`, keyed by
 // section id), shown on that section's page above its books. The Torah opens with Five Books, One Walk.
@@ -16,7 +21,9 @@
 // Study URLs are unchanged; this page only links to them.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import QuickScrollBook from '../../components/QuickScrollBook.jsx';
-import { CANON, TANAK_NOTE, TOTAL_BOOKS, DOUBLE_BOOKS, BOOK_SLUGS } from '../../data/quick-scroll-canon.js';
+import { CANON, TOTAL_BOOKS, BOOK_SLUGS } from '../../data/quick-scroll-canon.js';
+import VERSE_COUNTS from '../../data/bible/verse-counts.json' with { type: 'json' };
+import { parsePeahRef } from '../../lib/peah.js';
 import { STUDY_SERIES, seriesItems } from '../../lib/study-series.js';
 import { postHref } from '../../lib/post-href.js';
 import { getCollection } from 'astro:content';
@@ -65,13 +72,36 @@ for (const half of CANON) for (const sec of half.sections) {
   if (p) intros[sec.id] = card(p);
 }
 
-const count = Object.keys(scrolls).filter((k) => scrolls[k].main).reduce((n, k) => n + (DOUBLE_BOOKS.includes(k) ? 2 : 1), 0);
+const count = Object.keys(scrolls).filter((k) => scrolls[k].main).length;
+
+// Facts for every book, written or not.
+const peahBySlug = {};
+for (const e of await getCollection('peah', ({ data }) => data.draft !== true)) {
+  const r = parsePeahRef(e);
+  peahBySlug[r.bookSlug] = (peahBySlug[r.bookSlug] ?? 0) + 1;
+}
+const kslug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const facts = {};
+for (const half of CANON) for (const sec of half.sections) for (const g of sec.groups) for (const b of g.books) {
+  const kjv = b.kjv ?? b.name;
+  const vc = VERSE_COUNTS.books[kjv];
+  if (!vc) throw new Error(`/quick-scroll: "${kjv}" is not in src/data/bible/verse-counts.json — give the book a \`kjv\` name.`);
+  const sc = scrolls[b.slug];
+  facts[b.slug] = {
+    chapters: vc.length,
+    verses: vc.reduce((n, v) => n + v, 0),
+    peah: peahBySlug[kslug(kjv)] ?? 0,
+    peahHref: `/peah/?bk=${kslug(kjv)}`,
+    studies: (sc?.main ? 1 : 0) + (sc?.companions.length ?? 0),
+  };
+}
 ---
-<BaseLayout title="The Quick Scroll - Berean Studies - Nazaryah" description="The Holy Scriptures, book by book — cliff-notes walkthroughs of whole books of the Bible, with the companion studies that go deeper.">
+<BaseLayout title="The Quick Scroll - Commentary - Nazaryah" description="The Holy Scriptures, book by book — cliff-notes walkthroughs of whole books of the Bible, with the companion studies that go deeper.">
   <header class="qs-head">
+    <a href="/commentary" class="qs-back">&larr; Commentary</a>
     <h1>The Quick Scroll</h1>
     <p class="qs-sub">The Holy Scriptures, Book by Book</p>
-    <p class="qs-count">{count} of {TOTAL_BOOKS} books</p>
+    <p class="qs-count">{count} of {TOTAL_BOOKS} books have a Quick Scroll</p>
   </header>
-  <QuickScrollBook client:load canon={CANON} tanakNote={TANAK_NOTE} scrolls={scrolls} intros={intros} />
+  <QuickScrollBook client:load canon={CANON} scrolls={scrolls} intros={intros} facts={facts} />
 </BaseLayout>
