@@ -1,5 +1,11 @@
 ---
-// ReadingSet.astro · 1023 V7
+// ReadingSet.astro · 1206 V8
+// V8 (Mistaken Identity Etsy Package 1206 V1): optional per-trilogy fields from trilogies.js.
+//   accent    the frame, header and "You are reading" marker take it (text on the dark
+//             leather uses a lightened tint of it, so it stays readable)
+//   numbered  each study shows Part 1 / 2 / 3, and the standing sentence says so
+//   umbrella  a line under the panel links the sister trilogy's first study, in ITS accent
+// A trilogy without them looks exactly as before.
 // V7 (Trilogy Triptych brief 1023 V1): the trilogy's title links to its tab on the
 // Trilogies page (/trilogies#<key>). The data now comes from src/data/trilogies.js
 // through reading-sets.js; nothing else here changes.
@@ -41,7 +47,7 @@
 // tokens have no dark value and the fallback silently wins.
 
 import { getEntry } from 'astro:content';
-import { setsFor, readingId, READING_SETS } from '../data/reading-sets.js';
+import { setsFor, sistersOf, readingId, READING_SETS } from '../data/reading-sets.js';
 import { postHref } from '../lib/post-href.js';
 
 const { current, only } = Astro.props;
@@ -75,7 +81,15 @@ const sets = chosen.length
               }),
             )
           ).filter(Boolean);
-          return { ...set, readings };
+          const sisters = (
+            await Promise.all(
+              sistersOf(set).map(async (o) => {
+                const entry = o.readings[0].slug ? await getEntry('posts', o.readings[0].slug).catch(() => null) : null;
+                return entry ? { title: o.title, accent: o.accent, href: postHref(entry) } : null;
+              }),
+            )
+          ).filter(Boolean);
+          return { ...set, readings, sisters };
         }),
       )
     ).filter((s) => s.readings.length > 1 && (!current || s.readings.some((r) => r.here)))
@@ -85,18 +99,22 @@ const sets = chosen.length
 {sets.length > 0 && (
   <div class="rs-wrap" data-reading-sets data-pagefind-ignore>
     {sets.map((set, si) => (
-      <aside class="rs" id={only ? set.key : undefined} aria-label={`Trilogy: ${set.title}`} data-set={set.key} hidden={si > 0}>
+      <div class="rs-set" data-set={set.key} hidden={si > 0}>
+      <aside class:list={['rs', { 'rs-accent': set.accent }]} style={set.accent ? `--rs-accent:${set.accent}` : undefined} id={only ? set.key : undefined} aria-label={`Trilogy: ${set.title}`}>
         <div class="rs-inner">
           <header class="rs-head">
             <p class="rs-kicker">A Trilogy</p>
             <p class="rs-title"><a href={`/trilogies#${set.key}`} class="rs-title-link">{set.title}</a></p>
-            <p class="rs-intro">Three studies that stand on their own and shed light on one another. Start with any one.</p>
+            <p class="rs-intro">{set.numbered
+              ? 'Three studies in order. Each part builds on the one before it.'
+              : 'Three studies that stand on their own and shed light on one another. Start with any one.'}</p>
           </header>
 
           <ul class="rs-list" style={`--rs-cols:${set.readings.length}`}>
-            {set.readings.map((r) => (
+            {set.readings.map((r, ri) => (
               <li class={r.here ? 'rs-item rs-here' : 'rs-item'}>
                 {r.here && <span class="rs-mark">You are reading</span>}
+                {set.numbered && <span class="rs-part">Part {ri + 1}</span>}
                 {r.here ? (
                   <span class="rs-name" aria-current="page">{r.title}</span>
                 ) : (
@@ -120,6 +138,12 @@ const sets = chosen.length
           )}
         </div>
       </aside>
+      {set.sisters.map((o) => (
+        <p class="rs-sister" style={o.accent ? `--rs-accent:${o.accent}` : undefined}>
+          <a href={o.href}>Sister trilogy: {o.title}{' '}<span aria-hidden="true">&rarr;</span></a>
+        </p>
+      ))}
+      </div>
     ))}
   </div>
 )}
@@ -159,7 +183,7 @@ const sets = chosen.length
     border-radius: 6px;
     box-shadow: 0 6px 22px rgba(43, 29, 17, 0.28);
   }
-  .rs[hidden] { display: none; }
+  .rs-set[hidden] { display: none; }
   .rs-inner {
     border: 1px solid #8a6520;
     outline: 1px solid rgba(196, 154, 78, 0.35);
@@ -284,6 +308,18 @@ const sets = chosen.length
   .rs-also-link:hover { border-color: #e2b864; background: rgba(196, 154, 78, 0.18); }
   .rs-also-link:focus-visible { outline: 2px solid #c49a4e; outline-offset: 2px; }
 
+  .rs-part {
+    font-family: 'Cinzel', serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c49a4e;
+  }
+  .rs-sister { margin: -1rem 0 1.75rem; text-align: center; font-family: 'Crimson Pro', 'Crimson Text', Georgia, serif; font-size: 1.12rem; font-weight: 600; }
+  .rs-sister a { color: var(--rs-accent, #8a6520); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .rs-sister a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
   @media (max-width: 680px) {
     .rs-inner { padding: 0.9rem 0.9rem 0.95rem; }
     .rs-list { grid-template-columns: 1fr; }
@@ -304,4 +340,15 @@ const sets = chosen.length
   :global(.dark) .rs-also-title,
   :global(.dark) .rs-also-arrow { color: #e2b864; }
   :global(.dark) .rs-here { background: rgba(160, 69, 28, 0.3); }
+  :global(.dark) .rs-sister a { color: color-mix(in srgb, var(--rs-accent, #c49a4e) 60%, white); }
+
+  /* A trilogy with its own accent (both themes; the panel is dark in each). */
+  .rs-accent { --rs-tint: color-mix(in srgb, var(--rs-accent) 70%, white); }
+  .rs-accent .rs-inner, :global(.dark) .rs-accent .rs-inner { border-color: var(--rs-accent); outline-color: color-mix(in srgb, var(--rs-accent) 45%, transparent); }
+  .rs-accent .rs-kicker, .rs-accent .rs-title, .rs-accent .rs-part,
+  :global(.dark) .rs-accent .rs-kicker, :global(.dark) .rs-accent .rs-title { color: var(--rs-tint); }
+  .rs-accent .rs-title-link { border-bottom-color: var(--rs-accent); }
+  .rs-accent .rs-list, .rs-accent .rs-item { border-color: color-mix(in srgb, var(--rs-accent) 60%, transparent); }
+  .rs-accent .rs-here, :global(.dark) .rs-accent .rs-here { background: color-mix(in srgb, var(--rs-accent) 26%, transparent); }
+  .rs-accent .rs-mark, :global(.dark) .rs-accent .rs-mark { background: var(--rs-accent); color: #fff; }
 </style>

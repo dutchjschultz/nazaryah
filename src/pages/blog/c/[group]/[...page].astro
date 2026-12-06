@@ -9,6 +9,7 @@ import BlogCard from '../../../../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
 import { BLOG_GROUPS, groupOf, POSTS_PER_PAGE, extrasOf } from '../../../../data/blog-groups.js';
 import { COLLECTIONS, collectionSlugs, leavesTopic } from '../../../../data/collections.js';
+import { inPartOrder } from '../../../../data/reading-sets.js';
 import { isSeriesCompanion, seriesFor, companionCount } from '../../../../lib/study-series.js';
 
 export async function getStaticPaths({ paginate }) {
@@ -28,7 +29,7 @@ export async function getStaticPaths({ paginate }) {
         if (pa !== null || pb !== null) return (pb ?? -Infinity) - (pa ?? -Infinity);
         return b.data.date.valueOf() - a.data.date.valueOf();
       });
-    return paginate(posts, { params: { group: g.key }, pageSize: POSTS_PER_PAGE, props: { group: g } });
+    return paginate(inPartOrder(posts), { params: { group: g.key }, pageSize: POSTS_PER_PAGE, props: { group: g } });
   });
   // COLLECTION pages: same template, fed from src/data/collections.js. Adding a
   // collection there adds its page here with no template change.

@@ -1,4 +1,5 @@
-// trilogies 1206 V6.js
+// trilogies 1206 V7.js
+// V7 (Mistaken Identity Etsy Package 1206 V1): Mistaken Identity: Wisdom and Mistaken Identity: The Word added first, under one umbrella. New optional fields: accent, kicker, numbered, umbrella.
 // V6 (Deep and the Pit Etsy Package 1206 V1): The Sea, the Deep, and the Dragon added first (the-sea, the-deep-and-the-pit, king-over-the-proud).
 // V5 (associations batch 79): Blessing and Cursing added first (the-tree-between-the-mountains, cursed-while-claiming-the-blessing, the-law-that-carries-his-name).
 // V4 (Etsy Batch 1105 V1): The Serpent and the Lamb added first (king-over-the-proud, behold-now-behemoth, behold-the-lamb).
@@ -25,11 +26,45 @@
 //            material outside the posts collection names `href` + `title` instead.
 //   home     optional: pins the trilogy as one Featured Picks card (home-pieces)
 //            — { deck, group, location, date, featuredAt, featuredUntil }
+//   accent   optional: the trilogy's own color (hex) — its study cards' left border
+//            and kicker, its panel, its tab's top edge. Without one, the house look.
+//   kicker   optional, with accent: the small line above the title on its study cards
+//   numbered optional: true shows Part 1 / 2 / 3 (each part builds on the one before)
+//   umbrella optional: a label shared by sister trilogies. List them next to each
+//            other: their tabs sit together under it and their panels link across.
 //
 // One study may sit in several trilogies. The build fails on a slug with no live
 // study, and on a trilogy without exactly three studies (src/lib/trilogies.js).
 
 export const TRILOGIES = [
+  {
+    id: "mistaken-identity-wisdom",
+    title: "Mistaken Identity: Wisdom",
+    line: "The wisdom came first, and it belonged to the Father. The Son came later and received it.",
+    accent: "#A07C1F",
+    kicker: "Mistaken Identity · Wisdom",
+    numbered: true,
+    umbrella: "Mistaken Identity — The Father’s Fingerprints",
+    studies: [
+      { slug: "mistaken-identity-wisdom-the-voice-in-the-street", deck: "Is the Wisdom of Proverbs really Yahushua? Proverbs 1–3 answers plainly." },
+      { slug: "mistaken-identity-wisdom-before-the-hills", deck: "Proverbs 8 says Wisdom was there before the hills. Who was speaking?" },
+      { slug: "mistaken-identity-wisdom-who-carries-her", deck: "Proverbs ends with wisdom living in a woman. The Son carried it fully." },
+    ],
+  },
+  {
+    id: "mistaken-identity-the-word",
+    title: "Mistaken Identity: The Word",
+    line: "The word belonged to the Father. The Son carried it.",
+    accent: "#1F6F6B",
+    kicker: "Mistaken Identity · The Word",
+    numbered: true,
+    umbrella: "Mistaken Identity — The Father’s Fingerprints",
+    studies: [
+      { slug: "mistaken-identity-word-and-yahuah-said", deck: "Yahuah's word does not describe things. It makes them happen, every time." },
+      { slug: "mistaken-identity-word-in-the-beginning", deck: "John 1 retells Genesis 1: the Father's word, made flesh in a Son." },
+      { slug: "mistaken-identity-word-words-that-were-not-his", deck: "Yahushua said his words were not his own. Whose were they, then?" },
+    ],
+  },
   {
     id: "the-sea-the-deep-and-the-dragon",
     title: "The Sea, the Deep, and the Dragon",

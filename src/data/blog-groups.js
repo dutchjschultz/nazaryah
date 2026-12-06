@@ -1,4 +1,5 @@
-// blog-groups 1206 V103.js
+// blog-groups 1206 V104.js
+// V104 (Mistaken Identity Etsy Package 1206 V1): the six Mistaken Identity studies join the-root (category The Root). Map total 257 -> 263.
 // V103 (Deep and the Pit Etsy Package 1206 V1): the-deep-and-the-pit joins scripture-unfiltered (category Scripture Unfiltered). Map total 256 -> 257.
 // V102 (Dutch 1205): why-was-he-sent moves buried-in-plain-sight -> scripture-unfiltered (category Scripture Unfiltered; strictly biblical, not a current-world subject). Map total stays 256.
 // V101 (Why Was He Sent Etsy Package 1204 V1): why-was-he-sent joins buried-in-plain-sight (category Buried in Plain Sight). Map total 255 -> 256.
@@ -320,6 +321,12 @@ export const POST_GROUP = {
   'the-gift-that-blinds': 'the-root',
   'tried-in-the-reins': 'the-root',
   'the-lucifer-deception': 'the-root',  // batch 71 (1023): rewritten as a word study; moves here from buried-in-plain-sight
+  'mistaken-identity-wisdom-the-voice-in-the-street': 'the-root',
+  'mistaken-identity-wisdom-before-the-hills': 'the-root',
+  'mistaken-identity-wisdom-who-carries-her': 'the-root',
+  'mistaken-identity-word-and-yahuah-said': 'the-root',
+  'mistaken-identity-word-in-the-beginning': 'the-root',
+  'mistaken-identity-word-words-that-were-not-his': 'the-root',
 
   // ── The Quick Scroll (51) ──
   'esther-ishtar-marduk': 'the-quick-scroll',

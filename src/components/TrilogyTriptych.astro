@@ -1,5 +1,8 @@
 ---
-// src/components/TrilogyTriptych.astro · 1023 V1
+// src/components/TrilogyTriptych.astro · 1206 V2
+// V2 (Mistaken Identity Etsy Package 1206 V1): trilogies sharing an `umbrella` sit side by side in the
+// tab row under that label; a tab with an `accent` wears it as its top edge; a `numbered`
+// trilogy shows Part 1 / 2 / 3 on its panels. Trilogies without these are unchanged.
 // V1 (Trilogy Triptych brief 1023 V1): one trilogy at a time, chosen from a row of
 // tabs, shown as a triptych — three arched panels side by side, the centre one
 // taller, like an altarpiece. Each panel is the whole link: a gold seal, the study
@@ -29,18 +32,34 @@ const isPage = size === 'page';
 const stageId = (id: string) => (isPage ? id : `${idBase}-${id}`);
 const pickId = (id: string) => (isPage ? `tt-tab-${id}` : `${idBase}-pick-${id}`);
 const first = trilogies[0]?.id;
+// The tab row in runs: neighbours with the same umbrella share one labelled group.
+const runs: { umbrella?: string; items: typeof trilogies }[] = [];
+for (const t of trilogies) {
+  const last = runs[runs.length - 1];
+  if (t.umbrella && last?.umbrella === t.umbrella) last.items.push(t);
+  else runs.push({ umbrella: t.umbrella, items: [t] });
+}
 ---
 {trilogies.length > 0 && (
   <div class:list={['tt', `tt--${size}`]} data-tt data-size={size} data-current={first}>
     {isPage ? (
       <div class="tt-tabs" role="tablist" aria-label="Trilogies">
-        {trilogies.map((t) => (
-          <button type="button" role="tab" class="tt-tab" id={pickId(t.id)} data-tt-pick={t.id}
-            aria-selected={t.id === first ? 'true' : 'false'} aria-controls={stageId(t.id)} tabindex={t.id === first ? 0 : -1}>
-            <span class="tt-tab-eyebrow">Trilogy</span>
-            <span class="tt-tab-title">{t.title}</span>
-          </button>
-        ))}
+        {runs.map((run) => {
+          const tabs = run.items.map((t) => (
+            <button type="button" role="tab" class:list={['tt-tab', { 'tt-tab--accent': t.accent }]} id={pickId(t.id)} data-tt-pick={t.id}
+              style={t.accent ? `--tt-accent:${t.accent}` : undefined}
+              aria-selected={t.id === first ? 'true' : 'false'} aria-controls={stageId(t.id)} tabindex={t.id === first ? 0 : -1}>
+              <span class="tt-tab-eyebrow">Trilogy</span>
+              <span class="tt-tab-title">{t.title}</span>
+            </button>
+          ));
+          return run.umbrella ? (
+            <div class="tt-run" role="presentation">
+              <span class="tt-run-label">{run.umbrella}</span>
+              <div class="tt-run-tabs" role="presentation">{tabs}</div>
+            </div>
+          ) : tabs;
+        })}
       </div>
     ) : (
       <div class="tt-list">
@@ -67,6 +86,7 @@ const first = trilogies[0]?.id;
               <a class:list={['tt-panel', i === 1 ? 'tt-panel--centre' : i === 0 ? 'tt-panel--left' : 'tt-panel--right']}
                 href={s.href} tabindex={t.id === first ? undefined : -1}>
                 <span class="tt-seal" aria-hidden="true"><span>✦</span></span>
+                {t.numbered && <span class="tt-part">Part {i + 1}</span>}
                 <span class="tt-panel-title">{s.title}</span>
                 {s.deck && <span class="tt-panel-deck">{s.deck}</span>}
                 <span class="tt-read">Read the study <span aria-hidden="true">&rarr;</span></span>
@@ -193,7 +213,7 @@ const first = trilogies[0]?.id;
   /* ── Page size ────────────────────────────────────────────────────────── */
   .tt--page { max-width: 64rem; margin: 0 auto; }
   .tt-tabs {
-    display: flex; gap: 0.4rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+    display: flex; align-items: flex-end; gap: 0.4rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
     padding: 0 0.2rem; position: relative; z-index: 1;
     scrollbar-color: #b89150 transparent;
   }
@@ -203,6 +223,13 @@ const first = trilogies[0]?.id;
     background: #e8d9b3; border: 1px solid #c8a878; border-bottom: none; border-radius: 8px 8px 0 0;
     color: #5b4530; margin-bottom: -1px; transition: background 0.15s ease, color 0.15s ease;
   }
+  .tt-run { flex: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .tt-run-tabs { display: flex; align-items: flex-end; gap: 0.4rem; }
+  .tt-run-label { font-family: var(--font-display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; color: #6b4d17; text-align: center; white-space: nowrap; }
+  .tt-tab--accent { border-top: 4px solid var(--tt-accent) !important; }
+  .tt-part { font-family: var(--font-display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6520; }
+  .tt--menu .tt-part { font-size: 0.56rem; color: #e2bd62; }
+  :global(.dark) .tt-run-label, :global(.dark) .tt-part { color: #d4a85f; }
   .tt-tab:hover { background: #f0e3c2; color: #2b1d11; }
   .tt-tab[aria-selected='true'] { background: #f5e8c8; color: #2b1d11; border-color: #9c7c4c; padding-bottom: 0.7rem; }
   .tt-tab:focus-visible { outline: 2px solid #8a6520; outline-offset: -3px; }

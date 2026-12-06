@@ -1,4 +1,7 @@
-// reading-sets 1023 V15.js
+// reading-sets 1206 V16.js
+// V16 (Mistaken Identity Etsy Package 1206 V1): carries a trilogy's optional accent / kicker / numbered / umbrella through,
+// and adds sistersOf(set) (same umbrella) and accentSetFor(slug) (the study card's accent),
+// and inPartOrder(posts) (a numbered trilogy lists Part 1, 2, 3).
 // V15 (Trilogy Triptych brief 1023 V1): the trilogies now live in ONE list,
 // src/data/trilogies.js (edit that file, not this one). This file keeps the shape
 // the Trilogy panel (ReadingSet), the homepage pin and the studies map read —
@@ -68,6 +71,10 @@ export const READING_SETS = [...TRILOGIES].reverse().map((t) => ({
   title: t.title,
   readings: t.studies.map((s) => (s.slug ? { slug: s.slug, line: s.deck } : { href: s.href, title: s.title, line: s.deck })),
   ...(t.home ? { home: t.home } : {}),
+  accent: t.accent,
+  kicker: t.kicker,
+  numbered: t.numbered === true,
+  umbrella: t.umbrella,
 }));
 
 // A reading is identified by its slug (a study) or its href (book material).
@@ -75,3 +82,23 @@ export const readingId = (r) => r.slug ?? r.href;
 
 export const setsFor = (id) =>
   READING_SETS.filter((s) => s.readings.some((r) => readingId(r) === id));
+
+// Sister trilogies: the others under the same umbrella label.
+export const sistersOf = (set) =>
+  set.umbrella ? READING_SETS.filter((s) => s.umbrella === set.umbrella && s.key !== set.key) : [];
+
+// The trilogy whose accent a study's card wears, if any.
+export const accentSetFor = (slug) => setsFor(slug).find((s) => s.accent) ?? null;
+
+// A numbered trilogy's studies published on one day read Part 1, 2, 3 in a listing:
+// they keep the places the date sort gave them, refilled in part order.
+export const inPartOrder = (posts) => {
+  const out = [...posts];
+  for (const set of READING_SETS.filter((s) => s.numbered)) {
+    const at = out.flatMap((p, i) => (set.readings.some((r) => r.slug === p.slug) ? [i] : []));
+    if (at.length < 2 || new Set(at.map((i) => +out[i].data.date)).size > 1) continue;
+    const parts = set.readings.map((r) => at.map((i) => out[i]).find((p) => p.slug === r.slug)).filter(Boolean);
+    at.forEach((i, n) => { out[i] = parts[n]; });
+  }
+  return out;
+};
