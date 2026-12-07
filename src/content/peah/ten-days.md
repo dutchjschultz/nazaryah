@@ -14,7 +14,7 @@ added: 2026-12-06
 
 The Master does not promise Smyrna an escape. He promises prison, testing, and death for some. Then He promises life.
 
-Ten days was a testing time before. Daniel asked, "Prove thy servants, I beseech thee, ten days" (Daniel 1:12),.
+Ten days was a testing time before. Daniel asked, "Prove thy servants, I beseech thee, ten days" (Daniel 1:12).
 
 Prophecy also counts a day for a year: "I have appointed thee each day for a year" (Ezekiel 4:6). Read that way, the ten days fit the last great Roman persecution, which began in 303 and ended with the edict of 313. For ten years the empire burned the Scriptures and put believers to death.
 
