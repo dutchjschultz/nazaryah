@@ -43,7 +43,7 @@ Through all of it the deep is never a rival power. Yahuah “set a compass upon 
 
 ## From Tehom to Abyssos
 
-When the Hebrew Scriptures were put into Greek, the Septuagint rendered *tehom* in Genesis 1:2 as *abyssos*, the abyss. That one choice is the bridge. Every time the apostolic writings say “the deep” or “the bottomless pit,” the word under it is *abyssos*, and the Greek-reading Hebrew heard Genesis 1:2 behind it. The KJV English word “pit” in Revelation hides this, but the Greek reader could not miss it.
+When the Hebrew Scriptures were put into Greek, the Septuagint rendered *tehom* in Genesis 1:2 as *abyssos*, the abyss. That one choice is the bridge. In every passage this study follows (Luke 8:31, Romans 10:7, and the seven in Revelation), the word under “the deep” or “the bottomless pit” is *abyssos*, and the Greek-reading Hebrew heard Genesis 1:2 behind it. The KJV English word “pit” in Revelation hides this, but the Greek reader could not miss it.
 
 Paul shows that sea and deep are the same thing in Scripture’s mind. Moses said the commandment is not “beyond the sea” (Deuteronomy 30:13). Quoting that verse, Paul writes, “Who shall descend into the deep?” (Romans 10:7). He swaps sea for *abyssos* without explaining himself, because to him they carry the same meaning.
 
