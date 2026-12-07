@@ -1,4 +1,5 @@
-// home-pieces 1023 V9.js
+// home-pieces 1207 V10.js
+// V10 (Dutch 1207): Last 30 Days lists only the newest five Pe'ah entries (RECENT_LIMIT).
 // V9 (associations batch 70): a book study series' companions stay off the homepage; the main study stands for the book.
 // V8: a trilogy can be pinned as ONE Featured Picks card (Awake and Divided,
 // Dutch 1019). A reading-sets.js set with a `home` block becomes a piece titled
@@ -43,7 +44,8 @@
 // expire; a pin steps down when a newer pin of its category is named.
 // LAST 30 DAYS — every dated piece within WINDOW_DAYS of the build date, minus
 // the featured ones, grouped by section (SECTIONS in series-skins.js). Groups
-// run in order of their newest item; items newest first. The window is
+// run in order of their newest item; items newest first, cut to RECENT_LIMIT
+// where a section has one (Pe'ah: five). The window is
 // computed at build time, so the site rebuilds daily (netlify/functions/
 // rotate-featured.mjs) to keep it honest.
 // Excluded everywhere: drafts, `unlisted` go-deeper pages, `companionOf`
@@ -65,6 +67,8 @@ import { READING_SETS } from '../data/reading-sets.js';
 
 export const FEATURED_SLOTS = 10;
 export const WINDOW_DAYS = 30;
+// Most rows a section may list in Last 30 Days; a section not named lists all.
+const RECENT_LIMIT = { peah: 5 };
 
 const iso = (d) => (d == null || d === '' ? null : d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
@@ -256,7 +260,7 @@ export function recentGroups(pieces, featured, now = new Date()) {
     .map(([key, items]) => {
       items.sort(newestFirst);
       const s = SECTIONS[key];
-      return { key, name: s.name, href: s.href, accent: skinOf(key).accent, symbol: symbolKeyOf(key), items };
+      return { key, name: s.name, href: s.href, accent: skinOf(key).accent, symbol: symbolKeyOf(key), items: items.slice(0, RECENT_LIMIT[key]) };
     })
     .sort((a, b) => b.items[0].date.localeCompare(a.items[0].date) || a.name.localeCompare(b.name));
 }
