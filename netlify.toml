@@ -345,3 +345,9 @@
   from = "/peah/the-only-wise-god-our-savior"
   to = "/peah/the-only-wise-god-our-saviour"
   status = 301
+
+# Pe'ah Revelation 1207: the 1008 Revelation 2:8 entry was replaced by Revelation 2:8-9.
+[[redirects]]
+  from = "/peah/the-first-and-the-last-who-was-dead"
+  to = "/peah/rich-in-poverty"
+  status = 301
