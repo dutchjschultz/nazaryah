@@ -1,4 +1,7 @@
-// watchmans-desk 1203 V26.js
+// watchmans-desk 1207 V27.js
+// V27: loaded "The People Asked for a King" (weekly-letter, week-ending, 7 December, standalone),
+// Watchman's Desk Lesson 1207 V2. Body word for word, ending "nazaryah.com". Strapline 1 Samuel 8:7;
+// law -> new canonical "The king's law" (Deuteronomy 17:16-20), a FIFTEENTH string, added to the V12 list.
 // V26: loaded "The Other Side of the Road" (weekly-letter, week-ending, 3 December, standalone),
 // Etsy Load The Other Side of the Road 1203 V1. Body word for word from the docx, starting "This week settlers
 // came into Taybeh"; three h2 sections (Passed By on the Other Side / Who Is My Neighbor? / Go and Do).
@@ -83,6 +86,7 @@
 //   No likeness of male or female  (added V20)
 //   Taking a gift  (added V24)
 //   False report  (added V25)
+//   The king's law  (added V27)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -143,6 +147,18 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "the-people-asked-for-a-king",
+    kind: "weekly-letter", status: "week-ending", date: "7 December 2026",
+    sortDate: "2026-12-07",
+    eyebrow: "",
+    title: "The People Asked for a King",
+    deck: "The world says the next election will make the rulers listen, and calls it a Christian nation. Yahuah says He warned what kings would take, and His Law, not a ruler's borrowed Bible words, is the test.",
+    body: "This week the talk was about one thing: the people voted, and the rulers carried on anyway. On The Young Turks, Cenk Uygur asked why a war most of the country is said to oppose draws no vote to end it, and Tucker Carlson answered that both parties will keep funding it. On Fox's Ingraham Angle, Tim Burchett said leaders told him members \"couldn't afford\" to give up trading stocks, and called Congress \"crooked as a dog's leg.\" MeidasTouch played Don Bacon admitting his party had been \"a rubber stamp.\" And on Candace Owens's channel, the host noted that politicians quote \"Genesis 12:3 this and Genesis 12:3 that\" while churches in the West Bank were allegedly set on fire.",
+    strapline: "And Yahuah said unto Samuel, ... they have not rejected thee, but they have rejected me, that I should not reign over them.",
+    law: "The king's law",
+    source: "standalone",
+  },
   {
     slug: "the-other-side-of-the-road",
     kind: "weekly-letter", status: "week-ending", date: "3 December 2026",
