@@ -1,14 +1,24 @@
 {
-  "name": "Cube Cheat Sheet",
-  "short_name": "Cube",
-  "description": "3x3 cube steps and algorithms.",
+  "name": "The Dutch Twist",
+  "short_name": "Dutch Twist",
+  "description": "Solve the 3x3 cube, Dutch style.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#141518",
   "theme_color": "#141518",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
