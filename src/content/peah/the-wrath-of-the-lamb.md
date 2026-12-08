@@ -7,7 +7,7 @@ keyVerse: "And said to the mountains and rocks, Fall on us, and hide us from the
 keyVerseRef: "Revelation 6:16"
 verses: "Revelation 6:15 · Revelation 6:16 · Revelation 6:17 · Isaiah 2:19"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 Kings, great men, rich men, captains, the mighty, slaves, and free men all "hid themselves in the dens and in the rocks of the mountains" (Revelation 6:15). They "said to the mountains and rocks, Fall on us, and hide us from the face of him that sitteth on the throne, and from the wrath of the Lamb" (Revelation 6:16). "For the great day of his wrath is come; and who shall be able to stand?" (Revelation 6:17).

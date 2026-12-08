@@ -7,7 +7,7 @@ keyVerse: "And when he had taken the book, the four beasts and four and twenty e
 keyVerseRef: "Revelation 5:8"
 verses: "Revelation 5:8 · Exodus 30:7 · Psalm 141:2 · 1 Timothy 2:5 · Revelation 8:4"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 When the Lamb takes the book, the elders fall down before Him. Each one holds "harps, and golden vials full of odours, which are the prayers of saints" (Revelation 5:8). Vials are bowls. Odours are incense, sweet smoke.

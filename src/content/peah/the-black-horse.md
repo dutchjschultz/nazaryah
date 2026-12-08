@@ -7,7 +7,7 @@ keyVerse: "And I heard a voice in the midst of the four beasts say, A measure of
 keyVerseRef: "Revelation 6:6"
 verses: "Leviticus 26:26 · Amos 8:11 · 1 Samuel 16:13 · Revelation 18:11"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 The third seal opens: "lo a black horse; and he that sat on him had a pair of balances in his hand" (Revelation 6:5). Balances are scales for weighing. A voice calls out, "A measure of wheat for a penny, and three measures of barley for a penny; and see thou hurt not the oil and the wine" (Revelation 6:6).

@@ -7,7 +7,7 @@ keyVerse: "And hast made us unto our God kings and priests: and we shall reign o
 keyVerseRef: "Revelation 5:10"
 verses: "Revelation 5:10 · 1 Peter 1:19, 21 · Psalm 37:11"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 The elders sing a new song: "Thou art worthy to take the book, and to open the seals thereof: for thou wast slain, and hast redeemed us to God by thy blood out of every kindred, and tongue, and people, and nation" (Revelation 5:9). "And hast made us unto our God kings and priests: and we shall reign on the earth" (Revelation 5:10).

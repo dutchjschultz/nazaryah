@@ -7,7 +7,7 @@ keyVerse: "And white robes were given unto every one of them; and it was said un
 keyVerseRef: "Revelation 6:11"
 verses: "Revelation 6:11 · Luke 15:22 · Daniel 12:13 · 1 Thessalonians 4:14"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 "And white robes were given unto every one of them; and it was said unto them, that they should rest yet for a little season, until their fellowservants also and their brethren, that should be killed as they were, should be fulfilled" (Revelation 6:11).

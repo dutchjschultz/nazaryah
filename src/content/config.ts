@@ -1,4 +1,5 @@
-// content config 1114 V37
+// content config 1207 V38
+// V38 (Dutch 1207): a Pe'ah entry's `added` may carry the load's time (comment only).
 // V37 (Carried West Etsy Upload 1114 V1): `home` may be a nested path
 // ("/counterfeit/carried-west/under-the-oak"), same pattern as `route`; the
 // Carried West studies live one level under their category page.
@@ -433,7 +434,8 @@ const peahCollection = defineCollection({
     date: z.coerce.date(),
     // The day the entry went ONTO THE SITE — not the day it was written. Orders
     // the /peah Newest in the Field band and its Newest / Oldest sort. Blank
-    // falls back to `date`.
+    // falls back to `date`. Give every load its clock time, marked Z
+    // (2026-12-07T18:46:00Z): the homepage lists a day's latest load first.
     added: z.coerce.date().optional(),
     draft: z.boolean().optional(),
     // HOMEPAGE FEATURED PICKS (index.astro, src/lib/home-pieces.js). `featured`

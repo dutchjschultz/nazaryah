@@ -7,7 +7,7 @@ keyVerse: "And I beheld when he had opened the sixth seal, and, lo, there was a 
 keyVerseRef: "Revelation 6:12"
 verses: "Revelation 6:12 · Revelation 6:13 · Revelation 6:14 · Isaiah 13:10 · Isaiah 13:17 · Revelation 20:11"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 The sixth seal opens: "there was a great earthquake; and the sun became black as sackcloth of hair, and the moon became as blood" (Revelation 6:12). Sackcloth was rough black cloth worn in mourning. "The stars of heaven fell unto the earth, even as a fig tree casteth her untimely figs, when she is shaken of a mighty wind" (Revelation 6:13). Untimely figs are unripe ones, shaken loose early. "The heaven departed as a scroll when it is rolled together; and every mountain and island were moved out of their places" (Revelation 6:14).

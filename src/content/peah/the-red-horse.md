@@ -7,7 +7,7 @@ keyVerse: "And there went out another horse that was red: and power was given to
 keyVerseRef: "Revelation 6:4"
 verses: "Leviticus 26:25 · Matthew 10:34 · Revelation 2:10"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 The second seal opens. "There went out another horse that was red: and power was given to him that sat thereon to take peace from the earth, and that they should kill one another: and there was given unto him a great sword" (Revelation 6:4).

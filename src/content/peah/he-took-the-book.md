@@ -7,7 +7,7 @@ keyVerse: "And he came and took the book out of the right hand of him that sat u
 keyVerseRef: "Revelation 5:7"
 verses: "Daniel 7:13-14 · Matthew 28:18 · Revelation 11:15"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 "And he came and took the book out of the right hand of him that sat upon the throne" (Revelation 5:7).

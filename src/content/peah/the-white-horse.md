@@ -7,7 +7,7 @@ keyVerse: "And I saw, and behold a white horse: and he that sat on him had a bow
 keyVerseRef: "Revelation 6:2"
 verses: "Revelation 19:11 · Psalm 45:4-5 · Acts 2:37"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 The Lamb opens the first seal. A voice like thunder says, "Come and see" (Revelation 6:1). "And I saw, and behold a white horse: and he that sat on him had a bow; and a crown was given unto him: and he went forth conquering, and to conquer" (Revelation 6:2).

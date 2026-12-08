@@ -7,7 +7,7 @@ keyVerse: "And one of the elders saith unto me, Weep not: behold, the Lion of th
 keyVerseRef: "Revelation 5:5"
 verses: "Genesis 49:9-10 · Isaiah 11:1, 10 · Hebrews 7:14 · Revelation 3:21 · Revelation 22:16"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 "Weep not: behold, the Lion of the tribe of Juda, the Root of David, hath prevailed to open the book, and to loose the seven seals thereof" (Revelation 5:5).

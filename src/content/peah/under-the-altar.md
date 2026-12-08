@@ -7,7 +7,7 @@ keyVerse: "And when he had opened the fifth seal, I saw under the altar the soul
 keyVerseRef: "Revelation 6:9"
 verses: "Leviticus 17:11 · Genesis 4:10"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 "And when he had opened the fifth seal, I saw under the altar the souls of them that were slain for the word of God, and for the testimony which they held" (Revelation 6:9).

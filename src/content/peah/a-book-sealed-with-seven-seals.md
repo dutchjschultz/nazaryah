@@ -7,7 +7,7 @@ keyVerse: "And I saw in the right hand of him that sat on the throne a book writ
 keyVerseRef: "Revelation 5:1"
 verses: "Ezekiel 2:10 · Jeremiah 32:10 · Leviticus 25:25"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 "And I saw in the right hand of him that sat on the throne a book written within and on the backside, sealed with seven seals" (Revelation 5:1). The book here is a scroll. It is full, written on both sides. And it is shut tight.

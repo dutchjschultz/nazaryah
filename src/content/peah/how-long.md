@@ -7,7 +7,7 @@ keyVerse: "And they cried with a loud voice, saying, How long, O Lord, holy and 
 keyVerseRef: "Revelation 6:10"
 verses: "Revelation 6:10 · Deuteronomy 32:35 · Deuteronomy 32:43 · Luke 18:7-8 · Romans 12:19"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 "And they cried with a loud voice, saying, How long, O Lord, holy and true, dost thou not judge and avenge our blood on them that dwell on the earth?" (Revelation 6:10).

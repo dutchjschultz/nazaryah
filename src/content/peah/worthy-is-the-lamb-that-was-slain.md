@@ -7,7 +7,7 @@ keyVerse: "Saying with a loud voice, Worthy is the Lamb that was slain to receiv
 keyVerseRef: "Revelation 5:12"
 verses: "Revelation 5:11 · Revelation 5:12 · Daniel 7:10 · Revelation 7:12"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 John hears "the voice of many angels round about the throne," numbering "ten thousand times ten thousand, and thousands of thousands" (Revelation 5:11). They cry, "Worthy is the Lamb that was slain to receive power, and riches, and wisdom, and strength, and honour, and glory, and blessing" (Revelation 5:12).

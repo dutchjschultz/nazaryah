@@ -7,7 +7,7 @@ keyVerse: "And I looked, and behold a pale horse: and his name that sat on him w
 keyVerseRef: "Revelation 6:8"
 verses: "Ezekiel 14:21 · Leviticus 26:22-26 · Acts 2:27 · Revelation 20:14"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 The fourth seal opens: "behold a pale horse: and his name that sat on him was Death, and Hell followed with him. And power was given unto them over the fourth part of the earth, to kill with sword, and with hunger, and with death, and with the beasts of the earth" (Revelation 6:8).

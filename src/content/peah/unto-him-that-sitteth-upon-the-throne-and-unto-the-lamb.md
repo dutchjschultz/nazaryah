@@ -7,7 +7,7 @@ keyVerse: "And every creature which is in heaven, and on the earth, and under th
 keyVerseRef: "Revelation 5:13"
 verses: "Revelation 5:13 · Revelation 5:14 · John 5:22 · Philippians 2:11 · Revelation 7:10"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 Every creature everywhere joins in: "Blessing, and honour, and glory, and power, be unto him that sitteth upon the throne, and unto the Lamb for ever and ever" (Revelation 5:13). The beasts say, "Amen," and the elders "worshipped him that liveth for ever and ever" (Revelation 5:14).

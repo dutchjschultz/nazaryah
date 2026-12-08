@@ -1,4 +1,8 @@
-// home-pieces 1207 V10.js
+// home-pieces 1207 V11.js
+// V11 (Dutch 1207): Pe'ah entries added the same day run latest load first. An
+// entry's `added` may carry the load's time (2026-12-07T18:46:00Z, clock time
+// marked Z so the day never shifts); it breaks same-day ties, then title
+// (numbers read as numbers: 5:2 before 5:11).
 // V10 (Dutch 1207): Last 30 Days lists only the newest five Pe'ah entries (RECENT_LIMIT).
 // V9 (associations batch 70): a book study series' companions stay off the homepage; the main study stands for the book.
 // V8: a trilogy can be pinned as ONE Featured Picks card (Awake and Divided,
@@ -72,7 +76,7 @@ const RECENT_LIMIT = { peah: 5 };
 
 const iso = (d) => (d == null || d === '' ? null : d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
-function piece({ key, title, deck, href, date, section, group, data = {}, cta }) {
+function piece({ key, title, deck, href, date, loadedAt = 0, section, group, data = {}, cta }) {
   if (data.featured === true && !data.featuredAt) {
     throw new Error(`home-pieces: ${key} has featured: true but no featuredAt (the date it was named a pick).`);
   }
@@ -82,6 +86,7 @@ function piece({ key, title, deck, href, date, section, group, data = {}, cta })
     deck: deck || '',
     href,
     date: iso(date),
+    loadedAt, // same-day tie-breaker (V11)
     section,
     // One card per category in Featured Picks (V5): the skin it wears by
     // override, else its section.
@@ -135,6 +140,7 @@ export async function homePieces() {
       deck: p.data.deck,
       href: `/peah/${p.slug}`,
       date: peahAdded(p.data), // the day it went onto the site (1017)
+      loadedAt: peahAdded(p.data).getTime(),
       section: 'peah',
       data: p.data,
     })),
@@ -224,7 +230,7 @@ export async function homePieces() {
   return list;
 }
 
-const newestFirst = (a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.title.localeCompare(b.title);
+const newestFirst = (a, b) => (b.date ?? '').localeCompare(a.date ?? '') || (a.section === b.section ? b.loadedAt - a.loadedAt : 0) || a.title.localeCompare(b.title, 'en', { numeric: true });
 
 /** The featured picks (V5): pins first, then auto-fill, one per category, at most FEATURED_SLOTS. */
 export function featuredPicks(pieces) {

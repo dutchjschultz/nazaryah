@@ -7,7 +7,7 @@ keyVerse: "And I beheld, and, lo, in the midst of the throne and of the four bea
 keyVerseRef: "Revelation 5:6"
 verses: "Exodus 12:5-6 · 1 Samuel 2:10 · Revelation 12:11"
 date: 2026-12-07
-added: 2026-12-07
+added: 2026-12-07T18:46:00Z
 ---
 
 John hears "Lion." He turns and sees a Lamb. "Lo, in the midst of the throne ... stood a Lamb as it had been slain, having seven horns and seven eyes, which are the seven Spirits of God sent forth into all the earth" (Revelation 5:6).
