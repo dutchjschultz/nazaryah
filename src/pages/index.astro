@@ -1,5 +1,8 @@
 ---
-// src/pages/index.astro · 1202 V30
+// src/pages/index.astro · 1207 V31
+// V31 (Dutch 1207): Last 30 Days is five studies drawn at random from the past 30
+// days, a new five each day (recentPicks in home-pieces.js); the section
+// dropdowns are gone. Each row: section symbol and name, date, title, deck.
 // V30 (Dutch 1202): ten Featured Picks — The Watchman's Desk (newest letter)
 // back as the ninth card, Pe'ah tenth; two rows of five.
 // V29 (Front Page Rotation Brief 1202 V1): Featured Picks is nine slots. Eight
@@ -116,7 +119,7 @@ import Symbol from '../components/Symbol.astro';
 import FeastHero from '../components/FeastHero.jsx';
 import { sortedEntries, KINDS } from '../data/watchmans-desk.js';
 import { latestVideos, CHANNEL_URL } from '../lib/youtube-feed.js';
-import { homePieces, recentGroups, showDate } from '../lib/home-pieces.js';
+import { homePieces, recentPicks, showDate } from '../lib/home-pieces.js';
 import { frontSlots, thinPools } from '../lib/front-rotation.js';
 
 // ── SCRIPTURE INSIGHT (strip) — the single latest posted insight, read at build
@@ -168,7 +171,7 @@ const rotationPayload = { ...rotation.payload, fixed: Boolean(testDate) };
 }
 for (const t of thinPools(rotation.pools)) console.warn(`[front-rotation] thin pool: ${t}`);
 if (rotation.pools.missingBooks.length) console.warn(`[front-rotation] no chapters on the site: ${rotation.pools.missingBooks.join(', ')}`);
-const recent = recentGroups(pieces, rotation.fixedCards);
+const recent = recentPicks(pieces, rotation.fixedCards, rotationNow);
 ---
 
 <BaseLayout
@@ -598,64 +601,21 @@ const recent = recentGroups(pieces, rotation.fixedCards);
     <section class="home-band" aria-labelledby="last-30-days">
       <div class="home-shell">
         <h2 id="last-30-days" class="home-h2">Last 30 Days</h2>
-        <p class="home-sub">Added in the past month, filed by where each study lives. Open a section to see them.</p>
-        <div class="home-recent">
-          {/* Two stacks, left to right then down (0, 2, 4… left; 1, 3, 5… right), so an
-              open section grows only in its own column. Under 720px the stacks dissolve
-              (display: contents) and `order` puts the sections back in sequence. */}
-          <div class="home-recent-col">
-            {recent.map((g, i) => ({ g, i })).filter(({ i }) => i % 2 === 0).map(({ g, i }) => (
-              <details class="home-group" style={`--grp-accent: ${g.accent}; order: ${i}`}>
-                <summary>
-                  <span class="home-group-name">
-                    <svg class="home-group-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-                    <span class="home-group-symbol" aria-hidden="true"><Symbol name={g.symbol} size="1.05rem" /></span>{g.name} <span class="home-group-count">({g.items.length})</span>
-                  </span>
-                  <a class="home-group-all" href={g.href}>View all <span aria-hidden="true">→</span></a>
-                </summary>
-                <ul class="home-group-list">
-                  {g.items.map((it) => (
-                    <li>
-                      <a href={it.href}>
-                        <span class="home-item-line">
-                          <span class="home-item-title">{it.title}</span>
-                          <span class="home-item-date">{showDate(it.date)}</span>
-                        </span>
-                        {it.deck && <span class="home-item-deck">{it.deck}</span>}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-          <div class="home-recent-col">
-            {recent.map((g, i) => ({ g, i })).filter(({ i }) => i % 2 === 1).map(({ g, i }) => (
-              <details class="home-group" style={`--grp-accent: ${g.accent}; order: ${i}`}>
-                <summary>
-                  <span class="home-group-name">
-                    <svg class="home-group-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-                    <span class="home-group-symbol" aria-hidden="true"><Symbol name={g.symbol} size="1.05rem" /></span>{g.name} <span class="home-group-count">({g.items.length})</span>
-                  </span>
-                  <a class="home-group-all" href={g.href}>View all <span aria-hidden="true">→</span></a>
-                </summary>
-                <ul class="home-group-list">
-                  {g.items.map((it) => (
-                    <li>
-                      <a href={it.href}>
-                        <span class="home-item-line">
-                          <span class="home-item-title">{it.title}</span>
-                          <span class="home-item-date">{showDate(it.date)}</span>
-                        </span>
-                        {it.deck && <span class="home-item-deck">{it.deck}</span>}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-        </div>
+        <p class="home-sub">Five studies from the past month. A new five every day.</p>
+        <ul class="home-recent">
+          {recent.map((it) => (
+            <li>
+              <a class="home-recent-row" href={it.href} style={`--grp-accent: ${it.accent}`}>
+                <span class="home-item-line">
+                  <span class="home-item-section"><span class="home-group-symbol" aria-hidden="true"><Symbol name={it.sectionSymbol} size="1rem" /></span>{it.sectionName}</span>
+                  <span class="home-item-date">{showDate(it.date)}</span>
+                </span>
+                <span class="home-item-title">{it.title}</span>
+                {it.deck && <span class="home-item-deck">{it.deck}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
@@ -835,48 +795,23 @@ const recent = recentGroups(pieces, rotation.fixedCards);
     .home-pick { flex: 0 0 calc((100% - 4 * 0.9rem) / 5); min-width: 0; display: flex; }
     .home-pick > :global(.series-card) { width: 100%; }
 
-    /* Last 30 Days row symbol, in the section's own colour. */
-    .home-group-symbol { display: inline-flex; margin-right: 0.2rem; color: var(--grp-accent); }
-
-    /* Last 30 Days: closed dropdowns, a series-color bar on the left edge. */
-    /* V28: two across, each column grows on its own (align start). */
-    .home-recent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.1rem; align-items: start; max-width: 74rem; margin: 0 auto; }
-    .home-recent-col { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
-    @media (max-width: 720px) {
-      .home-recent { display: flex; flex-direction: column; align-items: stretch; gap: 0.85rem; }
-      .home-recent-col { display: contents; }
+    /* Last 30 Days (V31): the day's five, full-width rows with the section's
+       colour as a bar on the left edge. */
+    .home-recent { list-style: none; margin: 0 auto 1.4rem; padding: 0; max-width: 56rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .home-recent-row {
+      display: block; padding: 0.85rem 1.2rem; text-decoration: none; background: #141210;
+      border: 1px solid rgba(201,169,97,0.14); border-left: 3px solid var(--grp-accent); border-radius: 4px;
+      transition: background .15s ease;
     }
-    .home-group {
-      background: #141210; border: 1px solid rgba(201,169,97,0.14); border-left: 3px solid var(--grp-accent);
-      border-radius: 4px;
-    }
-    .home-group summary {
-      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 0.95rem 1.2rem;
-    }
-    .home-group summary::-webkit-details-marker { display: none; }
-    .home-group summary:focus-visible { outline: 2px solid var(--grp-accent); outline-offset: 2px; }
-    .home-group-name { min-width: 0; display: flex; align-items: center; flex-wrap: nowrap; column-gap: 0.3rem; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; color: #f5e6c8; }
-    /* The open cue: a gold chevron the size of the symbol, right-pointing when
-       closed, turned down when open (V28; the SEE LIST label is gone). */
-    .home-group-chev { display: inline-block; width: 1.15rem; height: 1.15rem; flex: none; color: #d4af37; margin-right: 0.3rem; transition: transform .2s ease; }
-    .home-group[open] .home-group-chev { transform: rotate(90deg); }
-    .home-group summary { transition: background .15s ease; border-radius: 4px; }
-    .home-group summary:hover { background: #1c1915; }
-    .home-group-count { color: #a09078; font-size: 0.95rem; }
-    .home-group-all {
-      flex: none; font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
-      font-weight: 700; color: #c9a961; text-decoration: none;
-    }
-    .home-group-all:hover { color: #f5e6c8; }
-    .home-group-list { list-style: none; margin: 0; padding: 0 1.2rem 0.6rem; }
-    .home-group-list li { border-top: 1px solid rgba(201,169,97,0.1); }
-    .home-group-list a { display: block; padding: 0.7rem 0; text-decoration: none; }
-    .home-item-line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; flex-wrap: wrap; }
-    .home-item-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; line-height: 1.3; color: #e8d9b8; }
-    .home-group-list a:hover .home-item-title { color: #f0c450; }
-    .home-item-date { flex: none; font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8f8268; }
-    .home-item-deck { display: block; margin-top: 0.2rem; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.98rem; line-height: 1.45; color: #a09078; }
+    .home-recent-row:hover { background: #1c1915; }
+    .home-recent-row:focus-visible { outline: 2px solid var(--grp-accent); outline-offset: 2px; }
+    .home-group-symbol { display: inline-flex; color: var(--grp-accent); }
+    .home-item-line { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem 1rem; margin-bottom: 0.3rem; }
+    .home-item-section { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Cinzel', serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #c9a961; }
+    .home-item-title { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.3; color: #f5e6c8; }
+    .home-recent-row:hover .home-item-title { color: #f0c450; }
+    .home-item-date { flex: none; font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a09078; }
+    .home-item-deck { display: block; margin-top: 0.2rem; font-family: var(--font-family-serif); font-style: italic; font-size: 0.98rem; line-height: 1.45; color: #a09078; }
 
     /* ============================================================
        THE WATCHMAN'S REPORT — field-notes band. Deliberately looks
@@ -1012,8 +947,7 @@ const recent = recentGroups(pieces, rotation.fixedCards);
     @media (max-width: 600px) {
       .home-shell, .wr-container, .yt-inner { padding: 0 1rem; }
       .wr-section { padding: 1.5rem 0 1.75rem; }
-      .home-group summary { padding: 0.9rem 1rem; }
-      .home-group-list { padding: 0 1rem 0.5rem; }
+      .home-recent-row { padding: 0.8rem 1rem; }
     }
   </style>
 

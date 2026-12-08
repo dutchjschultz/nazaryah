@@ -1,4 +1,7 @@
-// home-pieces 1207 V11.js
+// home-pieces 1207 V12.js
+// V12 (Dutch 1207): Last 30 Days is five studies drawn at random from the past 30
+// days, a new five every day (recentPicks). The section dropdowns, recentGroups
+// and V10's RECENT_LIMIT are gone.
 // V11 (Dutch 1207): Pe'ah entries added the same day run latest load first. An
 // entry's `added` may carry the load's time (2026-12-07T18:46:00Z, clock time
 // marked Z so the day never shifts); it breaks same-day ties, then title
@@ -46,12 +49,12 @@
 // FEATURED PICKS — see V5: pins (`featured: true`, newest `featuredAt` first)
 // then auto-fill, one card per category, at most FEATURED_SLOTS. Picks never
 // expire; a pin steps down when a newer pin of its category is named.
-// LAST 30 DAYS — every dated piece within WINDOW_DAYS of the build date, minus
-// the featured ones, grouped by section (SECTIONS in series-skins.js). Groups
-// run in order of their newest item; items newest first, cut to RECENT_LIMIT
-// where a section has one (Pe'ah: five). The window is
-// computed at build time, so the site rebuilds daily (netlify/functions/
-// rotate-featured.mjs) to keep it honest.
+// LAST 30 DAYS — RECENT_PICKS pieces drawn from every dated piece within
+// WINDOW_DAYS, minus the fixed Featured Picks cards. The draw is seeded by the
+// day, so every build that day shows the same five; the day turns at noon UTC,
+// when the site rebuilds (netlify/functions/rotate-featured.mjs). At most
+// RECENT_PER_SECTION from one section, so a big Pe'ah load cannot fill the list,
+// and yesterday's draw sits out.
 // Excluded everywhere: drafts, `unlisted` go-deeper pages, `companionOf`
 // read-throughs (they ride with their parent), and anything not live.
 import { isSeriesCompanion } from './study-series.js';
@@ -71,8 +74,8 @@ import { READING_SETS } from '../data/reading-sets.js';
 
 export const FEATURED_SLOTS = 10;
 export const WINDOW_DAYS = 30;
-// Most rows a section may list in Last 30 Days; a section not named lists all.
-const RECENT_LIMIT = { peah: 5 };
+export const RECENT_PICKS = 5;
+const RECENT_PER_SECTION = 2;
 
 const iso = (d) => (d == null || d === '' ? null : d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
@@ -252,23 +255,43 @@ export function featuredPicks(pieces) {
   return picks;
 }
 
-/** Last 30 Days: [{ key, name, href, accent, items }] in order of newest item. */
-export function recentGroups(pieces, featured, now = new Date()) {
-  const cutoff = iso(new Date(now.getTime() - WINDOW_DAYS * 864e5));
+// A fixed number for a string (FNV-1a, then a final mix so near-equal strings scatter).
+const hash = (str) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 0x01000193);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+};
+
+/** Last 30 Days: the day's random five (V12), each with its section's name, accent and symbol. */
+export function recentPicks(pieces, featured, now = Date.now()) {
+  const cutoff = iso(new Date(now - WINDOW_DAYS * 864e5));
   const shown = new Set(featured.map((p) => p.key));
-  const bySection = new Map();
-  for (const p of pieces) {
-    if (!p.date || p.date < cutoff || shown.has(p.key) || p.trilogy) continue;
-    if (!bySection.has(p.section)) bySection.set(p.section, []);
-    bySection.get(p.section).push(p);
-  }
-  return [...bySection.entries()]
-    .map(([key, items]) => {
-      items.sort(newestFirst);
-      const s = SECTIONS[key];
-      return { key, name: s.name, href: s.href, accent: skinOf(key).accent, symbol: symbolKeyOf(key), items: items.slice(0, RECENT_LIMIT[key]) };
-    })
-    .sort((a, b) => b.items[0].date.localeCompare(a.items[0].date) || a.name.localeCompare(b.name));
+  const pool = pieces.filter((p) => p.date && p.date >= cutoff && !shown.has(p.key) && !p.trilogy);
+  const draw = (day, out = new Set()) => {
+    const perSection = {};
+    const ranked = pool
+      .filter((p) => !out.has(p.key))
+      .map((p) => ({ p, n: hash(`${day}:${p.key}`) }))
+      .sort((a, b) => a.n - b.n || a.p.key.localeCompare(b.p.key));
+    const picks = [];
+    for (const { p } of ranked) {
+      if (picks.length === RECENT_PICKS) break;
+      if ((perSection[p.section] ?? 0) >= RECENT_PER_SECTION) continue;
+      perSection[p.section] = (perSection[p.section] ?? 0) + 1;
+      picks.push(p);
+    }
+    return picks;
+  };
+  const day = Math.floor((now - 432e5) / 864e5); // noon UTC to noon UTC
+  const yesterday = new Set(pool.length >= RECENT_PICKS * 4 ? draw(day - 1).map((p) => p.key) : []);
+  return draw(day, yesterday).map((p) => ({
+    ...p,
+    sectionName: SECTIONS[p.section].name,
+    accent: skinOf(p.section).accent,
+    sectionSymbol: symbolKeyOf(p.section),
+  }));
 }
 
 /** "Oct 10, 2026" — dates are calendar days, so read them in UTC. */
