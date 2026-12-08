@@ -1,10 +1,11 @@
 // Network first: a new upload appears on the next online visit. The saved copy runs offline.
-const CACHE = 'say-it-in-thai';
+const CACHE = 'say-it-in-thai-2';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
 });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// Drop the pre-1208 saved copy; caches.match would otherwise find it first when offline.
+self.addEventListener('activate', e => e.waitUntil(caches.delete('say-it-in-thai').then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
