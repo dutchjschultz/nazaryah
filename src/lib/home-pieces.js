@@ -1,7 +1,8 @@
-// home-pieces 1207 V12.js
-// V12 (Dutch 1207): Last 30 Days is five studies drawn at random from the past 30
-// days, a new five every day (recentPicks). The section dropdowns, recentGroups
-// and V10's RECENT_LIMIT are gone.
+// home-pieces 1207 V13.js
+// V13 (Dutch 1207): Last 30 Days is back in section dropdowns, each a random five
+// that changes every day. Pe'ah and The Quick Scroll (no longer Berean Studies)
+// share one Commentary dropdown: ten, two of them Quick Scrolls when there are any.
+// V12: one random five for the whole site. Undone the same day by V13.
 // V11 (Dutch 1207): Pe'ah entries added the same day run latest load first. An
 // entry's `added` may carry the load's time (2026-12-07T18:46:00Z, clock time
 // marked Z so the day never shifts); it breaks same-day ties, then title
@@ -49,12 +50,13 @@
 // FEATURED PICKS — see V5: pins (`featured: true`, newest `featuredAt` first)
 // then auto-fill, one card per category, at most FEATURED_SLOTS. Picks never
 // expire; a pin steps down when a newer pin of its category is named.
-// LAST 30 DAYS — RECENT_PICKS pieces drawn from every dated piece within
-// WINDOW_DAYS, minus the fixed Featured Picks cards. The draw is seeded by the
-// day, so every build that day shows the same five; the day turns at noon UTC,
-// when the site rebuilds (netlify/functions/rotate-featured.mjs). At most
-// RECENT_PER_SECTION from one section, so a big Pe'ah load cannot fill the list,
-// and yesterday's draw sits out.
+// LAST 30 DAYS — every dated piece within WINDOW_DAYS, minus the fixed Featured
+// Picks cards, filed in dropdowns (its section, or the one RECENT_GROUP names).
+// Each dropdown draws RECENT_PICKS at random, or its RECENT_DRAWS quotas. The
+// draw is seeded by the day, so every build that day shows the same ones; the
+// day turns at noon UTC, when the site rebuilds (netlify/functions/
+// rotate-featured.mjs). Yesterday's draw comes back only when a section has
+// nothing else to fill with. Rows run newest first; so do the dropdowns.
 // Excluded everywhere: drafts, `unlisted` go-deeper pages, `companionOf`
 // read-throughs (they ride with their parent), and anything not live.
 import { isSeriesCompanion } from './study-series.js';
@@ -74,8 +76,12 @@ import { READING_SETS } from '../data/reading-sets.js';
 
 export const FEATURED_SLOTS = 10;
 export const WINDOW_DAYS = 30;
-export const RECENT_PICKS = 5;
-const RECENT_PER_SECTION = 2;
+const RECENT_PICKS = 5;
+// Sections filed under another dropdown.
+const RECENT_GROUP = { peah: 'commentary', 'quick-scroll': 'commentary' };
+// Dropdowns with their own size: `max` rows, `quota` of them from a named section
+// first (as many as there are), the rest from the others.
+const RECENT_DRAWS = { commentary: { max: 10, quota: ['quick-scroll', 2] } };
 
 const iso = (d) => (d == null || d === '' ? null : d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
@@ -264,34 +270,40 @@ const hash = (str) => {
   return (h ^ (h >>> 16)) >>> 0;
 };
 
-/** Last 30 Days: the day's random five (V12), each with its section's name, accent and symbol. */
-export function recentPicks(pieces, featured, now = Date.now()) {
+/** `n` of `pool` at random for `day`, yesterday's draw last in line. */
+function drawFor(day, pool, n) {
+  const ranked = (d) => pool
+    .map((p) => ({ p, h: hash(`${d}:${p.key}`) }))
+    .sort((a, b) => a.h - b.h || a.p.key.localeCompare(b.p.key))
+    .map((x) => x.p);
+  const yesterday = new Set(ranked(day - 1).slice(0, n));
+  const today = ranked(day);
+  return [...today.filter((p) => !yesterday.has(p)), ...today.filter((p) => yesterday.has(p))].slice(0, n);
+}
+
+/** Last 30 Days: [{ key, name, href, accent, symbol, items }], the day's draw (V13). */
+export function recentGroups(pieces, featured, now = Date.now()) {
   const cutoff = iso(new Date(now - WINDOW_DAYS * 864e5));
-  const shown = new Set(featured.map((p) => p.key));
-  const pool = pieces.filter((p) => p.date && p.date >= cutoff && !shown.has(p.key) && !p.trilogy);
-  const draw = (day, out = new Set()) => {
-    const perSection = {};
-    const ranked = pool
-      .filter((p) => !out.has(p.key))
-      .map((p) => ({ p, n: hash(`${day}:${p.key}`) }))
-      .sort((a, b) => a.n - b.n || a.p.key.localeCompare(b.p.key));
-    const picks = [];
-    for (const { p } of ranked) {
-      if (picks.length === RECENT_PICKS) break;
-      if ((perSection[p.section] ?? 0) >= RECENT_PER_SECTION) continue;
-      perSection[p.section] = (perSection[p.section] ?? 0) + 1;
-      picks.push(p);
-    }
-    return picks;
-  };
   const day = Math.floor((now - 432e5) / 864e5); // noon UTC to noon UTC
-  const yesterday = new Set(pool.length >= RECENT_PICKS * 4 ? draw(day - 1).map((p) => p.key) : []);
-  return draw(day, yesterday).map((p) => ({
-    ...p,
-    sectionName: SECTIONS[p.section].name,
-    accent: skinOf(p.section).accent,
-    sectionSymbol: symbolKeyOf(p.section),
-  }));
+  const shown = new Set(featured.map((p) => p.key));
+  const groups = new Map();
+  for (const p of pieces) {
+    if (!p.date || p.date < cutoff || shown.has(p.key) || p.trilogy) continue;
+    const key = RECENT_GROUP[p.section] ?? p.section;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  return [...groups.entries()]
+    .map(([key, pool]) => {
+      const { max, quota } = RECENT_DRAWS[key] ?? { max: RECENT_PICKS };
+      const first = quota ? drawFor(day, pool.filter((p) => p.section === quota[0]), quota[1]) : [];
+      const rest = drawFor(day, quota ? pool.filter((p) => p.section !== quota[0]) : pool, max - first.length);
+      const items = [...first, ...rest].sort(newestFirst);
+      const newest = pool.reduce((d, p) => (p.date > d ? p.date : d), '');
+      const s = SECTIONS[key];
+      return { key, name: s.name, href: s.href, accent: skinOf(key).accent, symbol: symbolKeyOf(key), items, newest };
+    })
+    .sort((a, b) => b.newest.localeCompare(a.newest) || a.name.localeCompare(b.name));
 }
 
 /** "Oct 10, 2026" — dates are calendar days, so read them in UTC. */

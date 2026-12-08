@@ -1,4 +1,6 @@
-// series-skins 1102 V11.js
+// series-skins 1207 V12.js
+// V12 (Dutch 1207): SECTIONS gains 'quick-scroll' (its posts no longer file under Berean Studies) and
+// 'commentary', the Last 30 Days dropdown it shares with Pe'ah.
 // V11 (Etsy Handoff Counterfeit 1102 V1): SECTIONS gains 'counterfeit' (Counterfeit, /counterfeit), house skin,
 // so the section's hand-built pages are dated through page-dates.json.
 // V10: the Christian or Demonic? series is renamed "Spirit of Truth or Seducing Spirits?" (name, title; the description names the practices with no count, Dutch 1024). Slug /christian-or-demonic unchanged.
@@ -235,7 +237,7 @@ export const BEREAN_TONES = {
 };
 // The sections that wear the Berean card, and the tone each takes when the
 // piece's own subcategory isn't known.
-const BEREAN_SECTIONS = { 'berean-studies': 'scripture-unfiltered', 'side-door': 'the-side-door', 'the-root': 'the-root', parables: 'the-side-door', peah: 'peah' };
+const BEREAN_SECTIONS = { 'berean-studies': 'scripture-unfiltered', 'side-door': 'the-side-door', 'the-root': 'the-root', parables: 'the-side-door', peah: 'peah', 'quick-scroll': 'the-quick-scroll', commentary: 'peah' };
 
 // Where each kind of piece lives. `name` heads its Last 30 Days dropdown,
 // `href` is that section's index ("View all →"), `skin` is the SKINS key it
@@ -250,6 +252,9 @@ export const SECTIONS = {
   cosmology: { name: 'Cosmology', href: '/cosmology', skin: 'cosmology', cta: 'Read the Study' },
   hebrew: { name: 'Hebrew Word Studies', href: '/hebrew', skin: 'hebrew', cta: 'Read the Study' },
   peah: { name: 'Pe’ah', href: '/peah', skin: null, cta: 'Read the Entry' },
+  'quick-scroll': { name: 'The Quick Scroll', href: '/quick-scroll', skin: null, cta: 'Read the Study' },
+  // Pe'ah and The Quick Scroll share this Last 30 Days dropdown (home-pieces.js).
+  commentary: { name: 'Commentary', href: '/commentary', skin: null, cta: 'Read the Study' },
   'watchmans-desk': { name: 'The Watchman’s Desk', href: '/watchmans-desk', skin: 'watchmans-desk', cta: 'Read the Letter' },
   hollywood: { name: 'Hollywood', href: '/hollywood', skin: 'hollywood', cta: 'Read the Reel' },
   'edited-after-the-cross': { name: 'LXX vs Masoretic', href: '/edited-after-the-cross', skin: 'lxx-masoretic', cta: 'Read the Verse' },
@@ -279,6 +284,7 @@ export function sectionOfPost(post, group) {
   if (d.investigation) return 'investigations';
   if (group === 'the-side-door') return 'side-door';
   if (group === 'the-root') return 'the-root';
+  if (group === 'the-quick-scroll' || d.category === 'The Quick Scroll') return 'quick-scroll';
   if (group === 'the-parables' || d.category === 'Parables') return 'parables';
   return 'berean-studies';
 }
@@ -336,6 +342,8 @@ export const SYMBOLS = {
 // Sections and skins that wear another category's symbol.
 const SYMBOL_ALIAS = {
   'berean-studies': 'studies',
+  'quick-scroll': 'studies',
+  commentary: 'peah',
   'the-root': 'studies',
   'lxx-masoretic': 'edited-after-the-cross',
   'five-offerings': 'torah',
