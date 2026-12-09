@@ -1,4 +1,5 @@
-// blog-groups 1208 V105.js
+// blog-groups 1209 V106.js
+// V106 (One Throne Many Seated 1209 V1): one-throne-many-seated joins the-root (category The Root). Map total 263 -> 264.
 // V105 (Finger That Writes Etsy Package 1208 V2): the-finger-that-writes joins scripture-unfiltered (category Scripture Unfiltered) and replaces the-finger-of-yahuah, retired (301 in netlify.toml). Map total stays 263.
 // V104 (Mistaken Identity Etsy Package 1206 V1): the six Mistaken Identity studies join the-root (category The Root). Map total 257 -> 263.
 // V103 (Deep and the Pit Etsy Package 1206 V1): the-deep-and-the-pit joins scripture-unfiltered (category Scripture Unfiltered). Map total 256 -> 257.
@@ -563,6 +564,7 @@ export const POST_GROUP = {
   'the-deep-and-the-pit': 'scripture-unfiltered',
   'why-was-he-sent': 'scripture-unfiltered',
   'the-finger-that-writes': 'scripture-unfiltered',
+  'one-throne-many-seated': 'the-root',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
