@@ -8,6 +8,7 @@
 // 1204 One Unbroken Week added as Pathway 06 (The Seven-Year Tribulation).
 // 1204 The Wicked Consumed added as Pathway 04 (Hell card).
 // 1205 The Garment Kept added as Pathway 15 (Imputed Righteousness).
+// 1209 Faith Made Perfect added as Pathway 13 (Faith Alone).
 
 export const PATHWAYS = [
   {
@@ -91,6 +92,18 @@ export const PATHWAYS = [
     stops: [],
     status: 'active',
     route: '/pathway/the-garment-kept',
+    buttonText: 'Enter Pathway',
+  },
+  {
+    slug: 'faith-made-perfect',
+    letter: '13',
+    name: 'Faith Made Perfect',
+    tagline: 'Faith Alone',
+    description:
+      "Deliverance begins at the blood and finishes in the walk. Most believers were taught that belief alone saves and nothing they do can add to it or take from it. Sit at Melchizedek's table, find the word Luther added to Romans 3:28, and see what James meant by faith made perfect.",
+    stops: [],
+    status: 'active',
+    route: '/pathway/faith-made-perfect',
     buttonText: 'Enter Pathway',
   },
 ];
