@@ -44,7 +44,7 @@ The rims of the wheels are “full of eyes round about” (1:18). These are the 
 
 ## The Sapphire Throne
 
-Above the creatures is a platform “as the colour of the terrible crystal,” and above it “the likeness of a throne, as the appearance of a sapphire stone” (1:22, 26). Israel had seen that stone before. When the covenant was made at Sinai, Moses and the elders went up the mountain “and they saw the Elohim of Israel: and there was under his feet as it were a paved work of a sapphire stone” (Exodus 24:10). The throne by the river is the throne of Sinai, the throne of the covenant. The people who had broken that covenant were about to be judged by the One who made it. The Nazaryah study [*The Finger of Yahuah*](/blog/the-finger-that-writes) follows the sapphire stone further.
+Above the creatures is a platform “as the colour of the terrible crystal,” and above it “the likeness of a throne, as the appearance of a sapphire stone” (1:22, 26). Israel had seen that stone before. When the covenant was made at Sinai, Moses and the elders went up the mountain “and they saw the Elohim of Israel: and there was under his feet as it were a paved work of a sapphire stone” (Exodus 24:10). The throne by the river is the throne of Sinai, the throne of the covenant. The people who had broken that covenant were about to be judged by the One who made it.
 
 ## The Rainbow
 
