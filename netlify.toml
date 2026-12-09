@@ -351,3 +351,10 @@
   from = "/peah/the-first-and-the-last-who-was-dead"
   to = "/peah/rich-in-poverty"
   status = 301
+
+# 1208: The Finger of Yahuah was replaced by The Finger That Writes. Its card at
+# /og/blog/the-finger-of-yahuah.v1.png stays (a crawled card file is never removed).
+[[redirects]]
+  from = "/blog/the-finger-of-yahuah"
+  to = "/blog/the-finger-that-writes"
+  status = 301

@@ -1,4 +1,5 @@
-// blog-groups 1206 V104.js
+// blog-groups 1208 V105.js
+// V105 (Finger That Writes Etsy Package 1208 V2): the-finger-that-writes joins scripture-unfiltered (category Scripture Unfiltered) and replaces the-finger-of-yahuah, retired (301 in netlify.toml). Map total stays 263.
 // V104 (Mistaken Identity Etsy Package 1206 V1): the six Mistaken Identity studies join the-root (category The Root). Map total 257 -> 263.
 // V103 (Deep and the Pit Etsy Package 1206 V1): the-deep-and-the-pit joins scripture-unfiltered (category Scripture Unfiltered). Map total 256 -> 257.
 // V102 (Dutch 1205): why-was-he-sent moves buried-in-plain-sight -> scripture-unfiltered (category Scripture Unfiltered; strictly biblical, not a current-world subject). Map total stays 256.
@@ -542,7 +543,6 @@ export const POST_GROUP = {
   'out-of-dead-wood': 'scripture-unfiltered',
   'two-passages-against-four-doctrines': 'scripture-unfiltered',
   'two-babylons': 'scripture-unfiltered',
-  'the-finger-of-yahuah': 'scripture-unfiltered',
   'cedars-and-the-branch': 'scripture-unfiltered',
   'sign-seal-and-mark': 'scripture-unfiltered',
   'serpent-underfoot': 'scripture-unfiltered',
@@ -562,6 +562,7 @@ export const POST_GROUP = {
   'gold-silver-and-clay': 'scripture-unfiltered',
   'the-deep-and-the-pit': 'scripture-unfiltered',
   'why-was-he-sent': 'scripture-unfiltered',
+  'the-finger-that-writes': 'scripture-unfiltered',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;

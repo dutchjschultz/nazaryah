@@ -15,7 +15,7 @@ epigraph:
   ref: "Judges 9:9"
 investigation: "the-trees-of-judges"
 associations: ["lost-in-translation"]
-companion: ["the-bearer-1-light-and-lamp", "the-finger-of-yahuah"]
+companion: ["the-bearer-1-light-and-lamp", "the-finger-that-writes"]
 ---
 *Witness Three in the investigation [**The Trees of Judges**](/investigations/the-trees-of-judges) — back to the case.*
 

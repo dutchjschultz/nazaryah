@@ -10,7 +10,7 @@ doctrines: ["torah-dismissal"]
 pinned: ["torah-dismissal"]
 author: "Nazaryah"
 associations: ["two-stage-salvation", "trinity-examined"]
-companion: ["the-finger-of-yahuah", "the-carnal-mind-vs-the-spiritual-mind"]
+companion: ["the-finger-that-writes", "the-carnal-mind-vs-the-spiritual-mind"]
 featured: false
 draft: false
 ---
