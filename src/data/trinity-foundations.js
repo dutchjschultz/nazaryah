@@ -1,4 +1,5 @@
-// src/data/trinity-foundations.js · 1125 V6
+// src/data/trinity-foundations.js · 1209 V7
+// V7 (Etsy Load Trinity Files Six 1209 V1): Foundation III, The Granville Sharp Rule, tally 3 -> 4 (Titus 2:13 now cites it).
 // V6 (Etsy Handoff John 5-18 1125 V1): Foundation VI, The Authority He Was Given, tally 2 -> 3 (John 5:18 now cites it).
 // V5 (Worship Upload 1123 V1): Foundation IV, Worship & the Throne of the Lamb, published at
 // /foundations/worship-throne-of-the-lamb; hand-typed "6 verses" dropped, Cited by computes from trinity-files.js.
@@ -25,7 +26,7 @@
 export const trinityFoundations = [
   { id: "I", slug: "restoring-the-name", title: "Restoring the Name", desc: "Where your Bible prints \"LORD,\" the manuscript says Yahuah — and what that one swap quietly buried.", tally: 6 },
   { id: "II", slug: "us-passages", title: "The \"Us\" Passages", desc: "Why a plural form — a verb, a cohortative, or the word Elohim — names no plural God.", tally: 8 },
-  { id: "III", slug: "granville-sharp-rule", title: "The Granville Sharp Rule", desc: "The one-article \"God and Savior\" grammar — a man's rule, its real limits, and what it cannot prove.", tally: 3 },
+  { id: "III", slug: "granville-sharp-rule", title: "The Granville Sharp Rule", desc: "The one-article \"God and Savior\" grammar — a man's rule, its real limits, and what it cannot prove.", tally: 4 },
   { id: "IV", slug: "worship-throne-of-the-lamb", title: "Worship & the Throne of the Lamb", desc: "The honor given to the Lamb passes through Him to the One on the throne." },
   { id: "V", slug: "the-titles-he-was-given", title: "The Titles He Was Given", desc: "Every title of Yahuah that lands on the Son is worn by gift — a shared title was never a shared identity.", tally: 5 },
   { id: "VI", slug: "authority-he-was-given", title: "The Authority He Was Given", desc: "Why exousia — power handed down from the Father — names no second God.", tally: 3 },

@@ -1,4 +1,6 @@
-// src/data/trinity-files.js · 1125 V10
+// src/data/trinity-files.js · 1209 V11
+// V11 (Etsy Load Trinity Files Six 1209 V1): six written and linked — Matthew 25:31-32, Acts 20:28,
+// 2 Thessalonians 2:13-14 ["VII"], Titus 2:13 ["III"], Hebrews 1:3, 1 Peter 3:14-16 ["IX"]. List total unchanged at 161.
 // V10 (Etsy Handoff John 5-18 1125 V1): John 5:18 written and linked — "The Charge and the Answer"
 // (trinity-files-john-5-18). foundations ["VI"] — The Authority He Was Given. List total unchanged at 161.
 // V9 (Trinity Cleanup Upload 1123 V1): six coming "I am" entries removed (Matthew 14:27, John 4:14, 26, John 6:20,
@@ -80,7 +82,7 @@ export const trinityFiles = [
   { ref: "Matthew 21:9", section: "Gospels", foundations: [], claim: "“He that cometh in the name of the Lord”" },
   { ref: "Matthew 23:9-10", section: "Gospels", foundations: [], claim: "One Father, one Master" },
   { ref: "Matthew 23:37-39", section: "Gospels", foundations: [], claim: "“As a hen gathereth her chickens”" },
-  { ref: "Matthew 25:31-32", section: "Gospels", foundations: [], claim: "The Son of man judging the nations" },
+  { ref: "Matthew 25:31-32", section: "Gospels", foundations: [], title: "The Shepherd on the Throne", deck: "A man on the judgment seat, and the One who seated Him.", slug: "trinity-files-matthew-25-31-32" },
   { ref: "Matthew 26:64", section: "Gospels", foundations: [], claim: "“Sitting on the right hand of power”" },
   { ref: "Matthew 28:19", section: "Gospels", foundations: [], claim: "“In the name of the Father, and of the Son, and of the Holy Ghost”" },
   { ref: "Mark 2:5-7", section: "Gospels", foundations: [], title: "Authority Lent, Not Owned", deck: "The doubters’ premise, undone by a Son who was given the right", slug: "trinity-files-mark-2-5-7" },
@@ -117,7 +119,7 @@ export const trinityFiles = [
   { ref: "Acts 7:52", section: "Acts & Letters", foundations: [], claim: "“The coming of the Just One”" },
   { ref: "Acts 7:59", section: "Acts & Letters", foundations: [], claim: "“Lord Jesus, receive my spirit”" },
   { ref: "Acts 10:43", section: "Acts & Letters", foundations: [], claim: "“Through his name whosoever believeth”" },
-  { ref: "Acts 20:28", section: "Acts & Letters", foundations: [], claim: "“The church of God, which he hath purchased with his own blood”" },
+  { ref: "Acts 20:28", section: "Acts & Letters", foundations: [], title: "The Price of the Flock", deck: "Whose blood does Scripture call “his own”?", slug: "trinity-files-acts-20-28" },
   { ref: "Acts 22:14", section: "Acts & Letters", foundations: [], claim: "“See that Just One”" },
   { ref: "Acts 28:25-27", section: "Acts & Letters", foundations: [], claim: "“Well spake the Holy Ghost by Esaias”" },
   { ref: "Romans 1:3-4", section: "Acts & Letters", foundations: [], claim: "Son of David, declared to be the Son of God" },
@@ -155,15 +157,15 @@ export const trinityFiles = [
   { ref: "Colossians 2:9", section: "Acts & Letters", foundations: [], title: "All the Fulness, Bodily", deck: "The Father set His dwelling in the Son, as once in the temple", slug: "trinity-files-colossians-2-9" },
   { ref: "1 Thessalonians 1:3-6", section: "Acts & Letters", foundations: [], claim: "God the Father, the Lord Jesus, and the Holy Ghost" },
   { ref: "2 Thessalonians 1:12", section: "Acts & Letters", foundations: [], claim: "“Our God and the Lord Jesus Christ”" },
-  { ref: "2 Thessalonians 2:13-14", section: "Acts & Letters", foundations: [], claim: "Chosen by God, sanctified by the Spirit" },
+  { ref: "2 Thessalonians 2:13-14", section: "Acts & Letters", foundations: ["VII"], title: "Chosen by One", deck: "Three names in one sentence, and only one is called God.", slug: "trinity-files-2-thessalonians-2-13-14" },
   { ref: "2 Thessalonians 3:5", section: "Acts & Letters", foundations: [], claim: "“The Lord direct your hearts into the love of God”" },
   { ref: "1 Timothy 2:5-6", section: "Acts & Letters", foundations: [], title: "One God, One Mediator", deck: "A man stands in the middle — and a man is not the God he carries us to", slug: "trinity-files-1-timothy-2-5-6" },
   { ref: "1 Timothy 3:16", section: "Acts & Letters", foundations: [], claim: "“God was manifest in the flesh”" },
   { ref: "2 Timothy 4:18", section: "Acts & Letters", foundations: [], claim: "“To whom be glory for ever and ever”" },
-  { ref: "Titus 2:13", section: "Acts & Letters", foundations: [], claim: "“The great God and our Saviour Jesus Christ”" },
+  { ref: "Titus 2:13", section: "Acts & Letters", foundations: ["III"], title: "The Glory That Appears", deck: "What believers are really watching for on the day He returns.", slug: "trinity-files-titus-2-13" },
   { ref: "Titus 3:5-6", section: "Acts & Letters", foundations: [], claim: "Renewing of the Holy Ghost, shed through Jesus Christ" },
   { ref: "Hebrews 1:2", section: "Acts & Letters", foundations: [], claim: "“By whom also he made the worlds”" },
-  { ref: "Hebrews 1:3", section: "Acts & Letters", foundations: [], claim: "“The express image of his person”" },
+  { ref: "Hebrews 1:3", section: "Acts & Letters", foundations: [], title: "The Stamp and the Seal", deck: "A king’s seal leaves a perfect mark. Is the mark the king?", slug: "trinity-files-hebrews-1-3" },
   { ref: "Hebrews 1:6", section: "Acts & Letters", foundations: [], claim: "“Let all the angels of God worship him”" },
   { ref: "Hebrews 1:8-9", section: "Acts & Letters", foundations: [], claim: "“Thy throne, O God, is for ever and ever”" },
   { ref: "Hebrews 1:10-12", section: "Acts & Letters", foundations: [], claim: "“Thou, Lord, in the beginning hast laid the foundation of the earth”" },
@@ -175,7 +177,7 @@ export const trinityFiles = [
   { ref: "Hebrews 13:21", section: "Acts & Letters", foundations: [], claim: "“To whom be glory for ever and ever”" },
   { ref: "1 Peter 1:2", section: "Acts & Letters", foundations: [], claim: "Foreknowledge of the Father, sanctification of the Spirit" },
   { ref: "1 Peter 2:8", section: "Acts & Letters", foundations: [], claim: "“A stone of stumbling”" },
-  { ref: "1 Peter 3:14-16", section: "Acts & Letters", foundations: [], claim: "“Sanctify the Lord God in your hearts”" },
+  { ref: "1 Peter 3:14-16", section: "Acts & Letters", foundations: ["IX"], title: "Set Apart in the Heart", deck: "Isaiah’s words, Peter’s pen, and the Son who trusts Yahuah.", slug: "trinity-files-1-peter-3-14-16" },
   { ref: "1 Peter 4:11", section: "Acts & Letters", foundations: [], claim: "“To whom be praise and dominion”" },
   { ref: "1 Peter 4:14", section: "Acts & Letters", foundations: [], claim: "“The spirit of glory and of God”" },
   { ref: "1 Peter 5:4", section: "Acts & Letters", foundations: [], claim: "“The chief Shepherd”" },
