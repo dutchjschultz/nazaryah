@@ -1902,7 +1902,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 58</p>`;
+ <p class="score">App version 59</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -3681,7 +3681,7 @@ function V_sheet(id){
 Object.keys(SHEETS).forEach(id=>V['sheet'+id]=()=>V_sheet(id));
 function exCard(){
  const S=exS(), open=exOpen(), st=S.passed?`Passed · best ${S.best}%`:S.st==='run'?`In progress · question ${S.i+1} of ${S.qs.length}`:S.st==='review'?'Review Pile to finish before the retake':S.best!=null?`Best ${S.best}% · pass mark ${EXPASS}%`:open?`About 75 questions · pass mark ${EXPASS}%`:'Locked until lesson 10 is finished';
- return `<div class="crow"><button class="ltile ctile excard${open?'':' locked'}${S.passed?' passed':''}" data-go="exam" ${open?'':'disabled'}><span class="nm">Group 1 Exam</span><span class="thn" lang="th">สอบ</span><span class="sub">Lessons 1–10 · ${st}</span></button></div>`;
+ return `<div class="crow"><button class="ltile ctile excard${open?'':' locked'}${S.passed?' passed':''}" data-go="exam" ${open?'':'disabled'}><span class="nm">Group 1 Exam</span><span class="thn" lang="th">สอบ</span><span class="sub">Lessons 1–10 · ${st}</span></button>${S.st==='run'&&open?`<div class="cxb"><button class="wxbtn" data-excard="1">Start over</button></div>`:''}</div>`;
 }
 V.course=()=>{
  if(C){if(C.stage==='learn')return cLearnView();if(C.stage==='end')return cEndView();return cQuizView()}
@@ -4115,6 +4115,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
  if(view==='exam'&&exTap(d))return;
  if(d.unzoom){closeZoom();return}
+ if(d.excard){EU={reset:1};go('exam');window.scrollTo(0,0);return}
  if(d.gdec){document.getElementById('bigv').hidden=true;if(!document.getElementById('zoomv').hidden)closeZoom();go('google');window.scrollTo(0,0);return}
  if(d.gpi!=null){const r=b.closest('.gpr'),a=r.querySelector('.gpa');a.hidden=!a.hidden;b.textContent=a.hidden?'Show how to say it':'Hide';return}
  if(d.spw){openSpellAny(d.spw,d.sph,d.sen);return}
