@@ -118,6 +118,20 @@ p { margin: 0; }
 .syl svg path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .phw { display: inline-grid; gap: 2px; min-width: 0; justify-items: inherit; }
 .plain { font: 600 .82em/1.25 var(--f-body); color: var(--gold); }
+/* Google line + Say it label (Dutch 1210) */
+.gl, .sl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.sl { align-items: flex-end; }
+.glab { flex: none; font: 700 10px/1.4 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+button.glab { cursor: pointer; }
+.glab.sy { border-color: transparent; padding-left: 0; padding-right: 0; }
+.gtx { font: 500 .95em/1.35 "Noto Sans", "Segoe UI", system-ui, sans-serif; color: var(--ink2, inherit); overflow-wrap: anywhere; }
+.gdec .gk { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 4px 12px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.gdec .gsym { font: 600 24px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+.gdec .gk p { margin: 0; }
+.gdec .gth { font: 500 22px/1.4 var(--f-thai); }
+.gpr { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.gpr .gbig { font: 600 24px/1.3 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+.gpa { display: grid; gap: 4px; }
 .sep { align-self: flex-end; color: var(--soft); padding-inline: 1px; }
 .sp { width: .4em; }
 .t-m { color: var(--t-m); } .t-l { color: var(--t-l); } .t-f { color: var(--t-f); } .t-h { color: var(--t-h); } .t-r { color: var(--t-r); }
@@ -614,15 +628,41 @@ function plainSyl(p){
   return out+w;
 }
 function plain(str){return str.split(/([ \-])/).map(p=>/[a-zA-Z\u00C0-\u024F]/.test(p)?plainSyl(p):p).join('')}
-function ph(str){
-  return '<span class="phw"><span class="ph" lang="und-Latn">'+str.split(/([ \-])/).map(p=>{
+function ph(str,th){
+  const g=th?gRom(th):'';
+  return '<span class="phw">'+(g?`<span class="gl"><button class="glab" data-gdec="1" title="Open the Google Decoder">Google</button><span class="gtx" lang="th-Latn">${g}</span></span><span class="sl"><span class="glab sy">Say it</span>`:'')+'<span class="ph" lang="und-Latn">'+str.split(/([ \-])/).map(p=>{
     if(p===' ')return '<span class="sp"></span>';
     if(p==='-')return '<span class="sep">-</span>';
     if(!/[a-zA-ZÀ-ɏ]/.test(p))return `<span class="sep">${p}</span>`;
     const t=toneOf(p);
     return `<span class="syl t-${t}"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="${CURVE[t]}"/></svg><span>${p}</span></span>`;
-  }).join('')+'</span><span class="plain">Say: '+plain(str)+'</span></span>';
+  }).join('')+'</span>'+(g?'</span>':'')+'<span class="plain">Say: '+plain(str)+'</span></span>';
 }
+
+/* ---------- Google Translate's spelling (Dutch 1210) ----------
+   Google writes Thai letter by letter (an ISO 11940 style code), not by sound. GM is its letter map, checked against
+   Google Translate's own output for all 1,204 Thai strings in this app (every one matched letter for letter, 12-10).
+   Google also puts spaces between words by its own dictionary: GSEG holds Google's word breaks for those strings,
+   and anything not in it is split on the longest known pieces. gRom gives the line labelled "Google". */
+const GM={'ก':'k','ข':'k̄h','ฃ':'ḳ̄h','ค':'kh','ฅ':'kʹh','ฆ':'ḳh','ง':'ng','จ':'c','ฉ':'c̄h','ช':'ch','ซ':'s','ฌ':'c̣h','ญ':'ỵ','ฎ':'ḍ','ฏ':'t̩','ฐ':'ṭ̄h','ฑ':'ṯh','ฒ':'tʹh','ณ':'ṇ','ด':'d','ต':'t','ถ':'t̄h','ท':'th','ธ':'ṭh','น':'n','บ':'b','ป':'p','ผ':'p̄h','ฝ':'f̄','พ':'ph','ฟ':'f','ภ':'p̣h','ม':'m','ย':'y','ร':'r','ฤ':'v','ล':'l','ฦ':'ł','ว':'w','ศ':'ṣ̄','ษ':'s̄ʹ','ส':'s̄','ห':'h̄','ฬ':'ḷ','อ':'x','ฮ':'ḥ',
+ 'ะ':'a','ั':'ạ','า':'ā','ำ':'ả','ิ':'i','ี':'ī','ึ':'ụ','ื':'ụ̄','ุ':'u','ู':'ū','เ':'e','แ':'æ','โ':'o','ใ':'ı','ไ':'ị','ๅ':'ɨ','็':'̆','่':'̀','้':'̂','๊':'́','๋':'̌','์':'̒','ๆ':'«',
+ '๐':'0','๑':'1','๒':'2','๓':'3','๔':'4','๕':'5','๖':'6','๗':'7','๘':'8','๙':'9'};
+const LEADG='เแโใไ';
+function gRaw(th){const a=[...th];for(let i=0;i<a.length-1;i++)if(LEADG.includes(a[i])&&/[ก-ฮ]/.test(a[i+1])){[a[i],a[i+1]]=[a[i+1],a[i]];i++}
+ return a.map(c=>GM[c]??c).join('').normalize('NFC')}
+const GSEG=new Map(`สวัสดี|สบาย ดี ไหม|สบาย ดี|ขอบคุณ|ขอโทษ|ไม่ เป็นไร|คุณ ชื่อ อะไร|ผม ชื่อ|ฉัน ชื่อ|นี่ พี่ ชาย ของ ผม|นี่ พี่ ชาย ของ ฉัน|คุณ มี พี่ น้อง กี่ คน|ผม มี ลูก สอง คน|ฉัน มี ลูก สอง คน|ผม เป็น ลูก คน เดียว|ฉัน เป็น ลูก คน เดียว|คุณ แต่งงาน หรือ ยัง|ผม แต่งงาน แล้ว|ฉัน แต่งงาน แล้ว|ครอบครัว สบาย ดี ไหม|ญาติ มา เยี่ยม|คิดถึง แม่|ยินดี ที่ ได้ รู้จัก|ลา ก่อน|ไม่ เข้าใจ|พูด ช้าๆได้ ไหม|พูด อีก ครั้ง ได้ ไหม|พูด ภาษา อังกฤษ ได้ ไหม|อัน นี้ เรียก ว่า อะไร|หิว ข้าว|ขอ เมนู หน่อย|ไม่ เผ็ด|เผ็ด นิด หน่อย|ไม่ ใส่ น้ำตาล|ขอ น้ำ เปล่า|อร่อย มาก|เก็บ เงิน ด้วย|ห้องน้ำ อยู่ ที่ไหน|ไกล ไหม|ตรง ไป|เลี้ยว ซ้าย|เลี้ยว ขวา|จอด ตรง นี้|เท่า ไหร่|แพง ไป|ลด ได้ ไหม|เอา อัน นี้|ไม่ เอา|อรุณ สวัสดิ์|ราตรี สวัสดิ์|แล้ว เจอ กัน|คุณ มา จาก ไหน|ผม มา จาก อเมริกา|ฉัน มา จาก อเมริกา|ผม อยู่ เมือง ไทย|ฉัน อยู่ เมือง ไทย|เข้าใจ ไหม|เข้าใจ แล้ว|รอ สัก ครู่|ช่วย ด้วย|เรียก หมอ หน่อย|ผม หลง ทาง|ฉัน หลง ทาง|มี อัน นี้ ไหม|ไป โรงแรม|ผม ชอบ|ฉัน ชอบ|ยินดี ด้วย|โชค ดี|ระวัง|สุขสันต์ วัน เกิด|สวัสดี ปี ใหม่|สุขสันต์ วัน สงกรานต์|ขอ ให้ มี ความ สุข|หาย ไวๆ|เดิน ทาง ปลอดภัย|เที่ยว ให้ สนุก|ฝัน ดี|ดูแล ตัว เอง ด้วย|ผม เสียใจ ด้วย|ฉัน เสียใจ ด้วย|ขอบคุณ มาก|ผม รัก คุณ|ฉัน รัก คุณ|ผม คิดถึง คุณ|ฉัน คิดถึง คุณ|ยินดี ต้อนรับ|เก่ง มาก|ดี มาก|ชน แก้ว|ผม มี ความ สุข|ฉัน มี ความ สุข|อิ่ม แล้ว|ไม่รู้|ช่วย ผม ได้ ไหม|ช่วย ฉัน ได้ ไหม|กี่ โมง แล้ว|คุณ อายุ เท่า ไหร่|คุณ อยู่ ที่ไหน|ทำ อะไร อยู่|พรุ่ง นี้ เจอ กัน|ไป กัน|ผม จะ กลับ มา ทีหลัง|ฉัน จะ กลับ มา ทีหลัง|นาน เท่า ไหร่|รอ แป๊บ หนึ่ง|พรุ่ง นี้ ว่าง ไหม|ผม มา สาย|ฉัน มา สาย|เร็วๆ|อากาศ เป็น ยัง ไง|วัน นี้ ร้อน มาก|อากาศ หนาว|อากาศ ดี|ฝนตก|ฝน จะ ตก ไหม|ลม แรง|ฟ้า ครึ้ม|แดด ออก|ร้อน เกิน ไป|อบอ้าว|เอา ร่ม ไป ด้วย|ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|สิบ เอ็ด|สิบ สอง|สิบ ห้า|ยี่สิบ|ยี่สิบ เอ็ด|สามสิบ|สี่ สิบ|ห้า สิบ|หนึ่ง ร้อย|ห้า ร้อย|หนึ่ง พัน|หนึ่ง หมื่น|หนึ่ง แสน|หนึ่ง ล้าน|ครึ่ง|ตอน นี้|วัน นี้|พรุ่ง นี้|เมื่อ วาน|ตอน เช้า|ตอน เย็น|กลาง คืน|สัปดาห์|เดือน|ปี|เวลา|ชั่วโมง|นาที|ทีหลัง|ก่อน|วัน|เสาร์ อาทิตย์|หลัง จาก|เร็วๆนี้|ทันที|แต่ เช้า|สาย|นาน|บาง ครั้ง|บ่อยๆ|ทุก วัน|ยัง ไม่|จนถึง|ระหว่าง|ตั้งแต่|ต่อ ไป|แรก|สุดท้าย|อีก ครั้ง|คืน นี้|เช้า นี้|เมื่อ คืน|มะรืน นี้|เมื่อ วานซืน|อาทิตย์ หน้า|อาทิตย์ ที่ แล้ว|ปี หน้า|ปี ที่ แล้ว|ตอน บ่าย|เที่ยง|เที่ยง คืน|รุ่ง เช้า|พลบค่ำ|วัน อาทิตย์|วัน จันทร์|วัน อังคาร|วัน พุธ|วัน พฤหัส|วัน ศุกร์|วัน เสาร์|ครอบครัว|พ่อ|แม่|สามี|ภรรยา|เมีย|ลูก|พี่|น้อง|ปู่|ย่า|ตา|ยาย|หลาน|เพื่อน|ผู้ชาย|ผู้ หญิง|เด็ก|เด็ก อ่อน|คน|ครู|หมอ|พยาบาล|พระ|แฟน|เพื่อน บ้าน|แขก|คน ขับ รถ|ลูกค้า|ป้า|ลุง|น้า|อา|ญาติ|พี่ ชาย|พี่ สาว|น้อง ชาย|น้อง สาว|ลูกชาย|ลูกสาว|พ่อ แม่|พี่ น้อง|ปู่ย่า ตา ยาย|หลาน ชาย|หลาน สาว|ลูกพี่ ลูก น้อง|ทวด|เหลน|พ่อตา|แม่ยาย|พ่อ สามี|แม่ สามี|ลูกเขย|ลูก สะใภ้|พี่ เขย|น้อง เขย|พี่ สะใภ้|น้อง สะใภ้|พ่อ เลี้ยง|แม่ เลี้ยง|ฝาแฝด|ลูก คน เดียว|ลูก คน โต|ลูก คน เล็ก|คน ไทย|ฝรั่ง|เจ้า นาย|หัว|ผม|หู|จมูก|ปาก|ฟัน|ลิ้น|หน้า|คอ|ไหล่|แขน|มือ|นิ้ว|หลัง|ท้อง|ขา|เท้า|เข่า|ผิว|หัวใจ|เลือด|กระดูก|น้ำ|ข้าว|ไก่|หมู|เนื้อ|ปลา|กุ้ง|ไข่|ผัก|ผล ไม้|กาแฟ|ชา|นม|อาหาร|ก๋วยเตี๋ยว|ข้าว ผัด|ผัด ไทย|ซุป|แกง|ส้มตำ|ข้าว เหนียว|ขนมปัง|เกลือ|น้ำตาล|พริก|พริก ไทย|กระเทียม|หัว หอม|ไอศกรีม|ขนม|กล้วย|มะม่วง|มะละกอ|มะพร้าว|สับปะรด|แตงโม|ทุเรียน|ส้ม|มะนาว|เงาะ|มังคุด|ลิ้นจี่|องุ่น|ปลาหมึก|ปู|น้ำปลา|ซีอิ๊ว|อาหาร เช้า|อาหาร กลาง วัน|อาหาร เย็น|เต้าหู้|เค้ก|น้ำ ผล ไม้|เบียร์|น้ำ แข็ง|น้ำส้ม|น้ำ มะพร้าว|กาแฟ เย็น|น้ำ ร้อน|โซดา|สนาม บิน|โรงแรม|ตลาด|ชายหาด|วัด|โรง พยาบาล|บ้าน|ห้อง|ห้องน้ำ|ร้าน อาหาร|ร้าน|โรงเรียน|ธนาคาร|ร้าน ขาย ยา|สถานี|สถานี รถไฟ|ป้าย รถเมล์|เมือง|หมู่บ้าน|ถนน|ซอย|สวน|ห้าง|โบสถ์|ปั๊ม น้ำมัน|วัง|กรุงเทพ|ประเทศไทย|ประเทศ|ห้อง ครัว|ห้อง นอน|ห้อง นั่ง เล่น|ที่ ทำงาน|รถ|รถเมล์|รถไฟ|รถไฟฟ้า|แท็กซี่|รถ ตุ๊ก ตุ๊ก|มอเตอร์ไซค์|เรือ|เครื่อง บิน|รถ ตู้|ตั๋ว|หนังสือเดินทาง|กระเป๋า|แผนที่|โทรศัพท์|มือ ถือ|เงิน|กุญแจ|หนังสือ|ปากกา|ดินสอ|โต๊ะ|เก้าอี้|เตียง|ประตู|หน้าต่าง|แก้ว|จาน|ชาม|ช้อน|ส้อม|ตะเกียบ|ขวด|ร่ม|นาฬิกา|คอมพิวเตอร์|ทีวี|ไฟ|พัดลม|แอร์|ผ้า ขนหนู|สบู่|แปรงสีฟัน|แชมพู|ยา|กล้อง|รูป|จดหมาย|ของ ขวัญ|มีด|กระจก|หมอน|ผ้าห่ม|ขยะ|กระดาษ|กระเป๋า ตัง|ใบ เสร็จ|ที่ นั่ง|ราคา|เสื้อ|กางเกง|รองเท้า|หมวก|ถุงเท้า|แว่นตา|กระโปรง|เข็มขัด|เสื้อผ้า|แดง|เขียว|น้ำเงิน|ฟ้า|เหลือง|ขาว|ดำ|ม่วง|ชมพู|เทา|ทอง|หมา|แมว|นก|ช้าง|ม้า|วัว|ควาย|ลิง|งู|เสือ|หนู|เป็ด|กบ|เต่า|ยุง|มด|ผีเสื้อ|ฉลาม|ตุ๊กแก|กระต่าย|แพะ|แกะ|หมี|สิงโต|กวาง|กระรอก|หอย|ผึ้ง|สัตว์|พระอาทิตย์|พระจันทร์|ดาว|ทะเล|ภูเขา|แม่น้ำ|น้ำตก|เกาะ|ป่า|ต้นไม้|ดอกไม้|ทุ่ง นา|ถ้ำ|ทะเลสาบ|ฝน|ลม|เมฆ|อากาศ|พายุ|หน้า ฝน|หน้า ร้อน|แดด|ดิน|หิน|ทราย|ฟ้าร้อง|ฟ้าแลบ|น้ำ ท่วม|หมอก|รุ้ง|หน้า หนาว|หิมะ|กิน|ดื่ม|ไป|มา|นอน|เดิน|วิ่ง|นั่ง|ยืน|เห็น|ดู|ฟัง|พูด|อ่าน|เขียน|ซื้อ|ขาย|จ่าย|ทำงาน|เล่น|ว่าย น้ำ|ทำ อาหาร|ล้าง|อาบ น้ำ|เปิด|ปิด|รอ|ช่วย|รู้|คิด|รัก|ชอบ|ต้องการ|ให้|เอา|เอา มา|เจอ|เรียน|สอน|ขับ รถ|ขี่|เที่ยว|พัก|ถาม|ตอบ|หัวเราะ|ร้องไห้|ร้อง เพลง|เต้น|ตื่น|กลับ บ้าน|กลับ|มี|เลือก|ลอง|เริ่ม|เสร็จ|ลืม|จำ|บิน|ใช้|ส่ง|ถือ|หา|ยืม|ซ่อม|เยี่ยม|แช่ แข็ง|ร้อน|หนาว|ใหญ่|เล็ก|ดี|สวย|อร่อย|แพง|ถูก|เร็ว|ช้า|ใหม่|เก่า|แก่|ง่าย|ยาก|ไกล|ใกล้|สอาด|ว่าง|ผิด|เยอะ|น้อย|ยาว|สั้น|สูง|เตี้ย|หนัก|เบา|แข็ง แรง|เงียบ|ดัง|หวาน|เปรี้ยว|เค็ม|เผ็ด|ขม|สนุก|ตลก|เก่ง|ขี้ เกียจ|ใจดี|น่า รัก|เหมือน|สำคัญ|อันตราย|เย็น|เปียก|แห้ง|สบาย|อุ่น|ชื้น|ดีใจ|เสียใจ|เหนื่อย|หิว|อิ่ม|หิว น้ำ|ง่วง|ป่วย|โกรธ|เบื่อ|ยุ่ง|เป็น ห่วง|กลัว|ตื่น เต้น|พร้อม|อะไร|ที่ไหน|เมื่อ ไหร่|ใคร|ทำไม|อย่างไร|ใช่|ไม่ใช่|ไม่|และ|หรือ|แต่|เพราะ|นี้|นั้น|ที่ นี่|ที่ นั่น|ฉัน|คุณ|เรา|พวก เขา|เขา|มาก|นิด หน่อย|อีก|แค่|ทั้งหมด|ทุก|กับ|จาก|ใน|บน|ใต้|ได้|ต้อง|จะ|แล้ว|ยัง|โอเค|ของ|สี|บาท|ส่วนลด|เงิน ทอน|ไข้|ปวด หัว|ปวด ท้อง|ไอ|หวัด|แพ้|เวียน หัว|เจ็บ|บันได|หลังคา|พื้น|ผนัง|ซื่อ|ซีด|ซ่า|ซ้อม|ซ้ำ|ผูก|ผสม|ผ่อน|ผง|แผล|แผน|แผ่น|ฝาด|ฝอย|ไฝ|ฝืน|ฟัก|ฟองน้ำ|ฟัน ปลอม|ฟ้าผ่า|ธันวาคม|ธุรกิจ|ภูเขาไฟ|ภาวะ|ภาชนะ|ฉลาก|ฉาบ|ปัญญา|หญิง สาว|ศิษย์|ศีล|ศูนย์กลาง|งาน|เงา|งง|งอ|งอก|เงือก|งัด|โง่|งด|งบ|งาม|จับ|จุด|จริง|จีน|ใจ|แจก|จูบ|โจร|จม|ฉลาด|ฉีด|ฉาย|ฉบับ|ฉุน|ฉลอง|ฉาก|ฉีก|ฉก|ฉุกเฉิน|เฉลี่ย|ชุด|ชาว|เช้า|ชั้น|ชิม|เชือก|ชนะ|ซอง|ซ่อน|ซัก|ซึม|เซ็น|ซน|แซง|ญี่ปุ่น|หญ้า|ธุระ|ธูป|บอก|บาง|บ่า|บวก|บุหรี่|แบ่ง|บ้า|บ่าย|ภาพ|ภาค|ภัย|ภายใน|ฟอง|ฟาง|ฟ้อง|ฟื้น|ไฟฟ้า|ฝาก|ฝุ่น|ฝ้าย|ฝั่ง|ฝึก|แฝด|ฝีมือ|ถาด|ถั่ว|ถึง|ถอด|ถ่าน|ถัง|ถุงมือ|ถ้วย|แถว|ถอย|ผ้า|ผัด|ผล|ผู้|ผ่าน|ผอม|ผ่า|เผา|วาง|ไว|ว่าย|วุ้น|แว่น|วาด|วาฬ|ศพ|ศาล|ศึก|ศัตรู|ห่าง|หอม|เห็ด|หาด|หัก|ห่อ|ห้อย|หิ้ว|เหา|หาว|หึง|ฮ่องกง|ฮัล โหล|ฆ่า|ฐานะ|ปฏิทิน|กีฬา|กฎหมาย|ตึก|นึก|ลึก|บึง|ดึก|จึง|ทึ่ง|มืด|ปืน|คืน|กลืน|จืด|เข็ม|เต็ม|เตะ|เละ|เลข|เท|เขต|เอง|เพศ|เกม|เด่น|เวร|แตะ|แคะ|แฉะ|โต|โลก|โยน|โดด|โรค|โจ๊ก|โค้ง|เจาะ|เหมาะ|เคาะ|เบาะ|เลอะ|เธอ|เพลิน|เนิน|เผลอ|เลิก|เติม|เชิญ|เดิม|เกา|เมา|เสา|เท่า|ข่าว|สาว|ก้าว|ลาว|คาว|เสีย|เลี้ยง|เพียง|เสียง|เปลี่ยน|เทียน|ตัว|รั้ว|บัว|ผัว|ครัว|ส่วน|รวม|ด่วน|ชวน|นวด|เมื่อ|เหลือ|เพื่อ|เชื่อ|เหงื่อ|งิ้ว|แนว|แห้ว|ลอย|คอย|ปล่อย|พลอย|ด้อย|ปุ๋ย|ลุย|กา|นา|นะ|กะ|นาก|กาก|นานา|ดม|กด|ดีด|ตี|ไต|ไห|ไหม|ไหน|ตก|งา|มอง|ลง|สวม|ลวด|เรียก|แสง|แบบ|ขอ|ขับ|ทาง|คือ|พอ|พบ|โมง|ดึง|ฝัน|อาบ|อาจ|ถุง|สุข|ศาลา|เพลง|ชาย|หญิง|ภาษา|ธง|ระฆัง|เถอะ|บุญ คุณ|กรุณา|คณะ|นก ฮูก|ฮา|แวะ|กฎ|ฐาน|รัฐ|สิว|ปลิว|คิว|ทิว เขา|สุภาพ|คุย|ชฎา|มณฑล|สุนัข|พัฒนา|คุณภาพ|ความ สุข|ขอ สอง|มี สอง คน|ห้า คน ไหม|เอา สาม หรือ สี่|หก โมง|ขอ สิบ สอง|มี ยี่สิบ คน|เอา สามสิบ|หนึ่ง ร้อย หรือ หนึ่ง พัน|หนึ่ง ร้อย บาท ไหม|ขอ น้ำ|มี กาแฟ ไหม|เอา ไก่ หรือ หมู|กิน ข้าว ไหม|ขอ ชา สอง แก้ว|มี สี ขาว ไหม|ชอบ สี เขียว ไหม|เอา สี ส้ม หรือ สี ฟ้า|ขอ กาแฟ ดำ|ชา เขียว ไหม|คุณ มี ลูก ไหม|มี พี่ น้อง ไหม|แม่ ไป ไหน|นี่ ภรรยา ผม|ลูก สอง คน|วัน จันทร์ หรือ วัน อังคาร|วัน ศุกร์ ไป ไหน|วัน เสาร์ ไหม|มี งาน วัน พุธ|ไป วัด วัน อาทิตย์|พรุ่ง นี้ ไป ไหน|เมื่อ วาน ไป ไหน|ตอน นี้ หก โมง|กิน ข้าว ตอน เย็น ไหม|เจอ กัน วัน จันทร์|วัน นี้ ร้อน|พรุ่ง นี้ ฝน ตก ไหม|หนาว ไหม|ตอน เช้า มี หมอก|ไป ตลาด ไหม|ขอ แผนที่|โรงแรม ไหน|มี ตั๋ว ไหม|พรุ่ง นี้ ไป ชายหาด|เรือ อยู่ ที่ไหน|ไป สนาม บิน ไหม|เอา แท็กซี่ หรือ รถไฟฟ้า|ขอ ตั๋ว รถไฟ|รถเมล์ ไป ไหน|สวัสดี สบาย ดี ไหม|สบาย ดี ขอบคุณ|ภรรยา สบาย ดี ไหม|แมว ชื่อ อะไร|ไม่ ได้|เรียก ว่า กาแฟ|พูด ภาษา ไทย ได้ ไหม|ไป ได้ ไหม|หิว ข้าว ไหม|เผ็ด ไหม|ขอ น้ำ หน่อย|ไม่ ใส่ ผัก|ตรง ไป เลี้ยว ซ้าย|ไม่ ไกล|โรงแรม อยู่ ที่ไหน|เลี้ยว ขวา ตรง นี้|ห้า สิบ บาท|แพง ไป ลด ได้ ไหม|สี่ สิบ บาท|เอา สี ขาว|ไม่ เอา สี ดำ|แต่งงาน แล้ว|คิดถึง พ่อ|คุณ มี ลูก กี่ คน|วัน นี้ หนาว มาก|พรุ่ง นี้ อากาศ ดี|หก โมง แล้ว|วัน เสาร์ ว่าง ไหม|ไกล เท่า ไหร่|แปด สิบ บาท|เจ็ด โมง แล้ว|สามสิบ คน|ยี่สิบ ห้า บาท|พรุ่ง นี้ ไป สนาม บิน|ขอ ให้ โชค ดี|สวัสดี ตอน เช้า|ตา มี หมา|หมา ดี มาก|หมา มอง นก|หมา นอน นาน|เด็ก มี หมา สอง ตัว|เด็ก ไป วัด|เด็ก ดู บัว แดง|เด็ก กิน แกง ปลา|ฝน ตก ทุก วัน|เรา ชอบ ฟัง ฝน|ลุง ขับ รถ ไป เมือง|ลุง ไป ถึง สิบ โมง|ยาย ขาย หอย ทุก วัน|ฉัน เดิน ไป เจอ ยาย|ยาย ชอบ เพลง จีน|เรา ดู ดาว ทุก คืน|เรา หิว มาก|เรา แวะ กิน ทุเรียน แถว วัด|แมวมอง เรา กิน|เรา คุย กัน นาน และ มี ความ สุข|เรา มี สอง คน และ เรา หิว มาก|เรา กิน ข้าว ไก่ และ แกง เขียว|เรา ขอ ชา เขียว สอง แก้ว|ข้าว ไก่ ห้า สิบ บาท|วัน เสาร์ เรา ไป หา ยาย|ยาย มี ลูก สาม คน|ตอน เช้า อากาศ หนาว มาก|ตอน เย็น เรา กิน ข้าว และ คุย กัน นาน|พรุ่ง นี้ เรา ไป ชายหาด|เรา ขอ ตั๋ว รถไฟ|คน ขาย ตั๋ว พูด ภาษา ไทย เรา ไม่ เข้าใจ|ขอโทษ พูด ช้าๆได้ ไหม|เรา หิว ข้าว และ เดิน ไป ตลาด|ทุเรียน เท่า ไหร่|สาม ร้อย บาท แพง ไป ลด ได้ ไหม|พี่ ชาย กิน ทุเรียน และ บอก ว่า อร่อย มาก|วัน นี้ ฝน ตก และ ลม แรง|พรุ่ง นี้ หก โมง เช้า เรา จะ ไป สนาม บิน|ยาย บอก ว่า เดิน ทาง ปลอดภัย|เรา บอก ว่า ขอบคุณ ขอ ให้ มี ความ สุข|สอง คน|ไป สนาม บิน|สถานี รถไฟ อยู่ ที่ไหน|นี่ แม่ ของ ผม|นี่ แม่ ของ ฉัน|ขอ ข้าว ผัด ไก่|วัน นี้ วัน อะไร|ไป ทีหลัง|เอา สี แดง|กัน|รำ|เก็บ|ไทย|ตำ|ใด|ใบ|ฉิ่ง|โซ่|เฌอ|ปฏัก|มณโฑ|ผู้ เฒ่า|เณร|ทหาร|ใบไม้|ฝา|พาน|สำเภา|ยักษ์|แหวน|ฤๅษี|หีบ|จุฬา|อ่าง|ครับ|ค่ะ|คะ|นี่แม่ของฉันค่ะ|ขอข้าวผัดไก่ครับ|ขอข้าวผัดไก่ค่ะ|วันนี้วันอะไรครับ|วันนี้วันอะไรคะ|ไปทีหลังครับ|ไปทีหลังค่ะ|เอาสีแดงครับ|เอาสีแดงค่ะ|พูดช้าๆได้ไหมครับ|พูดช้าๆได้ไหมคะ`.split('|').map(x=>[x.replace(/ /g,''),x]));
+const GSEGMAX=Math.max(...[...GSEG.keys()].map(k=>k.length));
+function gWords(chunk){const out=[];let i=0,pend='';
+ while(i<chunk.length){let hit=null;for(let j=Math.min(chunk.length,i+GSEGMAX);j>i;j--){const k=chunk.slice(i,j);if(GSEG.has(k)){hit=k;break}}
+  if(hit){if(pend){out.push(pend);pend=''}out.push(...GSEG.get(hit).split(' '));i+=hit.length}else{pend+=chunk[i];i++}}
+ if(pend)out.push(pend);return out}
+function gRom(th){
+ th=String(th||'').replace(/<[^>]*>/g,'').replace(/\{I\}/g,speaker==='m'?'ผม':'ฉัน').replace(/\.\.\.|…/g,' ').trim();
+ if(!th||/◌|[A-Za-z]/.test(th)||!/[ก-๛]/.test(th))return '';
+ const w=th.split(/\s+/).flatMap(gWords).map(gRaw).join(' ');
+ return w.charAt(0).toUpperCase()+w.slice(1);
+}
+
 
 /* ---------- sound data: the footnote is always tongue, teeth, lips, air ---------- */
 const CONS = [
@@ -1822,7 +1862,7 @@ const XS=v=>({...v,k:v.lab,like:v.card}); // an XV vowel as a Sounds card
 function soundCard(s){
   return `<article class="card"><div class="snd-head"><div class="key">${s.k}<sup>${s.n}</sup></div><div class="thaiset" lang="th">${s.th}</div>${sayBtn(s.w[0],s.w[2])}</div>
   <p class="like">${s.like}</p>${SMILE.includes(s.k)?`<p class="smile">${SMI}<span>Smile on this sound. Wide lips help it come out right.</span></p>`:''}
-  <div class="word"><span class="tw" lang="th">${tsy(s.w[0],s.w[1])}</span>${ph(s.w[1])}<span class="en">${s.w[2]}</span></div>${footnote(s)}</article>`;
+  <div class="word"><span class="tw" lang="th">${tsy(s.w[0],s.w[1])}</span>${ph(s.w[1],s.w[0])}<span class="en">${s.w[2]}</span></div>${footnote(s)}</article>`;
 }
 
 /* ---------- views ---------- */
@@ -1831,14 +1871,15 @@ V.start=()=>{
  const pol=speaker==='m'?['ครับ','khráp']:['ค่ะ','khâ'];
  return `<section class="hero"><div class="eyebrow">Speak Thai by sound</div>
   <div class="big" lang="th">พูดไทย</div>
-  <div class="staffed">${sayBtn('พูดไทย','phôot thai')}<div style="font-size:26px">${ph('phôot thai')}</div></div>
+  <div class="staffed">${sayBtn('พูดไทย','phôot thai')}<div style="font-size:26px">${ph('phôot thai','พูดไทย')}</div></div>
   <p class="lede">"Speak Thai." The curve above each syllable shows what the voice does on it.</p></section>
  <section class="card"><h2>First sentence</h2>
   <div class="word"><span class="tw" lang="th">สวัสดี${pol[0]}</span></div>
-  <div class="staffed">${sayBtn('สวัสดี'+pol[0],'hello')}<div style="font-size:22px">${ph('sà-wàt-dee '+pol[1])}</div></div>
+  <div class="staffed">${sayBtn('สวัสดี'+pol[0],'hello')}<div style="font-size:22px">${ph('sà-wàt-dee '+pol[1],'สวัสดี'+pol[0])}</div></div>
   <p class="en" style="color:var(--soft)">Hello. The last word is the polite ending.</p>
   <div class="chips" role="group" aria-label="Speaker"><button class="chip" data-speaker="m" aria-pressed="${speaker==='m'}">Man speaking: khráp</button><button class="chip" data-speaker="f" aria-pressed="${speaker==='f'}">Woman speaking: khâ</button></div>
  </section>
+ <section class="card"><h3>Reading Google Translate?</h3><p>Google writes Thai with odd letters like s̄, x and ị. The decoder explains every one.</p><button class="chip" data-go="google" style="justify-self:start">Google Decoder</button></section>
  <section class="card"><h3>Look up a word</h3><p>Type an English word to get the Thai, how to say it and where the tongue and teeth go.</p><button class="chip" data-go="find" style="justify-self:start">Find a word</button></section>
  <section class="note"><h3>Easy lessons</h3><p>Short word lessons on numbers, travel, transportation, family and more, each with a small test at the end.</p><button class="chip" data-go="lessons" style="border-color:var(--on-lac);color:var(--on-lac);justify-self:start">Open the lessons</button></section>
  <section class="stack"><h2>Six things that make Thai sound Thai</h2>
@@ -1861,7 +1902,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 56</p>`;
+ <p class="score">App version 57</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -1881,18 +1922,19 @@ V.sounds=()=>{
  <div class="chips">${Object.keys(sets).map(k=>`<button class="chip" data-soundtab="${k}" aria-pressed="${k===soundTab}">${k}</button>`).join('')}</div>
  <p class="lede">${intro}</p><div class="stack">${list.flatMap(x=>soundTab==='Double vowels'&&x.k==='ai'?[x,XS(XV[1])]:[x]).map(soundCard).join('')}</div>
  ${soundTab==='Double vowels'?`<h2>Vowel with a built-in ending</h2><p class="lede">This vowel carries its own final sound — an "m" is already built in, so no ม is written.</p><div class="stack">${soundCard({...XS(XV[0]),k:'am · SHORT'})}</div>`:''}
- <button class="linkb" data-big="vel">See how to read the drawings, in large form</button>`;
+ <button class="linkb" data-big="vel">See how to read the drawings, in large form</button>
+ <button class="linkb" data-go="google">Google Decoder: how Google Translate spells Thai</button>`;
 };
 V.tones=()=>`<h1>Tones</h1><p class="lede">Tone is the pitch of the voice across one syllable. It belongs to the word the way a vowel does. The five words below are spelled alike in English letters and are all different words in Thai.</p>
  <div class="stack">${TONES.map(t=>`<article class="card"><div class="snd-head"><div class="tone-head t-${t.id}"><svg viewBox="0 0 28 16" aria-hidden="true"><line x1="0" y1="2" x2="28" y2="2"/><line x1="0" y1="8" x2="28" y2="8"/><line x1="0" y1="14" x2="28" y2="14"/><path d="${CURVE[t.id]}" stroke-width="2"/></svg></div><div><div class="key" style="font-size:24px">${t.name}<sup>${t.n}</sup></div><span class="tone-mark t-${t.id}">${t.mark}</span></div>${sayBtn(t.say[0],t.say[2])}</div>
-  <p class="like">${t.pitch} ${t.eng}</p><div class="word"><span class="tw" lang="th">${tsy(t.say[0],t.say[1])}</span>${ph(t.say[1])}<span class="en">${t.say[2]}</span></div>${footnote(t)}</article>`).join('')}</div>
+  <p class="like">${t.pitch} ${t.eng}</p><div class="word"><span class="tw" lang="th">${tsy(t.say[0],t.say[1])}</span>${ph(t.say[1],t.say[0])}<span class="en">${t.say[2]}</span></div>${footnote(t)}</article>`).join('')}</div>
  <section class="card"><h2>One sentence, one syllable, four tones</h2>
   <div class="word"><span class="tw" lang="th">ไม้ใหม่ไม่ไหม้ไหม</span></div>
-  <div class="staffed">${sayBtn('ไม้ใหม่ไม่ไหม้ไหม','the sentence')}<div style="font-size:20px">${ph('máai mài mâi mâi mǎi')}</div></div>
+  <div class="staffed">${sayBtn('ไม้ใหม่ไม่ไหม้ไหม','the sentence')}<div style="font-size:20px">${ph('máai mài mâi mâi mǎi','ไม้ใหม่ไม่ไหม้ไหม')}</div></div>
   <p style="color:var(--soft)">"New wood does not burn, does it?"</p></section>
  <section class="card"><h2>Near or far</h2><p>The tone is the whole difference between these two. A falling tone says near, and a mid tone says far.</p>
-  <div class="staffed">${sayBtn('ใกล้','near')}<span class="tw" lang="th" style="font:500 26px var(--f-thai)">ใกล้</span><span style="font-size:20px">${ph('klâi')}</span></div>
-  <div class="staffed">${sayBtn('ไกล','far')}<span class="tw" lang="th" style="font:500 26px var(--f-thai)">ไกล</span><span style="font-size:20px">${ph('klai')}</span></div></section>`;
+  <div class="staffed">${sayBtn('ใกล้','near')}<span class="tw" lang="th" style="font:500 26px var(--f-thai)">ใกล้</span><span style="font-size:20px">${ph('klâi','ใกล้')}</span></div>
+  <div class="staffed">${sayBtn('ไกล','far')}<span class="tw" lang="th" style="font:500 26px var(--f-thai)">ไกล</span><span style="font-size:20px">${ph('klai','ไกล')}</span></div></section>`;
 /* ---------- Letters page: each layer opens one step deeper ---------- */
 const RARE='ฌฎฏฐฑฒ';
 // Letters that share a sound: the tile adds the name word and class, the detail page names the twins.
@@ -2028,7 +2070,7 @@ function toneNote(th){
  const sh=m.map(c=>'\u25CC'+c), nm=m.map(c=>TONEMK[c]), and=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
  return `<span class="tnote">${m.length<2?`The small mark stacked on top, <span lang="th">${sh[0]}</span>, is a tone mark (${nm[0]}). It is not part of the vowel. It only sets the pitch of the voice.`:`The small marks stacked on top, <span lang="th">${and(sh)}</span>, are tone marks (${and(nm)}). They are not part of the vowel. They only set the pitch of the voice.`}</span>`;
 }
-function wordRow(th,phs,en,note){return `<div class="phr"><div class="body"><span class="tw" lang="th">${th}</span><span class="inkph" style="font-size:18px">${ph(phs)}</span>${endNote(th,phs)}<span class="en">${en}</span>${silNote(th,phs)}${note||''}</div><div class="acts">${spBtn(th.replace(/<[^>]+>/g,''),phs,en)}${sayBtn(th.replace(/<[^>]+>/g,''),en)}</div></div>`}
+function wordRow(th,phs,en,note){return `<div class="phr"><div class="body"><span class="tw" lang="th">${th}</span><span class="inkph" style="font-size:18px">${ph(phs,th)}</span>${endNote(th,phs)}<span class="en">${en}</span>${silNote(th,phs)}${note||''}</div><div class="acts">${spBtn(th.replace(/<[^>]+>/g,''),phs,en)}${sayBtn(th.replace(/<[^>]+>/g,''),en)}</div></div>`}
 function vowelWordsHTML(v){
  const g=vowelGroups(v), mark=w=>w.sy.map((x,i)=>i===w.hit&&w.sy.length>1?`<span class="hl">${x}</span>`:x).join('');
  const tot=g.open.length+g.closed.length+g.other.length;
@@ -2082,7 +2124,7 @@ V.letters=()=>{
   ${SMILE.includes(v.k)?`<p class="smile">${SMI}<span>Smile on this sound. Wide lips help it come out right.</span></p>`:''}
   <div class="stack" style="gap:8px">
   ${lv('vp',1,'Where it sits',`<p>This vowel sits ${VPOS[v.k]?VPOS[v.k]+' the letter':VPOS2[v.k]}. The dotted circle shows where the letter goes. Wherever the vowel is written, the letter is said first.</p>${CLOSED[v.k]?`<p><b>It changes shape.</b> When an ending sound such as k, t, n or m comes after this vowel, ${CLOSED[v.k][1]}: <span lang="th" style="font:500 28px var(--f-thai)">${CLOSED[v.k][0]}</span>. The sound stays the same. Only the writing changes.</p>`:''}`)}
-  ${lv('vt',2,'Hear it on two letters',`<p>The same vowel on ป (p) and on ม (m). Only the letter changes.</p>${onTwo(v).map(y=>`<div class="syl2"><span class="tw" lang="th">${y.th}</span><div style="font-size:19px">${ph(y.ph)}</div>${sayBtn(y.th,y.ph)}</div>`).join('')}`)}
+  ${lv('vt',2,'Hear it on two letters',`<p>The same vowel on ป (p) and on ม (m). Only the letter changes.</p>${onTwo(v).map(y=>`<div class="syl2"><span class="tw" lang="th">${y.th}</span><div style="font-size:19px">${ph(y.ph,y.th)}</div>${sayBtn(y.th,y.ph)}</div>`).join('')}`)}
   ${lv('vw',3,'See it in words',vowelWordsHTML(v))}
   ${lv('vm',4,'How the mouth makes it',footnote(v))}
   ${partner?lv('vq',5,SHORTV.includes(v.k)?'Its long partner':'Its short partner',`<p>Thai pairs most vowels: the same sound, short and long. The long one is held about twice as long, and the difference can change the word.</p>
@@ -2106,7 +2148,7 @@ V.letters=()=>{
   ${lv('v',++LN.n,'Add two vowels',`<p>Only two vowels here, so the letter stays the focus.</p>
    ${syls.map(y=>{const vi=vinfo[y.v];return `<p><b lang="th" style="font:500 30px var(--f-thai)">${'◌'+vi[0]}</b> This vowel ${vi[1]}. It sounds like ${vi[2]}.</p>`}).join('')}
    <p>Put together, the letter is said first, then the vowel:</p>
-   ${syls.map(y=>`<div class="syl2"><span class="tw" lang="th"><span class="hl">${l[0]}</span>${y.th.slice(1)}</span><div><div style="font-size:19px">${ph(y.ph)}</div><span class="en">${y.mean?'A real word: '+y.mean:'A practice sound'}</span></div>${sayBtn(y.th,y.ph)}</div>`).join('')}`)}
+   ${syls.map(y=>`<div class="syl2"><span class="tw" lang="th"><span class="hl">${l[0]}</span>${y.th.slice(1)}</span><div><div style="font-size:19px">${ph(y.ph,y.th)}</div><span class="en">${y.mean?'A real word: '+y.mean:'A practice sound'}</span></div>${sayBtn(y.th,y.ph)}</div>`).join('')}`)}
   ${s?lv('m',++LN.n,'How the mouth makes it',footnote(s)):''}
   ${lv('c',++LN.n,'Its group, for later',`<p>${clsTag(cls[l[4]])} Every letter belongs to one of three groups: mid, high or low. The group only matters for reading tones off the page, so it can wait.</p>
    <p>At the end of a syllable this letter ${l[6]==='—'?'is rarely or never used.':l[6]==='vowel'?'turns into part of a vowel.':`is said as <b>-${l[6]}</b>${l[6]!==l[5]?`, not ${l[5]}`:''}.`}</p>`)}
@@ -2135,7 +2177,7 @@ V.phrases=()=>{
    const tail=p[3]?pol[p[3]]:['',''];
    const th=p[0].replace('{I}',I[0]), sp=p[1].replace('{I}',I[1]);
    const full=th+tail[0], spoken=sp+(tail[1]?' '+tail[1]:'');
-   return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(full,spoken)}</span><span style="font-size:18px">${ph(spoken)}</span><span class="en">${p[2]}</span>${silNote(full,spoken)}</div><div class="acts"><button class="wlink" data-open="${p[0]}">${/^\d/.test(p[2])?'Letters':'Word by word'}</button>${sayBtn(full,p[2])}</div></div>`}).join('')}</div>`;
+   return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(full,spoken)}</span><span style="font-size:18px">${ph(spoken,full)}</span><span class="en">${p[2]}</span>${silNote(full,spoken)}</div><div class="acts"><button class="wlink" data-open="${p[0]}">${/^\d/.test(p[2])?'Letters':'Word by word'}</button>${sayBtn(full,p[2])}</div></div>`}).join('')}</div>`;
 };
 V.practice=()=>{
  if(!q)newQ();
@@ -2171,8 +2213,8 @@ V.lessons=()=>{
 function learnView(){
  const l=lesson, s=ALL.find(x=>x.k===l.tip), u=fill(l.use);
  return `<button class="back" data-lback="1">‹ All lessons</button><h1>${l.title}</h1><p class="lede">${l.note}</p>
- <div>${l.w.map(w=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(w[0],w[1])}</span><span style="font-size:18px">${ph(w[1])}</span>${endNote(w[0],w[1])}<span class="en">${w[2]}</span>${silNote(w[0],w[1])}</div><div class="acts">${spBtn(w[0],w[1],w[2])}<button class="wlink" data-open="${w[0]}">Letters</button>${sayBtn(w[0],w[2])}</div></div>`).join('')}</div>
- <section class="card"><h3>Use it in a sentence</h3><div class="word"><span class="tw" lang="th">${tsy(u[0],u[1])}</span></div><div class="staffed">${sayBtn(u[0],l.use[2])}<span style="font-size:18px">${ph(u[1])}</span><button class="wlink" data-open="${l.use[0]}">Word by word</button></div><p style="color:var(--soft)">${l.use[2]}</p></section>
+ <div>${l.w.map(w=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(w[0],w[1])}</span><span style="font-size:18px">${ph(w[1],w[0])}</span>${endNote(w[0],w[1])}<span class="en">${w[2]}</span>${silNote(w[0],w[1])}</div><div class="acts">${spBtn(w[0],w[1],w[2])}<button class="wlink" data-open="${w[0]}">Letters</button>${sayBtn(w[0],w[2])}</div></div>`).join('')}</div>
+ <section class="card"><h3>Use it in a sentence</h3><div class="word"><span class="tw" lang="th">${tsy(u[0],u[1])}</span></div><div class="staffed">${sayBtn(u[0],l.use[2])}<span style="font-size:18px">${ph(u[1],u[0])}</span><button class="wlink" data-open="${l.use[0]}">Word by word</button></div><p style="color:var(--soft)">${l.use[2]}</p></section>
  <section class="card"><h3>Sound to watch: ${s.k}</h3><p class="like">${s.like}</p>${footnote(s)}</section>
  <button class="next" data-ltest="1" style="justify-self:start">Take the test</button>`;
 }
@@ -2185,7 +2227,7 @@ function testView(){
  }
  const w=T.order[T.i], done=T.picked!=null;
  return `<button class="back" data-lreview="1">‹ ${l.title}</button><section class="drill"><p class="score">Word ${T.i+1} of ${T.order.length}</p>
- <div class="bigl" lang="th" style="font-size:52px">${tsy(w[0],w[1])}</div><div style="font-size:21px">${ph(w[1])}</div>${sayBtn(w[0],'the word')}
+ <div class="bigl" lang="th" style="font-size:52px">${tsy(w[0],w[1])}</div><div style="font-size:21px">${ph(w[1],w[0])}</div>${sayBtn(w[0],'the word')}
  <div class="opts">${T.opts.map((o,i)=>{let c='';if(done){if(o===w)c=' right';else if(i===T.picked)c=' wrong'}return `<button class="opt${c}" data-lpick="${i}" ${done?'disabled':''}><span>${o[2]}</span></button>`}).join('')}</div>
  ${done?`<button class="next" data-lnext="1">${T.i+1<T.order.length?'Next word':'See the result'}</button>`:''}</section>`;
 }
@@ -2456,7 +2498,7 @@ function markSil(root){
    One-or-two-word exceptions are left out. Words where the spelling would mislead (silent ห / อ / ร, ทร = s, รร)
    carry a small tag that opens the section; blends and vowel jobs are tagged too (Dutch 1127). Detection uses anaSyl. */
 const LN={n:0};
-const rwRow=([th,p,en])=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,p)}</span><span style="font-size:18px">${ph(p)}</span><span class="en">${en}</span></div><div class="acts">${sayBtn(th,en)}</div></div>`;
+const rwRow=([th,p,en])=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,p)}</span><span style="font-size:18px">${ph(p,th)}</span><span class="en">${en}</span></div><div class="acts">${sayBtn(th,en)}</div></div>`;
 const rwRows=ws=>ws.map(rwRow).join('');
 const rH=t=>`<h3 style="margin:6px 0 0">${t}</h3>`;
 const rT=t=>`<span lang="th">${t}</span>`;
@@ -2726,16 +2768,16 @@ function piecesHTML(parts){
 }
 const LEGEND=`<p class="legend"><span class="p0">Blue</span> starting letter · <span class="p2">Gold</span> vowel · <span class="p1">Green</span> ending · <span class="p3">Red</span> tone mark · <span class="px">Gray</span> silent. The dotted circle stands for the letter a mark attaches to.</p>`;
 function sylHTML(a,many){
- return `<div class="sylb">${many?`<div class="word"><span class="tw" lang="th">${tsy(a.th,a.p)}</span><span style="font-size:17px">${ph(a.p)}</span></div>`:''}${piecesHTML(a.pieces)}${a.toneNote?`<p class="tnote"><b class="t-${a.S.tone}">Tone.</b> ${a.toneNote}</p>`:''}</div>`;
+ return `<div class="sylb">${many?`<div class="word"><span class="tw" lang="th">${tsy(a.th,a.p)}</span><span style="font-size:17px">${ph(a.p,a.th)}</span></div>`:''}${piecesHTML(a.pieces)}${a.toneNote?`<p class="tnote"><b class="t-${a.S.tone}">Tone.</b> ${a.toneNote}</p>`:''}</div>`;
 }
 function compCard(c,n,showHead){
  const many=c.syls.length>1;
- return `<div class="card wcard w${n%4}" style="background:var(--bg);gap:10px">${showHead?`<div class="word"><span class="tw w${n%4}" lang="th">${c.th}</span><span class="wc w${n%4}" style="font-size:18px">${ph(c.ph)}</span><span class="en">${c.mean}</span>${sayBtn(c.th,c.mean)}</div>`:''}
+ return `<div class="card wcard w${n%4}" style="background:var(--bg);gap:10px">${showHead?`<div class="word"><span class="tw w${n%4}" lang="th">${c.th}</span><span class="wc w${n%4}" style="font-size:18px">${ph(c.ph,c.th)}</span><span class="en">${c.mean}</span>${sayBtn(c.th,c.mean)}</div>`:''}
  ${many?`<p style="color:var(--soft)">${c.syls.length} syllables, each broken down in turn.</p>`:''}${c.syls.map(a=>sylHTML(a,many)).join('')}</div>`;
 }
 function wordsBlock(comps,meaning,literal,headline){
  return `${headline?`<div class="staffed">${sayBtn(comps.map(c=>c.th).join(''),meaning)}<span lang="th" style="font:500 28px/1.3 var(--f-thai)">${comps.map((c,n)=>`<span class="w${n%4}">${c.th}</span>`).join('')}</span></div>`:''}
- <div class="wbw">${comps.map((c,n)=>`<div class="wcol w${n%4}"><span class="tw" lang="th">${c.th}</span><span class="wc">${ph(c.ph)}</span><span class="mean">${c.mean}</span></div>`).join('')}</div>
+ <div class="wbw">${comps.map((c,n)=>`<div class="wcol w${n%4}"><span class="tw" lang="th">${c.th}</span><span class="wc">${ph(c.ph,c.th)}</span><span class="mean">${c.mean}</span></div>`).join('')}</div>
  <div class="gloss"><span class="lab">Word for word</span><span class="v">${literal}</span></div>
  <div class="gloss"><span class="lab">Meaning</span><span class="v">${meaning}</span></div>
  <details class="brk"><summary>Break each word into its letters</summary><div class="brk">${LEGEND}${comps.map((c,n)=>compCard(c,n,true)).join('')}</div></details>`;
@@ -2772,7 +2814,7 @@ function entryCard(e){
   sentHTML=`<div class="stack" style="gap:10px"><h3>In a sentence</h3>${wordsBlock(comps,sent.m,comps.map(c=>c.mean.replace(/^polite word, (man|woman) speaking$/,'(polite)')).join(' + '),true)}</div>`}
  const long=sylls.length>3, sounds=soundsIn(w.ph);
  return `<article class="card"><div class="bigw"><div><div class="tw" lang="th">${tsy(w.th,w.ph)}</div><p style="color:var(--soft)">${e.en}</p></div><div class="acts">${spBtn(w.th,w.ph,e.en)}${sayBtn(w.th,e.en)}</div></div>
-  <div style="font-size:24px">${ph(w.ph)}</div>${endNote(w.th,w.ph)}
+  <div style="font-size:24px">${ph(w.ph,w.th)}</div>${endNote(w.th,w.ph)}
   ${silNote0(w.th,w.ph).replace('<span class="silnote">','<p class="silnote" style="margin:0">').replace(/<\/span>$/,'</p>')}${quietNote(w.th,w.ph)}
   ${tips.length?`<ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${endsSmile(w.ph)?`<p class="smile">${SMI}<span>This ends on a smile sound. Widen the lips at the end.</span></p>`:''}
   ${multi?`<div class="stack" style="gap:10px"><h3>Word by word</h3>${wordsBlock(w.comps,e.en,w.comps.map(c=>c.mean.replace(/^polite word, (man|woman) speaking$/,'(polite)')).join(' + '),false)}</div>`
@@ -3091,7 +3133,7 @@ function openSpell(b){
  const r=l[1].split(' ').slice(1).join(' '), z=document.getElementById('zoomv'); zoomFrom=b;
  z.innerHTML=`<div class="zin spin" role="dialog" aria-modal="true" aria-label="How ${w} is spelled"><button class="zx" data-unzoom="1" aria-label="Close">×</button>
   <h2>How it's spelled</h2><div class="spw" lang="th">${tsy(w,r)}</div>
-  <div class="sphd"><span style="font-size:19px">${ph(r)}</span><span class="en">"${l[3]}"</span>${sayBtn(w,l[3])}</div>
+  <div class="sphd"><span style="font-size:19px">${ph(r,w)}</span><span class="en">"${l[3]}"</span>${sayBtn(w,l[3])}</div>
   <p style="margin:0;color:var(--soft)">Thai is not always said in the order it is written. Each syllable shows both, then every piece in written order.${Y.length>1?` ${Y.length} syllables.`:''}</p>
   ${Y.map((y,i)=>spSyl(y,Y.length>1,i)).join('')}${spFinalNote(w,r)}</div>`;
  z.hidden=false; markDc(z); markSil(z); z.querySelector('.zin').scrollTop=0; z.querySelector('.zx').focus();
@@ -3144,7 +3186,7 @@ function openSpellAny(th,phs,en){
   :`<p>This word's sound line does not split cleanly into syllables, so it can't be taken apart here.</p>`;
  z.innerHTML=`<div class="zin spin" role="dialog" aria-modal="true" aria-label="How ${th} is spelled"><button class="zx" data-unzoom="1" aria-label="Close">×</button>
   <h2>How it's spelled</h2><div class="spw" lang="th">${tsy(th,phs)}</div>
-  <div class="sphd"><span style="font-size:19px">${ph(phs)}</span>${en?`<span class="en">"${en}"</span>`:''}${sayBtn(th,en||th)}</div>
+  <div class="sphd"><span style="font-size:19px">${ph(phs,th)}</span>${en?`<span class="en">"${en}"</span>`:''}${sayBtn(th,en||th)}</div>
   <p style="margin:0;color:var(--soft)">Thai is not always said in the order it is written. Each syllable shows both.</p>
   ${body}${spFinalNote(th,phs)}</div>`;
  z.hidden=false; markDc(z); markSil(z); z.querySelector('.zin').scrollTop=0; z.querySelector('.zx').focus();
@@ -3181,8 +3223,8 @@ function cVowelCard(k){
   ${sameLine(v)}${PAIRNOTE.includes(k)?'<p class="sameln">Thai vowels come in pairs. The short one and the long one are the same sound. The short one is cut off quick, and the long one is held.</p>':''}</section>`;
 }
 const PAIRNOTE=['a','e']; // Vowel Fix Handoff 1201 V1: lessons 1 and 6 first teach these short vowels
-function cColorRow(th,phs,en){return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,phs)}</span><span style="font-size:18px">${ph(phs)}</span>${endNote(th,phs)}<span class="en">${en}</span>${silNote(th,phs)}</div><div class="acts">${spBtn(th,phs,en)}${sayBtn(th,en)}</div></div>`}
-function cPhraseRow(p){const f=fill(p);return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(f[0],f[1])}</span><span style="font-size:18px">${ph(f[1])}</span><span class="en">${p[2]}</span>${silNote(f[0],f[1])}</div><div class="acts">${sayBtn(f[0],p[2])}</div></div>`}
+function cColorRow(th,phs,en){return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,phs)}</span><span style="font-size:18px">${ph(phs,th)}</span>${endNote(th,phs)}<span class="en">${en}</span>${silNote(th,phs)}</div><div class="acts">${spBtn(th,phs,en)}${sayBtn(th,en)}</div></div>`}
+function cPhraseRow(p){const f=fill(p);return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(f[0],f[1])}</span><span style="font-size:18px">${ph(f[1],f[0])}</span><span class="en">${p[2]}</span>${silNote(f[0],f[1])}</div><div class="acts">${sayBtn(f[0],p[2])}</div></div>`}
 function cLearnView(){
  const L=C.L; let body='';
  if(L.kind==='lv'){
@@ -3203,7 +3245,7 @@ function cQuizView(){
  if(it.t==='L'){prompt='What sound does this letter make?';show=`<div class="bigl" lang="th">${it.l[0]}</div>`}
  else if(it.t==='V'){prompt='Which vowel is this?';show=`<div class="bigl" lang="th">${dv(it.v.th)}</div>`}
  else{const p=it.t==='W'?it.w:fill(it.p);prompt=it.t==='W'?'What does this word mean?':'What does this phrase mean?';
-  show=`<div class="bigl" lang="th" style="font-size:${it.t==='W'?52:34}px;overflow-wrap:anywhere">${tsy(p[0],p[1])}</div><div style="font-size:21px">${ph(p[1])}</div>${sayBtn(p[0],'it')}`}
+  show=`<div class="bigl" lang="th" style="font-size:${it.t==='W'?52:34}px;overflow-wrap:anywhere">${tsy(p[0],p[1])}</div><div style="font-size:21px">${ph(p[1],p[0])}</div>${sayBtn(p[0],'it')}`}
  const head=C.stage==='review'?`Quick review · ${C.i+1} of ${C.q.length}`:L.kind==='t'?`Test · ${C.i+1} of ${C.q.length} · pass mark ${CPASS}%`:`Check · ${C.i+1} of ${C.q.length}`;
  return `<button class="back" data-cback="1">‹ Numbered lessons</button><h1>Lesson ${L.n}</h1>
  <section class="drill"><p class="score">${head}</p>${show}<p style="margin:0">${prompt}</p>
@@ -3538,7 +3580,7 @@ document.addEventListener('pointerdown',exHoldDown);
 document.addEventListener('pointerup',exHoldUp);document.addEventListener('pointercancel',exHoldUp);
 document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&document.activeElement?.dataset?.exhold){exHoldDown({target:document.activeElement,preventDefault:()=>e.preventDefault()})}});
 document.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&EXH){e.preventDefault();exHoldUp()}});
-function wxAns(w){return `<p><span class="k">Sound</span><b>${w.sound}</b></p><p><span class="k">${/,/.test(w.tone)?'Tones':'Tone'}</span>${w.tone}</p><p><span class="k">Meaning</span>${w.meaning}</p>`}
+function wxAns(w){return `<p><span class="k">Google</span><span class="gtx" lang="th-Latn">${gRom(w.thai)}</span></p><p><span class="k">Sound</span><b>${w.sound}</b></p><p><span class="k">${/,/.test(w.tone)?'Tones':'Tone'}</span>${w.tone}</p><p><span class="k">Meaning</span>${w.meaning}</p>`}
 let wxCur=null;
 const wxOpen=t=>{const k=EXOPEN[t]||t, e=entryByTh(k); return e?`<button class="wlink" data-wxopen="${k}">${/ /.test(e.thSplit)?'Word by word':'Letters'}</button>`:''};
 function wxRow(w,i){
@@ -3989,8 +4031,52 @@ function endChart(){
  <p>At the end of a word the sound is clipped. The tongue or lips close and stop, without letting the sound out. Many letters change their sound at the end.</p>
  <div class="endt">${ENDGRP.map(([s,cs,like])=>`<div class="endr"><b>Ends as ${s}${like?` <span style="font-weight:400;color:var(--soft)">(${like})</span>`:''}</b><span lang="th">${[...cs].join(' ')}</span></div>`).join('')}</div>
  <h3 style="margin:6px 0 0">Examples</h3>
- <div>${ENDEX.map(([th,p,en,c,s])=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,p)}</span><span style="font-size:18px">${ph(p)}</span><span class="en">${en} · <span lang="th">${c}</span> → ${s}</span></div><div class="acts">${sayBtn(th,en)}</div></div>`).join('')}</div>`;
+ <div>${ENDEX.map(([th,p,en,c,s])=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(th,p)}</span><span style="font-size:18px">${ph(p,th)}</span><span class="en">${en} · <span lang="th">${c}</span> → ${s}</span></div><div class="acts">${sayBtn(th,en)}</div></div>`).join('')}</div>`;
 }
+/* ---------- Google Decoder page (Dutch 1210) ---------- */
+const GSND={k:['g / k','"skin" (the k after s, no puff)'],kh:['k','"kite"'],ng:['ng','"singer"'],j:['j','"kitchen" (the tch, no buzz)'],ch:['ch','"chair"'],s:['s','"sun"'],y:['y','"yes"'],d:['d','"dog"'],t:['dt','"stop" (the t after s, no puff)'],th:['t','"top" (never the th of "the")'],n:['n','"no"'],b:['b','"boy"'],p:['bp','"spin" (the p after s, no puff)'],ph:['p','"pie" (never the f of "phone")'],f:['f','"fun"'],m:['m','"moon"'],r:['r','"run", with a quick tap of the tongue'],l:['l','"love"'],w:['w','"we"'],h:['h','"hat"']};
+const GVOW=[['a','ะ','short a','"ha!" cut short'],['ạ','◌ั','short a (written above the letter)','"cut" or "ha!"'],['ā','◌า','long a','"father"'],['ả','◌ำ','am','"hum"'],
+ ['i','◌ิ','short ee','"taxi"'],['ī','◌ี','long ee','"see"'],['ụ','◌ึ','short eu','no English sound: "oo" in "good" with the lips spread flat'],['ụ̄','◌ื','long eu','the same, held long'],
+ ['u','◌ุ','short oo','"put"'],['ū','◌ู','long oo','"moon"'],['e','เ◌','ay (long)','"say"'],['æ','แ◌','long a as in cat','"cat", held long'],['o','โ◌','long o','"go"'],
+ ['ı','ใ◌','ai','"Thai" or "eye"'],['ị','ไ◌','ai','"Thai" or "eye" (same sound as ı)'],['x','อ','silent at the start; as a vowel, aw','"saw"'],['v','ฤ','rue / ri / ruh','"rue", or "ri" in "rip"'],['ɨ','ๅ','makes ฤ long','"rue" held long']];
+const GCOMBO=[['eīy','เ◌ีย','ia','"Mia"','เขียว'],['eụ̄x','เ◌ือ','uea','"oo" in "good" (lips flat) sliding to "uh"','เรือ'],['ạw','◌ัว','ua','"tour"','ตัว'],['w','◌ว◌','ua (between two letters)','"tour"','สวน'],
+ ['eā','เ◌า','ao','"cow"','เขา'],['ex','เ◌อ','er','"her" with no r','เธอ'],['ei','เ◌ิ◌','er (before a final letter)','"her" with no r','เดิน'],['eāa','เ◌าะ','short aw','"saw" cut short','เกาะ'],['ea','เ◌ะ','short e','"bet"','เตะ'],['ĕ','เ◌็◌','short e','"bet"','เด็ก'],
+ ['æa','แ◌ะ','short a','"cat" cut short','แพะ'],['oa','โ◌ะ','short o','"oh" cut short','โต๊ะ'],['x','◌อ◌','aw (between two letters)','"saw"','นอน'],['xy','◌อย','oy','"boy"','อร่อย'],
+ ['(none)','two letters, no vowel','hidden o','"go" cut short','คน'],['āy','◌าย','aai','"eye" with the ah drawn out','ขาย'],['āw','◌าว','aao','"how" with the ah drawn out','ขาว']];
+const GMARK=[['s̄ h̄ k̄h c̄h t̄h p̄h f̄','ส ห ข ฉ ถ ผ ฝ','Line over a consonant','A high-class letter. It sounds the same as the plain letter (s̄ = s, h̄ = h). The line matters only for tone: with no tone mark, a high-class letter makes the syllable rise.'],
+ ['ā ī ū ụ̄','า ี ู ื','Line over a vowel','A long vowel. Hold it about twice as long: ā is the a in "father," ī the ee in "see," ū the oo in "moon."'],
+ ['ḳh c̣h ỵ ḍ ṭh ṇ p̣h ḷ ḥ ṣ̄','ฆ ฌ ญ ฎ ธ ณ ภ ฬ ฮ ศ','Dot under a consonant','A rarer twin of a common letter, with the same sound: p̣h is p, ṇ is n, ḥ is h, ṣ̄ is s.'],
+ ['kʹh tʹh s̄ʹ t̩ ṯh ḳ̄h','ฅ ฒ ษ ฏ ฑ ฃ','Tick or line under a consonant','More rare twins. kʹh is k, tʹh and ṯh are t, s̄ʹ is s, t̩ is dt.'],
+ ['x','อ','x','The silent letter อ. At the start it only holds the vowel (xā = aa). Inside a word it is usually part of the vowel aw (nxn = naawn, sleep).'],
+ ['̀  (à)','่','Grave accent','The first tone mark. Low tone on mid and high letters, falling tone on low letters.'],
+ ['̂  (â)','้','Hat accent','The second tone mark. Falling tone on mid and high letters, high tone on low letters.'],
+ ['́  (á)','๊','Acute accent','The third tone mark. High tone.'],['̌  (ǎ)','๋','Upside-down hat','The fourth tone mark. Rising tone.'],
+ ['̆  (ĕ)','็','Small cup','Makes the vowel short: dĕk (เด็ก, child) is said dèk.'],['̒  (r̒)','์','Comma above','The letter under it is silent. cạnthr̒ (จันทร์) is said jan.'],
+ ['«','ๆ','«','Say the word twice: rĕw« (เร็วๆ) is reo-reo, quickly.']];
+const GPRACT=['สวัสดี','ขอบคุณ','ห้องน้ำ','เท่าไหร่','น้ำ','ข้าว','อร่อย','ตลาด','โรงแรม','สนามบิน','รถไฟ','แท็กซี่','ตั๋ว','ร้านอาหาร','โรงพยาบาล','ร้านขายยา','ซอย','น้ำแข็ง','ชายหาด','ช่วยด้วย'];
+V.google=()=>{
+ const cons=LET.filter(l=>GM[l[0]]);
+ return `<div class="gdec stack"><h1>Google Decoder</h1>
+ <p class="lede">Google Translate writes Thai in English letters, but it spells the Thai letters one by one instead of the sounds. This page cracks the code. Every Thai word in this app shows Google's spelling on the line marked <b>Google</b>, with our sound spelling under it on the line marked <b>Say it</b>.</p>
+ <section class="card"><h2>Four things to know first</h2><ul class="tips">
+  <li>Google writes the letters, not the sounds. Silent letters are still written: ห้องน้ำ (toilet) is H̄̂xngn̂ả, said hâwng-náam.</li>
+  <li>Thai writes some vowels in front of the letter they follow. Google moves them back: เขา is written k̄heā, said khǎo.</li>
+  <li>Some English letters mean something else here: c is j, th is t, ph is p, kh is k, x is the silent letter อ.</li>
+  <li>The marks above letters are Thai tone marks copied over, not English stress. Read the tone from the Say it line.</li></ul></section>
+ <section class="card"><h2>Consonants</h2><p>The Google letters, the Thai letter each stands for, how it really sounds at the start of a syllable and at the end, and an English word with that sound.</p>
+ ${cons.map(l=>{const g=GM[l[0]],sn=GSND[l[5]]||[l[5],''],e=l[6];const end=e==='—'?'not used at the end':e==='vowel'?'part of a vowel at the end':e;
+  return `<div class="gk"><span class="gsym">${g}</span><div><p><span class="gth" lang="th">${l[0]}</span> · ${l[1]}</p><p><b>Sounds like</b> ${l[0]==='อ'?'no sound of its own (it holds the vowel)':sn[0]+(sn[1]?', as in '+sn[1]:'')} · <b>At the end</b> ${end}</p></div></div>`}).join('')}</section>
+ <section class="card"><h2>Vowels</h2><p>Each vowel symbol, the Thai vowel, its real sound and an English word with that sound.</p>
+ ${GVOW.map(([g,t,snd,ex])=>`<div class="gk"><span class="gsym">${g}</span><div><p><span class="gth dc" lang="th">${t}</span> · ${snd}</p><p><b>As in</b> ${ex}</p></div></div>`).join('')}</section>
+ <section class="card"><h2>Vowels written in pieces</h2><p>Many Thai vowels are built from two or three pieces, so Google writes them as a cluster. Read each cluster as one sound.</p>
+ ${GCOMBO.map(([g,t,snd,ex,w])=>`<div class="gk"><span class="gsym">${g}</span><div><p><span class="gth dc" lang="th">${t}</span> · ${snd}, as in ${ex}</p><p><b>Example</b> <span lang="th">${w}</span> → ${gRom(w)}</p></div></div>`).join('')}</section>
+ <section class="card"><h2>Lines, dots and accent marks</h2>
+ ${GMARK.map(([g,t,name,txt])=>`<div class="gk"><span class="gsym" style="font-size:18px">${g}</span><div><p><b>${name}</b> · <span class="gth dc" lang="th">${t}</span></p><p>${txt}</p></div></div>`).join('')}</section>
+ <section class="card"><h2>Practice: 20 words you will see in Google Translate</h2><p>Read the Google spelling, try to say it, then tap to check.</p>
+ ${GPRACT.map((t,i)=>{const e=entryByTh(t);if(!e)return '';const w=buildEntry(e);
+  return `<div class="gpr"><span class="gbig" lang="th-Latn">${gRom(t)}</span><button class="chip" data-gpi="${i}" style="justify-self:start">Show how to say it</button>
+   <div class="gpa" hidden><span class="tw" lang="th">${tsy(w.th,w.ph)}</span><span class="sl" style="font-size:18px"><span class="glab sy">Say it</span>${ph(w.ph)}</span><span class="en">${e.en}</span><div>${sayBtn(w.th,e.en)}</div></div></div>`}).join('')}</section></div>`;
+};
 V.endings=()=>`<button class="back" data-go="letters">‹ Vowels and Letters</button><h1>Ending Sounds</h1><section class="card">${endChart()}</section>`;
 // the note under a word's Say line, when its last letter sounds different at the end than at the start
 function endNote(th,phs){
@@ -4024,6 +4110,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
  if(view==='exam'&&exTap(d))return;
  if(d.unzoom){closeZoom();return}
+ if(d.gdec){document.getElementById('bigv').hidden=true;if(!document.getElementById('zoomv').hidden)closeZoom();go('google');window.scrollTo(0,0);return}
+ if(d.gpi!=null){const r=b.closest('.gpr'),a=r.querySelector('.gpa');a.hidden=!a.hidden;b.textContent=a.hidden?'Show how to say it':'Hide';return}
  if(d.spw){openSpellAny(d.spw,d.sph,d.sen);return}
  if(d.spell){openSpell(b);return}
  if(d.written){go('written');const s=document.getElementById('w-'+d.written);if(s)s.scrollIntoView({block:'start'});return}
