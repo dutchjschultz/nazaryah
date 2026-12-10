@@ -1902,7 +1902,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 57</p>`;
+ <p class="score">App version 58</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -3413,6 +3413,8 @@ function exDraw(top){if(view==='exam')render(!top);else go('exam')}
 const exHead=(S,q)=>{const sec=EXSEC.find(x=>x[0]===q.s), inSec=S.qs.filter(x=>x.s===q.s), k=inSec.indexOf(q)+1;
  return `<button class="back" data-go="course">‹ Numbered lessons</button>
  <p class="score">Group 1 Exam · question ${S.i+1} of ${S.qs.length} · progress saves after every answer</p>
+ ${EU.reset?`<div class="card exreset"><p style="margin:0"><b>Start the exam over?</b> Your answers so far will not count, and you get a new set of questions from question 1.</p><div class="chips"><button class="next" data-exresetyes="1">Yes, start over</button><button class="chip" data-exresetno="1">Keep going</button></div></div>`
+  :`<button class="chip" data-exreset="1" style="justify-self:start">Start over</button>`}
  <h1 class="exh">Section ${q.s} · ${sec[1]} <span class="score">${k} of ${inSec.length}</span></h1>`};
 const exBig=(t,cls='')=>`<span class="exbig${cls}" lang="th">${t}</span>`;
 const exPlay=(t,label,cls='')=>`<button class="explay${cls}" data-exsay="${t}" aria-label="Hear ${label}">${SP}<span>${label}</span></button>`;
@@ -3537,6 +3539,9 @@ function exTap(d){
  if(d.exgo){if(S.st==='review')return true;exBegin();return true}
  if(d.exrev){S.ri++;if(S.ri>=S.pile.length){S.st='done';S.pile=[]}cSave();exDraw(true);return true}
  if(d.exnext){exNext();return true}
+ if(d.exreset){EU.reset=1;exDraw(true);return true}
+ if(d.exresetno){EU.reset=0;exDraw();return true}
+ if(d.exresetyes){if(S.st==='run')exBegin();return true}
  if(!q||EU.done&&!d.exself)return false;
  if(d.exb){const ok=exFam(q.ch).includes(d.exb), L=exLet(q.ch);EU.pick=d.exb;setTimeout(()=>say(L[2]),350);
   exAnswer(ok?1:0,1,{th:q.ch,say:exSnd(q.ch)+' '+L[2],text:`<span lang="th">${exFam(q.ch).join(' ')}</span> say <b>${L[5]}</b>. Key word <span lang="th">${L[2]}</span> "${L[3]}."`});return true}
