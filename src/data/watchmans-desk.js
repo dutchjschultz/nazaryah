@@ -1,4 +1,7 @@
-// watchmans-desk 1207 V27.js
+// watchmans-desk 1211 V28.js
+// V28: loaded "Other People's Money" (weekly-letter, week-ending, 11 December, standalone),
+// Etsy Watchman's Desk Load 1211 V1. Body word for word, ending "nazaryah.com". Strapline Ephesians 4:28 as supplied;
+// law -> new canonical "Defrauding a neighbour" (Leviticus 19:13), a SIXTEENTH string, added to the V12 list.
 // V27: loaded "The People Asked for a King" (weekly-letter, week-ending, 7 December, standalone),
 // Watchman's Desk Lesson 1207 V2. Body word for word, ending "nazaryah.com". Strapline 1 Samuel 8:7;
 // law -> new canonical "The king's law" (Deuteronomy 17:16-20), a FIFTEENTH string, added to the V12 list.
@@ -87,6 +90,7 @@
 //   Taking a gift  (added V24)
 //   False report  (added V25)
 //   The king's law  (added V27)
+//   Defrauding a neighbour  (added V28)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -147,6 +151,18 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "other-peoples-money",
+    kind: "weekly-letter", status: "week-ending", date: "11 December 2026",
+    sortDate: "2026-12-11",
+    eyebrow: "",
+    title: "Other People's Money",
+    deck: "The world says other people's money is fair game whenever the system lets you take it, and its leaders show the way. Yahuah says do not defraud your neighbour, and a ruler who does it teaches the whole nation to sin.",
+    body: "This week everyone was counting someone else's money. On Fox's Ingraham Angle, Laura Ingraham said the socialists run on \"other people's money,\" calling it \"their lifeblood because it's their power.\" Sean Hannity and Vice President JD Vance laid out an alleged scheme said to have drawn one to two billion dollars in fraudulent subsidies, and Jeanine Pirro said Ilhan Omar is under investigation for financial and immigration fraud, though no charges have been brought. MeidasTouch played Republican Derrick Van Orden pressing Larry Ellison on whether taxpayer money for a VA system paid for his company's private research. Candace Owens's show questioned Turning Point USA's reported plan to spend $100 million of donor funds on a theme park. And the satire channel AwakenWithJP played a fan bragging about President Trump's coins that lost 97 percent while the man who launched them got rich.",
+    strapline: "\"Let him that stole steal no more: but rather let him labour, working with his hands the thing which is good, that he may have to give to him that needeth.\" (Ephesians 4:28)",
+    law: "Defrauding a neighbour",
+    source: "standalone",
+  },
   {
     slug: "the-people-asked-for-a-king",
     kind: "weekly-letter", status: "week-ending", date: "7 December 2026",
