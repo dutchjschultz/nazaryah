@@ -1,4 +1,7 @@
-// QuickScrollBook 1205 V5.jsx
+// QuickScrollBook 1210 V6.jsx
+// V6 (Etsy Esther Removal 1210 V1): a book with `notice: true` (Esther) reads "not used as Scripture" on its
+// line and opens to the notice "Why Esther Has No Quick Scroll" with its two Foreign Fire links
+// (src/data/esther-notice.js) in place of the description, facts, Quick Scroll and Pe'ah.
 // V5 (Dutch 1205): twelve tabs in one straight line (quick-scroll.css V5); the first New Testament tab
 // takes .qs-tab--gap so the two halves stand apart.
 // V4 (Dutch 1205): a reference page, not a reading list. The seven tabs stay. The left page lists every book
@@ -17,6 +20,7 @@
 // thumb-index tabs on the fore-edge pick a section. Deep links: #<section id> or #<book slug> open straight
 // to the book, skipping the cover. Return visitors land on the open book (localStorage, guarded).
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ESTHER_NOTICE, estherHeading } from '../data/esther-notice.js';
 
 const KEY = 'qs-open';
 const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -142,7 +146,7 @@ export default function QuickScrollBook({ canon, scrolls, intros = {}, facts = {
                         <span className="qs-name">{b.name}</span>
                         <span className="qs-leader" aria-hidden="true" />
                         <span className="qs-stat">
-                          {w ? <>Quick Scroll · {plural(f.studies, 'study', 'studies')}</> : <em>in preparation</em>}
+                          {b.notice ? <em>not used as Scripture</em> : w ? <>Quick Scroll · {plural(f.studies, 'study', 'studies')}</> : <em>in preparation</em>}
                         </span>
                       </button>
                     </li>
@@ -196,6 +200,15 @@ function BookPlate({ b, f, scroll, prev, next, onPick }) {
           {b.tr}{b.means && <> · <span className="qs-means">“{b.means}”</span></>}
         </p>
       )}
+      {b.notice ? (
+        <>
+          <h4 className="qs-sub-head">{estherHeading('Quick Scroll')}</h4>
+          <p className="qs-desc">{ESTHER_NOTICE.body}</p>
+          <ul className="qs-comp">
+            {ESTHER_NOTICE.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </>
+      ) : <>
       <p className="qs-desc">{b.desc}</p>
       <p className="qs-facts">{plural(f.chapters ?? 0, 'chapter', 'chapters')} · {plural(f.verses ?? 0, 'verse', 'verses')}</p>
 
@@ -229,6 +242,7 @@ function BookPlate({ b, f, scroll, prev, next, onPick }) {
           </p>
         </>
       )}
+      </>}
 
       <nav className="qs-pn" aria-label="Previous and next book">
         {prev ? <button type="button" onClick={() => onPick(prev.slug)}>&larr; {prev.name}</button> : <span />}

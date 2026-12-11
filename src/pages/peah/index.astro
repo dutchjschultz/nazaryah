@@ -1,5 +1,11 @@
 ---
-// src/pages/peah/index.astro · 1205 V10
+// src/pages/peah/index.astro · 1210 V11
+// V11 (Etsy Esther Removal 1210 V1): ESTHER IS NOT USED AS SCRIPTURE. Any entry whose
+// book is Esther is dropped at build time. Esther still stands in the Book menu and as
+// a rod among the Old Testament books, in Bible order; opening it shows the notice
+// "Why Esther Has No Corner Studies" with its two Foreign Fire links
+// (src/data/esther-notice.js) instead of chapters. Esther shows under All books and
+// when picked; a Topic or a search word leaves it out.
 // V10 (Dutch 1205, Pe'ah as a commentary): the page now opens on a short intro —
 // what Pe'ah is (the corner of the field, Leviticus 19:9–10), that each entry is
 // a small harvest from one verse and not a full study, and that gathered chapter
@@ -81,10 +87,13 @@ import { getCollection } from 'astro:content';
 import { parsePeahRef, PEAH_TOPICS, slugify, peahAdded, isNewTestament, peahCoverage } from '../../lib/peah.js';
 import { showDate } from '../../lib/home-pieces.js';
 import { chapterTheme } from '../../data/peah-chapter-themes.js';
+import { BIBLE_BOOKS } from '../../data/bible-books.js';
+import { ESTHER_NOTICE, NOTICE_BOOK, estherHeading } from '../../data/esther-notice.js';
 
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const bibleSorted = (await getCollection('peah', ({ data }) => data.draft !== true))
   .map((e) => ({ e, ref: parsePeahRef(e), added: iso(peahAdded(e.data)) }))
+  .filter((x) => x.ref.bookSlug !== NOTICE_BOOK)
   .sort((a, b) =>
     a.ref.bookIndex - b.ref.bookIndex ||
     a.ref.chapter - b.ref.chapter ||
@@ -110,6 +119,11 @@ for (const x of entries) {
   if (c && c.n === x.ref.chapter) c.items.push(x);
   else b.chapters.push({ n: x.ref.chapter, roman: roman(x.ref.chapter), theme: chapterTheme(x.ref.book, x.ref.chapter), cov: coverage.chapter(x.ref.book, x.ref.chapter), items: [x] });
 }
+// Esther: a notice rod in its Bible-order place among the Old Testament books.
+const estherAt = BIBLE_BOOKS.indexOf('Esther');
+const estherRod = { slug: NOTICE_BOOK, name: 'Esther', nt: false, notice: true, items: [], chapters: [], cov: { complete: false } };
+const before = books.findIndex((b) => BIBLE_BOOKS.indexOf(b.book) > estherAt);
+books.splice(before < 0 ? books.length : before, 0, estherRod);
 const testaments = [['Old Testament', 'ot', false], ['New Testament', 'nt', true]]
   .map(([label, key, nt]) => ({ label, key, books: books.filter((b) => b.nt === nt) }))
   .filter((t) => t.books.length > 0);
@@ -193,7 +207,9 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
             <option value="">All books ({entries.length})</option>
             {testaments.map((t) => (
               <optgroup label={t.label}>
-                {t.books.map((b) => <option value={b.slug}>{b.name} ({b.items.length}){b.cov.complete ? ' — complete' : ''}</option>)}
+                {t.books.map((b) => b.notice
+                  ? <option value={b.slug}>{b.name} — not used as Scripture</option>
+                  : <option value={b.slug}>{b.name} ({b.items.length}){b.cov.complete ? ' — complete' : ''}</option>)}
               </optgroup>
             ))}
           </select>
@@ -218,7 +234,28 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
       {testaments.map((t) => (
         <section class="peah-testament" data-testament={t.key}>
           <h2 class="peah-book-name">{t.label}</h2>
-          {t.books.map((b) => (
+          {t.books.map((b) => b.notice ? (
+            <div class="peah-bk peah-bk--notice is-open" data-book={b.slug} data-notice>
+              <button type="button" class="peah-bk-bar" aria-expanded="true" aria-controls={`peah-bk-${b.slug}`}>
+                <span class="peah-bk-name">{b.name}</span>
+                <span class="peah-bk-meta"><span class="peah-bk-chs">not used as Scripture</span></span>
+                <svg class="peah-ch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="peah-bk-body" id={`peah-bk-${b.slug}`}>
+                <div class="peah-ch-inner">
+                  <div class="peah-bk-tray">
+                    <div class="peah-notice">
+                      <h3 class="peah-notice-head">{estherHeading('Corner Studies')}</h3>
+                      <p class="peah-notice-body">{ESTHER_NOTICE.body}</p>
+                      <p class="peah-notice-links">
+                        {ESTHER_NOTICE.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
             <div class:list={['peah-bk', 'is-open', { 'is-complete': b.cov.complete }]} data-book={b.slug}>
               <button type="button" class="peah-bk-bar" aria-expanded="true" aria-controls={`peah-bk-${b.slug}`}>
                 <span class="peah-bk-name">{b.name}</span>
@@ -325,6 +362,18 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   :global(.dark) .peah-latest { border-color: #3a2510; }
   :global(.dark) .peah-latest-label { color: #c4a46b; }
   :global(.dark) .peah-latest-link { color: #e8d9b8; }
+
+  /* ── Esther notice (in place of chapters) ── */
+  .peah-notice { padding: 1.1rem 1.3rem 1.2rem; border: 1px solid #c4a97d; border-left: 4px solid #a0451c; background: #f3e9d2; border-radius: 4px; }
+  .peah-notice-head { font-family: 'Cinzel', Georgia, serif; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b3010; margin: 0 0 0.6rem; }
+  .peah-notice-body { font-family: var(--font-family-serif); font-size: 1.08rem; line-height: 1.6; color: #2b1d11; margin: 0 0 0.8rem; }
+  .peah-notice-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0; }
+  .peah-notice-links a { font-family: 'Cinzel', Georgia, serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a0451c; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .peah-notice-links a:hover { color: #3a1a04; }
+  :global(.dark) .peah-notice { background: #1c140a; border-color: #3a2510; border-left-color: #a0451c; }
+  :global(.dark) .peah-notice-head { color: #c4a46b; }
+  :global(.dark) .peah-notice-body { color: #e8d9b8; }
+  :global(.dark) .peah-notice-links a { color: #e8c98a; }
 
   /* ── Complete marks ── */
   .peah-done {
@@ -614,12 +663,22 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
     const topic = topicSel.value, book = bookSel.value, sort = sortSel.value;
     let shown = 0;
 
-    if (!needle && sort === 'bible') {
-      // SCROLLS
+    const noticePicked = !!book && bookEls.some((b) => b.dataset.book === book && b.dataset.notice !== undefined);
+    if ((!needle && sort === 'bible') || noticePicked) {
+      // SCROLLS (a notice book, Esther, always shows here)
       if (book) openBook = book;
       testaments.forEach((t) => {
         let booksLeft = 0;
         t.querySelectorAll<HTMLElement>('.peah-bk').forEach((b) => {
+          if (b.dataset.notice !== undefined) {
+            // Esther: shown under All books (no topic) and when picked; never counted.
+            b.hidden = book ? b.dataset.book !== book : !!topic;
+            b.classList.toggle('is-single', !!book && !b.hidden);
+            if (b.hidden) return;
+            booksLeft++;
+            setOpen(b, b.dataset.book === openBook);
+            return;
+          }
           let inBook = 0;
           const chs = Array.from(b.querySelectorAll<HTMLElement>('.peah-ch'));
           chs.forEach((ch) => {
@@ -675,7 +734,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
     showing.textContent = `Showing ${shown} of ${total}`;
     clearWrap.hidden = !(needle || topic || book || sort !== 'bible');
-    empty.hidden = shown > 0;
+    empty.hidden = shown > 0 || noticePicked;
     if (updateUrl) writeUrl();
   }
 

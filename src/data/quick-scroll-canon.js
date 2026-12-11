@@ -1,4 +1,6 @@
-// quick-scroll-canon 1205 V4.js
+// quick-scroll-canon 1210 V5.js
+// V5 (Etsy Esther Removal 1210 V1): Esther carries `notice: true` — it stays in the list, but opening it
+// shows "Why Esther Has No Quick Scroll" (src/data/esther-notice.js) in place of its plate.
 // V4 (Dutch 1205): TWELVE TABS BY KIND OF BOOK, in the order of the English Bible. Hebrew Scriptures: Torah,
 // Conquest (Joshua, Judges, Ruth), Kingdom (Samuel and Kings, Chronicles), Exile & Return (Ezra, Nehemiah,
 // Esther), Poetry & Wisdom (Job to Song of Songs), Major Prophets (Isaiah to Daniel, Lamentations with
@@ -72,7 +74,7 @@ export const CANON = [
           { books: [
             bk("ezra", "Ezra", "The return from Babylon, the temple rebuilt, and the Law taught again.", { heb: "עזרא", tr: "Ezra" }),
             bk("nehemiah", "Nehemiah", "The walls of Jerusalem rebuilt, and the people turned back to the Law and the Sabbath.", { heb: "נחמיה", tr: "Nechemyah" }),
-            bk("esther", "Esther", "A Hebrew queen in Persia stands in the gap, and her people are delivered from destruction.", { heb: "אסתר", tr: "Ester" }),
+            bk("esther", "Esther", "A Hebrew queen in Persia stands in the gap, and her people are delivered from destruction.", { heb: "אסתר", tr: "Ester", notice: true }),
           ]},
         ]},
       { id: "wisdom", tab: "Poetry & Wisdom", title: "Poetry and Wisdom",
