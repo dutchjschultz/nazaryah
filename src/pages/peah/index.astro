@@ -1,5 +1,11 @@
 ---
-// src/pages/peah/index.astro · 1210 V11
+// src/pages/peah/index.astro · 1212 V12
+// V12 (Pe'ah Verse Counter 1212 V1): the stat line ends "· X of 31,102 verses" — every verse
+// the entries cover, each once (peahCoverage verses). Esther is marked complete as one
+// whole-book treatment (WHOLE_BOOKS in esther-notice.js): ✦ Complete on its rod, a note in
+// its notice, its 10 chapters and the book itself in the counts. Chapters complete now counts
+// from coverage per book (a chapter filled by a range filed under the chapter before counts too).
+// Each stat is kept whole (.peah-stat, nowrap), so on a phone the line breaks only at a dot.
 // V11 (Etsy Esther Removal 1210 V1): ESTHER IS NOT USED AS SCRIPTURE. Any entry whose
 // book is Esther is dropped at build time. Esther still stands in the Book menu and as
 // a rod among the Old Testament books, in Bible order; opening it shows the notice
@@ -88,7 +94,7 @@ import { parsePeahRef, PEAH_TOPICS, slugify, peahAdded, isNewTestament, peahCove
 import { showDate } from '../../lib/home-pieces.js';
 import { chapterTheme } from '../../data/peah-chapter-themes.js';
 import { BIBLE_BOOKS } from '../../data/bible-books.js';
-import { ESTHER_NOTICE, NOTICE_BOOK, estherHeading } from '../../data/esther-notice.js';
+import { ESTHER_NOTICE, NOTICE_BOOK, WHOLE_BOOKS, estherHeading } from '../../data/esther-notice.js';
 
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const bibleSorted = (await getCollection('peah', ({ data }) => data.draft !== true))
@@ -106,7 +112,7 @@ const entries = bibleSorted.map((x, i) => ({ ...x, order: i, topicSlug: x.e.data
 const ROMAN = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
 const roman = (n) => ROMAN.reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
 const shortRef = (x) => (x.e.data.reference || '').replace(x.ref.book, '').trim() || x.e.data.reference;
-const coverage = peahCoverage(entries.map((x) => x.e));
+const coverage = peahCoverage(entries.map((x) => x.e), { wholeBooks: WHOLE_BOOKS });
 const books = [];
 for (const x of entries) {
   let b = books[books.length - 1];
@@ -121,7 +127,7 @@ for (const x of entries) {
 }
 // Esther: a notice rod in its Bible-order place among the Old Testament books.
 const estherAt = BIBLE_BOOKS.indexOf('Esther');
-const estherRod = { slug: NOTICE_BOOK, name: 'Esther', nt: false, notice: true, items: [], chapters: [], cov: { complete: false } };
+const estherRod = { slug: NOTICE_BOOK, name: 'Esther', nt: false, notice: true, items: [], chapters: [], cov: coverage.book('Esther') };
 const before = books.findIndex((b) => BIBLE_BOOKS.indexOf(b.book) > estherAt);
 books.splice(before < 0 ? books.length : before, 0, estherRod);
 const testaments = [['Old Testament', 'ot', false], ['New Testament', 'nt', true]]
@@ -140,8 +146,12 @@ for (const x of [...entries].sort((a, b) => b.added.localeCompare(a.added) || a.
   latest.push({ bk: x.ref.bookSlug, ch: x.ref.chapter, label: `${x.ref.heading} ${x.ref.chapter}`, complete: coverage.chapter(x.ref.book, x.ref.chapter).complete });
   if (latest.length === 8) break;
 }
-const chaptersDone = books.reduce((n, b) => n + b.chapters.filter((c) => c.cov.complete).length, 0);
+const chaptersDone = books.reduce((n, b) => n + b.cov.chaptersComplete, 0);
 const booksDone = books.filter((b) => b.cov.complete).length;
+// Esther is counted once: one rod, no entries of its own.
+if (books.filter((b) => b.book === 'Esther' || b.slug === NOTICE_BOOK).length !== 1) throw new Error('/peah: Esther would be counted twice');
+const versesDone = coverage.verses;
+const num = (n) => n.toLocaleString('en-US');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 ---
 
@@ -166,9 +176,10 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
       </p>
     </div>
     <p class="peah-count">
-      {plural(entries.length, 'read', 'reads')}
-      {chaptersDone > 0 && <> · {plural(chaptersDone, 'chapter', 'chapters')} complete</>}
-      {booksDone > 0 && <> · {plural(booksDone, 'book', 'books')} complete</>}
+      <span class="peah-stat">{plural(entries.length, 'read', 'reads')}</span>
+      {chaptersDone > 0 && <> · <span class="peah-stat">{plural(chaptersDone, 'chapter', 'chapters')} complete</span></>}
+      {booksDone > 0 && <> · <span class="peah-stat">{plural(booksDone, 'book', 'books')} complete</span></>}
+      {' · '}<span class="peah-stat">{num(versesDone.covered)} of {num(versesDone.total)} verses</span>
     </p>
   </section>
 
@@ -208,7 +219,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
             {testaments.map((t) => (
               <optgroup label={t.label}>
                 {t.books.map((b) => b.notice
-                  ? <option value={b.slug}>{b.name} — not used as Scripture</option>
+                  ? <option value={b.slug}>{b.name} — not used as Scripture{b.cov.complete ? ' · complete' : ''}</option>
                   : <option value={b.slug}>{b.name} ({b.items.length}){b.cov.complete ? ' — complete' : ''}</option>)}
               </optgroup>
             ))}
@@ -235,10 +246,11 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
         <section class="peah-testament" data-testament={t.key}>
           <h2 class="peah-book-name">{t.label}</h2>
           {t.books.map((b) => b.notice ? (
-            <div class="peah-bk peah-bk--notice is-open" data-book={b.slug} data-notice>
+            <div class:list={['peah-bk', 'peah-bk--notice', 'is-open', { 'is-complete': b.cov.complete }]} data-book={b.slug} data-notice>
               <button type="button" class="peah-bk-bar" aria-expanded="true" aria-controls={`peah-bk-${b.slug}`}>
                 <span class="peah-bk-name">{b.name}</span>
                 <span class="peah-bk-meta"><span class="peah-bk-chs">not used as Scripture</span></span>
+                {b.cov.complete && <span class="peah-done" title="Addressed as a single treatment, not verse by verse">✦ Complete</span>}
                 <svg class="peah-ch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
               <div class="peah-bk-body" id={`peah-bk-${b.slug}`}>
@@ -247,6 +259,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
                     <div class="peah-notice">
                       <h3 class="peah-notice-head">{estherHeading('Corner Studies')}</h3>
                       <p class="peah-notice-body">{ESTHER_NOTICE.body}</p>
+                      {b.cov.complete && <p class="peah-notice-body">{ESTHER_NOTICE.wholeBookNote}</p>}
                       <p class="peah-notice-links">
                         {ESTHER_NOTICE.links.map((l) => <a href={l.href}>{l.label}</a>)}
                       </p>
@@ -347,6 +360,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   .peah-about { max-width: 42rem; margin: 0 auto 0.9rem; text-align: left; }
   .peah-about p { font-family: var(--font-family-serif); font-size: 1.08rem; color: #3a2a18; line-height: 1.6; margin: 0 0 0.7rem; }
   .peah-about strong { color: #6b3010; }
+  .peah-stat { white-space: nowrap; }
   .peah-count { font-family: 'Cinzel', Georgia, serif; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: #7a4f28; margin: 0; }
 
   .peah-wrap { padding: 2.25rem 1.5rem 3rem; max-width: 62rem; margin: 0 auto; }

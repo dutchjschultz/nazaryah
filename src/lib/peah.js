@@ -1,4 +1,9 @@
-// peah 1205 V7.js
+// peah 1212 V8.js
+// V8 (Pe'ah Verse Counter 1212 V1): peahCoverage(entries, { wholeBooks }) also returns
+// coverage.verses -> { covered, total }: every verse the entries cover, each verse once,
+// over the whole KJV (31,102, summed from verse-counts.json, never typed). A book named in
+// wholeBooks (Esther, from src/data/esther-notice.js) counts as one block: every chapter
+// and verse complete, and any entry for it is not counted a second time.
 // V7 (Dutch 1205, Pe'ah as a commentary): coverage is back, as COMPLETE MARKS, not
 // percentages. peahCoverage(entries) reads each entry's main reference (the part
 // before any semicolon, the same passage it files under) and marks every verse
@@ -116,10 +121,12 @@ export const versesIn = (book, chapter) => countsFor(book)[chapter - 1] || 0;
 // entries: Pe'ah collection entries. Returns
 //   coverage.chapter(book, n) -> { covered, total, complete }
 //   coverage.book(book)       -> { chaptersComplete, chapters, complete }
-export function peahCoverage(entries) {
+export function peahCoverage(entries, { wholeBooks = [] } = {}) {
+  const whole = new Set(wholeBooks.map(bookHeading));
   const seen = new Map(); // "Book|chapter" -> Set of verse numbers
   for (const e of entries) {
     const r = parsePeahRef(e);
+    if (whole.has(bookHeading(r.book))) continue; // a whole-book treatment counts once, below
     for (let ch = r.chapter; ch <= r.chapterEnd; ch++) {
       const from = ch === r.chapter ? r.verse : 1;
       const to = Math.min(ch === r.chapterEnd ? r.verseEnd : versesIn(r.book, ch), versesIn(r.book, ch));
@@ -130,7 +137,7 @@ export function peahCoverage(entries) {
   }
   const chapter = (book, n) => {
     const total = versesIn(book, n);
-    const covered = seen.get(`${book}|${n}`)?.size ?? 0;
+    const covered = whole.has(bookHeading(book)) ? total : (seen.get(`${book}|${n}`)?.size ?? 0);
     return { covered, total, complete: total > 0 && covered >= total };
   };
   const book = (b) => {
@@ -139,5 +146,10 @@ export function peahCoverage(entries) {
     for (let n = 1; n <= chapters; n++) if (chapter(b, n).complete) chaptersComplete++;
     return { chaptersComplete, chapters, complete: chapters > 0 && chaptersComplete === chapters };
   };
-  return { chapter, book };
+  const total = Object.values(VERSE_COUNTS.books).reduce((n, chs) => n + chs.reduce((a, c) => a + c, 0), 0);
+  let covered = 0;
+  for (const set of seen.values()) covered += set.size;
+  for (const b of whole) covered += countsFor(b).reduce((a, c) => a + c, 0);
+  if (covered > total) throw new Error(`peahCoverage: ${covered} verses covered is more than the ${total} in the KJV`);
+  return { chapter, book, verses: { covered, total } };
 }
