@@ -1,0 +1,116 @@
+---
+// Spotlight.astro · 1212 V1
+// Home-page Special Feature band, driven only by src/data/spotlight.js.
+// Turns itself off two ways (the site is static):
+//  a) build time — renders nothing if SPOTLIGHT is empty or the build's date
+//     (in SPOTLIGHT.tz) is on or after `end`;
+//  b) browser time — the inline script removes the band when today's date in
+//     SPOTLIGHT.tz is before `start` or on/after `end`, so it disappears with no
+//     new deploy. Next time, only spotlight.js changes.
+import { SPOTLIGHT } from '../data/spotlight.js';
+import { resolveCardUrl } from '../lib/card-url.js';
+
+const s = SPOTLIGHT && SPOTLIGHT.slug ? SPOTLIGHT : null;
+const tz = s?.tz || 'America/Chicago';
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const live = !!s && !!s.end && today < s.end;
+const img = live ? resolveCardUrl(`blog/${s.slug}`) : undefined;
+const href = live ? `/blog/${s.slug}/` : '';
+---
+{live && (
+  <section class="spot-band" data-start={s.start} data-end={s.end} data-tz={tz} aria-label={`${s.kicker}: ${s.title}`}>
+    <script is:inline>
+      (function () {
+        var el = document.currentScript && document.currentScript.parentElement;
+        if (!el) return;
+        try {
+          var d = new Intl.DateTimeFormat('en-CA', { timeZone: el.dataset.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+          if ((el.dataset.start && d < el.dataset.start) || (el.dataset.end && d >= el.dataset.end)) el.remove();
+        } catch (e) {}
+      })();
+    </script>
+    <div class="spot-inner">
+      {img && (
+        <a href={href} class="spot-img" tabindex="-1" aria-hidden="true">
+          <img src={img} alt="" width="1200" height="630" loading="eager" />
+        </a>
+      )}
+      <div class="spot-text">
+        <p class="spot-kicker">{s.kicker}</p>
+        <h2 class="spot-title"><a href={href}>{s.title}</a></h2>
+        <p class="spot-deck">{s.deck}</p>
+        <a href={href} class="spot-btn">Read the Study &rarr;</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .spot-band {
+    background: #1F3864;
+    color: #fff;
+    width: 100%;
+    padding: 2.25rem 1.25rem;
+    border-bottom: 3px solid #C9A227;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .spot-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .spot-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(201, 162, 39, 0.6);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  .spot-kicker {
+    font-variant: small-caps;
+    text-transform: lowercase;
+    letter-spacing: 0.18em;
+    font-size: 1.15rem;
+    color: #E3C46A;
+    margin: 0 0 0.5rem;
+  }
+  .spot-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.1;
+    font-weight: 700;
+    margin: 0 0 0.85rem;
+    color: #fff;
+  }
+  .spot-title a { color: inherit; text-decoration: none; }
+  .spot-title a:hover { text-decoration: underline; text-decoration-color: #C9A227; }
+  .spot-deck {
+    font-family: var(--font-family-serif, 'Crimson Text'), Georgia, serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.45;
+    color: #E8ECF4;
+    margin: 0 0 1.5rem;
+  }
+  .spot-btn {
+    display: inline-block;
+    background: #C9A227;
+    color: #1F3864;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  .spot-btn:hover { background: #E3C46A; }
+  @media (max-width: 760px) {
+    .spot-band { padding: 1.5rem 1rem; }
+    .spot-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+    .spot-deck { font-size: 1.15rem; }
+    .spot-btn { display: block; text-align: center; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import fs from 'node:fs';
+import { resolveCardUrl } from '../lib/card-url.js';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
@@ -57,21 +58,7 @@ const cardRel = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 // strings when caching images, so cache-busting is done by the PATH. Point at the
 // highest N on disk; the generator writes N+1 and deletes the old one on every
 // regeneration, so there is normally exactly one. No query string on the tag.
-function resolveCardUrl(rel) {
-  if (!rel) return undefined;
-  const i = rel.lastIndexOf('/');
-  const subdir = i >= 0 ? rel.slice(0, i) : '';
-  const stem = i >= 0 ? rel.slice(i + 1) : rel;
-  let best = 0;
-  try {
-    for (const f of fs.readdirSync(`public/og${subdir ? '/' + subdir : ''}`)) {
-      const m = f.match(/^(.+)\.v(\d+)\.png$/);
-      if (m && m[1] === stem) best = Math.max(best, Number(m[2]));
-    }
-  } catch { /* no card dir for this page */ }
-  if (best) return `/og/${rel}.v${best}.png`;
-  return fs.existsSync(`public/og/${rel}.png`) ? `/og/${rel}.png` : undefined;
-}
+// resolveCardUrl lives in src/lib/card-url.js (1212) so the home Spotlight can share it.
 const perPageCard = resolveCardUrl(cardRel);
 // An explicit `ogImage` is honoured ONLY if the file is actually present (or it's
 // an external URL). A supplied card that has not been dropped in yet falls through

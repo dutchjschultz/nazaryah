@@ -1,5 +1,8 @@
 ---
-// src/pages/index.astro · 1207 V32
+// src/pages/index.astro · 1212 V33
+// V33 (What the Trinity Takes Away 1212 V1): the Spotlight band (Spotlight.astro,
+// from src/data/spotlight.js) sits first on the page, above everything else. It
+// renders nothing outside its window; every other slot is untouched.
 // V32 (Dutch 1207): Last 30 Days keeps its section dropdowns; each lists five
 // pieces drawn at random from the past 30 days, new every day. Pe'ah and The
 // Quick Scroll share one Commentary dropdown of ten (recentGroups in
@@ -118,6 +121,7 @@ import RiddleBox from '../components/RiddleBox.astro';
 import { cornerCards } from '../data/corner-cards.js';
 import Symbol from '../components/Symbol.astro';
 import FeastHero from '../components/FeastHero.jsx';
+import Spotlight from '../components/Spotlight.astro';
 import { sortedEntries, KINDS } from '../data/watchmans-desk.js';
 import { latestVideos, CHANNEL_URL } from '../lib/youtube-feed.js';
 import { homePieces, recentGroups, showDate } from '../lib/home-pieces.js';
@@ -179,6 +183,9 @@ const recent = recentGroups(pieces, rotation.fixedCards, rotationNow);
   title="Nazaryah - Biblical Studies with Scholarly Integrity"
   description="Explore Scripture through original languages, fresh perspectives, and rich historical context. A modern biblical studies platform for serious learners."
 >
+  <!-- Special Feature band (1212): from src/data/spotlight.js; nothing outside its window. -->
+  <Spotlight />
+
   <!-- Feast mode (Feast Day Hero Brief 1011 V2): the slim hero, first on the
        page, on a feast day only. On any other day it renders nothing. -->
   <FeastHero client:load variant="slim" />

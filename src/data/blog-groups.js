@@ -1,4 +1,5 @@
-// blog-groups 1209 V106.js
+// blog-groups 1212 V107.js
+// V107 (What the Trinity Takes Away 1212 V1): what-the-trinity-takes-away joins the-counterfeit-throne (category The Counterfeit Throne). Map total 264 -> 265.
 // V106 (One Throne Many Seated 1209 V1): one-throne-many-seated joins the-root (category The Root). Map total 263 -> 264.
 // V105 (Finger That Writes Etsy Package 1208 V2): the-finger-that-writes joins scripture-unfiltered (category Scripture Unfiltered) and replaces the-finger-of-yahuah, retired (301 in netlify.toml). Map total stays 263.
 // V104 (Mistaken Identity Etsy Package 1206 V1): the six Mistaken Identity studies join the-root (category The Root). Map total 257 -> 263.
@@ -291,6 +292,7 @@ export const POST_GROUP = {
   'the-redeemer-who-never-needed-redeeming': 'the-counterfeit-throne',
   'the-copy-of-the-son': 'the-counterfeit-throne',
   'one-raiser-not-three': 'the-counterfeit-throne',
+  'what-the-trinity-takes-away': 'the-counterfeit-throne',
 
   // ── The Root (24) ──
   // Volume V's seven word chapters. They sit beside What the Pulpit Buried's
