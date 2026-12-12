@@ -1,29 +1,27 @@
 ---
-title: "Sealed and Pledged"
+title: "The Pledge Judah Left"
 subtitle: "Ephesians — A Deeper Read"
-deck: "A down payment now, the full redemption still ahead."
-description: "A down payment now, the full redemption still ahead."
+deck: "The word for the Spirit's earnest first appears in Judah's pledge to Tamar."
+description: "The word for the Spirit's earnest first appears in Judah's pledge to Tamar."
 slug: "ephesians-sealed-and-pledged"
 category: "The Quick Scroll"
 scrollBook: "ephesians"
 scrollRole: "companion"
-order: 6
+order: 4
 date: 2026-12-11
 author: "Nazaryah"
 featured: false
 draft: false
 ---
 
-Ephesians says believers "were sealed with that holy Spirit of promise, Which is the earnest of our inheritance until the redemption of the purchased possession" (1:13-14). Many churches teach that deliverance is finished the moment a person believes. Paul's two words, seal and earnest, show that something is given now and the rest is still to come.
+Paul calls the Spirit "the earnest of our inheritance" (1:14). The Greek word is *arrabōn*, and it is not Greek at root. It came into Greek from the Hebrew *erabon*, a pledge, carried by traders across the Mediterranean. Its first appearance in Scripture is in a strange and important story in Genesis.
 
-A seal marks ownership. It shows whose property a thing is and guards it until the owner claims it. Paul says the believer is "sealed unto the day of redemption" (4:30). The seal points forward to a day that has not yet come.
+Judah promised Tamar a young goat from the flock. She asked, "Wilt thou give me a pledge, till thou send it?" He asked what pledge she wanted, and she said, "Thy signet, and thy bracelets, and thy staff that is in thine hand" (Genesis 38:17-18). The Greek translation of Genesis uses *arrabōn* there. A signet was a man's seal, his name and authority. The staff marked who he was. Judah left his own identity in her hand until the promise was paid.
 
-The "earnest" is the Greek word *arrabōn*. It means a down payment, a pledge that guarantees the full payment later. A down payment is real money, but it is not the whole price. The Spirit is real and present, and He is the pledge that the full inheritance is coming.
+Months later Judah was ready to have Tamar burned. She brought out the pledge and sent word: "Discern, I pray thee, whose are these, the signet, and bracelets, and staff" (Genesis 38:25). The pledge proved whose she was and who owed her. Judah answered, "She hath been more righteous than I" (Genesis 38:26).
 
-The word comes from Hebrew, *erabon*, and it first appears in Torah. Judah promised Tamar a young goat and left her a pledge until it was paid: his signet, his bracelets and his staff (Genesis 38:17-18). The Greek translation of Genesis uses *arrabōn* there. A pledge is held until the promise is kept in full.
+From that pledge came Perez, and from Perez came David and, in time, Messiah (Ruth 4:18-22; Matthew 1:3). The line of the promised King ran through a pledge that was honored.
 
-Paul says the same in Romans: believers have "the firstfruits of the Spirit," yet they still wait "for the adoption, to wit, the redemption of our body" (Romans 8:23). Firstfruits come before the harvest.
+That is the word Paul chose. The Spirit is Yahuah's own seal and identity left with His people. It proves whose they are when they are accused, and it guarantees that the One who gave it will come back and pay in full.
 
-That is why Paul can warn the sealed, "grieve not the holy Spirit of God" (4:30), and why the rest of Ephesians is about the walk. Entry comes through the blood. The walk follows, held by the pledge, until the day of redemption completes what the pledge promised.
-
-The Spirit is Yahuah's seal and His down payment. Deliverance has begun, and it is guaranteed, but the full redemption is still ahead, on the day the pledge is made good.
+The earnest of Ephesians 1:14 is Judah's pledge raised to its highest meaning: Yahuah's own signet left with His people, proof that they are His, held until the promise is paid in full.

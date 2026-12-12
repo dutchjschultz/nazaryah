@@ -7,7 +7,7 @@ slug: "ephesians-armor-from-isaiah"
 category: "The Quick Scroll"
 scrollBook: "ephesians"
 scrollRole: "companion"
-order: 5
+order: 3
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

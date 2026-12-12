@@ -369,3 +369,52 @@
   from = "/peah/he-learned-obedience"
   to = "/peah/heard-in-that-he-feared"
   status = 301
+
+[[redirects]]
+  from = "/blog/galatians-the-table-at-antioch"
+  to = "/peah/he-withdrew-and-separated-himself"
+  status = 301
+[[redirects]]
+  from = "/blog/galatians-love-in-one-word"
+  to = "/peah/love-in-one-word"
+  status = 301
+[[redirects]]
+  from = "/blog/colossians-a-shadow-of-things-to-come"
+  to = "/peah/a-shadow-of-things-to-come"
+  status = 301
+[[redirects]]
+  from = "/blog/colossians-image-of-the-invisible"
+  to = "/peah/image-of-the-invisible"
+  status = 301
+[[redirects]]
+  from = "/blog/colossians-firstborn-of-every-creature"
+  to = "/peah/firstborn-of-every-creature"
+  status = 301
+[[redirects]]
+  from = "/blog/ephesians-fellowcitizens-of-israel"
+  to = "/peah/outside-israel-was-the-problem"
+  status = 301
+[[redirects]]
+  from = "/blog/ephesians-the-first-commandment-with-promise"
+  to = "/peah/the-fifth-commandment-still-stands"
+  status = 301
+[[redirects]]
+  from = "/blog/philippians-counted-loss"
+  to = "/peah/not-mine-own-righteousness"
+  status = 301
+[[redirects]]
+  from = "/blog/philippians-the-mind-of-messiah"
+  to = "/peah/the-mind-of-messiah"
+  status = 301
+[[redirects]]
+  from = "/blog/philippians-work-out-your-own-salvation"
+  to = "/peah/work-out-your-own-salvation"
+  status = 301
+[[redirects]]
+  from = "/blog/philippians-i-can-do-all-things"
+  to = "/peah/i-can-do-all-things"
+  status = 301
+[[redirects]]
+  from = "/blog/philippians-names-in-the-book-of-life"
+  to = "/peah/names-in-the-book-of-life"
+  status = 301

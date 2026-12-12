@@ -7,7 +7,7 @@ slug: "colossians-taught-by-the-precept-of-men"
 category: "The Quick Scroll"
 scrollBook: "colossians"
 scrollRole: "companion"
-order: 3
+order: 2
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

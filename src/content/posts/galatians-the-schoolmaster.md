@@ -7,7 +7,7 @@ slug: "galatians-the-schoolmaster"
 category: "The Quick Scroll"
 scrollBook: "galatians"
 scrollRole: "companion"
-order: 6
+order: 4
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

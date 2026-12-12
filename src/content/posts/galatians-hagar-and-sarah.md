@@ -7,7 +7,7 @@ slug: "galatians-hagar-and-sarah"
 category: "The Quick Scroll"
 scrollBook: "galatians"
 scrollRole: "companion"
-order: 4
+order: 3
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

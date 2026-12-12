@@ -7,7 +7,7 @@ slug: "philippians-prayer-by-the-river"
 category: "The Quick Scroll"
 scrollBook: "philippians"
 scrollRole: "companion"
-order: 4
+order: 2
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

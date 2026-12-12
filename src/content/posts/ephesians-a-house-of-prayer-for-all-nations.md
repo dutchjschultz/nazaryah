@@ -22,8 +22,6 @@ Torah gave the believing stranger one law with Israel: "One law shall be to him 
 
 By Yahushua's day the outer court, the only ground where non-Jews could come near to pray, was full of sellers and money changers. Yahushua drove them out and quoted Isaiah: "Is it not written, My house shall be called of all nations the house of prayer? but ye have made it a den of thieves" (Mark 11:17). Mark alone keeps the words "of all nations." The one court open to the nations had been turned into a market.
 
-Paul names what Messiah abolished: "the enmity, even the law of commandments contained in ordinances" (2:15). The word for "ordinances" is *dogma*, a decree. Paul uses the same word in Colossians for decrees that stood against men (Colossians 2:14, 20). The wall was the hostility and the decrees that kept the nations out, things Yahuah's own Law never asked for.
-
 Yahushua did not tear down Torah in the temple. He quoted the prophets to defend the house as Yahuah had meant it.
 
 The wall that fell in Ephesians was never Yahuah's Law. It was men's hostility toward the nations Yahuah had always invited, and Messiah cleared it away so His house could be what Isaiah said it would be: a house of prayer for all people.

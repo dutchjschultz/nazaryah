@@ -7,7 +7,7 @@ slug: "colossians-worship-of-angels"
 category: "The Quick Scroll"
 scrollBook: "colossians"
 scrollRole: "companion"
-order: 6
+order: 3
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

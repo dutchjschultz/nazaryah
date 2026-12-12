@@ -7,7 +7,7 @@ slug: "colossians-the-handwriting-nailed"
 category: "The Quick Scroll"
 scrollBook: "colossians"
 scrollRole: "companion"
-order: 2
+order: 1
 date: 2026-12-11
 author: "Nazaryah"
 featured: false
@@ -21,7 +21,5 @@ The word is *cheirographon*, meaning "handwritten." In everyday Greek papers of 
 The verse before sets the scene: "having forgiven you all trespasses" (2:13). The debts are forgiven, then the record of the debts is removed. "Blotting out" is the same word Peter used: "that your sins may be blotted out" (Acts 3:19). David prayed, "blot out all mine iniquities" (Psalm 51:9), and Yahuah says, "I, even I, am he that blotteth out thy transgressions" (Isaiah 43:25). Sins get blotted out, never His commandments.
 
 The record was "against us" and "contrary to us." Torah is never described that way. Moses said the commandments were "for our good always" (Deuteronomy 6:24). Paul called the Law "holy, and just, and good" (Romans 7:12). What stood against us was the charge sheet of what we owed.
-
-"Ordinances" here is *dogma*, a decree. The same word returns a few verses later, where Paul ties such ordinances to "the commandments and doctrines of men" (2:20-22). Yahuah's Law is never called men's doctrine.
 
 The handwriting nailed to the tree was the record of our debts, and Yahuah wiped it clean through His Son. His Law was not on that nail.

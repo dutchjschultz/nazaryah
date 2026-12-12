@@ -7,7 +7,7 @@ slug: "ephesians-great-is-diana-of-the-ephesians"
 category: "The Quick Scroll"
 scrollBook: "ephesians"
 scrollRole: "companion"
-order: 3
+order: 2
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

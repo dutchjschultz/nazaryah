@@ -7,7 +7,7 @@ slug: "philippians-the-concision"
 category: "The Quick Scroll"
 scrollBook: "philippians"
 scrollRole: "companion"
-order: 3
+order: 1
 date: 2026-12-11
 author: "Nazaryah"
 featured: false

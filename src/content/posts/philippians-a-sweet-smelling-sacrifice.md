@@ -7,7 +7,7 @@ slug: "philippians-a-sweet-smelling-sacrifice"
 category: "The Quick Scroll"
 scrollBook: "philippians"
 scrollRole: "companion"
-order: 6
+order: 3
 date: 2026-12-11
 author: "Nazaryah"
 featured: false
