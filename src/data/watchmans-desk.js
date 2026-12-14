@@ -1,4 +1,8 @@
-// watchmans-desk 1211 V28.js
+// watchmans-desk 1213 V29.js
+// V29: loaded "He Removeth Kings" (weekly-letter, week-ending, 13 December, standalone),
+// Etsy Watchman's Desk Load 1213 V1. Body word for word from Watchman's Desk Lesson 1213 V5, ending "nazaryah.com", no section headings.
+// Strapline Daniel 2:21; law -> new canonical "Proclaiming peace first" (Deuteronomy 20:10), a SEVENTEENTH string, added to the V12 list.
+// Card at public/og/watchmans-desk/he-removeth-kings.png (resolved by BaseLayout, no ogImage). Thumb not committed.
 // V28: loaded "Other People's Money" (weekly-letter, week-ending, 11 December, standalone),
 // Etsy Watchman's Desk Load 1211 V1. Body word for word, ending "nazaryah.com". Strapline Ephesians 4:28 as supplied;
 // law -> new canonical "Defrauding a neighbour" (Leviticus 19:13), a SIXTEENTH string, added to the V12 list.
@@ -91,6 +95,7 @@
 //   False report  (added V25)
 //   The king's law  (added V27)
 //   Defrauding a neighbour  (added V28)
+//   Proclaiming peace first  (added V29)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -151,6 +156,18 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "he-removeth-kings",
+    kind: "weekly-letter", status: "week-ending", date: "13 December 2026",
+    sortDate: "2026-12-13",
+    eyebrow: "",
+    title: "He Removeth Kings",
+    deck: "The world cheered one strong man's fall and went looking for the next. Yahuah says He removes kings and sets them up, and the believer's part is to stop trusting princes and stop cheering for blood.",
+    body: "Nineteen years in power, and Benjamin Netanyahu lost a vote in the Knesset, 58 to 50. Cenk Uygur on The Young Turks cheered, \"Down goes Netanyahu.\" Tucker Carlson called it \"good to see wrongdoers punished,\" then said it changes nothing deep. Candace Owens's show said the man \"sounds like someone willing to do anything to retain power.\" Over on Fox, Laura Ingraham was busy calling Barack Obama a megalomaniac.",
+    strapline: "\"He removeth kings, and setteth up kings: he giveth wisdom unto the wise, and knowledge to them that know understanding.\" (Daniel 2:21)",
+    law: "Proclaiming peace first",
+    source: "standalone",
+  },
   {
     slug: "other-peoples-money",
     kind: "weekly-letter", status: "week-ending", date: "11 December 2026",
