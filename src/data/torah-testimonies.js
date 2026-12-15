@@ -1,4 +1,6 @@
-// src/data/torah-testimonies.js · 1018 V3
+// src/data/torah-testimonies.js · 1215 V4
+// A-002 Colossians 2:14, C-001 Colossians 2:16–17, C-002 Colossians 2:20–23 written; A-003 Colossians 2:17 merged into C-001.
+// V3 (1018):
 // G-004 Luke 16:16 written (slug luke-16-16); F-15 added to its foundations.
 // V2 (1005):
 // Added `foundations` to every entry for the Sort by Foundation control.
@@ -149,10 +151,10 @@ export const torahTestimonies = [
   { id: "E-008", ref: "Philippians 3:3", section: "Circumcision", foundations: ["F-14"], claim: "We are the circumcision who worship in the Spirit." },
   { id: "G-015", ref: "Colossians 1:25\u201326", section: "Dividing Line", foundations: ["F-14", "F-15"], claim: "A dispensation given to Paul, a hidden mystery now revealed." },
   { id: "E-007", ref: "Colossians 2:11", section: "Circumcision", foundations: ["F-14"], claim: "We are circumcised with the circumcision of Messiah." },
-  { id: "A-002", ref: "Colossians 2:14", section: "Abolished & Nailed", foundations: ["F-04", "F-06"], claim: "The Law of Moses was nailed to the cross." },
-  { id: "C-001", ref: "Colossians 2:16\u201317", section: "Sabbath", foundations: ["F-07", "F-08"], claim: "Do not let anyone judge you regarding sabbaths and feast days." },
-  { id: "A-003", ref: "Colossians 2:17", section: "Abolished & Nailed", foundations: ["F-07", "F-08"], claim: "The Law was only a shadow; the body has come, so the shadow is gone." },
-  { id: "C-002", ref: "Colossians 2:20\u201323", section: "Sabbath", foundations: ["F-08", "F-09"], claim: "Touch not, taste not, handle not, the commandments of men." },
+  { id: "A-002", ref: "Colossians 2:14", section: "Abolished & Nailed", foundations: ["F-01", "F-02", "F-06"], title: "The Bill, Not the Book", deck: "What exactly did Yahuah nail to the tree?", slug: "colossians-2-14" },  // written
+  // merged 1215: Colossians 2:17 claim answered here (was A-003 Colossians 2:17, "Abolished & Nailed": "The Law was only a shadow; the body has come, so the shadow is gone.")
+  { id: "C-001", ref: "Colossians 2:16\u201317", section: "Sabbath", foundations: ["F-07", "F-08", "F-09"], title: "Let No Man Judge You", deck: "Who was judging the Colossians \u2014 and for what?", slug: "colossians-2-16-17" },  // written
+  { id: "C-002", ref: "Colossians 2:20\u201323", section: "Sabbath", foundations: ["F-08", "F-09", "F-10"], title: "Touch Not, Taste Not", deck: "Paul tells you whose rules these are.", slug: "colossians-2-20-23" },  // written
   { id: "B-030", ref: "First Timothy 1:8\u20139", section: "Not Under Law", foundations: ["F-01", "F-02"], claim: "The law is not made for a righteous man." },
   { id: "D-018", ref: "First Timothy 4:1\u20135", section: "Clean & Unclean", foundations: ["F-09", "F-10"], title: "Created to Be Received", deck: "Four words in the middle of the passage that decide the whole of it", slug: "first-timothy-4" },  // written
   { id: "B-029", ref: "Second Timothy 1:9", section: "Not Under Law", foundations: ["F-03"], claim: "Saved not according to our works." },

@@ -9,8 +9,9 @@
 //         'planned' — foundations only; listed so the architecture is visible
 
 export const meta = {
-  version: 13,
-  updated: '2026-10-23', // v13: eight testimonies and two foundations carry `doctrines` (and F-10 `pinned`) from study-doctrine-tags 1022 V2; they join the Go Deeper strips and All Studies (src/lib/doctrine-studies.js)
+  version: 14,
+  updated: '2026-12-15', // v14: A-002 Colossians 2:14, C-001 Colossians 2:16–17, C-002 Colossians 2:20–23 live (Colossians 2 brief 1215 V1)
+  // v13: eight testimonies and two foundations carry `doctrines` (and F-10 `pinned`) from study-doctrine-tags 1022 V2; they join the Go Deeper strips and All Studies (src/lib/doctrine-studies.js)
   // v12: G-004 Luke 16:16 live — first testimony outside group D
   // v11: live testimonies and foundations carry `date` (first commit, git log) for the homepage Last 30 Days
   // v10: F-10 V3 — one section added
@@ -138,6 +139,41 @@ export const STUDIES = [
     status: 'live',
     date: '2026-10-18', // first committed
     doctrines: ["torah-dismissal"],
+  },  {
+    id: 'A-002',
+    slug: 'colossians-2-14',
+    body: 'colossians-2-14.md',
+    reference: 'Colossians 2:14',
+    title: 'The Bill, Not the Book',
+    deck: 'What exactly did Yahuah nail to the tree?',
+    foundations: ['f-01', 'f-02', 'f-06'],
+    group: 'A',
+    status: 'live',
+    date: '2026-12-15', // first committed
+  },
+  {
+    id: 'C-001',
+    slug: 'colossians-2-16-17',
+    body: 'colossians-2-16-17.md',
+    reference: 'Colossians 2:16–17',
+    title: 'Let No Man Judge You',
+    deck: 'Who was judging the Colossians — and for what?',
+    foundations: ['f-07', 'f-08', 'f-09'],
+    group: 'C',
+    status: 'live',
+    date: '2026-12-15', // first committed
+  },
+  {
+    id: 'C-002',
+    slug: 'colossians-2-20-23',
+    body: 'colossians-2-20-23.md',
+    reference: 'Colossians 2:20–23',
+    title: 'Touch Not, Taste Not',
+    deck: 'Paul tells you whose rules these are.',
+    foundations: ['f-08', 'f-09', 'f-10'],
+    group: 'C',
+    status: 'live',
+    date: '2026-12-15', // first committed
   },
 ];
 
