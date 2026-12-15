@@ -1,4 +1,5 @@
-// trilogies 1206 V7.js
+// trilogies 1214 V8.js
+// V8 (Backward Humility Etsy Package 1214 V1): Backward Humility added first (a-summons-not-a-home, the-heel-grabber-within, saints-not-sinners). Unnumbered. The entry has one line slot: it carries the batch deck; the batch subtitle (Three Christian Sayings That Sound Humble and Stand Backward) has no field.
 // V7 (Mistaken Identity Etsy Package 1206 V1): Mistaken Identity: Wisdom and Mistaken Identity: The Word added first, under one umbrella. New optional fields: accent, kicker, numbered, umbrella.
 // V6 (Deep and the Pit Etsy Package 1206 V1): The Sea, the Deep, and the Dragon added first (the-sea, the-deep-and-the-pit, king-over-the-proud).
 // V5 (associations batch 79): Blessing and Cursing added first (the-tree-between-the-mountains, cursed-while-claiming-the-blessing, the-law-that-carries-his-name).
@@ -37,6 +38,16 @@
 // study, and on a trilogy without exactly three studies (src/lib/trilogies.js).
 
 export const TRILOGIES = [
+  {
+    id: "backward-humility",
+    title: "Backward Humility",
+    line: "Three sayings that sound humble and stand the Word on its head.",
+    studies: [
+      { slug: "a-summons-not-a-home", deck: "Guilt in Scripture is a debt that goes to the altar, not a mood." },
+      { slug: "the-heel-grabber-within", deck: "Yahuah does know the heart — and He judges it by the fruit." },
+      { slug: "saints-not-sinners", deck: "Paul called the believers saints. Why does the pulpit still call them sinners?" },
+    ],
+  },
   {
     id: "mistaken-identity-wisdom",
     title: "Mistaken Identity: Wisdom",

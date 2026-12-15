@@ -1,4 +1,5 @@
-// blog-groups 1212 V107.js
+// blog-groups 1214 V108.js
+// V108 (Backward Humility Etsy Package 1214 V1): the Backward Humility trilogy — a-summons-not-a-home, the-heel-grabber-within, saints-not-sinners — joins buried-in-plain-sight (category Buried in Plain Sight). Map total 265 -> 268.
 // V107 (What the Trinity Takes Away 1212 V1): what-the-trinity-takes-away joins the-counterfeit-throne (category The Counterfeit Throne). Map total 264 -> 265.
 // V106 (One Throne Many Seated 1209 V1): one-throne-many-seated joins the-root (category The Root). Map total 263 -> 264.
 // V105 (Finger That Writes Etsy Package 1208 V2): the-finger-that-writes joins scripture-unfiltered (category Scripture Unfiltered) and replaces the-finger-of-yahuah, retired (301 in netlify.toml). Map total stays 263.
@@ -567,6 +568,9 @@ export const POST_GROUP = {
   'why-was-he-sent': 'scripture-unfiltered',
   'the-finger-that-writes': 'scripture-unfiltered',
   'one-throne-many-seated': 'the-root',
+  'a-summons-not-a-home': 'buried-in-plain-sight',
+  'the-heel-grabber-within': 'buried-in-plain-sight',
+  'saints-not-sinners': 'buried-in-plain-sight',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
