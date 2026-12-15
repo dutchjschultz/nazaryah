@@ -1,4 +1,8 @@
-// watchmans-desk 1213 V29.js
+// watchmans-desk 1214 V30.js
+// V30: loaded "He That Hasteth to Be Rich" (weekly-letter, week-ending, 14 December, standalone),
+// Watchman's Desk Lesson 1214 V1. Body word for word, ending "nazaryah.com", no section headings.
+// Strapline Proverbs 28:22; law -> new canonical "Not coveting a neighbour's goods" (Exodus 20:17), an EIGHTEENTH string
+// (no tenth-commandment chip existed), added to the V12 list. Card from the generator; thumb not committed.
 // V29: loaded "He Removeth Kings" (weekly-letter, week-ending, 13 December, standalone),
 // Etsy Watchman's Desk Load 1213 V1. Body word for word from Watchman's Desk Lesson 1213 V5, ending "nazaryah.com", no section headings.
 // Strapline Daniel 2:21; law -> new canonical "Proclaiming peace first" (Deuteronomy 20:10), a SEVENTEENTH string, added to the V12 list.
@@ -96,6 +100,7 @@
 //   The king's law  (added V27)
 //   Defrauding a neighbour  (added V28)
 //   Proclaiming peace first  (added V29)
+//   Not coveting a neighbour's goods  (added V30)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -156,6 +161,18 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "he-that-hasteth-to-be-rich",
+    kind: "weekly-letter", status: "week-ending", date: "14 December 2026",
+    sortDate: "2026-12-14",
+    eyebrow: "",
+    title: "He That Hasteth to Be Rich",
+    deck: "A bank report on sports betting found bankruptcies, debt, and broken homes rising wherever the apps went legal. Solomon said it first: the man who hastes to be rich has an evil eye, and poverty is coming for him.",
+    body: "Cenk Uygur loves to gamble. He said so on The Young Turks this week, then admitted a bank report has him rethinking whether sports betting should be legal at all. Tucker Carlson told the same network the agencies are run by the industries they are supposed to police. On MeidasTouch, the betting markets are taking odds on whether a cabinet secretary keeps his job. AwakenWithJP mocked the president's crypto coins, where, by his telling, insiders got rich and buyers lost 97 percent.",
+    strapline: "\"He that hasteth to be rich hath an evil eye, and considereth not that poverty shall come upon him.\" (Proverbs 28:22)",
+    law: "Not coveting a neighbour's goods",
+    source: "standalone",
+  },
   {
     slug: "he-removeth-kings",
     kind: "weekly-letter", status: "week-ending", date: "13 December 2026",
