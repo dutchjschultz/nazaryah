@@ -1,3 +1,5 @@
+// messiah-letters 1216 V1.ts
+// V1: Mem now reads as the water the Son brings from the Father, the fountain (Jeremiah 2:13), in step with Put an M on It.
 export interface LetterVerse {
   ref: string;
   text: string;
@@ -179,16 +181,18 @@ export const messiahLetters: MessiahLetter[] = [
   {
     num: 13, char: 'מ', paleo: '𐤌', name: 'Mem', slug: 'mem',
     meanings: 'Mighty · Revealed · Hidden',
-    bridge: '"The letter Mem literally stands for water — it is the ancient picture of waves on the surface. Yahushua took that meaning and made it personal. He did not point to water or describe water — He claimed to be the source of it."',
-    concept: 'Living Water',
-    connection: 'No prophet, priest, or king in all of Scripture said what Yahushua said at Jacob\'s well. He identified Himself as the source of living water — water that ends thirst permanently, water that wells up into eternal life. He repeated it at the Feast of Tabernacles, standing in the Temple courts and crying out for anyone who thirsted to come to Him. No other man in Scripture ever made this claim about themselves. It belongs to Yahushua alone.',
+    bridge: '"The letter Mem literally stands for water — it is the ancient picture of waves on the surface. Yahuah calls Himself the fountain of living waters. Yahushua is the one who carries that water to the thirsty. The Father is the fountain, and the Son brings the water."',
+    concept: 'He Who Brings Living Water',
+    connection: 'No prophet, priest, or king in all of Scripture offered what Yahushua offered at Jacob\'s well: living water that ends thirst permanently and wells up into everlasting life. He did not call Himself the fountain. Yahuah had already said that of Himself through Jeremiah. Yahushua spoke of "the water that I shall give," and He offered it again at Sukkot, standing in the Temple courts and crying out for anyone who thirsted to come to Him. John says the water was the Spirit (John 7:39), and Peter says the Son received it from the Father before He poured it out (Acts 2:33). The Father is the source, and the Son is the one He sent to bring it.',
     verses: [
+      { ref: 'Jeremiah 2:13', text: '"They have forsaken me the fountain of living waters." — Yahuah speaking about Himself.' },
       { ref: 'John 4:13–14', text: '"Whoever drinks of this water will thirst again, but whoever drinks of the water that I shall give him will never thirst. The water that I shall give him will become in him a fountain of water springing up into everlasting life."' },
       { ref: 'John 7:37–38', text: '"If anyone thirsts, let him come to Me and drink. He who believes in Me, as the Scripture has said, out of his heart will flow rivers of living water."' },
       { ref: 'Isaiah 12:3', text: '"Therefore with joy you will draw water from the wells of salvation." — Written 700 years before His birth.' },
     ],
     studyNotes: [
-      { label: 'Study Note — Isaiah 12:3', text: 'The Hebrew word translated <strong>"salvation"</strong> in this verse is <strong>יְשׁוּעָה — Yahushua</strong>. The verse literally reads: <em>"you will draw water from the wells of Yahushua."</em> Isaiah named Him by letter 700 years before He stood in the Temple courts and declared the same thing about Himself. This is not a coincidence of translation — it is His name embedded in the prophecy, tied directly to the image of water.' },
+      { label: 'Study Note — Isaiah 12:3', text: 'The Hebrew word translated <strong>"salvation"</strong> in this verse is <em>yeshuah</em>, which comes from the same root as the name <strong>Yahushua</strong>. The verse just before it says who the salvation belongs to: Yahuah Himself <em>"is become my salvation"</em> (Isaiah 12:2). The wells are the Father\'s. The one whose name carries that word is the one He sent to bring the water out.' },
+      { label: 'Go Deeper', text: 'The same truth is built into the way Hebrew uses this letter. Read <a href="/blog/put-an-m-on-it/">Put an M on It</a>.' },
     ],
   },
   {
