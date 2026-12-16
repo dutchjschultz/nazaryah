@@ -1,4 +1,8 @@
-// nav 1205 V18.js
+// nav 1216 V19.js
+// V19 (Dutch 1216): TORAH and TRINITY become panel tabs like the rest, listing every
+// card on their pages from src/data/section-cards.js (checked against the pages after every build).
+// Each panel's header opens the section page. Trinity Problems and Abolition Problems
+// leave Lexicons for their own tabs; Legal Lexicon is in both Torah and Lexicons.
 // V18 (Dutch 1205): new COMMENTARY panel tab (/commentary) after Berean Studies, holding The Quick Scroll and Pe'ah. Both leave Berean Studies.
 // V17 (Etsy, 1127): Pathway (/pathway) moves from Berean Studies to Restored Truth, last in the panel. Label, href, desc unchanged.
 // V16 (Etsy Handoff Counterfeit 1102 V1): Counterfeits gains Counterfeit (/counterfeit), label = its h1, last in the panel.
@@ -53,6 +57,7 @@
 // Descriptions: live wording kept wherever the old menus had one. New drafts
 // (awaiting Dutch's approval): Doctrines, Books. Voices written by Dutch.
 
+import { torahCards, trinityCards } from './section-cards.js';
 // Doctrines points to the paired Old Paths / Departure page. Never link to one
 // half of the pair from the header.
 const doctrines = {
@@ -98,8 +103,20 @@ export const mainNav = [
       { label: 'Pathway', href: '/pathway', desc: 'Guided walks through one subject, waymark by waymark.' },
     ],
   },
-  { label: 'Torah', href: '/torah' },
-  { label: 'Trinity', href: '/trinity' },
+  {
+    label: 'Torah',
+    sublabel: 'The covenant on trial',
+    glyph: '✦',
+    href: '/torah',
+    links: torahCards,
+  },
+  {
+    label: 'Trinity',
+    sublabel: 'A critical examination',
+    glyph: '✦',
+    href: '/trinity',
+    links: trinityCards,
+  },
   {
     label: 'Berean Studies',
     sublabel: 'Acts 17:11',
@@ -137,8 +154,6 @@ export const mainNav = [
       { label: 'Legal Lexicon', href: '/torah/legal-lexicon', desc: 'The courtroom words of Scripture, defined from the Law.' },
       { label: 'Symbol Lexicon', href: '/symbol-lexicon', desc: 'New Testament symbols traced back to their Old Testament picture.' },
       { label: 'LXX vs Masoretic', href: '/edited-after-the-cross', desc: 'What the apostles read, and what was rewritten after Messiah.' },
-      { label: 'Trinity Problems', href: '/trinity/trinity-problems', desc: 'Verses the Trinitarian must explain' },
-      { label: 'Abolition Problems', href: '/torah/abolition-problems', desc: 'Verses the abolitionist must explain' },
     ],
   },
   {
