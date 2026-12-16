@@ -1918,7 +1918,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 64</p>`;
+ <p class="score">App version 65</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -3445,7 +3445,9 @@ function exBuild(missed,prev){
  // 3 Short or Long: taught single vowels, each on any taught letter; then choose the spelling from four
  const sl=EXV.filter(k=>VOW.some(v=>v.k===k)).flatMap(k=>EXC.map(c=>({k,c})));
  exWPick(shuffle(sl),exCnt(3),x=>'V:'+x.k,missed).forEach(x=>{const vi=VOW.findIndex(v=>v.k===x.k), P=VOW[vi^1].k;
-  const dec=[...(exVHas(P)?[P]:[]),...shuffle(EXV.filter(k=>VOW.some(v=>v.k===k)&&k!==x.k&&k!==P))].slice(0,3);
+  // Dutch 1216: one answer. Four written choices: this vowel short and long, and another vowel short and long
+  const pr=k=>VOW[VOW.findIndex(v=>v.k===k)^1].k, other=shuffle(EXV.filter(k=>VOW.some(v=>v.k===k)&&k!==x.k&&k!==P)), W=other.find(k=>exVHas(pr(k)))||other[0];
+  const dec=[...new Set([P,W,pr(W),...other])].filter(k=>k!==x.k).slice(0,3);
   qs.push({s:3,v:x.k,c:x.c,opts:shuffle([x.k,...dec]),key:'V:'+x.k})});
  // 4 Odd One Out: two share a vowel, one does not (often the same vowel held the other length)
  const oo=[]; for(let t=0;t<40;t++){const V=exRand(EXV.filter(k=>k!=='o')), vi=VOW.findIndex(v=>v.k===V), P=vi>=0?VOW[vi^1].k:null;
@@ -3579,12 +3581,10 @@ function exQ2(q){
 // 3 Short or Long: tap or hold for the length, then choose how the vowel is written (Dutch 1216). Both must be right.
 function exQ3(q){
  const v=vOf(q.v), vi=VOW.indexOf(v), p=VOW[vi^1], sh=SHORTV.includes(q.v), done=EU.done, opts=q.opts||[q.v,p.k];
- const pair=[sh?v:p,sh?p:v];
- return `<p style="margin:0">Hear the vowel. First: a quick tap means short; press and hold until the bar fills means long. Then choose how it is written.</p>${exPlay(exSyl(q.v,q.c),'Play the sound',' lg',exSylPh(q.v,q.c))}
- ${EU.len==null?`<button class="exhold" data-exhold="1" aria-label="Tap for short, hold for long"><span class="exfill"></span><span class="exhl">Tap = short · Hold = long</span></button>`
-  :`<p class="exfb">You said <b>${EU.len?'long':'short'}</b>.${done?` It is <b>${sh?'short':'long'}</b>.`:' Now tap how it is written:'}</p>`}
- ${EU.len!=null?`<div class="exopts">${opts.map((k,i)=>{let cl='';if(done){if(k===q.v)cl=' ok';else if(i===EU.pick)cl=' no'}return `<button class="exopt exth${cl}" data-exsl="${i}" lang="th" ${done?'disabled':''}>${exSyl(k,q.c)}</button>`}).join('')}</div>`:''}
- ${done?`<p class="exfb">${EU.ok?'Right.':'Not quite.'} The length was ${EU.len===!sh?'right':'wrong'}; the spelling was ${opts[EU.pick]===q.v?'right':'wrong'}.</p>
+ const pair=[sh?v:p,sh?p:v], len=k=>SHORTV.includes(k)?'short':'long';
+ return `<p style="margin:0">Hear the vowel: is it short or long, and how is it written? Tap the one you heard.</p>${exPlay(exSyl(q.v,q.c),'Play the sound',' lg',exSylPh(q.v,q.c))}
+ <div class="exopts">${opts.map((k,i)=>{let cl='';if(done){if(k===q.v)cl=' ok';else if(i===EU.pick)cl=' no'}return `<button class="exopt${cl}" data-exsl="${i}" ${done?'disabled':''}><span class="exsm" lang="th">${exSyl(k,q.c)}</span><br>${len(k)}</button>`}).join('')}</div>
+ ${done?`<p class="exfb">${EU.ok?'Right.':`Not that one: you chose <span lang="th">${exSyl(opts[EU.pick],q.c)}</span> (${len(opts[EU.pick])}).`} It was <span lang="th">${exSyl(q.v,q.c)}</span>, <b>${sh?'short':'long'}</b>.</p>
  <div class="expair">${pair.map((x,i)=>`<div class="${x.k===q.v?'on':''}">${exBig(dv(x.th))}<b>${i?'Long':'Short'} · ${x.k}</b><span>${ASIN[x.k]}</span>${exPlay(x.th.replace('ก',q.c),'Hear','',exSylPh(x.k,q.c))}</div>`).join('')}</div>${exNextBtn()}`:''}`;
 }
 // 4 Odd One Out
@@ -3701,7 +3701,7 @@ function exTap(d){
   exAnswer(ok?1:0,1,{th:q.ch,say:exSnd(q.ch)+' '+L[2],text:`<span lang="th">${exFam(q.ch).join(' ')}</span> say <b>${L[5]}</b>. Key word <span lang="th">${L[2]}</span> "${L[3]}."`});return true}
  if(d.exhw!=null){EU.pick=+d.exhw;const w=exW(q.th);
   exAnswer(q.opts[EU.pick]===q.th?1:0,1,{th:q.th,say:q.th,text:`You heard <b>${w.ro}</b>: written <span lang="th">${q.th}</span>, "${w.en}." Look-alikes: <span lang="th">${q.opts.filter(o=>o!==q.th).join(' ')}</span>.`});return true}
- if(d.exsl!=null){if(EU.len==null)return true;EU.pick=+d.exsl;const v=vOf(q.v), isLong=!SHORTV.includes(q.v);EU.ok=EU.len===isLong&&q.opts[EU.pick]===q.v;
+ if(d.exsl!=null){EU.pick=+d.exsl;const v=vOf(q.v), isLong=!SHORTV.includes(q.v);EU.ok=q.opts[EU.pick]===q.v;
   exAnswer(EU.ok?1:0,1,{th:exSyl(q.v,q.c),say:exSyl(q.v,q.c),text:`<span lang="th">${dv(v.th)}</span> is ${isLong?'long':'short'}: ${ASIN[q.v]}`});return true}
  if(d.exo!=null){EU.pick=+d.exo;
   exAnswer(EU.pick===q.odd?1:0,1,{th:q.syls.join(' '),say:q.syls.join(' '),text:`<span lang="th">${q.syls[q.odd]}</span> has ${exVowLab(q.W)} (${ASIN[q.W]||''}); the other two have ${exVowLab(q.V)}.`});return true}
