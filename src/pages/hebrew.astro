@@ -1,10 +1,18 @@
 ---
-// hebrew.astro · 1010 V2
+// hebrew.astro · 1216 V3
+// V3: One Letter Changes Everything — a band of the letter studies under the Trail,
+// filled from LETTERS in src/data/spotlight.js. A letter appears once its post is loaded.
 // V2: The Letters Moses Wrote — the Trail of the Letters strip under the hero
 // (modelled on the Historic Trail band on /trinity; styles copied here as htl-*,
 // the Trinity page is untouched), an eighth card placed first in Choose Your
 // Path, and two Not Just Letters sentences that taught Kabbalah replaced.
 import HebrewLayout from '../layouts/HebrewLayout.astro';
+import { LETTERS } from '../data/spotlight.js';
+
+const loaded = new Set(
+  Object.keys(import.meta.glob('../content/posts/*.{md,mdx}')).map((p) => p.split('/').pop().replace(/\.mdx?$/, ''))
+);
+const letterStudies = LETTERS.filter((l) => loaded.has(l.slug));
 
 const STUDY = '/hebrew/letters-moses-wrote/';
 const TRAIL = [
@@ -106,6 +114,24 @@ const sections = [
     <a href={STUDY} class="htl-read">Read the Study <span class="htl-arrow">&#8594;</span></a>
   </section>
 
+  <!-- ── ONE LETTER CHANGES EVERYTHING ── -->
+  {letterStudies.length > 0 && (
+    <section class="hl-section hl-center">
+      <h2 class="hl-section-title">One Letter Changes Everything</h2>
+      <p class="hl-section-sub">The Father and the Son, seen in the front letter of a Hebrew word.</p>
+      <div class="ols-row">
+        {letterStudies.map((l) => (
+          <a href={`/blog/${l.slug}/`} class="hub-card ols-card">
+            <div class="hub-scripts"><span class="hub-modern">{l.letter}</span></div>
+            <div class="hub-title">{l.title}</div>
+            <p class="hub-blurb">{l.deck}</p>
+            <span class="hub-enter">Read the Study &#8594;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section class="hl-section">
     <div class="hub-intro">
       <h2 class="hl-section-title">Not Just Letters</h2>
@@ -150,6 +176,9 @@ const sections = [
 </HebrewLayout>
 
 <style>
+  .ols-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .ols-card { flex: 0 1 320px; }
+
   /* ── THE TRAIL OF THE LETTERS — copied from the Historic Trail band on
      /trinity (.tl-band / .tl-trail / .tl-strip), renamed htl-* ── */
   .htl-band {
