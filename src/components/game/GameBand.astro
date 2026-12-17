@@ -1,0 +1,49 @@
+---
+// src/components/game/GameBand.astro · 1216 V1
+// V1: the game's own band on the front page, between the header and Featured Picks.
+// One link covers the whole band.
+---
+
+<section class="gb" aria-label="Eden to Patmos, a Bible trivia journey">
+  <a class="gb-link" href="/eden-to-patmos">
+    <svg class="gb-art" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1714" /><stop offset="1" stop-color="#4a3a1e" /></linearGradient>
+        <linearGradient id="gb-fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity="0" /><stop offset="0.45" stop-color="#f2a64a" stop-opacity="0.75" /><stop offset="1" stop-color="#ffe2a4" /></linearGradient>
+        <radialGradient id="gb-glow"><stop offset="0" stop-color="#f2a64a" stop-opacity="0.6" /><stop offset="1" stop-color="#f2a64a" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect width="1200" height="260" fill="url(#gb-sky)" />
+      <g fill="#f1e6cf"><circle cx="640" cy="40" r="1.6" /><circle cx="720" cy="78" r="1.2" /><circle cx="790" cy="30" r="1.8" /><circle cx="1010" cy="52" r="1.3" /><circle cx="1090" cy="26" r="1.8" /><circle cx="1160" cy="80" r="1.2" /><circle cx="560" cy="84" r="1.2" /></g>
+      <path d="M380 210 560 120l70 46 110-92 120 100 90-58 250 130v30H380z" fill="#2c2a1b" />
+      <circle cx="905" cy="150" r="150" fill="url(#gb-glow)" />
+      <path d="M893 0c-12 60 10 120-6 190h38c-14-70 10-130-4-190z" fill="url(#gb-fire)" />
+      <path d="M0 214c220-34 420-8 640-18s380-24 560 6v58H0z" fill="#1d2217" />
+      <g fill="#c9a468"><path d="M690 220l26-40 26 40z" /><path d="M770 226l20-32 20 32z" /><path d="M1000 224l26-42 26 42z" /><path d="M1082 230l20-32 20 32z" /><path d="M628 230l18-28 18 28z" /></g>
+      <g fill="#7b5c2c"><path d="M716 180l26 40h-18z" /><path d="M790 194l20 32h-14z" /><path d="M1026 182l26 42h-18z" /><path d="M1102 198l20 32h-14z" /><path d="M646 202l18 28h-12z" /></g>
+      <path d="M0 236c260-20 520 6 760-4s320-4 440 4v24H0z" fill="#141a12" />
+    </svg>
+    <span class="gb-text">
+      <span class="gb-title">Eden to Patmos</span>
+      <span class="gb-line">A Bible trivia journey. Ten quick rounds in the wilderness.</span>
+      <span class="gb-btn">Play now</span>
+    </span>
+  </a>
+</section>
+
+<style>
+  .gb { background: #0c1714; border-block: 1px solid #8f6d33; }
+  .gb-link { position: relative; display: block; overflow: hidden; min-height: 230px; text-decoration: none; color: #f6ecd6; }
+  .gb-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gb-text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; }
+  .gb-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+  .gb-line { font-size: 1.15rem; line-height: 1.4; max-width: 22rem; }
+  .gb-btn { margin-top: 0.5rem; background: #e2b050; color: #1b1508; font-weight: 700; font-size: 1.05rem; padding: 0.7rem 1.7rem; border-radius: 4px; transition: background 0.2s; }
+  .gb-link:hover .gb-btn { background: #f3cb78; }
+  .gb-link:focus-visible { outline: 3px solid #e2b050; outline-offset: -5px; }
+  @media (max-width: 640px) {
+    .gb-link { min-height: 300px; }
+    .gb-text { padding: 1.5rem 1.25rem 7rem; }
+    .gb-art { width: calc(100% + 250px); }
+    .gb-line { max-width: 14rem; }
+  }
+</style>

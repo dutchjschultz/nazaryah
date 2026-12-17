@@ -1,4 +1,5 @@
-// nav 1216 V19.js
+// nav 1216 V20.js
+// V20 (Eden to Patmos 1216 V2): new top tab Play (/eden-to-patmos), the Bible trivia game. Plain link, last in the row.
 // V19 (Dutch 1216): TORAH and TRINITY become panel tabs like the rest, listing every
 // card on their pages from src/data/section-cards.js (checked against the pages after every build).
 // Each panel's header opens the section page. Trinity Problems and Abolition Problems
@@ -164,7 +165,7 @@ export const mainNav = [
       { label: 'Five works. One conviction.', href: '/books', desc: 'Titles from Ancient Paths Restoration Press.' },
       { label: 'Voices', href: '/voices', desc: 'Recommended teachings and channels, each one tested against Scripture.' },
     ],
-  },
+  },  { label: 'Play', href: '/eden-to-patmos' },
 ];
 
 // Far right of the header row, smaller type; bottom of the phone menu; footer.

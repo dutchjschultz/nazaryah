@@ -1,0 +1,30 @@
+---
+// src/pages/eden-to-patmos.astro · 1216 V1
+// V1: the Bible trivia game. The Wilderness is open; more places will follow.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EdenToPatmos from '../components/game/EdenToPatmos.jsx';
+---
+
+<BaseLayout
+  title="Eden to Patmos: A Bible Trivia Journey | Nazaryah"
+  description="Bible trivia from the wilderness, ten quick rounds at a time. Build the verse, put the journey in order, find the source, and see how far down the road you get."
+>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Spectral:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Hebrew:wght@400;600&display=swap" />
+  <section class="wtr-page">
+    <header id="wtr-head">
+      <h1>Eden to Patmos: <span>A Bible Trivia Journey</span></h1>
+      <p>For people who know the stories, and for people who want to.</p>
+    </header>
+    <EdenToPatmos client:only="react" />
+    <noscript><p class="wtr-nojs">This game needs JavaScript turned on in your browser.</p></noscript>
+  </section>
+</BaseLayout>
+
+<style>
+  .wtr-page { background: #111a16; color: #f1e6cf; min-height: 70vh; }
+  #wtr-head { max-width: 1080px; margin: 0 auto; padding: 40px max(16px, 4vw) 0; }
+  #wtr-head[hidden] { display: none; }
+  #wtr-head h1 { letter-spacing: normal; text-transform: none; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(38px, 7vw, 60px); line-height: 1.05; color: #d9ab62; margin: 0; }
+  #wtr-head h1 span { display: block; font-size: 0.58em; line-height: 1.25; color: #f1e6cf; }
+  #wtr-head p, .wtr-nojs { font-family: 'Spectral', Georgia, serif; font-size: 20px; margin: 10px 0 0; color: #f1e6cf; }
+</style>
