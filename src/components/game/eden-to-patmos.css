@@ -1,4 +1,5 @@
-/* eden-to-patmos 1216 V1.css */
+/* eden-to-patmos 1217 V2.css */
+/* V2: the Complete mark on the place card. */
 /* V1: the board and the games, all kept under #wtr so nothing leaks into the site. */
 :where(#wtr) {
   color-scheme: dark;
@@ -746,3 +747,19 @@
 #wtr #miss { list-style: none; }
 #wtr #beat { color: #d9ab62; margin: -8px 0 14px; }
 #wtr #beat:empty { display: none; }
+
+:where(#wtr) .place .done {
+  justify-self: center;
+  margin: 2px 0 4px;
+  padding: 3px 14px;
+  border-radius: 99px;
+  background: #1b1508;
+  color: #f3d79d;
+  font: 600 15px/1.3 Spectral, Georgia, serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:where(#wtr) .place.open > small {
+  display: block;
+  text-align: center;
+}

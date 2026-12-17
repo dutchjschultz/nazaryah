@@ -1,4 +1,5 @@
-// roadGames 1216 V1.jsx
+// roadGames 1217 V2.jsx
+// V2: odd one out and guess the Greek or Hebrew now shuffle their choices each time.
 // V1: the Pathway games, made to keep score. Timeline, verse builder and two
 // buckets can be rearranged until the player locks the answer in.
 import React,{useState,useRef,useEffect} from "react";
@@ -267,7 +268,8 @@ function MatchThePair({ pairs, topLabel, bottomLabel, onComplete, quote = true }
   );
 }
 
-function GuessTheGreek({ before, after, refText, fill, options, onComplete, fed }) {
+function GuessTheGreek({ before, after, refText, fill, options: options0, onComplete, fed }) {
+  const [options] = useState(() => shuffle(options0));
   const [picked, setPicked] = useState(null);
   const [shake, setShake] = useState(null);
   const answered = picked !== null;
@@ -318,7 +320,7 @@ function GuessTheGreek({ before, after, refText, fill, options, onComplete, fed 
               onClick={(e) => choose(i, e)}
             >
               <span style={S.cardLetter}>{String.fromCharCode(65 + i)}</span>
-              <span style={o.hebrew ? S.hebrewWord : S.greekWord}>{o.word}</span>
+              <span style={o.hebrew || /[\u0590-\u05ff]/.test(o.word) ? S.hebrewWord : S.greekWord}>{o.word}</span>
               <span style={S.cardTitle}>{o.translit}</span>
               <span style={S.cardBody}>{o.gloss}</span>
             </button>
@@ -432,7 +434,8 @@ function SpotTheName({ segments, onComplete, restoredNote, fed }) {
    ───────────────────────────────────────────────────────────── */
 
 /* OddOneOut — each round shows four items; tap the one that doesn't belong. */
-function OddOneOut({ rounds, onComplete, fed }) {
+function OddOneOut({ rounds: rounds0, onComplete, fed }) {
+  const [rounds] = useState(() => rounds0.map((x) => ({ ...x, items: shuffle(x.items) })));
   const [round, setRound] = useState(0);
   const [wrong, setWrong] = useState({});
   const [solved, setSolved] = useState(false);

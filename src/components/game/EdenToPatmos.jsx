@@ -1,4 +1,5 @@
-// EdenToPatmos 1216 V1.jsx
+// EdenToPatmos 1217 V2.jsx
+// V2: the map text tells of forty camps and no repeats.
 // V1: puts the game on the page. Use with client:only="react".
 import React, { useEffect, useRef } from "react";
 import { mount } from "./roadApp.jsx";
@@ -14,7 +15,7 @@ const SHELL = `<div class="wtr-main">
 <section id="map" hidden>
 <div class="top"><button class="plain" id="back0">All places</button><div id="score0"></div></div>
 <h2 class="big" style="margin-top:14px">The Wilderness</h2>
-<p>Ten camps, every one about the wilderness, and a new ten each time you play. Pick any camp, in any order. Win it and you gain the number. Lose it and you lose the number.</p>
+<p>Forty camps, every one about the wilderness, dealt ten at a time. No camp comes back until all forty have been played, so four games walk the whole place. Pick any camp, in any order. Win it and you gain the number. Lose it and you lose the number.</p>
 <p id="beat"></p><div class="state" id="state"></div><div id="camps"></div>
 <ul><li><b>Manna.</b> You have three helpings. Each one gives you part of an answer, or a little more room on the matching games.</li><li><b>Pillar of fire.</b> Win three in a row to light it. The next camp is double or nothing: win it for twice the points, or miss it and lose none. Then the fire starts over.</li><li><b>Water from the rock.</b> One camp hides it. Win that one and it counts double too.</li><li><b>Slips.</b> Only the matching games have them. Everywhere else, one miss ends the camp and shows the answer. Where you see “Lock in my answer,” you can change anything until you tap it.</li><li><b>Your score.</b> Every answer is locked in. If you start over early, the score you have at that moment goes on your record, so a slow start is worth playing out.</li></ul>
 </section>
