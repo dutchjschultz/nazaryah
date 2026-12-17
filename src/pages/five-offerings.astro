@@ -1,5 +1,6 @@
 ---
-// src/pages/five-offerings.astro · 1012 V3
+// src/pages/five-offerings.astro · 1216 V4
+// V4 (Walk the Sanctuary 1216 V6): a link to /sanctuary under the close.
 // V3 (Five Offerings Etsy Block 1012 V3): the full page, every word from
 // src/data/offerings.js — `page` (title, subtitle, intro, close) and the five
 // `offerings`. Order: title + italic subtitle → intro → jump row (one pill per
@@ -55,6 +56,8 @@ const shortName = (title: string) => title.replace(/^The\s+/, '');
       <h2 class="fo-close-h">{page.closeTitle}</h2>
       <p set:html={withRefs(page.close)} />
     </section>
+
+    <p class="fo-col fo-walk"><a href="/sanctuary">Walk the Sanctuary →</a> <span>The camp, the court, and the tent, piece by piece.</span></p>
   </div>
 </BaseLayout>
 
@@ -95,6 +98,10 @@ const shortName = (title: string) => title.replace(/^The\s+/, '');
 
   .fo-close { margin-top: 3.2rem; padding-top: 1.6rem; border-top: 1px solid rgba(186,117,23,0.35); }
   .fo-close-h { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: #e8e2d4; margin: 0 0 1rem; }
+
+  .fo-walk { margin-top: 2rem; text-align: center; font-family: var(--font-family-serif); font-size: 1.08rem; color: #a89f8c; }
+  .fo-walk a { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; color: #e8c98a; text-decoration: none; margin-right: 0.4rem; }
+  .fo-walk a:hover, .fo-walk a:focus-visible { text-decoration: underline; }
 
   @media (max-width: 760px) {
     .fo-page { padding: 2.6rem 1rem 4rem; }

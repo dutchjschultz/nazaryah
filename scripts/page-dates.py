@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-page-dates  1102 V5
+page-dates  1216 V6
+V6: SINGLE_PAGES gains sanctuary → restored-truth (Walk the Sanctuary).
 V5: SECTION_DIRS gains counterfeit → counterfeit (the Counterfeit section, 1102).
 V4: SINGLE_PAGES gains torah/abolition-problems → torah (Abolition Problems lexicon).
 V3: SINGLE_PAGES gains trinity/trinity-problems → trinity (Trinity Problems lexicon).
@@ -53,6 +54,7 @@ SECTION_DIRS = {
 # Single pages at the top of src/pages, filed under a section of their own.
 SINGLE_PAGES = {
     "five-offerings": "restored-truth",
+    "sanctuary": "restored-truth",
     "trinity/trinity-problems": "trinity",
     "torah/abolition-problems": "torah",
 }

@@ -1,4 +1,5 @@
-// nav 1216 V20.js
+// nav 1216 V21.js
+// V21 (Walk the Sanctuary 1216 V6): Restored Truth gains Walk the Sanctuary (/sanctuary), right after The Five Offerings.
 // V20 (Eden to Patmos 1216 V2): new top tab Play (/eden-to-patmos), the Bible trivia game. Plain link, last in the row.
 // V19 (Dutch 1216): TORAH and TRINITY become panel tabs like the rest, listing every
 // card on their pages from src/data/section-cards.js (checked against the pages after every build).
@@ -101,6 +102,7 @@ export const mainNav = [
       { label: 'Is This the Ekklesia?', href: '/ekklesia', desc: 'What the assembly was meant to be before it became “church.”' },
       { label: 'Cosmology', href: '/cosmology', desc: 'The shape of what Yahuah made, from the firmament above to the earth below.' },
       { label: 'The Five Offerings', href: '/five-offerings', desc: 'The five offerings of Leviticus, what each one held, and why none of them is gone.' },
+      { label: 'Walk the Sanctuary', href: '/sanctuary', desc: 'The camp, the court, and the tent: every piece opens what it was and what it points to.' },
       { label: 'Pathway', href: '/pathway', desc: 'Guided walks through one subject, waymark by waymark.' },
     ],
   },

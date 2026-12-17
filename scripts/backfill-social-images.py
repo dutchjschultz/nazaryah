@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-backfill-social-images  1110 V23
+backfill-social-images  1216 V24
+V24: `sanctuary` mapped to .wts-sub (Walk the Sanctuary's line under its title).
 V23: `counterfeit` also reads .post-deck — a Counterfeit study served through
 BlogLayout (/counterfeit/<slug>: the religion overviews, the symbol studies)
 shows its deck there; without it the card fell back to the meta description.
@@ -131,6 +132,7 @@ DECK_CLASSES = {
     "catholicism": ["sw-sub"],
     "edited-after-the-cross": ["ev-card-deck", "eac-sub"],
     "five-offerings": ["fo-sub"],
+    "sanctuary": ["wts-sub"],
     "symbol-lexicon": ["sx-sub"],
     "disney": ["sw-sub"],
     "foreign-fire": ["sw-sub", "ff-sub"],

@@ -113,6 +113,8 @@ export const INVESTIGATIONS = [
     title: 'The Living Temple',
     shortTitle: 'The Living Temple',
     deck: 'Four witnesses to one question, walked one at a time',
+    // Optional `companion`: one related page linked above the footer bar.
+    companion: { label: 'Walk the Sanctuary', href: '/sanctuary', note: 'The camp, the court, and the tent, piece by piece.' },
     layout: 'orbit',
     enterLabel: 'Enter the orbit',
     teaching:

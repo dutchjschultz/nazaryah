@@ -1,5 +1,7 @@
 ---
-// src/pages/investigations/[slug].astro · 0908 V2
+// src/pages/investigations/[slug].astro · 1216 V3
+// V3 (Walk the Sanctuary 1216 V6): optional `companion` ({ label, href, note })
+// renders one related-page link above the footer bar (The Living Temple → /sanctuary).
 // V2: an investigation now names its own shape. `layout: 'columns'` renders
 // ConvergingColumns (a large case: five cards either side of the nucleus, ten
 // hairlines converging on it); anything else, including a record with no layout
@@ -54,6 +56,10 @@ const Shape = inv.layout === 'columns' ? ConvergingColumns : Orbit;
 
     <Shape investigation={inv} />
 
+    {inv.companion && (
+      <p class="companion"><a href={inv.companion.href}>{inv.companion.label} →</a> {inv.companion.note && <span>{inv.companion.note}</span>}</p>
+    )}
+
     <div class="foot">
       <span class="l">Investigation · {live} of {pieces} pieces live</span>
       <a href="/investigations">All investigations →</a>
@@ -94,6 +100,12 @@ const Shape = inv.layout === 'columns' ? ConvergingColumns : Orbit;
     margin: 0 0 2.2rem;
   }
   :global(.dark) .sub { color: #c4a46b; }
+
+  .companion { margin: 2.6rem 0 0; text-align: center; font-style: italic; color: var(--clay); }
+  :global(.dark) .companion { color: #c4a46b; }
+  .companion a { font-family: var(--font-display); font-style: normal; font-weight: 600; letter-spacing: 0.06em; color: var(--gold); text-decoration: none; margin-right: 0.4rem; }
+  :global(.dark) .companion a { color: var(--gold-light); }
+  .companion a:hover { text-decoration: underline; }
 
   .foot {
     margin-top: 3rem;
