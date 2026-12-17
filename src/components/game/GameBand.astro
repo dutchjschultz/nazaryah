@@ -1,26 +1,28 @@
 ---
-// src/components/game/GameBand.astro · 1216 V1
+// src/components/game/GameBand.astro · 1216 V2
+// V2 (Dutch 1216): the band is split in two halves that share one row:
+// Eden to Patmos on the left, Walk the Sanctuary on the right. Each half is
+// one link. On a phone the halves stack.
 // V1: the game's own band on the front page, between the header and Featured Picks.
-// One link covers the whole band.
 ---
 
-<section class="gb" aria-label="Eden to Patmos, a Bible trivia journey">
+<section class="gb" aria-label="Games and walk-throughs">
   <a class="gb-link" href="/eden-to-patmos">
-    <svg class="gb-art" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <svg class="gb-art" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="gb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1714" /><stop offset="1" stop-color="#4a3a1e" /></linearGradient>
         <linearGradient id="gb-fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity="0" /><stop offset="0.45" stop-color="#f2a64a" stop-opacity="0.75" /><stop offset="1" stop-color="#ffe2a4" /></linearGradient>
         <radialGradient id="gb-glow"><stop offset="0" stop-color="#f2a64a" stop-opacity="0.6" /><stop offset="1" stop-color="#f2a64a" stop-opacity="0" /></radialGradient>
       </defs>
-      <rect width="1200" height="260" fill="url(#gb-sky)" />
-      <g fill="#f1e6cf"><circle cx="640" cy="40" r="1.6" /><circle cx="720" cy="78" r="1.2" /><circle cx="790" cy="30" r="1.8" /><circle cx="1010" cy="52" r="1.3" /><circle cx="1090" cy="26" r="1.8" /><circle cx="1160" cy="80" r="1.2" /><circle cx="560" cy="84" r="1.2" /></g>
-      <path d="M380 210 560 120l70 46 110-92 120 100 90-58 250 130v30H380z" fill="#2c2a1b" />
-      <circle cx="905" cy="150" r="150" fill="url(#gb-glow)" />
-      <path d="M893 0c-12 60 10 120-6 190h38c-14-70 10-130-4-190z" fill="url(#gb-fire)" />
-      <path d="M0 214c220-34 420-8 640-18s380-24 560 6v58H0z" fill="#1d2217" />
-      <g fill="#c9a468"><path d="M690 220l26-40 26 40z" /><path d="M770 226l20-32 20 32z" /><path d="M1000 224l26-42 26 42z" /><path d="M1082 230l20-32 20 32z" /><path d="M628 230l18-28 18 28z" /></g>
-      <g fill="#7b5c2c"><path d="M716 180l26 40h-18z" /><path d="M790 194l20 32h-14z" /><path d="M1026 182l26 42h-18z" /><path d="M1102 198l20 32h-14z" /><path d="M646 202l18 28h-12z" /></g>
-      <path d="M0 236c260-20 520 6 760-4s320-4 440 4v24H0z" fill="#141a12" />
+      <rect width="600" height="260" fill="url(#gb-sky)" />
+      <g fill="#f1e6cf"><circle cx="340" cy="40" r="1.6" /><circle cx="420" cy="78" r="1.2" /><circle cx="490" cy="30" r="1.8" /><circle cx="560" cy="62" r="1.3" /><circle cx="300" cy="90" r="1.2" /></g>
+      <path d="M180 210 300 130l60 40 90-80 100 90 60-40v120H180z" fill="#2c2a1b" />
+      <circle cx="470" cy="150" r="140" fill="url(#gb-glow)" />
+      <path d="M458 0c-12 60 10 120-6 190h38c-14-70 10-130-4-190z" fill="url(#gb-fire)" />
+      <path d="M0 214c120-30 260-8 380-16s160-14 220 4v58H0z" fill="#1d2217" />
+      <g fill="#c9a468"><path d="M330 222l24-38 24 38z" /><path d="M400 226l18-30 18 30z" /><path d="M520 224l24-40 24 40z" /><path d="M280 230l16-26 16 26z" /></g>
+      <g fill="#7b5c2c"><path d="M354 184l24 38h-16z" /><path d="M418 196l18 30h-12z" /><path d="M544 184l24 40h-16z" /><path d="M296 204l16 26h-10z" /></g>
+      <path d="M0 236c160-18 300 4 420-2s120-4 180 2v24H0z" fill="#141a12" />
     </svg>
     <span class="gb-text">
       <span class="gb-title">Eden to Patmos</span>
@@ -28,22 +30,53 @@
       <span class="gb-btn">Play now</span>
     </span>
   </a>
+
+  <a class="gb-link gb-link--s" href="/sanctuary">
+    <svg class="gb-art" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb-ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1222" /><stop offset="1" stop-color="#2c2540" /></linearGradient>
+        <linearGradient id="gb-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4f2" stop-opacity="0" /><stop offset="0.5" stop-color="#e9e4f2" stop-opacity="0.45" /><stop offset="1" stop-color="#f4efe2" stop-opacity="0.85" /></linearGradient>
+        <radialGradient id="gb-sglow"><stop offset="0" stop-color="#cdbff0" stop-opacity="0.45" /><stop offset="1" stop-color="#cdbff0" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect width="600" height="260" fill="url(#gb-ssky)" />
+      <g fill="#f1e6cf"><circle cx="320" cy="34" r="1.5" /><circle cx="380" cy="70" r="1.2" /><circle cx="560" cy="40" r="1.7" /><circle cx="270" cy="60" r="1.2" /></g>
+      <circle cx="470" cy="140" r="130" fill="url(#gb-sglow)" />
+      <path d="M452 0c-16 40 14 80-4 136h40c-18-56 12-96-4-136z" fill="url(#gb-cloud)" />
+      <path d="M0 212c140-20 300-10 600-4v52H0z" fill="#1a1c2a" />
+      <rect x="320" y="168" width="260" height="46" fill="#ece4d0" />
+      <g fill="#b9ad90"><rect x="320" y="168" width="4" height="46" /><rect x="352" y="168" width="4" height="46" /><rect x="384" y="168" width="4" height="46" /><rect x="544" y="168" width="4" height="46" /><rect x="576" y="168" width="4" height="46" /></g>
+      <path d="M430 138h86v46h-86z" fill="#3a2f5c" />
+      <path d="M426 138h94l-6-10h-82z" fill="#7a2f34" />
+      <rect x="460" y="152" width="26" height="32" fill="#2a6a8a" />
+      <rect x="378" y="186" width="22" height="16" fill="#9c7a3c" />
+      <g fill="#8a8299"><path d="M240 226l18-26 18 26z" /><path d="M200 232l14-22 14 22z" /><path d="M150 228l16-24 16 24z" /></g>
+      <path d="M0 238c180-12 360 0 600-4v26H0z" fill="#11131d" />
+    </svg>
+    <span class="gb-text">
+      <span class="gb-title">Walk the Sanctuary</span>
+      <span class="gb-line">The camp, the court, and the tent. Tap any piece to see what it points to.</span>
+      <span class="gb-btn">Walk it</span>
+    </span>
+  </a>
 </section>
 
 <style>
-  .gb { background: #0c1714; border-block: 1px solid #8f6d33; }
-  .gb-link { position: relative; display: block; overflow: hidden; min-height: 230px; text-decoration: none; color: #f6ecd6; }
+  .gb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #0c1714; border-block: 1px solid #8f6d33; }
+  .gb-link { position: relative; display: block; overflow: hidden; min-height: 200px; text-decoration: none; color: #f6ecd6; }
+  .gb-link--s { border-left: 1px solid #8f6d33; }
   .gb-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .gb-text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; }
-  .gb-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
-  .gb-line { font-size: 1.15rem; line-height: 1.4; max-width: 22rem; }
-  .gb-btn { margin-top: 0.5rem; background: #e2b050; color: #1b1508; font-weight: 700; font-size: 1.05rem; padding: 0.7rem 1.7rem; border-radius: 4px; transition: background 0.2s; }
+  .gb-text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; padding: 1.5rem 1.5rem 1.6rem; }
+  .gb-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; }
+  .gb-line { font-size: 1.05rem; line-height: 1.4; max-width: 17rem; }
+  .gb-btn { margin-top: 0.4rem; background: #e2b050; color: #1b1508; font-weight: 700; font-size: 1rem; padding: 0.6rem 1.5rem; border-radius: 4px; transition: background 0.2s; }
+  .gb-link--s .gb-btn { background: #d9cff0; color: #17122a; }
   .gb-link:hover .gb-btn { background: #f3cb78; }
+  .gb-link--s:hover .gb-btn { background: #ebe4fa; }
   .gb-link:focus-visible { outline: 3px solid #e2b050; outline-offset: -5px; }
-  @media (max-width: 640px) {
-    .gb-link { min-height: 300px; }
-    .gb-text { padding: 1.5rem 1.25rem 7rem; }
-    .gb-art { width: calc(100% + 250px); }
-    .gb-line { max-width: 14rem; }
+  @media (max-width: 760px) {
+    .gb { grid-template-columns: minmax(0, 1fr); }
+    .gb-link--s { border-left: 0; border-top: 1px solid #8f6d33; }
+    .gb-link { min-height: 190px; }
+    .gb-line { max-width: 13rem; }
   }
 </style>
