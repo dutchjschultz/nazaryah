@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-backfill-social-images  1216 V24
+backfill-social-images  1217 V25
+V25: `eden-to-patmos` kicker GAME (Dutch 1217) — the trivia game, not a study.
 V24: `sanctuary` mapped to .wts-sub (Walk the Sanctuary's line under its title).
 V23: `counterfeit` also reads .post-deck — a Counterfeit study served through
 BlogLayout (/counterfeit/<slug>: the religion overviews, the symbol studies)
@@ -210,6 +211,8 @@ def kicker_for(rel):
         return "FOUNDATION"
     if rel.startswith("torah/testimonies/"):
         return "TESTIMONY"
+    if rel == "eden-to-patmos":
+        return "GAME"
     if rel == "watchmans-desk" or rel.startswith("watchmans-desk/"):
         return "The Watchman's Desk"
     if rel in REFERENCE_PAGES:
