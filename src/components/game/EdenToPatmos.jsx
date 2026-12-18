@@ -1,4 +1,5 @@
-// EdenToPatmos 1217 V2.jsx
+// EdenToPatmos 1217 V3.jsx
+// V3: the open places and the map heading are filled in by roadApp, so new places need no change here.
 // V2: the map text tells of forty camps and no repeats.
 // V1: puts the game on the page. Use with client:only="react".
 import React, { useEffect, useRef } from "react";
@@ -10,12 +11,12 @@ const SHELL = `<div class="wtr-main">
 <h2 class="big">Choose your place</h2>
 <p>Every place gives you 10 games about that place alone, drawn from all over the website. Each one is worth 1 to 5 points by how hard it is. When you finish, your points are multiplied by the place: the farther down the road, the harder the games and the bigger the number.</p>
 <div id="grid"></div>
-<p class="note" style="margin-top:16px">The Wilderness is open now. The other places are on the way.</p>
+<p class="note" id="opennote" style="margin-top:16px"></p>
 </section>
 <section id="map" hidden>
 <div class="top"><button class="plain" id="back0">All places</button><div id="score0"></div></div>
-<h2 class="big" style="margin-top:14px">The Wilderness</h2>
-<p>Forty camps, every one about the wilderness, dealt ten at a time. No camp comes back until all forty have been played, so four games walk the whole place. Pick any camp, in any order. Win it and you gain the number. Lose it and you lose the number.</p>
+<h2 class="big" id="mapt" style="margin-top:14px"></h2>
+<p><span id="mapd"></span> No camp comes back until all forty have been played, so four games walk the whole place. Pick any camp, in any order. Win it and you gain the number. Lose it and you lose the number.</p>
 <p id="beat"></p><div class="state" id="state"></div><div id="camps"></div>
 <ul><li><b>Manna.</b> You have three helpings. Each one gives you part of an answer, or a little more room on the matching games.</li><li><b>Pillar of fire.</b> Win three in a row to light it. The next camp is double or nothing: win it for twice the points, or miss it and lose none. Then the fire starts over.</li><li><b>Water from the rock.</b> One camp hides it. Win that one and it counts double too.</li><li><b>Slips.</b> Only the matching games have them. Everywhere else, one miss ends the camp and shows the answer. Where you see “Lock in my answer,” you can change anything until you tap it.</li><li><b>Your score.</b> Every answer is locked in. If you start over early, the score you have at that moment goes on your record, so a slow start is worth playing out.</li></ul>
 </section>
@@ -30,8 +31,8 @@ const SHELL = `<div class="wtr-main">
 </section>
 </div>`;
 
-export default function EdenToPatmos() {
+export default function EdenToPatmos({ keys }) {
   const ref = useRef(null);
-  useEffect(() => mount(ref.current), []);
+  useEffect(() => mount(ref.current, { keys }), []);
   return <div id="wtr" ref={ref} dangerouslySetInnerHTML={{ __html: SHELL }} />;
 }

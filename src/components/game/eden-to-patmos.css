@@ -1,4 +1,5 @@
-/* eden-to-patmos 1217 V2.css */
+/* eden-to-patmos 1217 V3.css */
+/* V3: the place-card buttons are classes (.popen, .pover), since more than one place is open. */
 /* V2: the Complete mark on the place card. */
 /* V1: the board and the games, all kept under #wtr so nothing leaks into the site. */
 :where(#wtr) {
@@ -162,7 +163,7 @@
   align-content: start;
   justify-items: stretch;
 }
-:where(#wtr) #open {
+:where(#wtr) .popen {
   background: none;
   border: 0;
   color: inherit;
@@ -174,7 +175,7 @@
   padding: 16px 6px 8px;
   width: 100%;
 }
-:where(#wtr) #open em {
+:where(#wtr) .popen em {
   font:
     500 16px/1.2 Spectral,
     Georgia,
@@ -203,7 +204,7 @@
   margin: 0;
   font-weight: 500;
 }
-:where(#wtr) #over {
+:where(#wtr) .pover {
   margin: 8px 10px 0;
   background: none;
   border: 1px solid #1b150888;
