@@ -1,0 +1,235 @@
+// sanctuary-game 1218 V1.js
+// V1: Walk the Sanctuary badge game. The Holy Place path is open; the other six paths are listed and locked.
+{
+const KEY='nazaryah_sanctuary_game_holy';
+const URL='/';
+const $=id=>document.getElementById(id),app=$('ssg-app'),sheet=$('ssg-sheet');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const link=k=>'<a href="'+URL+SRC[k][0]+'" target="_blank" rel="noopener">'+esc(SRC[k][1])+'</a>';
+const fresh=()=>({score:0,dealt:0,manna:5,won:{},seen:{},laverUsed:[],run:null,view:'board',misses:0,streak:0,best:0,done:false});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const HKEY='nazaryah_sanctuary_game_history';let H;try{H=JSON.parse(localStorage.getItem(HKEY))||{n:0}}catch(e){H={n:0}}
+// H keeps when each question was last dealt, across replays, so fresh questions come first and repeats come late.
+const mark=(id,i)=>{H.n++;(H[id]=H[id]||{})[i]=H.n;try{localStorage.setItem(HKEY,JSON.stringify(H))}catch(e){}};
+const age=(id,i)=>(H[id]&&H[id][i])||0;
+const freshest=(id,l)=>shuf(l).sort((x,y)=>age(id,x)-age(id,y));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nextArt=()=>ART.find(a=>!S.won[a.id]);
+const pct=()=>S.dealt?Math.max(0,Math.round(100*S.score/S.dealt)):0;
+const grade=p=>GRADES.find(g=>p>=g[1]);
+
+// ---------- pictures ----------
+const ICON={
+door:'<g><rect x="6" y="8" width="48" height="44" fill="#2c4a9a"/><rect x="16" y="8" width="10" height="44" fill="#5b2a6e"/><rect x="30" y="8" width="10" height="44" fill="#9a2a1e"/><rect x="44" y="8" width="6" height="44" fill="#f1ead8"/>'+[6,17,28,39,50].map(x=>'<rect x="'+x+'" y="6" width="4" height="48" fill="#d9b25c"/>').join('')+'</g>',
+lampstand:'<g fill="none" stroke="#d9b25c" stroke-width="3" stroke-linecap="round"><path d="M30 14v36M20 50h20"/><path d="M30 34c-6 0-10-6-10-20M30 34c6 0 10-6 10-20M30 40c-11 0-17-10-17-26M30 40c11 0 17-10 17-26M30 46c-16 0-24-14-24-32M30 46c16 0 24-14 24-32"/></g><g fill="#ffb52e">'+[6,13,20,30,40,47,54].map(x=>'<ellipse cx="'+x+'" cy="10" rx="2.6" ry="4"/>').join('')+'</g>',
+oil:'<g><path d="M22 14h16v6c6 3 9 9 9 16 0 10-7 16-17 16s-17-6-17-16c0-7 3-13 9-16z" fill="#c7a64a" stroke="#7a5a1c" stroke-width="2"/><rect x="24" y="8" width="12" height="7" rx="2" fill="#7a5a1c"/><path d="M18 36c4 3 20 3 24 0" stroke="#fff3c4" stroke-width="2" fill="none"/></g>',
+table:'<g><rect x="6" y="20" width="48" height="7" fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"/><rect x="4" y="17" width="52" height="4" fill="#f0cf73"/><rect x="10" y="27" width="4" height="25" fill="#c49a3a"/><rect x="46" y="27" width="4" height="25" fill="#c49a3a"/><rect x="10" y="40" width="40" height="3" fill="#c49a3a"/></g>',
+bread:'<g fill="#e2b46c" stroke="#8a5a22" stroke-width="1.3">'+[0,1,2,3,4,5].map(i=>'<ellipse cx="16" cy="'+(50-i*7)+'" rx="11" ry="4"/><ellipse cx="44" cy="'+(50-i*7)+'" rx="11" ry="4"/>').join('')+'</g><g fill="#fff">'+'<circle cx="16" cy="9" r="2.5"/><circle cx="44" cy="9" r="2.5"/></g>',
+vessels:'<g fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"><path d="M8 26h24c0 9-5 14-12 14S8 35 8 26z"/><rect x="17" y="40" width="6" height="6"/><rect x="12" y="46" width="16" height="3"/><path d="M36 38h18l-3 8H39z"/><path d="M38 20c6-8 14-8 16-2l-6 3"/></g><path d="M44 22c0 6 2 10 2 14" stroke="#7a2a3a" stroke-width="3" fill="none"/>',
+incense:'<g><path d="M14 44h32l-4 8H18z" fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"/><circle cx="24" cy="42" r="3" fill="#f3efe4"/><circle cx="31" cy="41" r="3" fill="#cfc3a6"/><circle cx="37" cy="42" r="3" fill="#a89270"/></g><path d="M30 38c-6-6 6-10 0-16s6-10 0-16" stroke="#d8d4cc" stroke-width="3" fill="none" stroke-linecap="round"/>',
+incensealtar:'<g><rect x="16" y="22" width="28" height="32" fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"/><rect x="13" y="20" width="34" height="4" fill="#f0cf73"/><path d="M14 20l2-6 2 6M42 20l2-6 2 6" fill="#d9b25c" stroke="#7a5a1c"/></g><path d="M30 18c-5-4 5-7 0-11" stroke="#d8d4cc" stroke-width="3" fill="none" stroke-linecap="round"/>'
+};
+const icon=(id,size)=>'<svg viewBox="0 0 60 60" width="'+(size||46)+'" height="'+(size||46)+'" aria-hidden="true">'+ICON[id]+'</svg>';
+const POS={door:[180,452],lampstand:[84,250],oil:[84,360],table:[276,262],bread:[276,172],vessels:[276,360],incense:[180,230],incensealtar:[180,130]};
+function boardSVG(){
+ const nx=nextArt();
+ let s='<svg viewBox="0 0 360 500" role="img" aria-label="Floor plan of the Holy Place with its eight pieces">';
+ s+='<rect x="0" y="0" width="360" height="500" fill="#3d2a16"/>';
+ // gold board walls
+ const allWon=!nextArt(),C4=['#2c4a9a','#5b2a6e','#9a2a1e','#efe8d8'],G4=['#6d665c','#5f5850','#7a7268','#8c8478'];
+ s+='<rect x="22" y="58" width="316" height="372" fill="#4a3d2e" stroke="'+(allWon?'#d9b25c':'#7d7262')+'" stroke-width="8"/>';
+ // veil at top
+ s+='<g>'+[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(22+i*39.5)+'" y="22" width="40" height="34" fill="'+(allWon?C4:G4)[i%4]+'"/>').join('')+'<text x="180" y="44" text-anchor="middle" font-size="13" fill="#fff" stroke="#1b2440" stroke-width="3" paint-order="stroke" font-family="Georgia" font-weight="700">The veil</text></g>';
+ // compass labels
+ s+='<text x="40" y="420" font-size="12" fill="#f1e2bd" font-family="Georgia">South</text><text x="320" y="420" font-size="12" fill="#f1e2bd" text-anchor="end" font-family="Georgia">North</text>';
+ // walk line
+ const pts=ART.map(a=>POS[a.id].join(',')).join(' ');
+ s+='<polyline points="'+pts+'" fill="none" stroke="#f1e2bd" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/>';
+ // door band
+ s+='<g>'+[0,1,2,3].map(i=>'<rect x="'+(122+i*29)+'" y="430" width="29" height="14" fill="'+(S.won.door?C4:G4)[i]+'"/>').join('')+'</g>';
+ ART.forEach((a,i)=>{const [x,y]=POS[a.id],cls=S.won[a.id]?'won':(nx&&nx.id===a.id?'next':'later');
+  s+='<g class="spot '+cls+'" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.name)+'"><circle class="ring" cx="'+x+'" cy="'+(y-4)+'" r="38"/><svg x="'+(x-28)+'" y="'+(y-34)+'" width="56" height="56" viewBox="0 0 60 60">'+ICON[a.id]+'</svg><text x="'+x+'" y="'+(y+34)+'">'+(i+1)+'. '+esc(a.name.replace(/^The /,'').replace(' and the Drink Offering',''))+'</text></g>'});
+ return s+'</svg>';
+}
+function shelf(){return '<div class="shelf">'+ART.map(a=>{const w=S.won[a.id];return '<button class="slot'+(w?' full'+(w=='washed'?' washed':''):'')+'" data-shelf="'+a.id+'">'+icon(a.id)+'<span>'+esc(a.name.replace(/^The /,'').replace(' and the Drink Offering',''))+'</span>'+(w?'<em>'+({washed:'Washed',miss:'After a miss',clean:'Clean'}[w])+'</em>':'')+'</button>'}).join('')+'</div>'}
+function stats(){return '<div class="stats"><div class="stat"><b>'+S.score+'</b><small>points</small></div><div class="stat"><b>'+Object.keys(S.won).length+'/8</b><small>on the shelf</small><small style="display:block">'+(S.slip?'free miss used':'1 free miss')+'</small></div><div class="stat"><small>manna</small><div class="jars">'+[0,1,2,3,4].map(i=>'<i class="'+(i<S.manna?'':'used')+'"></i>').join('')+'</div></div></div>'}
+function pathsRow(){return '<div class="paths" aria-label="The seven paths">'+PATHS.map(p=>'<span class="'+(p.id=='holy'?'on':'')+'">'+esc(p.name)+(p.id=='holy'?'':' · locked')+'</span>').join('')+'</div>'}
+
+// ---------- views ----------
+function render(){
+ if(S.done){return badgeView()}
+ if(S.view==='laver')return laverView();
+ if(S.view==='cast')return castView();
+ if(S.run)return runView();
+ const nx=nextArt();
+ app.innerHTML=pathsRow()+stats()+'<div class="board" id="bd">'+boardSVG()+'</div>'+
+ (nx?'<button class="go" id="enter">'+(S.seen[nx.id]&&S.seen[nx.id].length?'Return to ':'Walk to ')+esc(nx.name)+'</button>':'')+
+ '<h3>Your shelf</h3>'+shelf()+
+ '<p class="note">You stay on this path until you miss. Each visit to a path allows one miss: it costs 1 point, the article is not won, and the lot deals it to you again. A second miss costs 1 point and sends you to the laver to wash, then the lot casts you to another path. Each article deals 1, 2 or 3 questions by lot. One question is a hard one; two or three are easier. You win the article by answering every one it deals.</p>';
+ $('enter')&&($('enter').onclick=()=>startArt(nx.id));
+ app.querySelectorAll('.spot').forEach(g=>{const f=()=>{const id=g.dataset.id;if(nx&&id===nx.id)startArt(id);else showInfo(id)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ bindShelf();
+}
+function bindShelf(){app.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>showInfo(b.dataset.shelf))}
+function showInfo(id){const a=ART.find(x=>x.id===id),w=S.won[id],nx=nextArt();
+ sheet.innerHTML='<h2>'+esc(a.name)+'</h2><p class="note">'+esc(a.sub)+'</p><p>'+(w?({washed:'Won after washing at the laver.',miss:'Won after your one allowed miss.',clean:'Won clean, no misses.'}[w]):(nx&&nx.id===id?'This is your next stop on the walk.':'Comes later in the walk. The walk runs from the door to the altar of incense.'))+'</p><h3>Read the study</h3><p>'+a.study.map(link).join('<br>')+'</p><button id="shx">Close</button>';
+ sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus()}
+
+function startArt(id){sheet.hidden=true;S.redeal=null;const a=ART.find(x=>x.id===id),n=1+Math.floor(Math.random()*3);
+ // One question: a hard one (3-5 points). Two or three: easier ones (1-3), now and then one 4.
+ const fit=i=>n===1?a.q[i].p>=3:(a.q[i].p<=3),pref=l=>freshest(id,l);
+ // Almost every question stays on the article itself; one that wanders (x) is dealt only now and then, never more than one.
+ const stray=Math.random()<.15,all=a.q.map((q,i)=>i).filter(i=>!a.q[i].x);let deal=pref(all.filter(fit)).slice(0,n);
+ if(stray){const w=pref(a.q.map((q,i)=>i).filter(i=>a.q[i].x&&fit(i)));if(w.length)deal[deal.length-1]=w[0]}
+ if(n>1&&Math.random()<.25){const four=pref(all.filter(i=>a.q[i].p===4));if(four.length)deal[deal.length-1]=four[0]}
+ if(deal.length<n)deal=deal.concat(pref(all.filter(i=>!deal.includes(i))).slice(0,n-deal.length));
+ deal=shuf(deal);
+ deal.forEach(i=>mark(id,i));S.run={id,deal,pos:0,cast:true,earned:0,manna:false};save();render();window.scrollTo(0,0)}
+
+function runView(){const r=S.run,a=ART.find(x=>x.id===r.id);
+ if(r.cast){app.innerHTML='<h2>'+esc(a.name)+'</h2><div class="card" style="text-align:center">'+icon(a.id,84)+'<p>The lot is cast for how many questions this article deals.</p><div class="lotrow">'+[1,2,3].map(n=>'<div class="lot" id="lot'+n+'">'+n+'</div>').join('')+'</div><p id="lotmsg" class="q">&nbsp;</p><button class="go" id="lotgo" disabled>Begin</button></div>';
+  const n=r.deal.length;let k=0;const steps=still?0:9;
+  const spin=()=>{document.querySelectorAll('.lot').forEach(l=>l.classList.remove('hit'));
+   if(k<steps){$('lot'+[1,2,3][k%3]).classList.add('hit');k++;setTimeout(spin,110+k*12)}
+   else{$('lot'+n).classList.add('hit');$('lotmsg').textContent='The lot falls: '+n+(n===1?' question, a hard one,':' questions')+' at '+a.name.replace(/^The /,'the ')+'.';$('lotgo').disabled=false;$('lotgo').focus()}};
+  spin();$('lotgo').onclick=()=>{r.cast=false;save();render()};return}
+ const qi=r.deal[r.pos],q=a.q[qi];
+ app.innerHTML='<div class="qhead"><span>'+esc(a.name)+' · question '+(r.pos+1)+' of '+r.deal.length+'</span><span>'+q.p+' pt <span class="pips">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=q.p?'f':'')+'"></i>').join('')+'</span></span></div>'+
+ '<div class="card"><p class="note" style="margin:0">The lot dealt a '+q.p+'-point question.</p><p class="q">'+esc(q.q)+'</p><div id="game"></div><div class="tools"><button id="manna">Use manna ('+S.manna+' left)</button><button id="lock" hidden>Lock in my answer</button></div><div id="fb"></div></div>'+
+ '<p class="note">Points on this path: '+S.score+'. Articles on the shelf: '+Object.keys(S.won).length+'/8.</p>';
+ const G=GAMES[q.k](q,$('game'),ok=>finish(q,ok));
+ const mb=$('manna');mb.disabled=!S.manna||r.manna||!G.manna;
+ mb.onclick=()=>{if(!S.manna||r.manna)return;S.manna--;r.manna=true;save();G.manna();mb.disabled=true;mb.textContent='Manna used ('+S.manna+' left)'};
+ const lk=$('lock');if(G.lock){lk.hidden=false;lk.onclick=()=>G.lock()}
+}
+function finish(q,ok){const r=S.run,a=ART.find(x=>x.id===r.id);
+ document.querySelectorAll('#game button,#manna,#lock').forEach(b=>b.disabled=true);
+ S.dealt+=q.p;const qi=r.deal[r.pos];S.seen[a.id]=[...new Set([...(S.seen[a.id]||[]),qi])];
+ let covered=false;
+ if(ok){S.score+=q.p;r.earned+=q.p;S.streak++;S.best=Math.max(S.best,S.streak)}else{S.score-=1;S.misses++;S.streak=0;if(!S.slip){S.slip=true;covered=true;S.covered=[...new Set([...(S.covered||[]),a.id])]}}
+ r.manna=false;
+ const last=r.pos+1>=r.deal.length;
+ let next;
+ if(!ok&&!covered){next='Go to the laver';S.run=null;S.view='laver';S.pending=a.id}
+ else if(!ok){next='Deal this article again';S.run=null;S.view='board';S.redeal=a.id}
+ else if(last){next='Place it on the shelf';S.won[a.id]=(S.washed||[]).includes(a.id)?'washed':(S.covered||[]).includes(a.id)?'miss':'clean';S.run=null;S.view='placed';S.placed=a.id}
+ else{r.pos++;next='Next question'}
+ save();
+ $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Right. +'+q.p+' points':covered?'Missed. −1 point. The article is not won. This was your one allowed miss on this path, so you stay here and the lot deals this article again.':'Missed again. −1 point. Time to wash at the laver.')+'</b><p>'+esc(q.w)+'</p><p class="note">Read more: '+link(q.s||a.study[a.study.length>1?1:0])+'</p></div><button class="go" id="nx">'+next+'</button>';
+ $('nx').onclick=()=>{if(S.view==='placed'){S.view='board';save();placedView(a)}else if(S.redeal){const id=S.redeal;S.redeal=null;startArt(id)}else render();window.scrollTo(0,0)};$('nx').focus({preventScroll:true});
+}
+function placedView(a){const w=S.won[a.id];
+ if(!nextArt()){S.done=true;save();return render()}
+ app.innerHTML='<h2>'+esc(a.name)+' is on your shelf</h2><div class="card" style="text-align:center">'+icon(a.id,96)+'<p>'+({washed:'Won after washing at the laver.',miss:'Won after your one allowed miss.',clean:'Won clean.'}[w])+'</p><p>Read the study: '+a.study.map(link).join(' · ')+'</p></div><h3>Your shelf</h3>'+shelf()+'<button class="go" id="bk">Walk on to '+esc(nextArt().name)+'</button>';
+ bindShelf();$('bk').onclick=()=>startArt(nextArt().id)}
+
+function laverView(){
+ if(S.laverQ==null){S.laverQ=freshest('laver',LAVER.map((q,i)=>i))[0];mark('laver',S.laverQ);save()}
+ const q=LAVER[S.laverQ];
+ app.innerHTML='<h2>The laver</h2><div class="laver"><p style="margin:0">A miss means washing before you go on. Answer one question from anywhere in the Bible. It carries no points.</p><p class="q">'+esc(q.q)+'</p><div id="game"></div><div id="fb"></div></div>';
+ (GAMES[q.k||'choice'])(q,$('game'),ok=>{document.querySelectorAll('#game button').forEach(b=>b.disabled=true);
+  S.laverUsed.push(S.laverQ);S.laverQ=null;S.washed=[...new Set([...(S.washed||[]),S.pending])];S.view='cast';save();
+  $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Washed.':'Not this time, but the water still washes.')+'</b><p>'+esc(q.w)+'</p>'+(q.s?'<p class="note">Read more: '+link(q.s)+'</p>':'')+'</div><button class="go" id="nx">Cast the lot</button>';
+  $('nx').onclick=()=>{render();window.scrollTo(0,0)}})}
+function castView(){const others=PATHS.filter(p=>p.id!=='holy');
+ if(S.castTo==null){S.castTo=others[Math.floor(Math.random()*others.length)].id;save()}
+ app.innerHTML='<h2>The lot is cast</h2><p>You leave the Holy Place. The lot decides which path you walk next.</p><div class="castlist">'+others.map(p=>'<div id="c_'+p.id+'">'+esc(p.name)+' <span class="note">('+p.n+' articles)</span></div>').join('')+'</div><p id="cm" class="q">&nbsp;</p><button class="go" id="cg" disabled>Return to the Holy Place</button>';
+ const land=PATHS.find(p=>p.id===S.castTo);let k=0;const steps=still?0:14;
+ const spin=()=>{document.querySelectorAll('.castlist div').forEach(d=>d.classList.remove('hit'));
+  if(k<steps){$('c_'+others[k%others.length].id).classList.add('hit');k++;setTimeout(spin,90+k*10)}
+  else{$('c_'+land.id).classList.add('hit');$('cm').textContent='The lot fell to '+land.name+'. Its path is still being built, so for now the lot brings you back to the Holy Place, which waits where you left it.';$('cg').disabled=false}};
+ spin();$('cg').onclick=()=>{S.castTo=null;S.slip=false;S.view='board';save();render();window.scrollTo(0,0)}}
+
+function badgeView(){const p=pct(),g=grade(p);
+ app.innerHTML=pathsRow()+'<h2>The Holy Place badge</h2><div class="medal" style="background:'+g[2]+';color:'+(['Blue','Scarlet',"Goats' Hair"].includes(g[0])?'#fff':'#1b1208')+'">'+esc(g[0])+'</div>'+
+ '<p style="text-align:center">'+S.score+' points of '+S.dealt+' dealt ('+p+'%). '+S.misses+' miss'+(S.misses==1?'':'es')+'. Longest run without a miss: '+S.best+'.</p>'+
+ '<div class="ladder">'+GRADES.map(x=>'<div class="'+(x===g?'me':'')+'"><i style="background:'+x[2]+'"></i><span>'+esc(x[0])+'</span><span>'+(x[1]==100?'every answer right':x[1]?x[1]+'% and up':'below 50%')+'</span></div>').join('')+'</div>'+
+ '<h3>Your shelf</h3>'+shelf()+'<p class="note">In the full game the next badge waits on whichever path the lot gives you. Start over opens only after all seven badges.</p>';bindShelf()}
+
+// ---------- the games ----------
+const GAMES={
+choice(q,el,done){const o=shuf(q.o.map((t,i)=>({t,r:i===0})));
+ el.innerHTML='<div class="opts">'+o.map((x,i)=>'<button data-i="'+i+'">'+esc(x.t)+'</button>').join('')+'</div>';
+ const bs=[...el.querySelectorAll('button')];
+ bs.forEach(b=>b.onclick=()=>{const x=o[b.dataset.i];b.classList.add(x.r?'right':'wrong');if(!x.r)bs[o.findIndex(y=>y.r)].classList.add('right');done(x.r)});
+ return{manna(){let n=o.length>3?2:1;o.forEach((x,i)=>{if(!x.r&&n>0){bs[i].classList.add('gone');n--}})}}},
+multi(q,el,done){const it=shuf(q.items.map(([t,r])=>({t,r:!!r,on:false,lock:false})));
+ const draw=()=>{el.innerHTML='<p class="note">Choose every one that belongs, then lock in.</p><div class="chips">'+it.map((x,i)=>x.gone?'':'<button class="chip'+(x.on?' sel':'')+(x.lock?' lock':'')+'" data-i="'+i+'">'+esc(x.t)+'</button>').join('')+'</div>';
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const x=it[b.dataset.i];if(x.lock)return;x.on=!x.on;draw()})};draw();
+ return{lock(){const ok=it.every(x=>x.on===x.r);el.querySelectorAll('.chip').forEach(b=>{const x=it[b.dataset.i];if(x.r)b.classList.add('right');else if(x.on)b.classList.add('wrong');b.disabled=true});done(ok)},
+  manna(){const r=it.find(x=>x.r&&!x.on);if(r){r.on=true;r.lock=true}const w=it.filter(x=>!x.r&&!x.gone);w.slice(0,2).forEach(x=>{x.gone=true});draw()}}},
+buckets(q,el,done){const it=shuf(q.items.map(([t,b])=>({t,b,pick:null,lock:false})));
+ const na=it.filter(x=>x.b=='a').length;const draw=()=>{el.innerHTML='<p class="note">'+esc(q.a[0])+' ('+esc(q.a[1])+') or '+esc(q.b[0])+' ('+esc(q.b[1])+')? Set each one, then lock in.</p><p class="hint">Hint: '+na+' go to '+esc(q.a[0])+' and '+(it.length-na)+' to '+esc(q.b[0])+'.</p>'+it.map((x,i)=>'<div class="sortrow" data-row="'+i+'"><span>'+esc(x.t)+'</span><span class="two"><button data-i="'+i+'" data-b="a" class="'+(x.pick=='a'?'sel':'')+'">'+esc(q.a[0])+'</button><button data-i="'+i+'" data-b="b" class="'+(x.pick=='b'?'sel':'')+'">'+esc(q.b[0])+'</button></span></div>').join('');
+  el.querySelectorAll('.two button').forEach(b=>b.onclick=()=>{const x=it[b.dataset.i];if(x.lock)return;x.pick=b.dataset.b;draw()})};draw();
+ return{lock(){if(it.some(x=>!x.pick)){$('fb').innerHTML='<p class="note">Set every line first.</p>';return}const ok=it.every(x=>x.pick===x.b);el.querySelectorAll('.sortrow').forEach(r=>{const x=it[r.dataset.row];r.classList.add(x.pick===x.b?'right':'wrong')});done(ok)},
+  manna(){it.filter(x=>!x.lock).slice(0,Math.ceil(it.length/3)).forEach(x=>{x.pick=x.b;x.lock=true});draw()}}},
+lamps(q,el,done){const it=shuf(q.items.map(([t,r])=>({t,r:!!r,on:false,lock:false})));
+ const fl='<svg viewBox="0 0 34 40" aria-hidden="true"><path class="fl" d="M17 3c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z"/><path d="M4 28h26l-4 8H8z" fill="#d9b25c"/></svg>';
+ const nt=it.filter(x=>x.r).length;const draw=()=>{el.innerHTML='<p class="note">Tap a lamp to light it. Tap again to put it out. Then lock in.</p><p class="hint">Hint: '+nt+' of the '+it.length+' are true.</p><div class="lamps">'+it.map((x,i)=>'<button class="lamp'+(x.on?' lit':'')+'" data-i="'+i+'">'+fl+'<span>'+esc(x.t)+'</span></button>').join('')+'</div>';
+  el.querySelectorAll('.lamp').forEach(b=>b.onclick=()=>{const x=it[b.dataset.i];if(x.lock)return;x.on=!x.on;draw()})};draw();
+ return{lock(){const ok=it.every(x=>x.on===x.r);el.querySelectorAll('.lamp').forEach(b=>{const x=it[b.dataset.i];b.classList.add(x.on===x.r?'right':'wrong');b.disabled=true});done(ok)},
+  manna(){const a=it.find(x=>x.r&&!x.lock),b=it.find(x=>!x.r&&!x.lock);if(a){a.on=true;a.lock=true}if(b){b.on=false;b.lock=true}draw()}}},
+order(q,el,done){const pool=shuf(q.items.map((t,i)=>({t,i}))),seq=[pool.find(x=>x.i===0)];let fixed=1;
+ const draw=()=>{el.innerHTML='<p class="note">Tap the steps in order. Tap a placed step to take it back.</p><p class="hint">Hint: the first step is placed for you.</p><div class="build" data-ph="Your order builds here">'+seq.map((x,k)=>'<button class="chip'+(k<fixed?' lock':'')+'" data-k="'+k+'" style="width:100%;text-align:left"><span class="ordernum">'+(k+1)+'</span>'+esc(x.t)+'</button>').join('')+'</div><div class="chips">'+pool.filter(x=>!seq.includes(x)).map(x=>'<button class="chip" data-p="'+x.i+'" style="text-align:left">'+esc(x.t)+'</button>').join('')+'</div>';
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k<fixed)return;seq.splice(k,1);draw()});
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{seq.push(pool.find(x=>x.i==b.dataset.p));draw()})};draw();
+ return{lock(){if(seq.length<pool.length){$('fb').innerHTML='<p class="note">Place every step first.</p>';return}const ok=seq.every((x,k)=>x.i===k);el.querySelectorAll('[data-k]').forEach(b=>{const k=+b.dataset.k;b.classList.add(seq[k].i===k?'right':'wrong')});
+  if(!ok)el.insertAdjacentHTML('beforeend','<p class="note">The order: '+q.items.map((t,i)=>(i+1)+'. '+esc(t)).join(' ')+'</p>');done(ok)},
+  manna(){seq.length=0;seq.push(pool.find(x=>x.i===0),pool.find(x=>x.i===1),pool.find(x=>x.i===2));fixed=3;draw()}}},
+verse(q,el,done){const words=q.text.split(' ');let chips=shuf(words.map((w,i)=>({w,i})).concat(q.decoys.slice(0,2).map((w,i)=>({w,i:-1-i}))));
+ const give=Math.min(4,words.length-2);const seq=[];for(let i=0;i<give;i++)seq.push(chips.find(x=>x.i===i));let fixed=give;
+ const draw=()=>{el.innerHTML='<p class="note">Tap the words in order. Two words do not belong. Tap a placed word to take it back.</p><p class="hint">Hint: the first '+give+' words are placed for you.</p><div class="build" data-ph="The verse builds here">'+seq.map((x,k)=>'<button class="chip'+(k<fixed?' lock':'')+'" data-k="'+k+'">'+esc(x.w)+'</button>').join('')+'</div><div class="chips">'+chips.filter(x=>!seq.includes(x)).map(x=>'<button class="chip" data-p="'+x.i+'">'+esc(x.w)+'</button>').join('')+'</div>';
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k<fixed)return;seq.splice(k,1);draw()});
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{seq.push(chips.find(x=>x.i==b.dataset.p));draw()})};draw();
+ return{lock(){const got=seq.map(x=>x.w).join(' '),ok=got===q.text;el.querySelector('.build').classList.add(ok?'right':'wrong');el.querySelectorAll('[data-k]').forEach(b=>b.classList.add(ok?'right':'wrong'));
+  if(!ok)el.insertAdjacentHTML('beforeend','<p class="note">The verse: "'+esc(q.text)+'"</p>');done(ok)},
+  manna(){chips=chips.filter(x=>x.i>=0);seq.length=0;const n=Math.min(words.length-1,give+Math.max(2,Math.ceil(words.length/4)));for(let i=0;i<n;i++)seq.push(chips.find(x=>x.i===i));fixed=n;draw()}}},
+// Shared: a verse with blanks, filled by tapping a blank and then a word tile (Guess the Greek, Spot the Name, Sort the Verses).
+blanks(rows,opts,el,done,note,hint){const B=[];rows.forEach(r=>r.seg.forEach(x=>{if(typeof x!=='string')B.push({a:x.a,v:null,lock:false})}));let cur=0;const gone=new Set();
+ const tiles=shuf(opts.map((t,i)=>({t,i})));
+ const draw=()=>{let k=0;el.innerHTML='<p class="note">'+note+'</p>'+(hint?'<p class="hint">'+hint+'</p>':'')+rows.map(r=>'<div class="vtext">'+r.seg.map(x=>{if(typeof x==='string')return esc(x);const i=k++,b=B[i];return '<button class="blank'+(i===cur?' cur':'')+(b.v?' got':'')+(b.lock?' lock':'')+'" data-b="'+i+'">'+(b.v?esc(b.v):'&nbsp;?&nbsp;')+'</button>'}).join('')+(r.ref?' <span class="ref">('+esc(r.ref)+')</span>':'')+'</div>').join('')+
+  '<div class="chips tiles">'+tiles.filter(x=>!gone.has(x.t)).map(x=>'<button class="chip'+(B.some(b=>b.v===x.t)?' used':'')+'" data-t="'+x.i+'">'+esc(x.t)+'</button>').join('')+'</div>';
+  el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(B[i].lock)return;if(B[i].v&&cur===i)B[i].v=null;cur=i;draw()});
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=opts[+b.dataset.t];if(B[cur].lock)return;B.forEach(x=>{if(x.v===t&&!x.lock)x.v=null});B[cur].v=t;const nx=B.findIndex(x=>!x.v);cur=nx<0?cur:nx;draw()})};draw();
+ return{lock(){if(B.some(x=>!x.v)){$('fb').innerHTML='<p class="note">Fill every blank first.</p>';return}$('fb').innerHTML='';const ok=B.every(x=>x.v===x.a);
+  el.querySelectorAll('[data-b]').forEach(b=>{const x=B[+b.dataset.b];b.classList.add(x.v===x.a?'right':'wrong');if(x.v!==x.a)b.insertAdjacentHTML('afterend','<span class="fix">'+esc(x.a)+'</span>')});el.querySelectorAll('button').forEach(b=>b.disabled=true);done(ok)},
+  manna(){const x=B.find(x=>!x.lock&&x.v!==x.a);if(x){B.forEach(y=>{if(y.v===x.a&&!y.lock)y.v=null});x.v=x.a;x.lock=true}const used=new Set(B.map(x=>x.a));const w=shuf(opts.filter(t=>!used.has(t)&&!gone.has(t)));w.slice(0,Math.max(1,w.length-1)).forEach(t=>gone.add(t));const nx=B.findIndex(x=>!x.v);cur=nx<0?0:nx;draw()}}},
+fill(q,el,done){return GAMES.blanks([{seg:[q.before,{a:q.o[0]},q.after],ref:q.ref}],q.o,el,done,'Tap the word that fills the blank, then lock in.')},
+spot(q,el,done){const n=q.seg.filter(x=>typeof x!=='string').length;return GAMES.blanks([{seg:q.seg,ref:q.ref}],q.opts,el,done,'Tap a blank, then the word that belongs there. Lock in when every blank is filled.','Hint: '+n+' of the '+q.opts.length+' words are used.')},
+sortv(q,el,done){return GAMES.blanks(q.items.map(([a,b,c,r])=>({seg:[a,{a:b},c],ref:r})),q.opts,el,done,'Each verse is missing a word. Tap a blank, then its word. Lock in when every blank is filled.','Hint: '+q.items.length+' of the '+q.opts.length+' words are used, one per verse.')},
+odd(q,el,done){el.innerHTML='<p class="note">Which one does not belong?</p><div id="oddc"></div>';return GAMES.choice(q,el.querySelector('#oddc'),done)},
+hunt(q,el,done){const toks=q.text.split(/\s+/);const clean=t=>t.toLowerCase().replace(/[^a-z]/g,'');const find=new Set(q.find.map(clean));
+ const W=toks.map(t=>({t,on:false,lock:false,r:false}));const seenW=new Set();W.forEach(w=>{const c=clean(w.t);if(find.has(c)&&!seenW.has(c)){w.r=true;seenW.add(c)}});
+ const draw=()=>{el.innerHTML='<p class="note">Tap each word you are hunting for. Tap again to let it go. Then lock in.</p><p class="hint">Hint: find '+q.find.length+' words.</p><div class="vtext hunt">'+W.map((w,k)=>'<button class="hw'+(w.on?' sel':'')+'" data-w="'+k+'">'+esc(w.t)+'</button>').join(' ')+' <span class="ref">('+esc(q.ref)+')</span></div>';
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=W[+b.dataset.w];if(w.lock)return;w.on=!w.on;draw()})};draw();
+ return{lock(){if(!W.some(w=>w.on)){$('fb').innerHTML='<p class="note">Tap the words first.</p>';return}$('fb').innerHTML='';
+  const on=W.filter(w=>w.on).map(w=>clean(w.t));const ok=on.every(c=>find.has(c))&&[...find].every(f=>on.includes(f));
+  el.querySelectorAll('[data-w]').forEach(b=>{const w=W[+b.dataset.w];const want=find.has(clean(w.t));if(w.on)b.classList.add(want?'right':'wrong');else if(w.r)b.classList.add('missed');b.disabled=true});done(ok)},
+  manna(){for(let n=0;n<Math.max(1,Math.floor(find.size/2));n++){const w=W.find(w=>w.r&&!w.on);if(w){w.on=true;w.lock=true}}draw()}}},
+flip(q,el,done){const cards=shuf(q.pairs.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}]));let open=[],turns=4,busy=false,got=0;const doneSet=new Set();
+ el.innerHTML='<p class="note">Turn two cards at a time. Match each pair. Four wrong turns are allowed.</p><p class="note" id="slip">Wrong turns left: 4</p><div class="flip">'+cards.map((c,k)=>'<button class="card2" data-c="'+k+'" data-i="'+c.i+'"><span>'+esc(c.t)+'</span></button>').join('')+'</div>';
+ const bs=[...el.querySelectorAll('[data-c]')];
+ const show=(k,on)=>bs[k].classList.toggle('up',on);
+ const matched=i=>{doneSet.add(i);cards.forEach((c,k)=>{if(c.i===i){bs[k].classList.add('up','done');bs[k].disabled=true}});got++;if(got===q.pairs.length)done(true)};
+ bs.forEach((b,k)=>b.onclick=()=>{if(busy||open.includes(k)||doneSet.has(cards[k].i))return;show(k,true);open.push(k);
+  if(open.length===2){const [x,y]=open;open=[];if(cards[x].i===cards[y].i){matched(cards[x].i)}else{busy=true;turns--;$('slip').textContent='Wrong turns left: '+Math.max(0,turns);
+   if(turns<0){busy=false;bs.forEach((b,k)=>{b.classList.add('up');b.disabled=true;if(!doneSet.has(cards[k].i))b.classList.add('wrong')});
+    el.insertAdjacentHTML('beforeend','<p class="note">The pairs: '+q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('; ')+'</p>');done(false);return}
+   setTimeout(()=>{show(x,false);show(y,false);busy=false},still?400:1100)}}});
+ return{manna(){const i=q.pairs.findIndex((p,i)=>!doneSet.has(i));open.forEach(k=>show(k,false));open=[];if(i>=0)matched(i)}}},
+match(q,el,done){const L=shuf(q.pairs.map((p,i)=>({t:p[0],i}))),R=shuf(q.pairs.map((p,i)=>({t:p[1],i})));let sel=null,slips=1,got=0;const doneSet=new Set();
+ el.innerHTML='<p class="note">Tap a name, then what goes with it. One slip is allowed.</p><p class="note" id="slip">Slips left: 1</p><div class="match"><div>'+L.map(x=>'<button data-l="'+x.i+'">'+esc(x.t)+'</button>').join('')+'</div><div>'+R.map(x=>'<button data-r="'+x.i+'">'+esc(x.t)+'</button>').join('')+'</div></div>';
+ const lb=[...el.querySelectorAll('[data-l]')],rb=[...el.querySelectorAll('[data-r]')];
+ const pair=i=>{doneSet.add(i);lb.find(b=>b.dataset.l==i).className='done';rb.find(b=>b.dataset.r==i).className='done';got++;if(got===q.pairs.length)done(true)};
+ lb.forEach(b=>b.onclick=()=>{if(doneSet.has(+b.dataset.l))return;lb.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.l});
+ rb.forEach(b=>b.onclick=()=>{const i=+b.dataset.r;if(sel==null||doneSet.has(i))return;
+  if(i===sel){pair(i);sel=null}else{b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),500);slips--;$('slip').textContent='Slips left: '+Math.max(0,slips);
+   if(slips<0){q.pairs.forEach((p,k)=>{if(!doneSet.has(k)){lb.find(x=>x.dataset.l==k).className='done';rb.find(x=>x.dataset.r==k).className='done'}});done(false)}}});
+ return{manna(){const k=q.pairs.findIndex((p,k)=>!doneSet.has(k));if(k>=0)pair(k)}}}
+};
+if(S.view==='placed'){S.view='board'}
+render();
+}

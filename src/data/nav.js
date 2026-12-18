@@ -1,4 +1,5 @@
-// nav 1216 V21.js
+// nav 1218 V22.js
+// V22 (Sanctuary game 1218 V1): Play becomes a panel tab with two games, Eden to Patmos and Walk the Sanctuary: The Badge Game (/sanctuary-game).
 // V21 (Walk the Sanctuary 1216 V6): Restored Truth gains Walk the Sanctuary (/sanctuary), right after The Five Offerings.
 // V20 (Eden to Patmos 1216 V2): new top tab Play (/eden-to-patmos), the Bible trivia game. Plain link, last in the row.
 // V19 (Dutch 1216): TORAH and TRINITY become panel tabs like the rest, listing every
@@ -167,7 +168,16 @@ export const mainNav = [
       { label: 'Five works. One conviction.', href: '/books', desc: 'Titles from Ancient Paths Restoration Press.' },
       { label: 'Voices', href: '/voices', desc: 'Recommended teachings and channels, each one tested against Scripture.' },
     ],
-  },  { label: 'Play', href: '/eden-to-patmos' },
+  },
+  {
+    label: 'Play',
+    sublabel: 'Bible games',
+    glyph: '✦',
+    links: [
+      { label: 'Eden to Patmos: A Bible Trivia Journey', href: '/eden-to-patmos', desc: 'Bible trivia from Eden onward, ten quick rounds at a time.' },
+      { label: 'Walk the Sanctuary: The Badge Game', href: '/sanctuary-game', desc: 'Walk the tabernacle piece by piece and earn its seven badges.' },
+    ],
+  },
 ];
 
 // Far right of the header row, smaller type; bottom of the phone menu; footer.
