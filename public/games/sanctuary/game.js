@@ -1,5 +1,5 @@
-// sanctuary-game 1218 V2.js
-// V2: Rules button, wash again at the laver until clean, See the finished board after the badge. V1: Holy Place path open.
+// sanctuary-game 1219 V3.js
+// V3: new one-wrong-word game (wrong). V2: Rules button, wash again at the laver until clean, See the finished board after the badge. V1: Holy Place path open.
 {
 const KEY='nazaryah_sanctuary_game_holy';
 const URL='/';
@@ -83,7 +83,7 @@ const RULES='<h2>How to play</h2><ul class="rules">'+
  '<li><b>Second miss:</b> go to the laver and answer one question from anywhere in the Bible. Miss it and you wash again (\u22121 point each time) until you answer one right.</li>'+
  '<li><b>Cast of lots:</b> after washing, the lot sends you to another path. The path you left waits where you left it.</li>'+
  '<li><b>Manna:</b> 5 jars for each path. A jar gives part of the answer: it clears wrong choices, places words, or matches a pair. One jar per question.</li>'+
- '<li><b>Lock in my answer:</b> checks the games where you place, sort, or light things first.</li>'+
+ '<li><b>Lock in my answer:</b> checks the games where you place, sort, light, or pick out a wrong word first.</li>'+
  '<li><b>Your shelf:</b> each piece is marked Clean, After a miss, or Washed. Tap a piece to read its study.</li>'+
  '<li><b>Badge grade:</b> points earned out of points dealt. Gold is every answer right, then Fine Linen 92%, Blue 84%, Brass 75%, Silver 65%, Scarlet 50%, and Goats\u2019 Hair below that.</li>'+
  '<li><b>Saving:</b> your place is saved after every answer.</li></ul><button id="shx">Close</button>';
@@ -237,6 +237,14 @@ flip(q,el,done){const cards=shuf(q.pairs.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}])
     el.insertAdjacentHTML('beforeend','<p class="note">The pairs: '+q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('; ')+'</p>');done(false);return}
    setTimeout(()=>{show(x,false);show(y,false);busy=false},still?400:1100)}}});
  return{manna(){const i=q.pairs.findIndex((p,i)=>!doneSet.has(i));open.forEach(k=>show(k,false));open=[];if(i>=0)matched(i)}}},
+wrong(q,el,done){const clean=t=>t.toLowerCase().replace(/[^a-z]/g,'');let hit=false;
+ const W=q.text.split(/\s+/).map(t=>{let trap=false;if(!hit&&clean(t)===q.from.toLowerCase()){hit=true;trap=true;t=t.replace(new RegExp(q.from,'i'),q.to)}return {t,trap,gone:false}});let sel=-1;
+ const draw=()=>{el.innerHTML='<p class="note">Tap the word that is not in the verse, then lock in.</p><div class="vtext hunt">'+W.map((w,k)=>'<button class="hw'+(k===sel?' sel':'')+(w.gone?' gone':'')+'" data-w="'+k+'"'+(w.gone?' disabled':'')+'>'+esc(w.t)+'</button>').join(' ')+' <span class="ref">('+esc(q.ref)+')</span></div>';
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{sel=+b.dataset.w;draw()})};draw();
+ return{lock(){if(sel<0){$('fb').innerHTML='<p class="note">Tap a word first.</p>';return}$('fb').innerHTML='';const ok=W[sel].trap;
+  el.querySelectorAll('[data-w]').forEach(b=>{const w=W[+b.dataset.w];if(+b.dataset.w===sel)b.classList.add(ok?'right':'wrong');else if(w.trap)b.classList.add('missed');b.disabled=true});
+  el.insertAdjacentHTML('beforeend','<p class="note">The wrong word was "'+esc(q.to)+'". The verse says "'+esc(q.from)+'".</p>');done(ok)},
+  manna(){const others=shuf(W.filter(w=>!w.trap&&!w.gone));others.slice(0,Math.floor(others.length*2/3)).forEach(w=>w.gone=true);if(sel>=0&&W[sel].gone)sel=-1;draw()}}},
 match(q,el,done){const L=shuf(q.pairs.map((p,i)=>({t:p[0],i}))),R=shuf(q.pairs.map((p,i)=>({t:p[1],i})));let sel=null,slips=1,got=0;const doneSet=new Set();
  el.innerHTML='<p class="note">Tap a name, then what goes with it. One slip is allowed.</p><p class="note" id="slip">Slips left: 1</p><div class="match"><div>'+L.map(x=>'<button data-l="'+x.i+'">'+esc(x.t)+'</button>').join('')+'</div><div>'+R.map(x=>'<button data-r="'+x.i+'">'+esc(x.t)+'</button>').join('')+'</div></div>';
  const lb=[...el.querySelectorAll('[data-l]')],rb=[...el.querySelectorAll('[data-r]')];

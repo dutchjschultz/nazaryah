@@ -1,5 +1,6 @@
 ---
-// src/pages/sanctuary-game.astro · 1218 V2
+// src/pages/sanctuary-game.astro · 1219 V3
+// V3: style for the one-wrong-word game (struck-out words after manna).
 // V2: an always-visible Rules button (bottom right) opens a short how-to-play list.
 // V1: Walk the Sanctuary: The Badge Game. Seven paths, seven badges; the Holy Place path is open.
 // The questions and the game script are plain files in public/games/sanctuary/ (questions.js, game.js),
@@ -161,6 +162,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 @media (prefers-reduced-motion:no-preference){#ssg .spot.next .ring{animation:ssgglow 1.6s ease-in-out infinite}@keyframes ssgglow{50%{stroke-opacity:.25}}}
 #ssg h1,#ssg h2,#ssg h3,#ssg p,#ssg button{font-family:Georgia,serif;text-transform:none;letter-spacing:normal;font-variant:normal}
 #ssg{display:block}
+#ssg .hw.gone{opacity:.25;text-decoration:line-through}
 #ssg .rulesbtn{position:fixed;right:12px;bottom:12px;z-index:60;background:#1F3864;color:#fff7e6;border-color:#1F3864;border-radius:22px;font-weight:700;box-shadow:0 3px 10px #0004}
 #ssg .rules{padding-left:18px;margin:6px 0 12px}#ssg .rules li{margin:0 0 7px;font-size:16px;line-height:1.45;list-style:disc}
 #ssg .sheet{z-index:70}
