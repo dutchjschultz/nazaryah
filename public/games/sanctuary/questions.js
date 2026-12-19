@@ -1,5 +1,6 @@
-// sanctuary-game-questions 1219 V3.js
-// V3: word hunts become one-wrong-word questions (patch5). V2: verse builder uses the whole KJV verse where it is short enough; longer verses say "part of the verse" (patch4). V1: Holy Place badge, 186 questions + 28 laver.
+// sanctuary-game-questions 1219 V4.js
+// 1219, after V4 (Dutch): 1 Corinthians 10:16 reads Messiah. Keep this in the next version.
+// V4: no question changes (version kept in step with the game). V3: word hunts become one-wrong-word questions (patch5). V2: verse builder uses the whole KJV verse where it is short enough; longer verses say "part of the verse" (patch4). V1: Holy Place badge, 186 questions + 28 laver.
 // RULES: the first choice in each o:[...] is the right answer (the page shuffles). Add new questions at the END of an article's q list;
 // never reorder or remove (saved games point at question positions). x:1 = a question that wanders from its article; dealt only now and then.
 // Holy Place badge, question bank V5 (1218). Every answer rests on a verse (ref / v).
@@ -151,7 +152,7 @@ const ART=[
  {p:4,k:'choice',q:'Judah\u2019s women made cakes and poured drink offerings to whom?',o:['The queen of heaven and other gods','Dagon','Chemosh','The host of Egypt'],w:'"To make cakes to the queen of heaven, and to pour out drink offerings unto other gods" (Jeremiah 7:18).',v:[['Jeremiah',7,18,'to pour out drink offerings unto other gods']]},
  {p:4,k:'choice',q:'Who drank from the golden vessels taken out of the temple at Jerusalem?',o:['Belshazzar','Nebuchadnezzar','Cyrus','Darius'],w:'Belshazzar called for the vessels his father had taken, "and drank in them" (Daniel 5:2-3).',v:[['Daniel',5,3,'drank in them']]},
  {p:3,k:'choice',q:'Which king brought forth the vessels of the house of Yahuah to send them home?',o:['Cyrus','Darius','Artaxerxes','Ahasuerus'],w:'"Cyrus the king brought forth the vessels of the house of Yahuah" (Ezra 1:7).',v:[['Ezra',1,7,'Cyrus the king brought forth the vessels of the house of the LORD']]},
- {p:3,k:'fill',q:'What is the cup of blessing?',ref:'1 Corinthians 10:16',before:'The cup of blessing which we bless, is it not the communion of the ',after:' of Christ?',o:['blood','body','spirit','covenant'],w:'1 Corinthians 10:16.',s:'mill'},
+ {p:3,k:'fill',q:'What is the cup of blessing?',ref:'1 Corinthians 10:16',before:'The cup of blessing which we bless, is it not the communion of the ',after:' of Messiah?',o:['blood','body','spirit','covenant'],w:'1 Corinthians 10:16.',s:'mill'},
  {p:3,k:'fill',q:'What cup will the psalmist take?',ref:'Psalms 116:13',before:'I will take the cup of ',after:', and call upon the name of Yahuah.',o:['salvation','blessing','thanksgiving','the covenant'],w:'Psalm 116:13.'},
  {p:1,k:'choice',q:'At the supper, what did Yahushua give after the bread?',o:['The cup','A lamb','Oil','Salt'],w:'"Likewise also the cup after supper" (Luke 22:20).',v:[['Luke',22,20,'Likewise also the cup after supper']]},
  {p:3,k:'fill',q:'What will He not drink until the kingdom comes?',ref:'Luke 22:18',before:'I will not drink of the fruit of the ',after:', until the kingdom of God shall come.',o:['vine','cup','field','tree'],w:'Luke 22:18.'}

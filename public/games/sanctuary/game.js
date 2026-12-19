@@ -1,5 +1,5 @@
-// sanctuary-game 1219 V3.js
-// V3: new one-wrong-word game (wrong). V2: Rules button, wash again at the laver until clean, See the finished board after the badge. V1: Holy Place path open.
+// sanctuary-game 1219 V4.js
+// V4: the Holy Place board is the painted picture (holy-board.jpg); pieces grey until won. V3: new one-wrong-word game (wrong). V2: Rules button, wash again at the laver until clean, See the finished board after the badge. V1: Holy Place path open.
 {
 const KEY='nazaryah_sanctuary_game_holy';
 const URL='/';
@@ -34,24 +34,23 @@ incensealtar:'<g><rect x="16" y="22" width="28" height="32" fill="#d9b25c" strok
 };
 const icon=(id,size)=>'<svg viewBox="0 0 60 60" width="'+(size||46)+'" height="'+(size||46)+'" aria-hidden="true">'+ICON[id]+'</svg>';
 const POS={door:[180,452],lampstand:[84,250],oil:[84,360],table:[276,262],bread:[276,172],vessels:[276,360],incense:[180,230],incensealtar:[180,130]};
+// Holy Place board: the painted picture (1219 V9). Every piece shows in grey until won; won pieces show in color.
+const BOARDIMG='/games/sanctuary/holy-board.jpg';
+const PLY={door:'70,628 470,628 470,1035 70,1035|985,628 1385,628 1385,1035 985,1035|690,628 760,628 760,1035 690,1035',
+ lampstand:'275,220 555,220 555,492 275,492',oil:'270,455 455,455 455,615 270,615',
+ table:'922,405 1248,405 1248,575 922,575',bread:'958,218 1118,218 1118,318 958,322',
+ vessels:'995,312 1118,312 1118,220 1192,220 1192,352 1162,352 1162,405 995,405',
+ incensealtar:'632,178 818,178 818,430 632,430',incense:'668,0 782,0 782,176 668,176'};
+const LBL={door:[723,690],lampstand:[415,204],oil:[362,646],table:[1085,606],bread:[985,204],vessels:[1078,440],incensealtar:[725,462],incense:[725,120]};
 function boardSVG(){
- const nx=nextArt();
- let s='<svg viewBox="0 0 360 500" role="img" aria-label="Floor plan of the Holy Place with its eight pieces">';
- s+='<rect x="0" y="0" width="360" height="500" fill="#3d2a16"/>';
- // gold board walls
- const allWon=!nextArt(),C4=['#2c4a9a','#5b2a6e','#9a2a1e','#efe8d8'],G4=['#6d665c','#5f5850','#7a7268','#8c8478'];
- s+='<rect x="22" y="58" width="316" height="372" fill="#4a3d2e" stroke="'+(allWon?'#d9b25c':'#7d7262')+'" stroke-width="8"/>';
- // veil at top
- s+='<g>'+[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(22+i*39.5)+'" y="22" width="40" height="34" fill="'+(allWon?C4:G4)[i%4]+'"/>').join('')+'<text x="180" y="44" text-anchor="middle" font-size="13" fill="#fff" stroke="#1b2440" stroke-width="3" paint-order="stroke" font-family="Georgia" font-weight="700">The veil</text></g>';
- // compass labels
- s+='<text x="40" y="420" font-size="12" fill="#f1e2bd" font-family="Georgia">South</text><text x="320" y="420" font-size="12" fill="#f1e2bd" text-anchor="end" font-family="Georgia">North</text>';
- // walk line
- const pts=ART.map(a=>POS[a.id].join(',')).join(' ');
- s+='<polyline points="'+pts+'" fill="none" stroke="#f1e2bd" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/>';
- // door band
- s+='<g>'+[0,1,2,3].map(i=>'<rect x="'+(122+i*29)+'" y="430" width="29" height="14" fill="'+(S.won.door?C4:G4)[i]+'"/>').join('')+'</g>';
- ART.forEach((a,i)=>{const [x,y]=POS[a.id],cls=S.won[a.id]?'won':(nx&&nx.id===a.id?'next':'later');
-  s+='<g class="spot '+cls+'" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.name)+'"><circle class="ring" cx="'+x+'" cy="'+(y-4)+'" r="38"/><svg x="'+(x-28)+'" y="'+(y-34)+'" width="56" height="56" viewBox="0 0 60 60">'+ICON[a.id]+'</svg><text x="'+x+'" y="'+(y+34)+'">'+(i+1)+'. '+esc(a.name.replace(/^The /,'').replace(' and the Drink Offering',''))+'</text></g>'});
+ const nx=nextArt(),allWon=!nx,won=ART.filter(a=>S.won[a.id]);
+ const poly=id=>PLY[id].split('|').map(p=>'<polygon points="'+p+'"/>').join('');
+ let s='<svg viewBox="0 0 1447 1087" role="img" aria-label="The Holy Place with its eight pieces">';
+ s+='<defs><clipPath id="wonclip">'+won.map(a=>poly(a.id)).join('')+'</clipPath></defs>';
+ s+='<image href="'+BOARDIMG+'" width="1447" height="1087"'+(allWon?'':' class="greyimg"')+'/>';
+ if(!allWon&&won.length)s+='<image href="'+BOARDIMG+'" width="1447" height="1087" clip-path="url(#wonclip)"/>';
+ ART.forEach((a,i)=>{const cls=S.won[a.id]?'won':(nx&&nx.id===a.id?'next':'later'),[x,y]=LBL[a.id],t=(i+1)+'. '+a.name.replace(/^The /,'').replace(' and the Drink Offering','');
+  s+='<g class="spot '+cls+'" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.name)+'">'+PLY[a.id].split('|').map(p=>'<polygon class="ring" points="'+p+'"/>').join('')+'<text x="'+x+'" y="'+y+'">'+esc(t)+'</text></g>'});
  return s+'</svg>';
 }
 function shelf(){return '<div class="shelf">'+ART.map(a=>{const w=S.won[a.id];return '<button class="slot'+(w?' full'+(w=='washed'?' washed':''):'')+'" data-shelf="'+a.id+'">'+icon(a.id)+'<span>'+esc(a.name.replace(/^The /,'').replace(' and the Drink Offering',''))+'</span>'+(w?'<em>'+({washed:'Washed',miss:'After a miss',clean:'Clean'}[w])+'</em>':'')+'</button>'}).join('')+'</div>'}
@@ -67,16 +66,24 @@ function render(){
  const nx=nextArt();
  app.innerHTML=pathsRow()+stats()+'<div class="board" id="bd">'+boardSVG()+'</div>'+
  (S.done?'<button class="go" id="seeb">See my badge</button>':'')+(nx?'<button class="go" id="enter">'+(S.seen[nx.id]&&S.seen[nx.id].length?'Return to ':'Walk to ')+esc(nx.name)+'</button>':'')+
+ '<button class="go" id="vboards" style="background:#f7f0e1;color:#1F3864;border:1px solid #cdb88f">View the boards</button>'+
  '<h3>Your shelf</h3>'+shelf()+
  '<p class="note">You stay on this path until you miss. Each visit to a path allows one miss: it costs 1 point, the article is not won, and the lot deals it to you again. A second miss costs 1 point and sends you to the laver to wash, then the lot casts you to another path. Each article deals 1, 2 or 3 questions by lot. One question is a hard one; two or three are easier. You win the article by answering every one it deals.</p>';
  $('enter')&&($('enter').onclick=()=>startArt(nx.id));
  $('seeb')&&($('seeb').onclick=()=>{S.view='badge';save();render();window.scrollTo(0,0)});
  app.querySelectorAll('.spot').forEach(g=>{const f=()=>{const id=g.dataset.id;if(nx&&id===nx.id)startArt(id);else showInfo(id)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $('vboards').onclick=showBoards;
  bindShelf();
 }
+// View the boards: look at every path's board; only the cast of lots after a washing changes which one you play.
+function showBoards(){
+ sheet.innerHTML='<h2>The seven boards</h2><p class="note">You can look at every board. You play the one you are on until a miss sends you to the laver, and then the lot decides where you walk next.</p>'+
+ PATHS.map(p=>'<h3>'+esc(p.name)+(p.id==='holy'?' (open now)':'')+'</h3>'+(p.id==='holy'?'<img src="'+BOARDIMG+'" alt="The Holy Place board" style="width:100%;height:auto;border-radius:4px;border:2px solid #d9b25c">':'<p class="note">This board is still being painted, and its questions are being built.</p>')).join('')+'<button id="shx">Close</button>';
+ sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
 const RULES='<h2>How to play</h2><ul class="rules">'+
  '<li><b>Goal:</b> walk every piece on the path and set each one on your shelf. A full shelf earns the path\u2019s badge. Seven paths, seven badges.</li>'+
  '<li><b>The walk:</b> the glowing piece is your next stop. Tap it, or the blue Walk button.</li>'+
+ '<li><b>View the boards:</b> look at all seven boards at any time. Only the lot after a washing moves you to another one.</li>'+
  '<li><b>The lot:</b> each piece deals 1, 2 or 3 questions. One question is a hard one (3 to 5 points); two or three are easier (1 to 3 points). Answer every one to win the piece.</li>'+
  '<li><b>Points:</b> shown before you answer. A right answer earns them. A miss costs 1 point.</li>'+
  '<li><b>Free miss:</b> one each time you are on a path. You stay, the piece is not won, and the lot deals it again.</li>'+

@@ -1,5 +1,6 @@
 ---
-// src/pages/sanctuary-game.astro · 1219 V3
+// src/pages/sanctuary-game.astro · 1219 V4
+// V4: the Holy Place board is a painted picture (public/games/sanctuary/holy-board.jpg); styles for its grey picture, piece outlines and labels.
 // V3: style for the one-wrong-word game (struck-out words after manna).
 // V2: an always-visible Rules button (bottom right) opens a short how-to-play list.
 // V1: Walk the Sanctuary: The Badge Game. Seven paths, seven badges; the Holy Place path is open.
@@ -49,8 +50,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 #ssg .spot .ring{fill:transparent;stroke:transparent;stroke-width:3}
 #ssg .spot.next .ring{stroke:#ffe27a;fill:rgba(255,230,140,.16)}
 #ssg .spot.won .ring{stroke:#d9b25c;fill:rgba(217,178,92,.18)}
-#ssg .spot.later{opacity:.55}
-#ssg .spot text{font:700 13px Georgia,serif;fill:#fffaf0;stroke:#1b2440;stroke-width:3.2px;paint-order:stroke;text-anchor:middle}
+#ssg .spot text{font:700 30px Georgia,serif;fill:#fffaf0;stroke:#1b2440;stroke-width:7px;paint-order:stroke;text-anchor:middle;pointer-events:none}
+#ssg .greyimg{filter:grayscale(1) brightness(.72)}
+#ssg .spot polygon.ring{fill:transparent;stroke:transparent;stroke-width:6;stroke-linejoin:round}
+#ssg .spot.next polygon.ring{stroke:#ffe27a;fill:rgba(255,230,140,.14)}
+#ssg .spot.won polygon.ring{stroke:rgba(217,178,92,.55);fill:transparent}
 #ssg h2{color:var(--navy);font-size:24px;line-height:1.15;margin:16px 0 6px}
 #ssg h3{color:var(--navy);font-size:18px;margin:14px 0 6px}
 #ssg button{font:16px Georgia,serif;color:var(--navy);background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px}
@@ -133,7 +137,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 #ssg .sheet{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:3px solid var(--gold);padding:16px 18px 22px;box-shadow:0 -8px 30px #0005;z-index:5;max-height:70vh;overflow:auto}
 #ssg .sheet[hidden]{display:none}
 #ssg .spot.later svg,#ssg .spot.next svg{filter:grayscale(1) brightness(.8)}
-#ssg .spot.later{opacity:.7}
 #ssg .slot svg{filter:grayscale(1)}
 #ssg .slot.full svg{filter:none}
 #ssg .vtext{font-size:18px;line-height:2.1;margin:4px 0 10px}

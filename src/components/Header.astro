@@ -1,5 +1,7 @@
 ---
-// Header.astro · 1023 V22 — Trilogy Triptych brief 1023 V1: the Berean Studies
+// Header.astro · 1219 V23 — ten tabs (Walk the Sanctuary, nav V23): the row tightens a little
+// sooner, with one more step under 1340px, so the bar never runs past the window.
+// V22 · 1023 — Trilogy Triptych brief 1023 V1: the Berean Studies
 // dropdown becomes a mega-menu (nav.js `trilogies: true`): its links in one column,
 // the Trilogies triptych beside them (TrilogyTriptych size="menu": titles left,
 // hover / focus / tap swaps, All trilogies at the foot). The phone menu carries the
@@ -581,18 +583,26 @@ const tabs = (mainNav as Tab[]).map((tab, i) => {
 
   /* Seven tabs fit easily wide; the row tightens in the same two steps the
      eleven-item row used (no smaller than before) as the window narrows. */
-  @media (max-width: 1699px) {
+  @media (max-width: 1779px) {
     .nav-row { gap: 0.1rem; }
     .nav-link { padding: 0 0.55rem 0.45rem; font-size: 0.72rem; letter-spacing: 0.07em; }
   }
-  @media (max-width: 1479px) {
+  @media (max-width: 1519px) {
     .nav-link { padding: 0 0.4rem 0.45rem; font-size: 0.68rem; letter-spacing: 0.05em; }
   }
   /* Eight tabs (Symbol Lexicon, nav V4): one more step so the row and the
      utility cluster still fit from 1240px, where the desktop row begins. */
-  @media (max-width: 1399px) {
+  @media (max-width: 1419px) {
     .nav-link { padding: 0 0.3rem 0.45rem; font-size: 0.64rem; letter-spacing: 0.04em; }
     .nav-utility { margin-left: 0.35rem; padding-left: 0.35rem; }
+  }
+  /* Ten tabs (nav V23): one more step for 1240-1339px. */
+  @media (max-width: 1339px) {
+    .desktop-nav { margin-left: 0.7rem; }
+    .nav-row { margin-right: 0.4rem; gap: 0.05rem; }
+    .nav-link { padding: 0 0.2rem 0.45rem; letter-spacing: 0.02em; }
+    .nav-utility .util-link { padding: 0.35rem 0.2rem; }
+    .end-picture.end-picture { margin-left: 0.4rem; }
   }
 
   /* ============================================================

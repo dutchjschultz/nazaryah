@@ -1,4 +1,5 @@
-// nav 1218 V22.js
+// nav 1219 V23.js
+// V23 (Dutch 1219): new tab Walk the Sanctuary with two choices, The Sanctuary Pictures (/sanctuary) and The Badge Game (/sanctuary-game); Play keeps Eden to Patmos.
 // V22 (Sanctuary game 1218 V1): Play becomes a panel tab with two games, Eden to Patmos and Walk the Sanctuary: The Badge Game (/sanctuary-game).
 // V21 (Walk the Sanctuary 1216 V6): Restored Truth gains Walk the Sanctuary (/sanctuary), right after The Five Offerings.
 // V20 (Eden to Patmos 1216 V2): new top tab Play (/eden-to-patmos), the Bible trivia game. Plain link, last in the row.
@@ -170,12 +171,20 @@ export const mainNav = [
     ],
   },
   {
+    label: 'Walk the Sanctuary',
+    sublabel: 'The tabernacle',
+    glyph: '✦',
+    links: [
+      { label: 'The Sanctuary Pictures', href: '/sanctuary', desc: 'The camp, the High Priest, and the Ark. Choose any piece and read what it was and what it points to.' },
+      { label: 'The Badge Game', href: '/sanctuary-game', desc: 'Walk the seven paths of the sanctuary and earn a badge on each.' },
+    ],
+  },
+  {
     label: 'Play',
     sublabel: 'Bible games',
     glyph: '✦',
     links: [
       { label: 'Eden to Patmos: A Bible Trivia Journey', href: '/eden-to-patmos', desc: 'Bible trivia from Eden onward, ten quick rounds at a time.' },
-      { label: 'Walk the Sanctuary: The Badge Game', href: '/sanctuary-game', desc: 'Walk the tabernacle piece by piece and earn its seven badges.' },
     ],
   },
 ];

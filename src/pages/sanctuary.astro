@@ -1,14 +1,13 @@
 ---
-// src/pages/sanctuary.astro · Walk the Sanctuary 1216 V6
-// V6 (Dutch 1216): the interactive camp, court and tent, loaded as its own page
-// with the site menu. The page body, styles and script are the uploaded file,
-// unchanged except: the three pictures moved out of the file into
-// public/images/sanctuary/, every style scoped under #wts (and its ids prefixed
-// wts-) so nothing reaches the site header, and the script's picture lookups
-// scoped to #wts. Styles are is:global because the script builds the panel,
-// labels and index at run time (Astro scoped styles miss runtime nodes).
+// src/pages/sanctuary.astro · Walk the Sanctuary 1219 V7
+// V7 (Dutch 1219): one picture at a time. Three buttons choose the Camp and the Tabernacle,
+// the High Priest, or the Ark Opened; a dropdown lists that picture's pieces in walk order;
+// the study opens beside the picture (below it on a phone) with Previous and Next.
+// Markup, script and styles come from src/data/sanctuary-pictures.js (styles scoped under #wts).
+// V6 (Dutch 1216): the interactive camp, court and tent, loaded as its own page.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { wtsBody, wtsScript } from '../data/sanctuary-page.js';
+import { picturesBody, picturesScript, picturesCss } from '../data/sanctuary-pictures.js';
+const css = '#wts h1,#wts h2,#wts h3,#wts p{font-family:Georgia,serif;text-transform:none;letter-spacing:normal;font-variant:normal}' + picturesCss;
 ---
 
 <BaseLayout
@@ -16,43 +15,8 @@ import { wtsBody, wtsScript } from '../data/sanctuary-page.js';
   description="The camp of Israel, the court, and the tent. Every piece in the pictures opens what the Torah says it was and what the New Testament says it points to."
 >
 <div id="wts">
-<Fragment set:html={wtsBody} />
+<Fragment set:html={picturesBody} />
 </div>
-<script is:inline set:html={wtsScript}></script>
+<Fragment set:html={'<style>' + css + '</style>'} />
+<script is:inline set:html={picturesScript}></script>
 </BaseLayout>
-
-<style is:global>
-
-#wts{--navy:#1F3864;--ink:#2b2420;--paper:#f7f0e1;--edge:#cdb88f;--gold:#b8862b}
-#wts *{box-sizing:border-box}
-/* the site styles headings in its display face; this page keeps Georgia throughout */
-#wts h1,#wts h2,#wts h3,#wts p{font-family:Georgia,serif;text-transform:none;letter-spacing:normal;font-variant:normal}
-#wts{margin:0;background:#efe4cc;color:var(--ink);font:17px/1.6 Georgia,serif}
-#wts header{padding:22px 20px 10px;text-align:center}#wts h1{color:var(--navy);margin:0;font-size:clamp(26px,4vw,40px);font-weight:700}
-#wts header p{margin:6px auto 0;max-width:680px}
-#wts main{max-width:1760px;margin:0 auto;padding:10px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:20px;align-items:start}
-#wts .scroll{overflow-x:auto;border:10px solid #6b4a24;outline:2px solid #d9b25c;outline-offset:-5px;background:#6b4a24}
-#wts svg{display:block;width:100%;height:auto}
-#wts polygon{fill:transparent;stroke:transparent;stroke-width:2.5;stroke-linejoin:round;cursor:pointer;pointer-events:all}
-@media(hover:hover){#wts polygon:hover,#wts polygon.hot{fill:rgba(255,244,200,.22);stroke:#fff3c4}}
-#wts polygon.on{stroke:#ffe27a;stroke-width:4;fill:rgba(255,236,150,.2)}
-#wts .labels{display:none;pointer-events:none}body.names #wts .labels{display:block}
-#wts .labels text{font:700 12.5px Georgia,serif;fill:#fffaf0;stroke:#1b2440;stroke-width:3.4;paint-order:stroke;text-anchor:middle}
-#wts #wts-tip{position:fixed;z-index:9;pointer-events:none;background:var(--navy);color:#fff;padding:5px 12px;font-size:16px;border-radius:4px;display:none;white-space:nowrap}
-#wts .bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
-#wts button{font:16px Georgia,serif;color:var(--navy);background:var(--paper);border:1px solid var(--edge);border-radius:5px;padding:9px 14px;cursor:pointer;min-height:42px}
-#wts button:hover{background:#fff8e6}#wts button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#wts button[aria-pressed=true]{background:var(--navy);color:#fff}
-#wts #wts-panel{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:var(--paper);border:1px solid var(--edge);border-radius:6px;padding:20px 22px}
-#wts #wts-panel h2{color:var(--navy);margin:0 0 2px;font-size:25px;line-height:1.25}#wts #wts-panel h3{color:var(--navy);font-size:17px;margin:16px 0 2px}#wts #wts-panel p{margin:0}
-#wts .ref{color:#6b5640;font-style:italic}#wts .tag{font-size:15px;color:#6b5640;margin-bottom:2px!important}
-#wts .church{background:#f1dfc3;padding:10px 14px;margin-top:16px;border-radius:4px}#wts .church h3{margin-top:0!important;color:#7a2418!important}
-#wts .nav{display:flex;gap:10px;margin-top:18px}#wts #wts-close{display:none}
-#wts .plates{display:grid;grid-template-columns:1fr 1.66fr;gap:20px;margin-top:22px;align-items:start}#wts .plates h2,#wts .index h2{color:var(--navy);font-size:22px;margin:0 0 8px}
-#wts .index{margin-top:26px}#wts .index h3{color:var(--navy);font-size:18px;margin:16px 0 6px}#wts .index div{display:flex;flex-wrap:wrap;gap:8px}#wts .index button{padding:6px 12px;font-size:15px;min-height:38px}
-#wts footer{text-align:center;color:var(--navy);padding:0 0 30px}
-@media(max-width:1080px){#wts main{display:block}#wts .board svg{min-width:1000px}#wts .swipe{display:block!important}
-#wts #wts-panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:58vh;border-radius:12px 12px 0 0;display:none;z-index:8;box-shadow:0 -6px 24px rgba(40,25,10,.35)}#wts #wts-panel.open{display:block}#wts #wts-close{display:inline-block;float:right;margin:-6px -6px 4px 10px}body.sheet #wts{padding-bottom:58vh}}
-@media(max-width:700px){#wts .plates{grid-template-columns:1fr}}
-#wts .swipe{display:none;font-size:15px;margin:6px 0 0}
-#wts #wts-panel .study p+p{margin-top:10px}#wts .plates section:nth-child(1) text{font-size:32px;stroke-width:8}#wts .plates section:nth-child(2) text{font-size:25px;stroke-width:7}
-</style>
