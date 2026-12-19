@@ -1,4 +1,5 @@
-/* eden-to-patmos 1218 V4.css */
+/* eden-to-patmos 1218 V5.css */
+/* V5: the hidden water: dry ground, dried-up rock, the speak or strike choice. */
 /* V4: clear green and red; unplayed camps look like gold tablets; the water-from-the-rock banner; Past rounds list. */
 /* V3: the place-card buttons are classes (.popen, .pover), since more than one place is open. */
 /* V2: the Complete mark on the place card. */
@@ -849,4 +850,77 @@
 :where(#wtr) .place details.past p {
   margin-top: 8px;
   font-weight: 600;
+}
+
+/* V5 */
+:where(#wtr) .state .wet {
+  flex-basis: 100%;
+  padding: 10px 14px;
+  border: 1px solid #6fc3e8;
+  border-radius: 12px;
+  background: #0f2a33;
+  color: #dff4fb;
+}
+:where(#wtr) .state .wet.dry,
+:where(#wtr) .state .wet.old {
+  border-color: #6b5a3a;
+  background: #221c10;
+  color: #d9c9a6;
+}
+:where(#wtr) .camp i {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+:where(#wtr) .camp.dry {
+  border: 1px dashed #8a7a58;
+  background: #1c1a14;
+  box-shadow: none;
+}
+:where(#wtr) .camp.dried {
+  box-shadow: 0 0 0 2px #8a7a58;
+}
+:where(#wtr) .wetmsg {
+  padding: 10px 14px;
+  border-left: 4px solid #6fc3e8;
+  background: #0f2a33;
+  color: #dff4fb;
+}
+:where(#wtr) .wetmsg.dry {
+  border-color: #8a7a58;
+  background: #221c10;
+  color: #d9c9a6;
+}
+:where(#wtr) .rockpick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+:where(#wtr) .rockpick button {
+  padding: 18px;
+  border: 2px solid #6fc3e8;
+  border-radius: 12px;
+  background: #0f2a33;
+  color: #dff4fb;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+:where(#wtr) .rockpick #strike {
+  border-color: #e2a05a;
+  background: #33200f;
+  color: #fbe9d5;
+}
+:where(#wtr) .rockpick button:hover,
+:where(#wtr) .rockpick button:focus-visible {
+  filter: brightness(1.25);
+}
+:where(#wtr) .rockpick b,
+:where(#wtr) .rockpick span {
+  display: block;
+}
+:where(#wtr) .rockpick b {
+  margin-bottom: 6px;
+  font-size: 1.25em;
 }
