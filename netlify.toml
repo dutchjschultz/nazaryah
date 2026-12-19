@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # 1219: the build outgrew Node 20's default heap (~2 GB) and failed with "JavaScript heap out of memory".
+  NODE_OPTIONS = "--max-old-space-size=4096"
 
 [context.develop]
   command = "npm run build"
