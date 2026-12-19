@@ -1,4 +1,5 @@
-// roadGames 1217 V2.jsx
+// roadGames 1218 V3.jsx
+// V3: a wrong pair in flip match stays open four seconds; right and wrong colors are a clear green and a clear red.
 // V2: odd one out and guess the Greek or Hebrew now shuffle their choices each time.
 // V1: the Pathway games, made to keep score. Timeline, verse builder and two
 // buckets can be rearranged until the player locks the answer in.
@@ -7,8 +8,8 @@ const C = {
   bg: "#0d140f",
   amber: "#d4a86a",
   cream: "#ede4cf",
-  green: "#7fb88f",
-  red: "#c97a6a",
+  green: "#8fd18a",
+  red: "#f26b5b",
   olive: "#a9b27a",
 };
 export const bus={miss(){}};const MISS=()=>bus.miss();
@@ -612,7 +613,7 @@ function FlipMatch({ pairs, onComplete }) {
         setTimeout(() => {
           setOpen([]);
           setBusy(false);
-        }, 1100);
+        }, 4000);
       }
     }
   };

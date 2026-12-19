@@ -1,4 +1,5 @@
-// roadApp 1217 V3.jsx
+// roadApp 1218 V4.jsx
+// V4: a place card starts fresh after every full round, and past rounds stay in a Past rounds list. The water from the rock shows itself when its camp is opened.
 // V3: more than one place. Each open place has its own camps, multiplier, and saved scores (PLACES in the data file).
 // V2: no camp repeats until all 40 are played; then the card is marked Complete and the camps return in a new order.
 // V1: the board, the scoring, manna, the pillar of fire, and the score tally.
@@ -14,7 +15,7 @@ const $=i=>el.querySelector('#'+i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'
 let live=false;
 const sty=document.createElement('style');sty.textContent=CSS;document.head.appendChild(sty);
 const deal=used=>shuffle([1,2,3,4,5].flatMap(p=>shuffle(Q.map((_,i)=>i).filter(i=>Q[i].p==p)).sort((x,y)=>(used[x]||0)-(used[y]||0)).slice(0,2)));
-const fresh=(used={},hist=[])=>{const lay=deal(used);return{lay,used,hist,res:{},miss:{},fed:{},manna:3,m3:1,streak:0,rock:lay[Math.random()*N|0]}};
+const fresh=(used={},hist=[],past=[])=>{const lay=deal(used);return{lay,used,hist,past,res:{},miss:{},fed:{},manna:3,m3:1,streak:0,rock:lay[Math.random()*N|0]}};
 let cur=null,done=false,root=null;
 const use=p=>{HERE=p;Q=PLACES[p].q;KEY=(opt.keys&&opt.keys[p])||PLACES[p].key;M=PL.find(x=>x[0]==p)[1];st=states[p]};
 for(const p of Object.keys(PLACES)){use(p);st=fresh();
@@ -25,23 +26,26 @@ const n=()=>Object.keys(st.res).length,total=()=>Object.values(st.res).reduce((a
 const fire=()=>{const k=Math.min(st.streak,3);return`<div class="fire ${k>2?'lit':''}" role="img" aria-label="${k} of 3 wins toward the pillar of fire">${[0,1,2].map(i=>`<svg viewBox="0 0 24 32" class="${i<k?'on':''}"><path d="M12 1c2 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-6 4-9 1 3 2 4 3 4 2-3 2-8 2-13z"/></svg>`).join('')}<span>${k>2?'<b>The pillar of fire is lit.</b> Your next camp is double or nothing.':'Win three in a row to light the pillar of fire.'}</span></div>`};
 const left=()=>Q[cur].slip+(st.fed[cur]?{flip:2,match:1}[Q[cur].g.type]||0:0)-(st.miss[cur]||0);
 function show(v){for(const x of['home','map','play','end'])$(x).hidden=x!==v;if(v!='play'&&root){root.unmount();root=null}const hd=document.getElementById('wtr-head');if(hd)hd.hidden=v!='home';if(live&&(el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>innerHeight/2))scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-110));save()}
+const all=()=>[...(st.past||[]).flat(),...st.hist];
 const avg=h=>Math.round(h.reduce((x,y)=>x+y,0)/h.length);
 const laps=()=>Math.min(...Q.map((_,i)=>st.used[i]||0)),walked=()=>Q.filter((_,i)=>(st.used[i]||0)>laps()).length;
 const badge=()=>{const l=laps(),w=walked();return`${l?`<p class="done">Complete${l>1?' \u00d7'+l:''}</p>`:''}<small>${l?`Round ${l+1}: ${w} of ${Q.length} camps`:`${w} of ${Q.length} camps walked`}</small>`};
-function card(a){use(a);const h=st.hist,g=n(),mid=g>0&&g<N;return`<button class="popen" data-p="${a}">${top(a)}<em>${mid?`Keep going, ${g} of ${N}`:h.length?'Play again':'Play'}</em></button>${badge()}${h.length?`<dl><div><dt>High</dt><dd>${sg(Math.max(...h))}</dd></div><div><dt>Low</dt><dd>${sg(Math.min(...h))}</dd></div><div><dt>Average</dt><dd>${sg(avg(h))}</dd></div></dl><small>${h.length} game${h.length>1?'s':''} on record</small>`:''}${mid?`<button class="pover" data-p="${a}">Start over</button>`:''}`}
+function card(a){use(a);const h=st.hist,g=n(),mid=g>0&&g<N;return`<button class="popen" data-p="${a}">${top(a)}<em>${mid?`Keep going, ${g} of ${N}`:all().length?'Play again':'Play'}</em></button>${badge()}${h.length?stats(h)+`<small>${h.length} game${h.length>1?'s':''} this round</small>`:''}${past()}${mid?`<button class="pover" data-p="${a}">Start over</button>`:''}`}
+const stats=h=>`<dl><div><dt>High</dt><dd>${sg(Math.max(...h))}</dd></div><div><dt>Low</dt><dd>${sg(Math.min(...h))}</dd></div><div><dt>Average</dt><dd>${sg(avg(h))}</dd></div></dl>`;
+const past=()=>{const P=(st.past||[]).filter(r=>r.length);return P.length?`<details class="past"><summary>Past rounds</summary>${P.map((r,k)=>`<p>Round ${k+1}, ${r.length} game${r.length>1?'s':''}</p>${stats(r)}`).join('')}</details>`:''};
 const top=a=>{const [,m,i]=PL.find(x=>x[0]==a);return`<svg viewBox="0 0 60 46" aria-hidden="true"><path d="${I[i]}"/></svg><span>${a}</span><b>×${m}</b>`};
 function home(){const here=HERE;$('grid').innerHTML=PL.map(([a])=>PLACES[a]?`<div class="place open">${card(a)}</div>`:`<div class="place">${top(a)}</div>`).join('');
  const op=PL.map(x=>x[0]).filter(a=>PLACES[a]);$('opennote').textContent=`${op.length>1?op.slice(0,-1).join(', ')+' and '+op[op.length-1]+' are':op[0]+' is'} open now. The other places are on the way.`;
  el.querySelectorAll('.popen').forEach(b=>b.onclick=()=>{use(b.dataset.p);if(n()>=N)again();else map()});
  el.querySelectorAll('.pover').forEach(b=>b.onclick=()=>{use(b.dataset.p);if(b.dataset.y){st.hist.push(total()*M);again()}else{b.dataset.y=1;b.textContent=`Lock in ${sg(total()*M)} and start over?`}});
  if(here)use(here);show('home')}
-function map(){$('mapt').textContent=HERE;$('mapd').textContent=`Forty camps, every one about ${PLACES[HERE].about}, dealt ten at a time.`;$('score0').innerHTML=sg(total())+`<small>${n()} of ${N} camps</small>`;
- $('beat').textContent=st.hist.length?`High score to beat: ${sg(Math.max(...st.hist))}`:'';
+function map(){$('mapt').textContent=HERE;const c=Q.length,g=Math.ceil(c/N);$('mapd').textContent=`${c==100?'A hundred':c==40?'Forty':c} camps, every one about ${PLACES[HERE].about}, dealt ten at a time. No camp comes back until all ${c} have been played, so ${['','one','two','three','four','five','six','seven','eight','nine','ten'][g]||g} games walk the whole place.`;$('score0').innerHTML=sg(total())+`<small>${n()} of ${N} camps</small>`;
+ $('beat').textContent=all().length?`High score to beat: ${sg(Math.max(...all()))}`:'';
  $('state').innerHTML=`<span>Manna left: ${st.manna}</span>`+fire();
- $('camps').innerHTML=st.lay.map(i=>{const r=st.res[i];return`<button class="camp ${r>0?'ok':r!=null&&r<=0?'no':''}" data-i="${i}" ${r!=null?'disabled':''}><b>${r!=null?sg(r):Q[i].p}</b>${Q[i].c}</button>`}).join('');show('map')}
+ $('camps').innerHTML=st.lay.map(i=>{const r=st.res[i];return`<button class="camp ${r>0?'ok':r!=null&&r<=0?'no':'new'}${st.seen&&i==st.rock?' rock':''}" data-i="${i}" ${r!=null?'disabled':''}><b>${r!=null?sg(r):Q[i].p}</b>${Q[i].c}</button>`}).join('');show('map')}
 $('camps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)ask(+b.dataset.i)};
 function ask(i){const q=Q[i];cur=i;done=false;bus.miss=()=>{if(done)return;st.miss[cur]=(st.miss[cur]||0)+1;save();bar()};
- $('kind').textContent=`${q.c} · ${q.k} · Worth ${q.p}${lit()?`, double or nothing for ${q.p*2}`:''}`;$('fire2').innerHTML=fire();$('q').textContent=q.q;$('how').textContent=q.h;$('fb').hidden=true;$('act').hidden=false;
+ $('kind').textContent=`${q.c} · ${q.k} · Worth ${q.p}${lit()?`, double or nothing for ${q.p*2}`:''}`;$('fire2').innerHTML=fire();$('q').textContent=q.q;$('how').textContent=q.h;$('fb').hidden=true;$('act').hidden=false;const w=$('water');if(i==st.rock){st.seen=1;w.hidden=false;w.innerHTML=`<svg viewBox="0 0 120 60" aria-hidden="true"><path class="rk" d="M4 58L18 20l22-8 22 6 16 22 10 18z"/><path class="fl" d="M56 24c2 10-2 18 0 34"/><path class="fl f2" d="M62 26c3 12-1 20 1 32"/><g class="dr"><circle cx="58" cy="40" r="2"/><circle cx="63" cy="48" r="1.6"/><circle cx="55" cy="52" r="1.4"/></g></svg><div><b>Water from the rock.</b> You found the hidden spring. Win this camp and it counts double.</div>`}else{w.hidden=true;w.innerHTML=''}
  show('play');head();bar();root=createRoot($('area'));render()}
 const render=()=>flushSync(()=>root.render(<Game key={cur} spec={Q[cur].g} fed={!!st.fed[cur]} onComplete={finishOne}/>));
 function head(){$('score').innerHTML=sg(total())+`<small>${n()} of ${N} camps</small>`}
@@ -55,9 +59,9 @@ function finishOne(){if(done)return;const q=Q[cur],ok=left()>=0;done=true;const 
  st.res[cur]=g;st.streak=ok&&!hot?st.streak+1:0;const last=n()>=N,l0=laps();st.used[cur]=(st.used[cur]||0)+1;if(laps()>l0)st.lap=1;if(last)st.hist.push(total()*M);save();head();$('act').hidden=true;$('fire2').innerHTML=fire();
  const f=$('fb');f.className=ok?'':'bad';f.hidden=false;f.innerHTML=`<h3>${ok?'You won this camp. ':'You lost this camp. '}${sg(g)}</h3>${hot?ok?'<p>Double or nothing, and you took the double. The fire goes back to the start.</p>':'<p>Double or nothing, so you lose no points. The fire goes back to the start.</p>':''}${rock?'<p>You found the water from the rock. It counts double.</p>':''}${ok&&lit()?'<p>Three in a row. The pillar of fire is lit, and your next camp is double or nothing.</p>':''}<p>${q.w}</p><p>From the website: ${link(q.s)}</p><button class="go" id="next">${last?'See the score':'Back to the camps'}</button>`;
  $('next').onclick=()=>last?finish():map()}
-function finish(){const s=total(),H=st.hist,last=H[H.length-2],up=s*M-last,old=H.slice(0,-1),r=Object.values(st.res).filter(x=>x>0).length;$('rank').textContent=r==N?'Ready with an answer, every time':r>=8?'Ready to give an answer':r>=6?'Well along the road':r>=4?'On the road':'Just setting out';$('final').textContent=sg(s*M);$('sum').textContent=`${sg(s)} points, times ${M} for ${HERE}. You won ${r} of ${N} camps.${old.length?s*M>Math.max(...old)?' That is a new high score!':up>0?` That is ${up} better than your last game.`:'':''}${st.hist.length>1?` High ${sg(Math.max(...st.hist))}, low ${sg(Math.min(...st.hist))}, average ${sg(avg(st.hist))} over ${st.hist.length} games.`:''}${st.lap?` You have walked all ${Q.length} camps of ${HERE}. The place is marked Complete, and the camps come back in a new order.`:''}`;st.lap=0;
+function finish(){const s=total(),H=all(),last=H[H.length-2],up=s*M-last,old=H.slice(0,-1),r=Object.values(st.res).filter(x=>x>0).length;$('rank').textContent=r==N?'Ready with an answer, every time':r>=8?'Ready to give an answer':r>=6?'Well along the road':r>=4?'On the road':'Just setting out';$('final').textContent=sg(s*M);$('sum').textContent=`${sg(s)} points, times ${M} for ${HERE}. You won ${r} of ${N} camps.${old.length?s*M>Math.max(...old)?' That is a new high score!':up>0?` That is ${up} better than your last game.`:'':''}${st.hist.length>1?` High ${sg(Math.max(...st.hist))}, low ${sg(Math.min(...st.hist))}, average ${sg(avg(st.hist))} over ${st.hist.length} games.`:''}${st.lap?` You have walked all ${Q.length} camps of ${HERE}. The place is marked Complete, the camps come back in a new order, and the card starts a new round. This round’s scores stay under Past rounds.`:''}`;if(st.lap){(st.past=st.past||[]).push(st.hist);st.hist=[]}st.lap=0;
  const m=[...new Set(Q.filter((_,i)=>i in st.res&&st.res[i]<=0).map(q=>q.s))];$('missw').hidden=!m.length;$('miss').innerHTML=m.map(x=>`<li>${link(x)}</li>`).join('');show('end')}
-const again=()=>{st=fresh(st.used,st.hist);states[HERE]=st;map()};
+const again=()=>{st=fresh(st.used,st.hist,st.past||[]);states[HERE]=st;map()};
 $('again').onclick=again;$('back').onclick=()=>n()>=N?finish():map();$('back0').onclick=$('home2').onclick=home;
 home();live=true;
 return()=>{if(root)root.unmount();sty.remove()};

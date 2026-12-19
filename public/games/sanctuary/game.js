@@ -1,5 +1,5 @@
-// sanctuary-game 1218 V1.js
-// V1: Walk the Sanctuary badge game. The Holy Place path is open; the other six paths are listed and locked.
+// sanctuary-game 1218 V2.js
+// V2: Rules button, wash again at the laver until clean, See the finished board after the badge. V1: Holy Place path open.
 {
 const KEY='nazaryah_sanctuary_game_holy';
 const URL='/';
@@ -60,19 +60,34 @@ function pathsRow(){return '<div class="paths" aria-label="The seven paths">'+PA
 
 // ---------- views ----------
 function render(){
- if(S.done){return badgeView()}
+ if(S.done&&S.view!=='finished'){return badgeView()}
  if(S.view==='laver')return laverView();
  if(S.view==='cast')return castView();
  if(S.run)return runView();
  const nx=nextArt();
  app.innerHTML=pathsRow()+stats()+'<div class="board" id="bd">'+boardSVG()+'</div>'+
- (nx?'<button class="go" id="enter">'+(S.seen[nx.id]&&S.seen[nx.id].length?'Return to ':'Walk to ')+esc(nx.name)+'</button>':'')+
+ (S.done?'<button class="go" id="seeb">See my badge</button>':'')+(nx?'<button class="go" id="enter">'+(S.seen[nx.id]&&S.seen[nx.id].length?'Return to ':'Walk to ')+esc(nx.name)+'</button>':'')+
  '<h3>Your shelf</h3>'+shelf()+
  '<p class="note">You stay on this path until you miss. Each visit to a path allows one miss: it costs 1 point, the article is not won, and the lot deals it to you again. A second miss costs 1 point and sends you to the laver to wash, then the lot casts you to another path. Each article deals 1, 2 or 3 questions by lot. One question is a hard one; two or three are easier. You win the article by answering every one it deals.</p>';
  $('enter')&&($('enter').onclick=()=>startArt(nx.id));
+ $('seeb')&&($('seeb').onclick=()=>{S.view='badge';save();render();window.scrollTo(0,0)});
  app.querySelectorAll('.spot').forEach(g=>{const f=()=>{const id=g.dataset.id;if(nx&&id===nx.id)startArt(id);else showInfo(id)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  bindShelf();
 }
+const RULES='<h2>How to play</h2><ul class="rules">'+
+ '<li><b>Goal:</b> walk every piece on the path and set each one on your shelf. A full shelf earns the path\u2019s badge. Seven paths, seven badges.</li>'+
+ '<li><b>The walk:</b> the glowing piece is your next stop. Tap it, or the blue Walk button.</li>'+
+ '<li><b>The lot:</b> each piece deals 1, 2 or 3 questions. One question is a hard one (3 to 5 points); two or three are easier (1 to 3 points). Answer every one to win the piece.</li>'+
+ '<li><b>Points:</b> shown before you answer. A right answer earns them. A miss costs 1 point.</li>'+
+ '<li><b>Free miss:</b> one each time you are on a path. You stay, the piece is not won, and the lot deals it again.</li>'+
+ '<li><b>Second miss:</b> go to the laver and answer one question from anywhere in the Bible. Miss it and you wash again (\u22121 point each time) until you answer one right.</li>'+
+ '<li><b>Cast of lots:</b> after washing, the lot sends you to another path. The path you left waits where you left it.</li>'+
+ '<li><b>Manna:</b> 5 jars for each path. A jar gives part of the answer: it clears wrong choices, places words, or matches a pair. One jar per question.</li>'+
+ '<li><b>Lock in my answer:</b> checks the games where you place, sort, or light things first.</li>'+
+ '<li><b>Your shelf:</b> each piece is marked Clean, After a miss, or Washed. Tap a piece to read its study.</li>'+
+ '<li><b>Badge grade:</b> points earned out of points dealt. Gold is every answer right, then Fine Linen 92%, Blue 84%, Brass 75%, Silver 65%, Scarlet 50%, and Goats\u2019 Hair below that.</li>'+
+ '<li><b>Saving:</b> your place is saved after every answer.</li></ul><button id="shx">Close</button>';
+function showRules(){sheet.innerHTML=RULES;sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
 function bindShelf(){app.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>showInfo(b.dataset.shelf))}
 function showInfo(id){const a=ART.find(x=>x.id===id),w=S.won[id],nx=nextArt();
  sheet.innerHTML='<h2>'+esc(a.name)+'</h2><p class="note">'+esc(a.sub)+'</p><p>'+(w?({washed:'Won after washing at the laver.',miss:'Won after your one allowed miss.',clean:'Won clean, no misses.'}[w]):(nx&&nx.id===id?'This is your next stop on the walk.':'Comes later in the walk. The walk runs from the door to the altar of incense.'))+'</p><h3>Read the study</h3><p>'+a.study.map(link).join('<br>')+'</p><button id="shx">Close</button>';
@@ -128,11 +143,13 @@ function placedView(a){const w=S.won[a.id];
 
 function laverView(){
  if(S.laverQ==null){S.laverQ=freshest('laver',LAVER.map((q,i)=>i))[0];mark('laver',S.laverQ);save()}
- const q=LAVER[S.laverQ];
- app.innerHTML='<h2>The laver</h2><div class="laver"><p style="margin:0">A miss means washing before you go on. Answer one question from anywhere in the Bible. It carries no points.</p><p class="q">'+esc(q.q)+'</p><div id="game"></div><div id="fb"></div></div>';
+ const q=LAVER[S.laverQ],again=(S.laverTries||0)>0;
+ app.innerHTML='<h2>The laver</h2><div class="laver"><p style="margin:0">'+(again?'Not clean yet. Wash again: answer this one to go on. A miss here costs 1 point.':'A miss means washing before you go on. Answer one question from anywhere in the Bible. A miss here costs 1 point, and you wash again until you answer one right.')+'</p><p class="q">'+esc(q.q)+'</p><div id="game"></div><div id="fb"></div></div>';
  (GAMES[q.k||'choice'])(q,$('game'),ok=>{document.querySelectorAll('#game button').forEach(b=>b.disabled=true);
-  S.laverUsed.push(S.laverQ);S.laverQ=null;S.washed=[...new Set([...(S.washed||[]),S.pending])];S.view='cast';save();
-  $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Washed.':'Not this time, but the water still washes.')+'</b><p>'+esc(q.w)+'</p>'+(q.s?'<p class="note">Read more: '+link(q.s)+'</p>':'')+'</div><button class="go" id="nx">Cast the lot</button>';
+  S.laverUsed.push(S.laverQ);S.laverQ=null;
+  if(ok){S.laverTries=0;S.washed=[...new Set([...(S.washed||[]),S.pending])];S.view='cast'}else{S.laverTries=(S.laverTries||0)+1;S.score-=1;S.laverMiss=(S.laverMiss||0)+1}
+  save();
+  $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Washed. You are clean.':'Not clean yet. −1 point.')+'</b><p>'+esc(q.w)+'</p>'+(q.s?'<p class="note">Read more: '+link(q.s)+'</p>':'')+'</div><button class="go" id="nx">'+(ok?'Cast the lot':'Wash again')+'</button>';
   $('nx').onclick=()=>{render();window.scrollTo(0,0)}})}
 function castView(){const others=PATHS.filter(p=>p.id!=='holy');
  if(S.castTo==null){S.castTo=others[Math.floor(Math.random()*others.length)].id;save()}
@@ -147,7 +164,7 @@ function badgeView(){const p=pct(),g=grade(p);
  app.innerHTML=pathsRow()+'<h2>The Holy Place badge</h2><div class="medal" style="background:'+g[2]+';color:'+(['Blue','Scarlet',"Goats' Hair"].includes(g[0])?'#fff':'#1b1208')+'">'+esc(g[0])+'</div>'+
  '<p style="text-align:center">'+S.score+' points of '+S.dealt+' dealt ('+p+'%). '+S.misses+' miss'+(S.misses==1?'':'es')+'. Longest run without a miss: '+S.best+'.</p>'+
  '<div class="ladder">'+GRADES.map(x=>'<div class="'+(x===g?'me':'')+'"><i style="background:'+x[2]+'"></i><span>'+esc(x[0])+'</span><span>'+(x[1]==100?'every answer right':x[1]?x[1]+'% and up':'below 50%')+'</span></div>').join('')+'</div>'+
- '<h3>Your shelf</h3>'+shelf()+'<p class="note">In the full game the next badge waits on whichever path the lot gives you. Start over opens only after all seven badges.</p>';bindShelf()}
+ '<h3>Your shelf</h3>'+shelf()+'<p class="note">In the full game the next badge waits on whichever path the lot gives you. Start over opens only after all seven badges.</p><button class="go" id="fin">See the finished board</button>';bindShelf();$('fin').onclick=()=>{S.view='finished';save();render();window.scrollTo(0,0)}}
 
 // ---------- the games ----------
 const GAMES={
@@ -231,5 +248,6 @@ match(q,el,done){const L=shuf(q.pairs.map((p,i)=>({t:p[0],i}))),R=shuf(q.pairs.m
  return{manna(){const k=q.pairs.findIndex((p,k)=>!doneSet.has(k));if(k>=0)pair(k)}}}
 };
 if(S.view==='placed'){S.view='board'}
+$('ssg-rules')&&($('ssg-rules').onclick=showRules);
 render();
 }

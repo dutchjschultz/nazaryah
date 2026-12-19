@@ -1,5 +1,6 @@
 ---
-// src/pages/sanctuary-game.astro · 1218 V1
+// src/pages/sanctuary-game.astro · 1218 V2
+// V2: an always-visible Rules button (bottom right) opens a short how-to-play list.
 // V1: Walk the Sanctuary: The Badge Game. Seven paths, seven badges; the Holy Place path is open.
 // The questions and the game script are plain files in public/games/sanctuary/ (questions.js, game.js),
 // loaded inline so the game builds its board at run time. Every style is scoped under #ssg.
@@ -13,6 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
 <div id="ssg">
 <header class="top"><h1>Walk the Sanctuary: The Badge Game</h1><p>Seven paths, seven badges. The Holy Place is open now.</p></header>
+<button id="ssg-rules" class="rulesbtn" aria-label="How to play">Rules</button>
 <div class="wrap" id="ssg-app"><noscript><p>This game needs JavaScript turned on in your browser.</p></noscript></div>
 <div class="sheet" id="ssg-sheet" hidden></div>
 <footer><p>Every answer rests on a Bible verse, and the matching nazaryah.com study is linked after each answer. Your progress is saved in this browser.</p></footer>
@@ -159,5 +161,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 @media (prefers-reduced-motion:no-preference){#ssg .spot.next .ring{animation:ssgglow 1.6s ease-in-out infinite}@keyframes ssgglow{50%{stroke-opacity:.25}}}
 #ssg h1,#ssg h2,#ssg h3,#ssg p,#ssg button{font-family:Georgia,serif;text-transform:none;letter-spacing:normal;font-variant:normal}
 #ssg{display:block}
+#ssg .rulesbtn{position:fixed;right:12px;bottom:12px;z-index:60;background:#1F3864;color:#fff7e6;border-color:#1F3864;border-radius:22px;font-weight:700;box-shadow:0 3px 10px #0004}
+#ssg .rules{padding-left:18px;margin:6px 0 12px}#ssg .rules li{margin:0 0 7px;font-size:16px;line-height:1.45;list-style:disc}
+#ssg .sheet{z-index:70}
+#ssg footer{padding-bottom:76px}
 #ssg header.top h1{color:#fff7e6;font-weight:700}#ssg header.top p{color:#e6dcc4}
 </style>
