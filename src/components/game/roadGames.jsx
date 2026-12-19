@@ -1,4 +1,5 @@
-// roadGames 1218 V3.jsx
+// roadGames 1219 V4.jsx
+// V4 (Dutch 1219): new game, one wrong word: a trap stands in for the true word, and the player picks it out and locks it in.
 // V3: a wrong pair in flip match stays open four seconds; right and wrong colors are a clear green and a clear red.
 // V2: odd one out and guess the Greek or Hebrew now shuffle their choices each time.
 // V1: the Pathway games, made to keep score. Timeline, verse builder and two
@@ -13,7 +14,7 @@ const C = {
   olive: "#a9b27a",
 };
 export const bus={miss(){}};const MISS=()=>bus.miss();
-function Game({spec,onComplete,fed}){const {type,...p}=spec;const X={timeline:TimelineGame,sort:SortTheVerses,buckets:TwoBuckets,match:MatchThePair,guess:GuessTheGreek,spot:SpotTheName,builder:VerseBuilder,odd:OddOneOut,hunt:WordHunt,flip:FlipMatch}[type];return <X {...p} fed={fed} onComplete={onComplete}/>}
+function Game({spec,onComplete,fed}){const {type,...p}=spec;const X={timeline:TimelineGame,sort:SortTheVerses,buckets:TwoBuckets,match:MatchThePair,guess:GuessTheGreek,spot:SpotTheName,builder:VerseBuilder,odd:OddOneOut,hunt:WordHunt,wrong:WrongWord,flip:FlipMatch}[type];return <X {...p} fed={fed} onComplete={onComplete}/>}
 function useOnce(flag, fn) {
   const fired = useRef(false);
   useEffect(() => {
@@ -73,6 +74,24 @@ function VerseBuilder({pieces,refText,onComplete,fed}){
     {!locked&&<div style={{...S.chipPool,marginTop:'1rem'}}>{pool.filter(i=>!seq.includes(i)).map(i=><button key={i} className="wm-chip ph" onClick={()=>setSeq(s=>[...s,i])}>{pieces[i]}</button>)}</div>}
     {!locked&&<LockBtn ready={seq.length===pieces.length} onClick={()=>{if(seq.some((x,k)=>x!==k))MISS();setLocked(true)}}/>}
     {locked&&<div className="wm-fade" style={{...S.verseText,marginTop:'1rem'}}>“{pieces.join(' ')}”<div style={S.verseRef}>{refText}</div></div>}
+  </div>}
+
+/* WrongWord — a trap word stands in for the first place the true word appears. Pick it out, then lock it in. */
+const bare=w=>w.toLowerCase().replace(/[^a-z]/g,'');
+function WrongWord({passage,refText,from,to,onComplete,fed}){
+  const [words]=useState(()=>{let hit=false;return passage.split(/\s+/).map(t=>{if(hit||bare(t)!==bare(from))return{t};hit=true;return{t:t.replace(new RegExp(from,'i'),to),was:t,trap:true}})});
+  const [sel,setSel]=useState(-1),[locked,setLocked]=useState(false);
+  useOnce(locked,onComplete);
+  const [gone]=useState(()=>{const o=shuffle(words.map((w,i)=>i).filter(i=>!words[i].trap));return new Set(o.slice(0,Math.floor(o.length*2/3)))});
+  const out=i=>fed&&gone.has(i);
+  useEffect(()=>{if(fed&&gone.has(sel))setSel(-1)},[fed]);
+  const strip=w=>w.replace(/^[^A-Za-z]+|[.,;:?!)]+$/g,'');
+  const trap=words.find(w=>w.trap);
+  return <div style={S.gameBox}>
+    <div style={{...S.verseText,fontStyle:'normal',fontFamily:"'Spectral', serif"}}>{words.map((w,i)=>{const on=sel===i,right=locked&&w.trap,bad=locked&&on&&!w.trap;return <React.Fragment key={i}>{i?' ':''}<button className="wm-word" aria-pressed={on} disabled={locked||out(i)} style={{...S.word,color:right||bad||on?C.bg:C.cream,background:right?C.green:bad?C.red:on?C.amber:'transparent',opacity:!locked&&out(i)?0.3:1,textDecoration:!locked&&out(i)?'line-through':'none'}} onClick={()=>setSel(i)}>{w.t}</button></React.Fragment>})}</div>
+    <div style={S.verseRef}>{refText}</div>
+    {!locked&&<LockBtn ready={sel>=0} onClick={()=>{if(!words[sel].trap)MISS();setLocked(true)}}/>}
+    {locked&&<div className="wm-fade" style={{...S.feedback,color:C.green}}>The wrong word was “{strip(trap.t)}.” The verse says “{strip(trap.was)}.”</div>}
   </div>}
 
 function TwoBuckets({items,buckets,onComplete,fed}){

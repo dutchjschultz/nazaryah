@@ -1,4 +1,5 @@
-// roadApp 1218 V5.jsx
+// roadApp 1219 V6.jsx
+// V6: manna wording for the wrong-word game.
 // V5 (Dutch 1218): find the water before it dries up. The rock hides under one camp and flows only for the first five camps played.
 //     A win marks one unplayed camp as dry ground. Reach the rock in time and choose: speak (easier, +2, a miss costs nothing)
 //     or strike (harder, +5, a miss costs 5). Replaces "counts double". Bonus questions live in eden-to-patmos-rock.js.
@@ -57,7 +58,7 @@ function bar(){const q=Q[cur],l=left(),f=q.g.type=='flip';
  $('slips').textContent=f?(l<0?'Out of turns. Finish it and see the answer.':`Wrong turns left: ${l}`):q.g.type=='match'?(l<0?'Missed. Finish it and see the answer.':`Slips left: ${l}`):'';$('slips').className=l<0?'out':'';
  $('manna').textContent=st.fed[cur]?'Manna eaten here':`Eat manna (${st.manna} left)`;$('manna').disabled=!!st.fed[cur]||!st.manna||l<0}
 $('manna').onclick=()=>{const q=Q[cur];if(st.fed[cur]||!st.manna||done)return;st.manna--;st.fed[cur]=1;bar();render();
- $('how').textContent={guess:'Manna took away a wrong word.',flip:'Manna gave you two more wrong turns.',match:'Manna gave you one more slip.',spot:'Manna took a wrong choice away from every phrase.',sort:'Manna took a wrong choice away from every line.',timeline:'Manna put the first and last pieces in place.',builder:'Manna placed the first two phrases.',buckets:'Manna answered two lines for you.',odd:'Manna took one away from every round.',hunt:'Manna dimmed most of the wrong words.'}[q.g.type];save()};
+ $('how').textContent={guess:'Manna took away a wrong word.',flip:'Manna gave you two more wrong turns.',match:'Manna gave you one more slip.',spot:'Manna took a wrong choice away from every phrase.',sort:'Manna took a wrong choice away from every line.',timeline:'Manna put the first and last pieces in place.',builder:'Manna placed the first two phrases.',buckets:'Manna answered two lines for you.',odd:'Manna took one away from every round.',hunt:'Manna dimmed most of the wrong words.',wrong:'Manna struck out most of the words that belong.'}[q.g.type];save()};
 const link=s=>`<a href="/${S[s][0]}/" target="_blank" rel="noopener">${S[s][1]}</a>`;
 function finishOne(){if(done)return;const q=Q[cur],ok=left()>=0;done=true;const hot=lit(),g=ok?q.p*(hot?2:1):hot?0:-q.p;
  st.res[cur]=g;st.streak=ok&&!hot?st.streak+1:0;const last=n()>=N,l0=laps();st.used[cur]=(st.used[cur]||0)+1;if(laps()>l0)st.lap=1;const water=tide(ok);if(last)st.hist.push(total()*M);save();head();$('act').hidden=true;$('fire2').innerHTML=fire();
