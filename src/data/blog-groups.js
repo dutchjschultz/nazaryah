@@ -1,4 +1,5 @@
-// blog-groups 1216 V109.js
+// blog-groups 1220 V110.js
+// V110 (Three Letters Etsy Package 1220 V1): the-hook-between-them, i-will-and-he-shall, in-his-fathers-name join the-root (category The Root). Map total 269 -> 272.
 // V109 (Put an M on It 1216 V1): put-an-m-on-it joins the-root (category The Root). Map total 268 -> 269.
 // V108 (Backward Humility Etsy Package 1214 V1): the Backward Humility trilogy — a-summons-not-a-home, the-heel-grabber-within, saints-not-sinners — joins buried-in-plain-sight (category Buried in Plain Sight). Map total 265 -> 268.
 // V107 (What the Trinity Takes Away 1212 V1): what-the-trinity-takes-away joins the-counterfeit-throne (category The Counterfeit Throne). Map total 264 -> 265.
@@ -573,6 +574,9 @@ export const POST_GROUP = {
   'the-heel-grabber-within': 'buried-in-plain-sight',
   'saints-not-sinners': 'buried-in-plain-sight',
   'put-an-m-on-it': 'the-root',
+  'the-hook-between-them': 'the-root',
+  'i-will-and-he-shall': 'the-root',
+  'in-his-fathers-name': 'the-root',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;

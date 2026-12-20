@@ -1,8 +1,8 @@
-// spotlight 1216 V6.js
-// V6: Trinity moves to the LEFT as the main idea; the letters turn on the RIGHT as
-//     its detail in the Hebrew. LETTERS also fills the band on /hebrew. The sixth
-//     letter is named Waw, as everywhere else on the site.
-// V5 and earlier were never loaded. V1 (1212): What the Trinity Takes Away, alone.
+// spotlight 1220 V7.js
+// V7: Waw is the main letter, and it stays. A "Choose a letter" menu in the letter half
+//     lets the reader switch to any other loaded letter. The 3-day turn is retired.
+//     Bet added; the Waw and Aleph wording follows the revised studies.
+// V6 (1216): Trinity left, letters right. V1 (1212): What the Trinity Takes Away, alone.
 
 export const TZ = "America/Chicago";
 
@@ -17,37 +17,49 @@ export const TRINITY = {
   end:    null,           // null = stays up; or the first day NOT shown
 };
 
-// RIGHT SIDE, the detail. One entry per letter, shown in this order, then back to the top.
-// An entry is skipped until its post exists in src/content/posts, so a letter
-// can be added here before its study is loaded.
-export const TURN_DAYS  = 3;
-export const TURN_START = "2026-12-16";   // day one of the first entry
+// RIGHT SIDE, the detail. MAIN_LETTER is the one every visitor sees first; to change
+// it, put another key here. The menu lists every letter below whose post exists in
+// src/content/posts, so a letter can be added here before its study is loaded.
+export const MAIN_LETTER = "waw";
 
 export const LETTERS_KICKER = "NOW SEE IT IN THE HEBREW";
 
+// Alphabet order. This is the order in the menu and on /hebrew.
 export const LETTERS = [
   {
+    key:    "aleph",
+    slug:   "i-will-and-he-shall",
+    letter: "א",
+    name:   "Aleph and Yod",
+    title:  "I Will and He Shall",
+    deck:   "Change one letter, and the Father is speaking of His Son.",
+    cta:    "See Who Is Speaking",
+  },
+  {
+    key:    "bet",
+    slug:   "in-his-fathers-name",
+    letter: "ב",
+    name:   "Bet",
+    title:  "In His Father's Name",
+    deck:   "The name belongs to the Father. The Son came in it.",
+    cta:    "See Whose Name It Is",
+  },
+  {
+    key:    "waw",
+    slug:   "the-hook-between-them",
+    letter: "ו",
+    name:   "Waw",
+    title:  "The Hook Between Them",
+    deck:   "The Father on one side, His people on the other, the Son between.",
+    cta:    "See What Joins Them",
+  },
+  {
+    key:    "mem",
     slug:   "put-an-m-on-it",
     letter: "מ",
     name:   "Mem",
     title:  "Put an M on It",
     deck:   "The Father is the word. The Son is the letter that carries it.",
     cta:    "See How It Works",
-  },
-  {
-    slug:   "i-will-and-he-shall",
-    letter: "א",
-    name:   "Aleph",
-    title:  "I Will and He Shall",
-    deck:   "Change one letter, and the Father is speaking of His Son.",
-    cta:    "See Who Is Speaking",
-  },
-  {
-    slug:   "the-hook-between-them",
-    letter: "ו",
-    name:   "Waw",
-    title:  "The Hook Between Them",
-    deck:   "Nobody thinks the bread is the butter.",
-    cta:    "See What Holds Them",
   },
 ];
