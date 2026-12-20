@@ -1,4 +1,5 @@
-// blog-groups 1220 V110.js
+// blog-groups 1220 V111.js
+// V111 (The Christian Suit Etsy Package 1220 V1): the-christian-suit joins buried-in-plain-sight (category Buried in Plain Sight). Map total 272 -> 273.
 // V110 (Three Letters Etsy Package 1220 V1): the-hook-between-them, i-will-and-he-shall, in-his-fathers-name join the-root (category The Root). Map total 269 -> 272.
 // V109 (Put an M on It 1216 V1): put-an-m-on-it joins the-root (category The Root). Map total 268 -> 269.
 // V108 (Backward Humility Etsy Package 1214 V1): the Backward Humility trilogy — a-summons-not-a-home, the-heel-grabber-within, saints-not-sinners — joins buried-in-plain-sight (category Buried in Plain Sight). Map total 265 -> 268.
@@ -573,6 +574,7 @@ export const POST_GROUP = {
   'a-summons-not-a-home': 'buried-in-plain-sight',
   'the-heel-grabber-within': 'buried-in-plain-sight',
   'saints-not-sinners': 'buried-in-plain-sight',
+  'the-christian-suit': 'buried-in-plain-sight',
   'put-an-m-on-it': 'the-root',
   'the-hook-between-them': 'the-root',
   'i-will-and-he-shall': 'the-root',
