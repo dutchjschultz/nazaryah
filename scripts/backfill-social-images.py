@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-backfill-social-images  1221 V27
+backfill-social-images  1222 V28
+V28: `sanctuary-game-kids` kicker GAME (Sanctuary Kids 1222 V1).
 V27: `eden-to-patmos-kids` kicker GAME (Eden Kids 1221 V1).
 V26: `sanctuary-game` kicker GAME (Sanctuary game 1218 V1), beside eden-to-patmos.
 V25: `eden-to-patmos` kicker GAME (Dutch 1217) — the trivia game, not a study.
@@ -213,7 +214,7 @@ def kicker_for(rel):
         return "FOUNDATION"
     if rel.startswith("torah/testimonies/"):
         return "TESTIMONY"
-    if rel in ("eden-to-patmos", "eden-to-patmos-kids", "sanctuary-game"):
+    if rel in ("eden-to-patmos", "eden-to-patmos-kids", "sanctuary-game", "sanctuary-game-kids"):
         return "GAME"
     if rel == "watchmans-desk" or rel.startswith("watchmans-desk/"):
         return "The Watchman's Desk"

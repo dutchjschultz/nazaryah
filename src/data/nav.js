@@ -1,4 +1,5 @@
-// nav 1222 V27.js
+// nav 1222 V28.js
+// V28 (Sanctuary Kids 1222 V1): the Kids Game line under Walk the Sanctuary opens /sanctuary-game-kids.
 // V27 (Eden Kids 1222 V3): the Kids Game line under Eden to Patmos now names all twelve places.
 // V26 (Eden Kids 1221 V2): the Kids Game line under Eden to Patmos now names Eden and The Ark, 40 questions each.
 // V25 (Dutch 1221): one Games tab replaces Walk the Sanctuary and Play: Eden to Patmos and Walk the Sanctuary, each with an Adult Game and a Kids Game, then The Sanctuary in Pictures (/sanctuary) set apart as a study. It also stays in Restored Truth.
@@ -95,7 +96,7 @@ const gameGroups = [
     label: 'Walk the Sanctuary',
     links: [
       { label: 'The Badge Game', menu: 'Adult Game', href: '/sanctuary-game', desc: 'Walk the seven paths of the sanctuary and earn a badge on each.' },
-      { label: 'Walk the Sanctuary Kids', menu: 'Kids Game', desc: 'Coming soon.' },
+      { label: 'Walk the Sanctuary Kids', menu: 'Kids Game', href: '/sanctuary-game-kids', desc: 'Color in the Holy Place, with 40 questions for young readers.' },
     ],
   },
   {
