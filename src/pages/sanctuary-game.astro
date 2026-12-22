@@ -1,21 +1,23 @@
 ---
-// src/pages/sanctuary-game.astro · 1219 V4
+// src/pages/sanctuary-game.astro · 1222 V5
+// V5: the Most Holy Place path opens (public/games/sanctuary/most-board.jpg); the page names both open paths.
 // V4: the Holy Place board is a painted picture (public/games/sanctuary/holy-board.jpg); styles for its grey picture, piece outlines and labels.
 // V3: style for the one-wrong-word game (struck-out words after manna).
 // V2: an always-visible Rules button (bottom right) opens a short how-to-play list.
 // V1: Walk the Sanctuary: The Badge Game. Seven paths, seven badges; the Holy Place path is open.
 // The questions and the game script are plain files in public/games/sanctuary/ (questions.js, game.js),
 // loaded inline so the game builds its board at run time. Every style is scoped under #ssg.
-// Progress lives in the player's browser: nazaryah_sanctuary_game_holy and nazaryah_sanctuary_game_history. Never rename them.
+// Progress lives in the player's browser: nazaryah_sanctuary_game_holy, nazaryah_sanctuary_game_history,
+// nazaryah_sanctuary_game_current and one nazaryah_sanctuary_game_<path> per newer path. Never rename them.
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="Walk the Sanctuary: The Badge Game | Nazaryah"
-  description="Walk the tabernacle piece by piece. Light the lamps, build the verse, wash at the laver when you miss, and earn the Holy Place badge."
+  description="Walk the tabernacle piece by piece. Light the lamps, build the verse, wash at the laver when you miss, and earn a badge on each path."
 >
 <div id="ssg">
-<header class="top"><h1>Walk the Sanctuary: The Badge Game</h1><p>Seven paths, seven badges. The Holy Place is open now.</p></header>
+<header class="top"><h1>Walk the Sanctuary: The Badge Game</h1><p>Seven paths, seven badges. Open now: the Holy Place and the Most Holy Place.</p></header>
 <button id="ssg-rules" class="rulesbtn" aria-label="How to play">Rules</button>
 <div class="wrap" id="ssg-app"><noscript><p>This game needs JavaScript turned on in your browser.</p></noscript></div>
 <div class="sheet" id="ssg-sheet" hidden></div>

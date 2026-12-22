@@ -1,5 +1,8 @@
-// sanctuary-game 1219 V4.js
-// V4: the Holy Place board is the painted picture (holy-board.jpg); pieces grey until won. V3: new one-wrong-word game (wrong). V2: Rules button, wash again at the laver until clean, See the finished board after the badge. V1: Holy Place path open.
+// sanctuary-game 1222 V5.js
+// V5: the game opens a second path, the Most Holy Place, on Dutch's painted board (most-board.jpg). Each path keeps its own saved game
+// (nazaryah_sanctuary_game_holy stays the Holy Place key; new paths use nazaryah_sanctuary_game_<path>; nazaryah_sanctuary_game_current remembers where the player stands).
+// Load fix (1222): a V4 save resting on the lot screen may name a path not open yet; the lot is cast again. Keep this in the next version.
+// The cast of lots lands only on open paths; after a badge the player casts the lot for the next one. V4: painted Holy Place board. V3: one-wrong-word game. V2: Rules, wash again, finished board. V1: Holy Place.
 {
 const KEY='nazaryah_sanctuary_game_holy';
 const URL='/';
@@ -9,14 +12,22 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const link=k=>'<a href="'+URL+SRC[k][0]+'" target="_blank" rel="noopener">'+esc(SRC[k][1])+'</a>';
 const fresh=()=>({score:0,dealt:0,manna:5,won:{},seen:{},laverUsed:[],run:null,view:'board',misses:0,streak:0,best:0,done:false});
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+// Each path keeps its own saved game. The Holy Place keeps its first key so earlier saves still work.
+const KEYP='nazaryah_sanctuary_game_',CKEY=KEYP+'current';
+const keyOf=p=>p==='holy'?KEY:KEYP+p;
+const ST={},load=p=>{if(!ST[p]){try{ST[p]=JSON.parse(localStorage.getItem(keyOf(p)))||fresh()}catch(e){ST[p]=fresh()}}return ST[p]};
+let CUR='holy';try{CUR=localStorage.getItem(CKEY)||'holy'}catch(e){}
+if(!PA[CUR])CUR='holy';
+let S=load(CUR),ART=PA[CUR];
+const pathOf=id=>PATHS.find(p=>p.id===id);
+const switchTo=p=>{CUR=p;S=load(p);ART=PA[p];try{localStorage.setItem(CKEY,p)}catch(e){}};
+const openPaths=()=>PATHS.filter(p=>p.id!==CUR&&PA[p.id]&&!load(p.id).done);
 const HKEY='nazaryah_sanctuary_game_history';let H;try{H=JSON.parse(localStorage.getItem(HKEY))||{n:0}}catch(e){H={n:0}}
 // H keeps when each question was last dealt, across replays, so fresh questions come first and repeats come late.
 const mark=(id,i)=>{H.n++;(H[id]=H[id]||{})[i]=H.n;try{localStorage.setItem(HKEY,JSON.stringify(H))}catch(e){}};
 const age=(id,i)=>(H[id]&&H[id][i])||0;
 const freshest=(id,l)=>shuf(l).sort((x,y)=>age(id,x)-age(id,y));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(keyOf(CUR),JSON.stringify(S));localStorage.setItem(CKEY,CUR)}catch(e){}};
 const nextArt=()=>ART.find(a=>!S.won[a.id]);
 const pct=()=>S.dealt?Math.max(0,Math.round(100*S.score/S.dealt)):0;
 const grade=p=>GRADES.find(g=>p>=g[1]);
@@ -32,36 +43,49 @@ vessels:'<g fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"><path d="M8 26h24
 incense:'<g><path d="M14 44h32l-4 8H18z" fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"/><circle cx="24" cy="42" r="3" fill="#f3efe4"/><circle cx="31" cy="41" r="3" fill="#cfc3a6"/><circle cx="37" cy="42" r="3" fill="#a89270"/></g><path d="M30 38c-6-6 6-10 0-16s6-10 0-16" stroke="#d8d4cc" stroke-width="3" fill="none" stroke-linecap="round"/>',
 incensealtar:'<g><rect x="16" y="22" width="28" height="32" fill="#d9b25c" stroke="#7a5a1c" stroke-width="1.5"/><rect x="13" y="20" width="34" height="4" fill="#f0cf73"/><path d="M14 20l2-6 2 6M42 20l2-6 2 6" fill="#d9b25c" stroke="#7a5a1c"/></g><path d="M30 18c-5-4 5-7 0-11" stroke="#d8d4cc" stroke-width="3" fill="none" stroke-linecap="round"/>'
 };
-const icon=(id,size)=>'<svg viewBox="0 0 60 60" width="'+(size||46)+'" height="'+(size||46)+'" aria-hidden="true">'+ICON[id]+'</svg>';
+const icon=(id,size)=>{const z=size||46;if(ICON[id])return '<svg viewBox="0 0 60 60" width="'+z+'" height="'+z+'" aria-hidden="true">'+ICON[id]+'</svg>';
+ const B=BOARDS[CUR],pts=B.ply[id].split(/[ |]/).map(t=>t.split(',').map(Number)),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sz=Math.max(x1-x0,y1-y0)+20;
+ return '<svg viewBox="'+Math.round((x0+x1-sz)/2)+' '+Math.round((y0+y1-sz)/2)+' '+sz+' '+sz+'" width="'+z+'" height="'+z+'" aria-hidden="true"><image href="'+B.img+'" width="'+B.w+'" height="'+B.h+'"/></svg>'};
 const POS={door:[180,452],lampstand:[84,250],oil:[84,360],table:[276,262],bread:[276,172],vessels:[276,360],incense:[180,230],incensealtar:[180,130]};
 // Holy Place board: the painted picture (1219 V9). Every piece shows in grey until won; won pieces show in color.
-const BOARDIMG='/games/sanctuary/holy-board.jpg';
+const IMGDIR='/games/sanctuary/';
+const BOARDIMG=IMGDIR+'holy-board.jpg';
 const PLY={door:'70,628 470,628 470,1035 70,1035|985,628 1385,628 1385,1035 985,1035|690,628 760,628 760,1035 690,1035',
  lampstand:'275,220 555,220 555,492 275,492',oil:'270,455 455,455 455,615 270,615',
  table:'922,405 1248,405 1248,575 922,575',bread:'958,218 1118,218 1118,318 958,322',
  vessels:'995,312 1118,312 1118,220 1192,220 1192,352 1162,352 1162,405 995,405',
  incensealtar:'632,178 818,178 818,430 632,430',incense:'668,0 782,0 782,176 668,176'};
-const LBL={door:[723,690],lampstand:[415,204],oil:[362,646],table:[1085,606],bread:[985,204],vessels:[1078,440],incensealtar:[725,462],incense:[725,120]};
-function boardSVG(){
+const LBL0={door:[723,690],lampstand:[415,204],oil:[362,646],table:[1085,606],bread:[985,204],vessels:[1078,440],incensealtar:[725,462],incense:[725,120]};
+// Most Holy Place board: Dutch's painted picture (1221 V1, 1122 x 1402).
+const BOARDS={holy:{img:BOARDIMG,w:1447,h:1087,ply:PLY,lbl:LBL0,walk:'The walk runs from the door to the altar of incense.'},
+ most:{img:IMGDIR+'most-board.jpg',w:1122,h:1402,walk:'The walk runs from the inner veil to Aaron\u2019s rod.',
+  ply:{veil:'0,895 480,895 480,1372 0,1372|640,895 1122,895 1122,1372 640,1372',ark:'205,620 895,620 895,935 205,935',
+   mercyseat:'180,305 940,305 940,374 180,374',cherubim:'205,28 455,28 455,308 205,308|667,28 917,28 917,308 667,308',
+   staves:'28,758 205,758 205,852 28,852|895,758 1092,758 1092,852 895,852',tables:'280,450 506,450 506,615 280,615',
+   manna:'514,488 680,488 680,615 514,615',rod:'684,382 832,382 832,612 684,612'},
+  lbl:{veil:[560,1000],ark:[550,720],mercyseat:[560,352],cherubim:[560,60],staves:[116,742],tables:[393,440],manna:[597,478],rod:[770,412]},
+  fs:40,short:{veil:'Inner Veil',ark:'Ark',mercyseat:'Mercy Seat',cherubim:'Cherubims',staves:'Staves',tables:'Two Tables',manna:'Pot of Manna',rod:'Aaron\u2019s Rod'}}};
+function boardSVG(){const B=BOARDS[CUR],PLY=B.ply,LBL=B.lbl,P=pathOf(CUR);
  const nx=nextArt(),allWon=!nx,won=ART.filter(a=>S.won[a.id]);
  const poly=id=>PLY[id].split('|').map(p=>'<polygon points="'+p+'"/>').join('');
- let s='<svg viewBox="0 0 1447 1087" role="img" aria-label="The Holy Place with its eight pieces">';
+ let s='<svg viewBox="0 0 '+B.w+' '+B.h+'" role="img" aria-label="'+esc(P.name)+' with its '+ART.length+' pieces">';
  s+='<defs><clipPath id="wonclip">'+won.map(a=>poly(a.id)).join('')+'</clipPath></defs>';
- s+='<image href="'+BOARDIMG+'" width="1447" height="1087"'+(allWon?'':' class="greyimg"')+'/>';
- if(!allWon&&won.length)s+='<image href="'+BOARDIMG+'" width="1447" height="1087" clip-path="url(#wonclip)"/>';
- ART.forEach((a,i)=>{const cls=S.won[a.id]?'won':(nx&&nx.id===a.id?'next':'later'),[x,y]=LBL[a.id],t=(i+1)+'. '+a.name.replace(/^The /,'').replace(' and the Drink Offering','');
-  s+='<g class="spot '+cls+'" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.name)+'">'+PLY[a.id].split('|').map(p=>'<polygon class="ring" points="'+p+'"/>').join('')+'<text x="'+x+'" y="'+y+'">'+esc(t)+'</text></g>'});
+ s+='<image href="'+B.img+'" width="'+B.w+'" height="'+B.h+'"'+(allWon?'':' class="greyimg"')+'/>';
+ if(!allWon&&won.length)s+='<image href="'+B.img+'" width="'+B.w+'" height="'+B.h+'" clip-path="url(#wonclip)"/>';
+ ART.forEach((a,i)=>{const cls=S.won[a.id]?'won':(nx&&nx.id===a.id?'next':'later'),[x,y]=LBL[a.id],t=(i+1)+'. '+((B.short&&B.short[a.id])||a.name.replace(/^The /,'').replace(' and the Drink Offering',''));
+  s+='<g class="spot '+cls+'" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.name)+'">'+PLY[a.id].split('|').map(p=>'<polygon class="ring" points="'+p+'"/>').join('')+'<text x="'+x+'" y="'+y+'"'+(B.fs?' style="font-size:'+B.fs+'px"':'')+'>'+esc(t)+'</text></g>'});
  return s+'</svg>';
 }
 function shelf(){return '<div class="shelf">'+ART.map(a=>{const w=S.won[a.id];return '<button class="slot'+(w?' full'+(w=='washed'?' washed':''):'')+'" data-shelf="'+a.id+'">'+icon(a.id)+'<span>'+esc(a.name.replace(/^The /,'').replace(' and the Drink Offering',''))+'</span>'+(w?'<em>'+({washed:'Washed',miss:'After a miss',clean:'Clean'}[w])+'</em>':'')+'</button>'}).join('')+'</div>'}
-function stats(){return '<div class="stats"><div class="stat"><b>'+S.score+'</b><small>points</small></div><div class="stat"><b>'+Object.keys(S.won).length+'/8</b><small>on the shelf</small><small style="display:block">'+(S.slip?'free miss used':'1 free miss')+'</small></div><div class="stat"><small>manna</small><div class="jars">'+[0,1,2,3,4].map(i=>'<i class="'+(i<S.manna?'':'used')+'"></i>').join('')+'</div></div></div>'}
-function pathsRow(){return '<div class="paths" aria-label="The seven paths">'+PATHS.map(p=>'<span class="'+(p.id=='holy'?'on':'')+'">'+esc(p.name)+(p.id=='holy'?'':' · locked')+'</span>').join('')+'</div>'}
+function stats(){return '<div class="stats"><div class="stat"><b>'+S.score+'</b><small>points</small></div><div class="stat"><b>'+Object.keys(S.won).length+'/'+ART.length+'</b><small>on the shelf</small><small style="display:block">'+(S.slip?'free miss used':'1 free miss')+'</small></div><div class="stat"><small>manna</small><div class="jars">'+[0,1,2,3,4].map(i=>'<i class="'+(i<S.manna?'':'used')+'"></i>').join('')+'</div></div></div>'}
+function pathsRow(){return '<div class="paths" aria-label="The seven paths">'+PATHS.map(p=>'<span class="'+(p.id==CUR?'on':'')+'">'+esc(p.name)+(p.id==CUR?' · you are here':!PA[p.id]?' · being built':load(p.id).done?' · badge earned':'')+'</span>').join('')+'</div>'}
 
 // ---------- views ----------
 function render(){
+ if(S.view==='cast')return castView();
  if(S.done&&S.view!=='finished'){return badgeView()}
  if(S.view==='laver')return laverView();
- if(S.view==='cast')return castView();
  if(S.run)return runView();
  const nx=nextArt();
  app.innerHTML=pathsRow()+stats()+'<div class="board" id="bd">'+boardSVG()+'</div>'+
@@ -78,7 +102,7 @@ function render(){
 // View the boards: look at every path's board; only the cast of lots after a washing changes which one you play.
 function showBoards(){
  sheet.innerHTML='<h2>The seven boards</h2><p class="note">You can look at every board. You play the one you are on until a miss sends you to the laver, and then the lot decides where you walk next.</p>'+
- PATHS.map(p=>'<h3>'+esc(p.name)+(p.id==='holy'?' (open now)':'')+'</h3>'+(p.id==='holy'?'<img src="'+BOARDIMG+'" alt="The Holy Place board" style="width:100%;height:auto;border-radius:4px;border:2px solid #d9b25c">':'<p class="note">This board is still being painted, and its questions are being built.</p>')).join('')+'<button id="shx">Close</button>';
+ PATHS.map(p=>'<h3>'+esc(p.name)+(p.id===CUR?' (you are here)':PA[p.id]?' (open)':'')+'</h3>'+(BOARDS[p.id]&&PA[p.id]?'<img src="'+BOARDS[p.id].img+'" alt="'+esc(p.name)+' board" style="width:100%;height:auto;border-radius:4px;border:2px solid #d9b25c">':'<p class="note">This board is still being painted, and its questions are being built.</p>')).join('')+'<button id="shx">Close</button>';
  sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
 const RULES='<h2>How to play</h2><ul class="rules">'+
  '<li><b>Goal:</b> walk every piece on the path and set each one on your shelf. A full shelf earns the path\u2019s badge. Seven paths, seven badges.</li>'+
@@ -88,7 +112,8 @@ const RULES='<h2>How to play</h2><ul class="rules">'+
  '<li><b>Points:</b> shown before you answer. A right answer earns them. A miss costs 1 point.</li>'+
  '<li><b>Free miss:</b> one each time you are on a path. You stay, the piece is not won, and the lot deals it again.</li>'+
  '<li><b>Second miss:</b> go to the laver and answer one question from anywhere in the Bible. Miss it and you wash again (\u22121 point each time) until you answer one right.</li>'+
- '<li><b>Cast of lots:</b> after washing, the lot sends you to another path. The path you left waits where you left it.</li>'+
+ '<li><b>Cast of lots:</b> after washing, the lot sends you to another open path. The path you left waits where you left it. Paths still being built are passed over.</li>'+
+ '<li><b>After a badge:</b> cast the lot to walk to the next open path.</li>'+
  '<li><b>Manna:</b> 5 jars for each path. A jar gives part of the answer: it clears wrong choices, places words, or matches a pair. One jar per question.</li>'+
  '<li><b>Lock in my answer:</b> checks the games where you place, sort, light, or pick out a wrong word first.</li>'+
  '<li><b>Your shelf:</b> each piece is marked Clean, After a miss, or Washed. Tap a piece to read its study.</li>'+
@@ -97,7 +122,7 @@ const RULES='<h2>How to play</h2><ul class="rules">'+
 function showRules(){sheet.innerHTML=RULES;sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
 function bindShelf(){app.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>showInfo(b.dataset.shelf))}
 function showInfo(id){const a=ART.find(x=>x.id===id),w=S.won[id],nx=nextArt();
- sheet.innerHTML='<h2>'+esc(a.name)+'</h2><p class="note">'+esc(a.sub)+'</p><p>'+(w?({washed:'Won after washing at the laver.',miss:'Won after your one allowed miss.',clean:'Won clean, no misses.'}[w]):(nx&&nx.id===id?'This is your next stop on the walk.':'Comes later in the walk. The walk runs from the door to the altar of incense.'))+'</p><h3>Read the study</h3><p>'+a.study.map(link).join('<br>')+'</p><button id="shx">Close</button>';
+ sheet.innerHTML='<h2>'+esc(a.name)+'</h2><p class="note">'+esc(a.sub)+'</p><p>'+(w?({washed:'Won after washing at the laver.',miss:'Won after your one allowed miss.',clean:'Won clean, no misses.'}[w]):(nx&&nx.id===id?'This is your next stop on the walk.':'Comes later in the walk. '+BOARDS[CUR].walk))+'</p><h3>Read the study</h3><p>'+a.study.map(link).join('<br>')+'</p><button id="shx">Close</button>';
  sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus()}
 
 function startArt(id){sheet.hidden=true;S.redeal=null;const a=ART.find(x=>x.id===id),n=1+Math.floor(Math.random()*3);
@@ -121,7 +146,7 @@ function runView(){const r=S.run,a=ART.find(x=>x.id===r.id);
  const qi=r.deal[r.pos],q=a.q[qi];
  app.innerHTML='<div class="qhead"><span>'+esc(a.name)+' · question '+(r.pos+1)+' of '+r.deal.length+'</span><span>'+q.p+' pt <span class="pips">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=q.p?'f':'')+'"></i>').join('')+'</span></span></div>'+
  '<div class="card"><p class="note" style="margin:0">The lot dealt a '+q.p+'-point question.</p><p class="q">'+esc(q.q)+'</p><div id="game"></div><div class="tools"><button id="manna">Use manna ('+S.manna+' left)</button><button id="lock" hidden>Lock in my answer</button></div><div id="fb"></div></div>'+
- '<p class="note">Points on this path: '+S.score+'. Articles on the shelf: '+Object.keys(S.won).length+'/8.</p>';
+ '<p class="note">Points on this path: '+S.score+'. Articles on the shelf: '+Object.keys(S.won).length+'/'+ART.length+'.</p>';
  const G=GAMES[q.k](q,$('game'),ok=>finish(q,ok));
  const mb=$('manna');mb.disabled=!S.manna||r.manna||!G.manna;
  mb.onclick=()=>{if(!S.manna||r.manna)return;S.manna--;r.manna=true;save();G.manna();mb.disabled=true;mb.textContent='Manna used ('+S.manna+' left)'};
@@ -158,20 +183,22 @@ function laverView(){
   save();
   $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Washed. You are clean.':'Not clean yet. −1 point.')+'</b><p>'+esc(q.w)+'</p>'+(q.s?'<p class="note">Read more: '+link(q.s)+'</p>':'')+'</div><button class="go" id="nx">'+(ok?'Cast the lot':'Wash again')+'</button>';
   $('nx').onclick=()=>{render();window.scrollTo(0,0)}})}
-function castView(){const others=PATHS.filter(p=>p.id!=='holy');
- if(S.castTo==null){S.castTo=others[Math.floor(Math.random()*others.length)].id;save()}
- app.innerHTML='<h2>The lot is cast</h2><p>You leave the Holy Place. The lot decides which path you walk next.</p><div class="castlist">'+others.map(p=>'<div id="c_'+p.id+'">'+esc(p.name)+' <span class="note">('+p.n+' articles)</span></div>').join('')+'</div><p id="cm" class="q">&nbsp;</p><button class="go" id="cg" disabled>Return to the Holy Place</button>';
- const land=PATHS.find(p=>p.id===S.castTo);let k=0;const steps=still?0:14;
+function castView(){const others=PATHS.filter(p=>p.id!==CUR),open=openPaths(),here=pathOf(CUR);
+ if(S.castTo==null||!PA[S.castTo]){S.castTo=open.length?open[Math.floor(Math.random()*open.length)].id:CUR;save()}
+ const land=pathOf(S.castTo),stay=S.castTo===CUR;
+ const tag=p=>!PA[p.id]?'still being built':load(p.id).done?'badge earned':p.n+' articles';
+ app.innerHTML='<h2>The lot is cast</h2><p>You leave '+esc(here.name.replace(/^The /,'the '))+'. The lot decides which path you walk next. Paths still being built, and paths whose badge you have earned, are passed over.</p><div class="castlist">'+others.map(p=>'<div id="c_'+p.id+'">'+esc(p.name)+' <span class="note">('+tag(p)+')</span></div>').join('')+'</div><p id="cm" class="q">&nbsp;</p><button class="go" id="cg" disabled>'+(stay?'Return to ':'Walk to ')+esc(land.name.replace(/^The /,'the '))+'</button>';
+ let k=0;const steps=still?0:14;
  const spin=()=>{document.querySelectorAll('.castlist div').forEach(d=>d.classList.remove('hit'));
   if(k<steps){$('c_'+others[k%others.length].id).classList.add('hit');k++;setTimeout(spin,90+k*10)}
-  else{$('c_'+land.id).classList.add('hit');$('cm').textContent='The lot fell to '+land.name+'. Its path is still being built, so for now the lot brings you back to the Holy Place, which waits where you left it.';$('cg').disabled=false}};
- spin();$('cg').onclick=()=>{S.castTo=null;S.slip=false;S.view='board';save();render();window.scrollTo(0,0)}}
+  else{if(!stay)$('c_'+land.id).classList.add('hit');$('cm').textContent=stay?'No other open path is ready yet, so the lot brings you back to '+here.name.replace(/^The /,'the ')+', which waits where you left it.':'The lot fell to '+land.name+'.'+(S.done?'':' '+here.name+' waits where you left it.');$('cg').disabled=false}};
+ spin();$('cg').onclick=()=>{const to=S.castTo;S.castTo=null;S.view=S.done?'finished':'board';save();if(to!==CUR)switchTo(to);S.slip=false;if(S.view==='cast')S.view='board';save();render();window.scrollTo(0,0)}}
 
 function badgeView(){const p=pct(),g=grade(p);
- app.innerHTML=pathsRow()+'<h2>The Holy Place badge</h2><div class="medal" style="background:'+g[2]+';color:'+(['Blue','Scarlet',"Goats' Hair"].includes(g[0])?'#fff':'#1b1208')+'">'+esc(g[0])+'</div>'+
+ app.innerHTML=pathsRow()+'<h2>'+esc(pathOf(CUR).name)+' badge</h2><div class="medal" style="background:'+g[2]+';color:'+(['Blue','Scarlet',"Goats' Hair"].includes(g[0])?'#fff':'#1b1208')+'">'+esc(g[0])+'</div>'+
  '<p style="text-align:center">'+S.score+' points of '+S.dealt+' dealt ('+p+'%). '+S.misses+' miss'+(S.misses==1?'':'es')+'. Longest run without a miss: '+S.best+'.</p>'+
  '<div class="ladder">'+GRADES.map(x=>'<div class="'+(x===g?'me':'')+'"><i style="background:'+x[2]+'"></i><span>'+esc(x[0])+'</span><span>'+(x[1]==100?'every answer right':x[1]?x[1]+'% and up':'below 50%')+'</span></div>').join('')+'</div>'+
- '<h3>Your shelf</h3>'+shelf()+'<p class="note">In the full game the next badge waits on whichever path the lot gives you. Start over opens only after all seven badges.</p><button class="go" id="fin">See the finished board</button>';bindShelf();$('fin').onclick=()=>{S.view='finished';save();render();window.scrollTo(0,0)}}
+ '<h3>Your shelf</h3>'+shelf()+'<p class="note">'+(openPaths().length?'The next badge waits on whichever path the lot gives you.':'The other paths are still being built. Each one opens as soon as it is ready.')+' Start over opens only after all seven badges.</p>'+(openPaths().length?'<button class="go" id="castnext">Cast the lot for your next path</button>':'')+'<button class="go" id="fin">See the finished board</button>';bindShelf();$('castnext')&&($('castnext').onclick=()=>{S.view='cast';save();render();window.scrollTo(0,0)});$('fin').onclick=()=>{S.view='finished';save();render();window.scrollTo(0,0)}}
 
 // ---------- the games ----------
 const GAMES={

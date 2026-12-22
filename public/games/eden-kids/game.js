@@ -1,11 +1,22 @@
-// eden-kids game 1221 V2.js
-// V2 (Dutch 1221): place cards, two places, four games of 10 with no repeats, a Complete badge, and a progress card for each place. A V1 save carries over.
-// V1: the kids game. Progress lives in the browser under nazaryah_kids_eden_1 and nazaryah_kids_ark_1. Never rename them.
+// eden-kids game 1222 V3.js
+// V3 (Dutch 1222): ten more places, Bethel to Patmos, so all twelve are open. Saved games from V1 and V2 carry over.
+// V2 (Dutch 1221): place cards, two places, four games of 10 with no repeats, a Complete badge, and a progress card for each place.
+// V1: the kids game. Progress lives in the browser under nazaryah_kids_<place>_1. Never rename a key.
 {const $=i=>document.getElementById('ekg-'+i),SITE='https://nazaryah.com/';
 // The open places. Saved games live under `key`: never rename a key. To open a place, add its question file, its picture in art.js, and a line here.
 const PLACES=[
- {id:'eden',name:'Eden',key:'nazaryah_kids_eden_1',qs:EDEN,about:'The garden, Adam and Eve, Cain and Abel. Genesis 1 to 4.',grey:'The garden is waiting for its color',thing:'the garden'},
- {id:'ark',name:'The Ark',key:'nazaryah_kids_ark_1',qs:ARK,about:'Noah, the flood, and the bow in the cloud. Genesis 5 to 9.',grey:'The ark is waiting for its color',thing:'the picture'}];
+ {id:'eden',name:'Eden',key:'nazaryah_kids_eden_1',qs:EDEN,about:'The garden, Adam and Eve, Cain and Abel. Genesis 1 to 4.',grey:'The garden is waiting for its color'},
+ {id:'ark',name:'The Ark',key:'nazaryah_kids_ark_1',qs:ARK,about:'Noah, the flood, and the bow in the cloud. Genesis 5 to 9.',grey:'The ark is waiting for its color'},
+ {id:'bethel',name:'Bethel',key:'nazaryah_kids_bethel_1',qs:BETHEL,about:'Abraham, Isaac, and Jacob. Genesis 12 to 35.',grey:'The ladder is waiting for its color'},
+ {id:'egypt',name:'Egypt',key:'nazaryah_kids_egypt_1',qs:EGYPT,about:'Joseph, Moses, and the first Pesach. Genesis 37 to Exodus 12.',grey:'Egypt is waiting for its color'},
+ {id:'redsea',name:'The Red Sea',key:'nazaryah_kids_redsea_1',qs:REDSEA,about:'Israel goes free and walks through the sea. Exodus 12 to 15.',grey:'The sea is waiting for its color'},
+ {id:'wild',name:'The Wilderness',key:'nazaryah_kids_wilderness_1',qs:WILD,about:'Manna, water from the rock, and forty years of walking.',grey:'The wilderness is waiting for its color'},
+ {id:'sinai',name:'Sinai',key:'nazaryah_kids_sinai_1',qs:SINAI,about:'The Ten Commandments and the tabernacle. Exodus 19 to 40.',grey:'The mountain is waiting for its color'},
+ {id:'jordan',name:'The Jordan',key:'nazaryah_kids_jordan_1',qs:JORDAN,about:'Joshua, Elijah, Elisha, Naaman, and John.',grey:'The river is waiting for its color'},
+ {id:'jericho',name:'Jericho',key:'nazaryah_kids_jericho_1',qs:JERICHO,about:'Rahab, the falling wall, Zacchaeus, and the good Samaritan.',grey:'The city is waiting for its color'},
+ {id:'jerusalem',name:'Jerusalem',key:'nazaryah_kids_jerusalem_1',qs:JERUSALEM,about:'David, Solomon, Nehemiah, and the days of Messiah.',grey:'The city is waiting for its color'},
+ {id:'babylon',name:'Babylon',key:'nazaryah_kids_babylon_1',qs:BABYLON,about:'The tower of Babel, Daniel, and his three friends.',grey:'Babylon is waiting for its color'},
+ {id:'patmos',name:'Patmos',key:'nazaryah_kids_patmos_1',qs:PATMOS,about:'What John saw. The book of Revelation.',grey:'The last picture is waiting for its color'}];
 const SIZE=10,DEAL=[[1,3],[2,4],[3,3]];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const sum=a=>a.reduce((x,y)=>x+y,0),pts=n=>n+(n===1?' point':' points');
@@ -50,7 +61,7 @@ const F={
   const bs=words.map((w,i)=>btn(w,()=>{sel=i;draw()},'w'));bs.forEach(b=>p.append(b,' '));box.append(p,el('p',null,q.ref));
   const draw=()=>{bs.forEach((b,i)=>{b.className='w '+(done&&i===bad?'ok':out.has(i)?'x':i===sel?'sel':'');b.disabled=done||out.has(i);if(done&&i===bad)b.textContent=q.from});ready(sel>=0)};draw();
   return{check(){const ok=sel===bad;if(ok)done=true;else{out.add(sel);sel=-1}draw();return ok},show(){done=true;draw()}}},
- sort(q,box){const rows=shuf(q.a).map(r=>({r,v:null,lock:false})),said=q.say||(q.opts.length>2);
+ sort(q,box){const rows=shuf(q.a).map(r=>({r,v:null,lock:false})),said='say' in q?q.say:q.opts.length>2;
   const draw=()=>{box.replaceChildren(...rows.map(o=>{const d=el('div','row');d.append(el('span',null,said?'“'+o.r[0]+'”':o.r[0]));const w=el('div','wrap');
    q.opts.forEach((t,k)=>{const b=btn(t,()=>{o.v=k;draw()},o.lock&&k===o.r[1]?'ok':o.v===k?'sel':'');b.disabled=o.lock;w.append(b)});d.append(w);return d}));ready(rows.every(o=>o.v!=null))};draw();
   return{check(){let ok=true;rows.forEach(o=>{if(o.v===o.r[1])o.lock=true;else{ok=false;o.v=null}});draw();return ok},show(){rows.forEach(o=>{o.v=o.r[1];o.lock=true});draw()}}},
@@ -98,9 +109,9 @@ function open(p){P=p;D=load(p);G=D.g;over=null;save();$('board').hidden=true;$('
  const s=$('art');s.innerHTML=drawArt(p.id,'ekb-',()=>false);s.setAttribute('aria-label',p.name+'. Each question won colors in one piece.');
  if(G){paint(G.res);ask(true)}else{paint([]);screen('start');$('hi').textContent=p.grey;$('begin').textContent='Play game '+gameNo()+' of '+games(p);$('past').replaceChildren(progress())}top()}
 $('begin').onclick=newGame;$('back').onclick=()=>board();
-function board(){P=G=null;over=null;$('room').hidden=true;$('board').hidden=false;$('back').hidden=true;$('where').textContent='Choose a place';
+function board(){P=G=null;over=null;$('room').hidden=true;$('board').hidden=false;$('back').hidden=true;const full=PLACES.filter(p=>load(p).rounds).length;$('where').textContent=full===PLACES.length?'Every place is complete!':full?full+' of '+PLACES.length+' places complete':'Choose a place';
  $('places').replaceChildren(...PLACES.map(p=>{const d=load(p),b=btn(null,()=>open(p),'place'),n=Math.floor(d.seen.length/SIZE),last=d.hist[d.hist.length-1],s=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  s.setAttribute('viewBox','0 0 600 470');s.setAttribute('aria-hidden','true');s.innerHTML=drawArt(p.id,'ekt-'+p.id+'-',()=>true);const t=el('span','info');t.append(el('strong',null,p.name));
+  s.setAttribute('viewBox','0 0 600 470');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.setAttribute('aria-hidden','true');s.innerHTML=drawArt(p.id,'ekt-'+p.id+'-',()=>true);const t=el('span','info');t.append(el('strong',null,p.name));
   if(d.rounds)t.append(el('em',null,d.rounds>1?'Complete, '+d.rounds+' times':'Complete'));t.append(el('span',null,p.about));
   t.append(el('span','st',d.hist.length?'Last score '+last.t+', best '+d.best+' of 20':d.best!=null?'Best score '+d.best+' of 20':p.qs.length+' questions, four games of 10'));
   const dots=el('span','dots');for(let i=0;i<games(p);i++)dots.append(el('i',i<n?'on':''));t.append(dots,el('span','play',d.g?'Keep going, question '+(d.g.i+1)+' of 10':'Play game '+(n+1)+' of '+games(p)));b.append(s,t);return b}))}

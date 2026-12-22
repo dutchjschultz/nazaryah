@@ -1,4 +1,5 @@
-// nav 1221 V26.js
+// nav 1222 V27.js
+// V27 (Eden Kids 1222 V3): the Kids Game line under Eden to Patmos now names all twelve places.
 // V26 (Eden Kids 1221 V2): the Kids Game line under Eden to Patmos now names Eden and The Ark, 40 questions each.
 // V25 (Dutch 1221): one Games tab replaces Walk the Sanctuary and Play: Eden to Patmos and Walk the Sanctuary, each with an Adult Game and a Kids Game, then The Sanctuary in Pictures (/sanctuary) set apart as a study. It also stays in Restored Truth.
 // V24 (Eden Kids 1221 V1): Play gains Eden to Patmos Kids (/eden-to-patmos-kids), under Eden to Patmos.
@@ -87,7 +88,7 @@ const gameGroups = [
     label: 'Eden to Patmos',
     links: [
       { label: 'Eden to Patmos: A Bible Trivia Journey', menu: 'Adult Game', href: '/eden-to-patmos', desc: 'Bible trivia from Eden onward, ten quick rounds at a time.' },
-      { label: 'Eden to Patmos Kids', menu: 'Kids Game', href: '/eden-to-patmos-kids', desc: 'Eden and The Ark, with 40 questions each for young readers.' },
+      { label: 'Eden to Patmos Kids', menu: 'Kids Game', href: '/eden-to-patmos-kids', desc: 'Twelve places from Eden to Patmos, with 40 questions each for young readers.' },
     ],
   },
   {
