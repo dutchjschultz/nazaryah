@@ -1,4 +1,5 @@
-// nav 1219 V23.js
+// nav 1221 V24.js
+// V24 (Eden Kids 1221 V1): Play gains Eden to Patmos Kids (/eden-to-patmos-kids), under Eden to Patmos.
 // V23 (Dutch 1219): new tab Walk the Sanctuary with two choices, The Sanctuary Pictures (/sanctuary) and The Badge Game (/sanctuary-game); Play keeps Eden to Patmos.
 // V22 (Sanctuary game 1218 V1): Play becomes a panel tab with two games, Eden to Patmos and Walk the Sanctuary: The Badge Game (/sanctuary-game).
 // V21 (Walk the Sanctuary 1216 V6): Restored Truth gains Walk the Sanctuary (/sanctuary), right after The Five Offerings.
@@ -185,6 +186,7 @@ export const mainNav = [
     glyph: '✦',
     links: [
       { label: 'Eden to Patmos: A Bible Trivia Journey', href: '/eden-to-patmos', desc: 'Bible trivia from Eden onward, ten quick rounds at a time.' },
+      { label: 'Eden to Patmos Kids', href: '/eden-to-patmos-kids', desc: 'Ten questions for young readers that color in the garden of Eden.' },
     ],
   },
 ];
