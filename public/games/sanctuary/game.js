@@ -1,4 +1,5 @@
-// sanctuary-game 1222 V5.js
+// sanctuary-game 1222 V6.js
+// V6 (Dutch 1222): the painted Holy Place board (holy-board.jpg) shows twelve loaves, six in each stack (Leviticus 24:6); the bread outline and label sit higher to fit. Keep this picture in the next version.
 // V5: the game opens a second path, the Most Holy Place, on Dutch's painted board (most-board.jpg). Each path keeps its own saved game
 // (nazaryah_sanctuary_game_holy stays the Holy Place key; new paths use nazaryah_sanctuary_game_<path>; nazaryah_sanctuary_game_current remembers where the player stands).
 // Load fix (1222): a V4 save resting on the lot screen may name a path not open yet; the lot is cast again. Keep this in the next version.
@@ -53,10 +54,10 @@ const IMGDIR='/games/sanctuary/';
 const BOARDIMG=IMGDIR+'holy-board.jpg';
 const PLY={door:'70,628 470,628 470,1035 70,1035|985,628 1385,628 1385,1035 985,1035|690,628 760,628 760,1035 690,1035',
  lampstand:'275,220 555,220 555,492 275,492',oil:'270,455 455,455 455,615 270,615',
- table:'922,405 1248,405 1248,575 922,575',bread:'958,218 1118,218 1118,318 958,322',
+ table:'922,405 1248,405 1248,575 922,575',bread:'958,197 1118,197 1118,318 958,322',
  vessels:'995,312 1118,312 1118,220 1192,220 1192,352 1162,352 1162,405 995,405',
  incensealtar:'632,178 818,178 818,430 632,430',incense:'668,0 782,0 782,176 668,176'};
-const LBL0={door:[723,690],lampstand:[415,204],oil:[362,646],table:[1085,606],bread:[985,204],vessels:[1078,440],incensealtar:[725,462],incense:[725,120]};
+const LBL0={door:[723,690],lampstand:[415,204],oil:[362,646],table:[1085,606],bread:[985,188],vessels:[1078,440],incensealtar:[725,462],incense:[725,120]};
 // Most Holy Place board: Dutch's painted picture (1221 V1, 1122 x 1402).
 const BOARDS={holy:{img:BOARDIMG,w:1447,h:1087,ply:PLY,lbl:LBL0,walk:'The walk runs from the door to the altar of incense.'},
  most:{img:IMGDIR+'most-board.jpg',w:1122,h:1402,walk:'The walk runs from the inner veil to Aaron\u2019s rod.',

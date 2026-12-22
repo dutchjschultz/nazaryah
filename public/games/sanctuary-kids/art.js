@@ -1,4 +1,5 @@
-// sanctuary-kids art 1222 V1.js
+// sanctuary-kids art 1222 V2.js
+// V2 (Dutch 1222): the board shows twelve loaves, six in each stack (Leviticus 24:6); the bread outline sits higher to fit.
 // V1 (Dutch 1222): the painted Holy Place board (holy.jpg, a smaller copy of public/games/sanctuary/holy-board.jpg), colored in piece by piece.
 // The painted board of the Holy Place, cut into ten pieces. `cut` holds the outline of each piece in the picture's own 1100 by 826 space.
 // Piece 10 (the walls and floor) is the whole picture and is drawn first, so the other pieces lie on top of it. `draw` is that drawing order.
@@ -8,7 +9,7 @@ const ART={holy:{img:'holy.jpg',names:['the door','the lampstand','the oil','the
 ['208,166 422,166 422,200 408,238 372,266 334,284 330,318 372,350 370,368 320,375 280,367 277,350 308,318 306,284 254,262 218,212'],
 ['212,344 298,344 300,392 298,420 344,424 344,456 330,465 304,462 284,467 236,467 216,430 207,392'],
 ['702,193 895,193 948,335 940,343 918,331 918,434 899,434 899,331 782,331 782,434 762,434 762,335 722,252 722,337 704,337'],
-['730,162 795,162 797,176 856,171 858,246 796,250 733,243'],
+['742,149 786,149 797,162 834,160 858,172 858,246 796,250 731,243 729,176'],
 ['852,167 905,167 903,205 895,268 876,292 880,309 798,309 762,293 756,237 810,235 818,250 858,248 860,205'],
 ['482,132 620,132 620,182 607,182 607,218 597,218 597,326 504,326 504,218 496,216 496,182 482,182'],
 ['520,0 580,0 582,132 590,158 512,158 520,132'],
