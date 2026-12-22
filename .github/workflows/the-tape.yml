@@ -1,0 +1,34 @@
+name: The Tape weekly pull
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # Monday 04:00 UTC = Sunday 11 pm Eastern
+  workflow_dispatch: {}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install modules
+        run: pip install requests youtube-transcript-api
+      - name: Run The Tape
+        run: python3 tools/the-tape/the-tape.py 2>&1 | tee run-report.txt
+      - name: Save bundle to the-tape-bundles
+        env:
+          TOKEN: ${{ secrets.TAPE_BUNDLES_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          git clone "https://x-access-token:${TOKEN}@github.com/${OWNER}/the-tape-bundles.git" out
+          WEEK=$(date -u +%Y-%m-%d)
+          mkdir -p "out/${WEEK}"
+          cp -r ~/Downloads/the-tape/bundles/. "out/${WEEK}/"
+          cp run-report.txt "out/${WEEK}/run-report.txt"
+          cd out
+          git config user.name "The Tape"
+          git config user.email "the-tape@users.noreply.github.com"
+          git add -A
+          git commit -m "The Tape bundle ${WEEK}" || echo "Nothing new"
+          git push
