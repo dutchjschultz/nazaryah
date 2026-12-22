@@ -1,4 +1,6 @@
-// nav 1221 V24.js
+// nav 1221 V26.js
+// V26 (Eden Kids 1221 V2): the Kids Game line under Eden to Patmos now names Eden and The Ark, 40 questions each.
+// V25 (Dutch 1221): one Games tab replaces Walk the Sanctuary and Play: Eden to Patmos and Walk the Sanctuary, each with an Adult Game and a Kids Game, then The Sanctuary in Pictures (/sanctuary) set apart as a study. It also stays in Restored Truth.
 // V24 (Eden Kids 1221 V1): Play gains Eden to Patmos Kids (/eden-to-patmos-kids), under Eden to Patmos.
 // V23 (Dutch 1219): new tab Walk the Sanctuary with two choices, The Sanctuary Pictures (/sanctuary) and The Badge Game (/sanctuary-game); Play keeps Eden to Patmos.
 // V22 (Sanctuary game 1218 V1): Play becomes a panel tab with two games, Eden to Patmos and Walk the Sanctuary: The Badge Game (/sanctuary-game).
@@ -74,6 +76,36 @@ const doctrines = {
 
 // A5 trial: a thin muted-gold hairline between top-level tabs. One switch.
 export const NAV_DIVIDERS = false;
+
+// The Games panel: two games, each with an adult and a kids version, then the
+// Sanctuary pictures set apart as a study (`study: true` gives the group its line,
+// picture icon, and tag). `label` is the page's own title (read by the location line
+// and the title check); `menu` is the name shown in the panel. A line with no `href`
+// shows as plain text (a game still being built): add its href the day its page goes live.
+const gameGroups = [
+  {
+    label: 'Eden to Patmos',
+    links: [
+      { label: 'Eden to Patmos: A Bible Trivia Journey', menu: 'Adult Game', href: '/eden-to-patmos', desc: 'Bible trivia from Eden onward, ten quick rounds at a time.' },
+      { label: 'Eden to Patmos Kids', menu: 'Kids Game', href: '/eden-to-patmos-kids', desc: 'Eden and The Ark, with 40 questions each for young readers.' },
+    ],
+  },
+  {
+    label: 'Walk the Sanctuary',
+    links: [
+      { label: 'The Badge Game', menu: 'Adult Game', href: '/sanctuary-game', desc: 'Walk the seven paths of the sanctuary and earn a badge on each.' },
+      { label: 'Walk the Sanctuary Kids', menu: 'Kids Game', desc: 'Coming soon.' },
+    ],
+  },
+  {
+    label: 'Look and Learn',
+    study: true,
+    tag: 'Study, not a game',
+    links: [
+      { label: 'Walk the Sanctuary', menu: 'The Sanctuary in Pictures', href: '/sanctuary', desc: 'The camp, the High Priest, and the Ark. Choose any piece and read what it was and what it points to.' },
+    ],
+  },
+];
 
 export const mainNav = [
   {
@@ -172,22 +204,11 @@ export const mainNav = [
     ],
   },
   {
-    label: 'Walk the Sanctuary',
-    sublabel: 'The tabernacle',
+    label: 'Games',
+    sublabel: 'For adults and for kids',
     glyph: '✦',
-    links: [
-      { label: 'The Sanctuary Pictures', href: '/sanctuary', desc: 'The camp, the High Priest, and the Ark. Choose any piece and read what it was and what it points to.' },
-      { label: 'The Badge Game', href: '/sanctuary-game', desc: 'Walk the seven paths of the sanctuary and earn a badge on each.' },
-    ],
-  },
-  {
-    label: 'Play',
-    sublabel: 'Bible games',
-    glyph: '✦',
-    links: [
-      { label: 'Eden to Patmos: A Bible Trivia Journey', href: '/eden-to-patmos', desc: 'Bible trivia from Eden onward, ten quick rounds at a time.' },
-      { label: 'Eden to Patmos Kids', href: '/eden-to-patmos-kids', desc: 'Ten questions for young readers that color in the garden of Eden.' },
-    ],
+    groups: gameGroups,
+    links: gameGroups.flatMap((g) => g.links.filter((l) => l.href)),
   },
 ];
 

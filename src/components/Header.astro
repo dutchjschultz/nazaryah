@@ -1,5 +1,8 @@
 ---
-// Header.astro · 1219 V23 — ten tabs (Walk the Sanctuary, nav V23): the row tightens a little
+// Header.astro · 1221 V24 — a tab may carry `groups` (nav V25, Games): its panel and phone
+// list show a heading over each group, and a line with no address shows as plain text. A `study` group is
+// set apart: a gold line above, a picture icon, and its tag.
+// V23 · 1219 — ten tabs (Walk the Sanctuary, nav V23): the row tightens a little
 // sooner, with one more step under 1340px, so the bar never runs past the window.
 // V22 · 1023 — Trilogy Triptych brief 1023 V1: the Berean Studies
 // dropdown becomes a mega-menu (nav.js `trilogies: true`): its links in one column,
@@ -109,7 +112,8 @@ const activeHref = (links: { href: string }[]) =>
   links.filter((l) => matches(l.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
 type NavLink = { label: string; href: string; desc: string; pinned?: boolean };
-type Tab = { label: string; href?: string; sublabel?: string; glyph?: string; links?: NavLink[]; trilogies?: boolean };
+type NavGroup = { label: string; study?: boolean; tag?: string; links: { label: string; menu?: string; href?: string; desc?: string }[] };
+type Tab = { label: string; href?: string; sublabel?: string; glyph?: string; links?: NavLink[]; groups?: NavGroup[]; trilogies?: boolean };
 
 const tabs = (mainNav as Tab[]).map((tab, i) => {
   if (!tab.links) return { ...tab, id: `np-${i}`, active: matches(tab.href!) };
@@ -181,7 +185,29 @@ const tabs = (mainNav as Tab[]).map((tab, i) => {
                     </ul>
                   )}
                   <div class:list={[tab.trilogies && 'np-mega']}>
-                    <ul class="np-items">
+                    {tab.groups?.map((g, gi) => (
+                      <div class:list={['np-group', g.study && 'np-group--study']} role="group" aria-labelledby={`${tab.id}-g${gi}`}>
+                        <span class="np-group-label" id={`${tab.id}-g${gi}`}>{g.study && <svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" /><path d="M5.5 17l4.5-6 3.5 4.2 2-2.2 3 4" /><circle cx="16" cy="8.6" r="1.4" /></svg>}{g.label}{g.tag && <span class="group-tag">{g.tag}</span>}</span>
+                        <ul class="np-items">
+                          {g.links.map((l) => (
+                            <li>
+                              {l.href ? (
+                                <a href={l.href} class:list={['np-item', tab.current === l.href && 'active']}>
+                                  <span class="np-item-name">{l.menu ?? l.label}</span>
+                                  {l.desc && <span class="np-item-desc">{l.desc}</span>}
+                                </a>
+                              ) : (
+                                <span class="np-item np-item--soon">
+                                  <span class="np-item-name">{l.menu ?? l.label}</span>
+                                  {l.desc && <span class="np-item-desc">{l.desc}</span>}
+                                </span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    {!tab.groups && <ul class="np-items">
                       {tab.rest.map((l) => (
                         <li>
                           <a href={l.href} class:list={['np-item', tab.current === l.href && 'active']}>
@@ -190,7 +216,7 @@ const tabs = (mainNav as Tab[]).map((tab, i) => {
                           </a>
                         </li>
                       ))}
-                    </ul>
+                    </ul>}
                     {tab.trilogies && (
                       <div class="np-trilogies">
                         <TrilogyTriptych size="menu" idBase="ttm" />
@@ -272,7 +298,29 @@ const tabs = (mainNav as Tab[]).map((tab, i) => {
                     </a>
                   </li>
                 )}
-                {tab.links.map((l) => (
+                {tab.groups?.map((g) => (
+                  <li class:list={[g.study && 'm-group--study']}>
+                    <span class="m-group-label">{g.study && <svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" /><path d="M5.5 17l4.5-6 3.5 4.2 2-2.2 3 4" /><circle cx="16" cy="8.6" r="1.4" /></svg>}{g.label}{g.tag && <span class="group-tag">{g.tag}</span>}</span>
+                    <ul class="m-group-list" aria-label={g.label}>
+                      {g.links.map((l) => (
+                        <li>
+                          {l.href ? (
+                            <a href={l.href} class:list={['m-link', tab.current === l.href && 'active']}>
+                              {l.menu ?? l.label}
+                              {l.desc && <span class="m-desc">{l.desc}</span>}
+                            </a>
+                          ) : (
+                            <span class="m-link m-link--soon">
+                              {l.menu ?? l.label}
+                              {l.desc && <span class="m-desc">{l.desc}</span>}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+                {!tab.groups && tab.links.map((l) => (
                   <li class:list={[l.pinned && 'm-pinned']}>
                     <a href={l.href} class:list={['m-link', tab.current === l.href && 'active']}>
                       {l.label}
@@ -822,6 +870,29 @@ const tabs = (mainNav as Tab[]).map((tab, i) => {
   .np-item.active { background: rgba(168, 127, 31, 0.18); border-color: rgba(212, 165, 49, 0.3); }
   .np-item--pinned .np-item-name { font-size: 0.86rem; color: #f0c450; }
 
+  /* Grouped panel (Games): a heading over each game, its versions beneath. */
+  .np-group-label, .m-group-label {
+    display: block;
+    font-family: var(--font-family-serif, 'Crimson Text', Georgia, serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #f5e3b3;
+    line-height: 1.2;
+  }
+  .np-group-label { padding: 0.35rem 1.55rem 0.2rem; }
+  .np-group + .np-group { border-top: 1px solid rgba(212, 165, 49, 0.18); margin-top: 0.1rem; padding-top: 0.6rem; }
+  /* A study set apart from the games above it. */
+  .np-group.np-group--study { margin: 0.2rem 0.8rem 0.9rem; padding: 0.7rem 0 0; border-top: 1px solid rgba(212, 165, 49, 0.6); }
+  .np-group--study .np-group-label, .m-group--study .m-group-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; font-size: 1rem; }
+  .np-group--study .np-group-label { padding: 0 0.75rem 0.2rem; }
+  .np-group--study .np-items { padding: 0; }
+  .m-group--study { margin-top: 0.5rem; padding-top: 0.2rem; border-top: 1px solid rgba(212, 165, 49, 0.6); }
+  .study-icon { width: 1.25rem; height: 1.25rem; flex: none; color: #d4a531; }
+  .group-tag { margin-left: auto; font-size: 0.86rem; font-weight: 400; font-style: italic; color: #cdb890; }
+  .np-item--soon .np-item-name, .m-link--soon { color: #a89478; }
+  .np-item--soon:hover { background: none; border-color: transparent; }
+  .np-item--soon:hover .np-item-name { color: #a89478; }
+
   .np-foot {
     background: rgba(0, 0, 0, 0.35);
     padding: 0.6rem 1.3rem;
@@ -901,6 +972,8 @@ const tabs = (mainNav as Tab[]).map((tab, i) => {
     color: #a89478;
     line-height: 1.35;
   }
+  .m-group-label { padding: 0.6rem 0.5rem 0.1rem; }
+  .m-group-list { list-style: none; margin: 0; padding: 0 0 0 0.6rem; }
   .m-utility {
     display: flex;
     flex-wrap: wrap;
