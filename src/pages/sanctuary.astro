@@ -1,5 +1,6 @@
 ---
-// src/pages/sanctuary.astro · Walk the Sanctuary 1219 V7
+// src/pages/sanctuary.astro · Walk the Sanctuary 1222 V8
+// V8 (Dutch 1222): the study and the picture stop below the site header when the page scrolls to them, so a study's title is not hidden on a phone.
 // V7 (Dutch 1219): one picture at a time. Three buttons choose the Camp and the Tabernacle,
 // the High Priest, or the Ark Opened; a dropdown lists that picture's pieces in walk order;
 // the study opens beside the picture (below it on a phone) with Previous and Next.
@@ -7,7 +8,7 @@
 // V6 (Dutch 1216): the interactive camp, court and tent, loaded as its own page.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { picturesBody, picturesScript, picturesCss } from '../data/sanctuary-pictures.js';
-const css = '#wts h1,#wts h2,#wts h3,#wts p{font-family:Georgia,serif;text-transform:none;letter-spacing:normal;font-variant:normal}' + picturesCss;
+const css = '#wts h1,#wts h2,#wts h3,#wts p{font-family:Georgia,serif;text-transform:none;letter-spacing:normal;font-variant:normal}' + picturesCss + '#wts #wts-study,#wts #wts-art{scroll-margin-top:100px}';
 ---
 
 <BaseLayout
