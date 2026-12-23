@@ -3,7 +3,7 @@ title: "Laid at His Feet"
 reference: "Matthew 15:29-30"
 deck: "The people on that mountain were watching Isaiah come true."
 topic: "Prophecy"
-keyVerse: "And great multitudes came unto him, having with them those that were lame, blind, dumb, maimed, and many others, and cast them down at Yahushua' feet; and he healed them:"
+keyVerse: "And great multitudes came unto him, having with them those that were lame, blind, dumb, maimed, and many others, and cast them down at Yahushua's feet; and he healed them:"
 keyVerseRef: "Matthew 15:30"
 verses: "Matthew 15:29-30 · Isaiah 35:5-6 · Matthew 11:5"
 date: 2026-12-22

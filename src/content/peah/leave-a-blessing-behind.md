@@ -3,7 +3,7 @@ title: "Leave a Blessing Behind"
 reference: "Joel 2:14"
 deck: "A heart that has really turned wants Yahuah's house filled before its own."
 topic: "Law"
-keyVerse: "Who knoweth if he will return and repent, and leave a blessing behind him; even a meat offering and a drink offering unto the Yahuah your God?"
+keyVerse: "Who knoweth if he will return and repent, and leave a blessing behind him; even a meat offering and a drink offering unto Yahuah your God?"
 keyVerseRef: "Joel 2:14"
 verses: "Joel 2:14 · 2 Samuel 12:22 · Jonah 3:9 · Joel 1:9, 13"
 date: 2026-12-23

@@ -3,7 +3,7 @@ title: "Sound an Alarm"
 reference: "Joel 2:1"
 deck: "The alarm is the mercy."
 topic: "Law"
-keyVerse: "Blow ye the trumpet in Zion, and sound an alarm in my holy mountain: let all the inhabitants of the land tremble: for the day of the Yahuah cometh, for it is nigh at hand;"
+keyVerse: "Blow ye the trumpet in Zion, and sound an alarm in my holy mountain: let all the inhabitants of the land tremble: for the day of Yahuah cometh, for it is nigh at hand;"
 keyVerseRef: "Joel 2:1"
 verses: "Joel 2:1 · Leviticus 23:24 · Numbers 10:9 · Ezekiel 33:6"
 date: 2026-12-23

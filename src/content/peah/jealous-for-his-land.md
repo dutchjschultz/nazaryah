@@ -3,7 +3,7 @@ title: "Jealous for His Land"
 reference: "Joel 2:18"
 deck: "Jealous love waits for the turning, and then it moves."
 topic: "One God"
-keyVerse: "Then will the Yahuah be jealous for his land, and pity his people."
+keyVerse: "Then will Yahuah be jealous for his land, and pity his people."
 keyVerseRef: "Joel 2:18"
 verses: "Joel 2:18 · Exodus 34:14 · Zechariah 1:14 · Malachi 3:17"
 date: 2026-12-23

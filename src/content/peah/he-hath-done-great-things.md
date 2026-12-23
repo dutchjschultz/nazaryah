@@ -3,7 +3,7 @@ title: "He Hath Done Great Things"
 reference: "Joel 2:20-21"
 deck: "The last \"great thing\" is always His."
 topic: "Prophecy"
-keyVerse: "Fear not, O land; be glad and rejoice: for the Yahuah will do great things."
+keyVerse: "Fear not, O land; be glad and rejoice: for Yahuah will do great things."
 keyVerseRef: "Joel 2:21"
 verses: "Joel 2:20 · Joel 2:21 · Exodus 10:19 · Jeremiah 1:14"
 date: 2026-12-23

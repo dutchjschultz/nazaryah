@@ -3,7 +3,7 @@ title: "Who Can Abide It?"
 reference: "Joel 2:11"
 deck: "Only those who turn to Yahuah can stand in His day."
 topic: "Prophecy"
-keyVerse: "And the Yahuah shall utter his voice before his army: for his camp is very great: for he is strong that executeth his word: for the day of the Yahuah is great and very terrible; and who can abide it?"
+keyVerse: "And Yahuah shall utter his voice before his army: for his camp is very great: for he is strong that executeth his word: for the day of Yahuah is great and very terrible; and who can abide it?"
 keyVerseRef: "Joel 2:11"
 verses: "Joel 2:11 · Nahum 1:6 · Malachi 3:2 · Revelation 6:17"
 date: 2026-12-23

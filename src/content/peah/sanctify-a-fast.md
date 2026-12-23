@@ -3,7 +3,7 @@ title: "Sanctify a Fast"
 reference: "Joel 1:14"
 deck: "The fast is the first step back."
 topic: "Law"
-keyVerse: "Sanctify ye a fast, call a solemn assembly, gather the elders and all the inhabitants of the land into the house of the Yahuah your God, and cry unto the Yahuah,"
+keyVerse: "Sanctify ye a fast, call a solemn assembly, gather the elders and all the inhabitants of the land into the house of Yahuah your God, and cry unto Yahuah,"
 keyVerseRef: "Joel 1:14"
 verses: "Joel 1:14 · Deuteronomy 16:8 · 2 Chronicles 20:3-4"
 date: 2026-12-23

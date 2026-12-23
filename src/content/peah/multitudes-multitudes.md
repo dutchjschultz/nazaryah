@@ -3,7 +3,7 @@ title: "Multitudes, Multitudes"
 reference: "Joel 3:14"
 deck: "He is safe only standing with Yahuah."
 topic: "Law"
-keyVerse: "Multitudes, multitudes in the valley of decision: for the day of the Yahuah is near in the valley of decision."
+keyVerse: "Multitudes, multitudes in the valley of decision: for the day of Yahuah is near in the valley of decision."
 keyVerseRef: "Joel 3:14"
 verses: "Joel 3:14 · Isaiah 17:12 · Exodus 23:2 · Matthew 7:13"
 date: 2026-12-23

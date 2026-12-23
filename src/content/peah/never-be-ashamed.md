@@ -3,7 +3,7 @@ title: "Never Be Ashamed"
 reference: "Joel 2:26"
 deck: "The honor of chapter 2 belongs to a people who praise His name."
 topic: "Law"
-keyVerse: "And ye shall eat in plenty, and be satisfied, and praise the name of the Yahuah your God, that hath dealt wondrously with you: and my people shall never be ashamed."
+keyVerse: "And ye shall eat in plenty, and be satisfied, and praise the name of Yahuah your God, that hath dealt wondrously with you: and my people shall never be ashamed."
 keyVerseRef: "Joel 2:26"
 verses: "Joel 2:26 · Deuteronomy 8:10 · Deuteronomy 8:12, 14 · Joel 1:11 · Romans 10:11"
 date: 2026-12-23

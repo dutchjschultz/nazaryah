@@ -3,7 +3,7 @@ title: "Corn, Wine, and Oil"
 reference: "Joel 2:19"
 deck: "The loss taught them the Giver's name."
 topic: "Law"
-keyVerse: "Yea, the Yahuah will answer and say unto his people, Behold, I will send you corn, and wine, and oil, and ye shall be satisfied therewith: and I will no more make you a reproach among the heathen:"
+keyVerse: "Yea, Yahuah will answer and say unto his people, Behold, I will send you corn, and wine, and oil, and ye shall be satisfied therewith: and I will no more make you a reproach among the heathen:"
 keyVerseRef: "Joel 2:19"
 verses: "Joel 2:19 · Joel 1:10 · Hosea 2:8"
 date: 2026-12-23

@@ -3,7 +3,7 @@ title: "The Daily Offering Stops"
 reference: "Joel 1:9"
 deck: "A farm plague had become a worship plague."
 topic: "Law"
-keyVerse: "The meat offering and the drink offering is cut off from the house of the Yahuah; the priests, Yahuah's ministers, mourn."
+keyVerse: "The meat offering and the drink offering is cut off from the house of Yahuah; the priests, Yahuah's ministers, mourn."
 keyVerseRef: "Joel 1:9"
 verses: "Joel 1:9 · Exodus 29:40 · Exodus 29:42"
 date: 2026-12-23

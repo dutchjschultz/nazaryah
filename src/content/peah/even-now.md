@@ -3,7 +3,7 @@ title: "Even Now"
 reference: "Joel 2:12"
 deck: "No one is too far gone who turns while He still says \"now.\""
 topic: "Law"
-keyVerse: "Therefore also now, saith the Yahuah, turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning:"
+keyVerse: "Therefore also now, saith Yahuah, turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning:"
 keyVerseRef: "Joel 2:12"
 verses: "Joel 2:12 · Deuteronomy 30:10"
 date: 2026-12-23

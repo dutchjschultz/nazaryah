@@ -3,7 +3,7 @@ title: "Measure for Measure"
 reference: "Joel 3:7-8"
 deck: "What a nation does to Yahuah's people becomes the measure of what is done to it."
 topic: "Prophecy"
-keyVerse: "And I will sell your sons and your daughters into the hand of the children of Judah, and they shall sell them to the Sabeans, to a people far off: for the Yahuah hath spoken it."
+keyVerse: "And I will sell your sons and your daughters into the hand of the children of Judah, and they shall sell them to the Sabeans, to a people far off: for Yahuah hath spoken it."
 keyVerseRef: "Joel 3:8"
 verses: "Joel 3:7 · Joel 3:8 · Proverbs 26:27"
 date: 2026-12-23

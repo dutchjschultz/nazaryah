@@ -3,7 +3,7 @@ title: "The Hope of His People"
 reference: "Joel 3:15-16"
 deck: "The same voice that shakes the heavens is the voice His children run toward."
 topic: "Prophecy"
-keyVerse: "The Yahuah also shall roar out of Zion, and utter his voice from Jerusalem; and the heavens and the earth shall shake: but the Yahuah will be the hope of his people, and the strength of the children of Israel."
+keyVerse: "Yahuah also shall roar out of Zion, and utter his voice from Jerusalem; and the heavens and the earth shall shake: but Yahuah will be the hope of his people, and the strength of the children of Israel."
 keyVerseRef: "Joel 3:16"
 verses: "Joel 3:15 · Joel 3:16 · Joel 2:10 · Joel 2:31 · Amos 1:2 · Psalm 46:1 · Psalm 46:2 · Hosea 11:10"
 date: 2026-12-23

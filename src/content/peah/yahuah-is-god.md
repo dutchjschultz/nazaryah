@@ -3,7 +3,7 @@ title: "Yahuah Is God"
 reference: "Joel 1:1"
 deck: "Before Joel says a word, his name has already said the most important one."
 topic: "One God"
-keyVerse: "The word of the Yahuah that came to Joel the son of Pethuel."
+keyVerse: "The word of Yahuah that came to Joel the son of Pethuel."
 keyVerseRef: "Joel 1:1"
 verses: "Joel 1:1 · 1 Kings 18:39 · Deuteronomy 4:39"
 date: 2026-12-23

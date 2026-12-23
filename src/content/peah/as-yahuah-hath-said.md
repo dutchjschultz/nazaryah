@@ -3,7 +3,7 @@ title: "As Yahuah Hath Said"
 reference: "Joel 2:32"
 deck: "What He says once, He keeps."
 topic: "Prophecy"
-keyVerse: "And it shall come to pass, that whosoever shall call on the name of the Yahuah shall be delivered: for in mount Zion and in Jerusalem shall be deliverance, as the Yahuah hath said, and in the remnant whom the Yahuah shall call."
+keyVerse: "And it shall come to pass, that whosoever shall call on the name of Yahuah shall be delivered: for in mount Zion and in Jerusalem shall be deliverance, as Yahuah hath said, and in the remnant whom Yahuah shall call."
 keyVerseRef: "Joel 2:32"
 verses: "Joel 2:32 · Obadiah 1:17 · Hebrews 12:22"
 date: 2026-12-23

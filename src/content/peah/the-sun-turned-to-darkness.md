@@ -3,7 +3,7 @@ title: "The Sun Turned to Darkness"
 reference: "Joel 2:31"
 deck: "The signs started at the cross and the outpouring."
 topic: "Prophecy"
-keyVerse: "The sun shall be turned into darkness, and the moon into blood, before the great and the terrible day of the Yahuah come."
+keyVerse: "The sun shall be turned into darkness, and the moon into blood, before the great and the terrible day of Yahuah come."
 keyVerseRef: "Joel 2:31"
 verses: "Joel 2:31 · Acts 2:16 · Acts 2:20 · Luke 23:44-45"
 date: 2026-12-23

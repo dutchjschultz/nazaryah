@@ -3,7 +3,7 @@ title: "The Valley of Shittim"
 reference: "Joel 3:18"
 deck: "The water from His house reaches even the valley where His people once sinned the worst."
 topic: "Prophecy"
-keyVerse: "And it shall come to pass in that day, that the mountains shall drop down new wine, and the hills shall flow with milk, and all the rivers of Judah shall flow with waters, and a fountain shall come forth of the house of the Yahuah, and shall water the valley of Shittim."
+keyVerse: "And it shall come to pass in that day, that the mountains shall drop down new wine, and the hills shall flow with milk, and all the rivers of Judah shall flow with waters, and a fountain shall come forth of the house of Yahuah, and shall water the valley of Shittim."
 keyVerseRef: "Joel 3:18"
 verses: "Joel 3:18 · Joel 1:5 · Joel 1:20 · Ezekiel 47:1 · Numbers 25:1"
 date: 2026-12-23

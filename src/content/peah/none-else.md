@@ -3,7 +3,7 @@ title: "None Else"
 reference: "Joel 2:27"
 deck: "But Joel's \"none else\" leaves no room for a second or a third who is also Yahuah."
 topic: "One God"
-keyVerse: "And ye shall know that I am in the midst of Israel, and that I am the Yahuah your God, and none else: and my people shall never be ashamed."
+keyVerse: "And ye shall know that I am in the midst of Israel, and that I am Yahuah your God, and none else: and my people shall never be ashamed."
 keyVerseRef: "Joel 2:27"
 verses: "Joel 2:27 · Isaiah 45:5 · Deuteronomy 4:35 · Mark 12:32 · Mark 12:34"
 date: 2026-12-23

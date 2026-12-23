@@ -3,7 +3,7 @@ title: "Between the Porch and the Altar"
 reference: "Joel 2:17"
 deck: "The strongest prayer does not plead the people's worth."
 topic: "One God"
-keyVerse: "Let the priests, the ministers of the Yahuah, weep between the porch and the altar, and let them say, Spare thy people, O Yahuah, and give not thine heritage to reproach, that the heathen should rule over them: wherefore should they say among the people, Where is their God?"
+keyVerse: "Let the priests, the ministers of Yahuah, weep between the porch and the altar, and let them say, Spare thy people, O Yahuah, and give not thine heritage to reproach, that the heathen should rule over them: wherefore should they say among the people, Where is their God?"
 keyVerseRef: "Joel 2:17"
 verses: "Joel 2:17 · Ezekiel 8:16 · Exodus 32:12"
 date: 2026-12-23

@@ -3,7 +3,7 @@ title: "Rejoice in Yahuah Your God"
 reference: "Joel 2:23"
 deck: "Joy that rests on Yahuah outlasts a locust year."
 topic: "Calendar and Feasts"
-keyVerse: "Be glad then, ye children of Zion, and rejoice in the Yahuah your God: for he hath given you the former rain moderately, and he will cause to come down for you the rain, the former rain, and the latter rain in the first month."
+keyVerse: "Be glad then, ye children of Zion, and rejoice in Yahuah your God: for he hath given you the former rain moderately, and he will cause to come down for you the rain, the former rain, and the latter rain in the first month."
 keyVerseRef: "Joel 2:23"
 verses: "Joel 2:23 · Joel 1:12 · Habakkuk 3:17-18"
 date: 2026-12-23

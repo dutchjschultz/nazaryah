@@ -3,7 +3,7 @@ title: "Yahuah Dwelleth in Zion"
 reference: "Joel 3:20-21"
 deck: "He ends with Yahuah living among His people."
 topic: "Prophecy"
-keyVerse: "For I will cleanse their blood that I have not cleansed: for the Yahuah dwelleth in Zion."
+keyVerse: "For I will cleanse their blood that I have not cleansed: for Yahuah dwelleth in Zion."
 keyVerseRef: "Joel 3:21"
 verses: "Joel 3:20 · Joel 3:21 · Ezekiel 48:35"
 date: 2026-12-23

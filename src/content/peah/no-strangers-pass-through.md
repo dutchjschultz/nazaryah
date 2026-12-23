@@ -3,7 +3,7 @@ title: "No Strangers Pass Through"
 reference: "Joel 3:17"
 deck: "It never shut out a heart that turned to its God."
 topic: "Law"
-keyVerse: "So shall ye know that I am the Yahuah your God dwelling in Zion, my holy mountain: then shall Jerusalem be holy, and there shall no strangers pass through her any more."
+keyVerse: "So shall ye know that I am Yahuah your God dwelling in Zion, my holy mountain: then shall Jerusalem be holy, and there shall no strangers pass through her any more."
 keyVerseRef: "Joel 3:17"
 verses: "Joel 3:17 · Exodus 12:48-49 · Joel 3:3-6 · Isaiah 52:1"
 date: 2026-12-23

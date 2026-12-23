@@ -3,7 +3,7 @@ title: "Destruction from the Almighty"
 reference: "Joel 1:15"
 deck: "The day of Yahuah is not something to cheer for while living careless."
 topic: "Prophecy"
-keyVerse: "Alas for the day! for the day of the Yahuah is at hand, and as a destruction from the Almighty shall it come."
+keyVerse: "Alas for the day! for the day of Yahuah is at hand, and as a destruction from the Almighty shall it come."
 keyVerseRef: "Joel 1:15"
 verses: "Joel 1:15 · Isaiah 13:6 · Amos 5:18"
 date: 2026-12-23

@@ -3,7 +3,7 @@ title: "The Name Proclaimed at Sinai"
 reference: "Joel 2:13"
 deck: "He told Moses His Name, and His Name has not changed."
 topic: "One God"
-keyVerse: "And rend your heart, and not your garments, and turn unto the Yahuah your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil."
+keyVerse: "And rend your heart, and not your garments, and turn unto Yahuah your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil."
 keyVerseRef: "Joel 2:13"
 verses: "Joel 2:13 · Exodus 34:6 · Jonah 4:2 · Jeremiah 18:8"
 date: 2026-12-23
