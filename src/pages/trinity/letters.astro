@@ -1,0 +1,63 @@
+---
+// trinity/letters.astro · 1223 V1
+// One Letter Changes Everything: the Spotlight band (with its letter menu) at the top,
+// then every loaded letter study as a card, in alphabet order from src/data/spotlight.js.
+// Reached from the Trinity menu in the header and from the band on /trinity.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Spotlight from '../../components/Spotlight.astro';
+import { LETTERS } from '../../data/spotlight.js';
+
+const loaded = new Set(
+  Object.keys(import.meta.glob('../../content/posts/*.{md,mdx}')).map((p) => p.split('/').pop().replace(/\.mdx?$/, ''))
+);
+const letters = LETTERS.filter((l) => loaded.has(l.slug));
+---
+
+<BaseLayout
+  title="One Letter Changes Everything — Nazaryah"
+  description="The Father and the Son, seen in the front letter of a Hebrew word. Short studies, one letter at a time."
+>
+  <div class="tr-wrap">
+    <section class="tr-hero">
+      <a href="/trinity" class="tr-back">&#8592; Back to Trinity</a>
+      <p class="tr-label">&#8213; The Father and the Son in the Hebrew &#8213;</p>
+      <h1 class="tr-title">One Letter Changes Everything</h1>
+      <p class="tr-sub">One small letter on the front of a Hebrew word, and the Father and the Son stand apart in plain sight.</p>
+    </section>
+
+    <Spotlight />
+
+    <section class="ltr-grid-wrap">
+      <div class="ltr-grid">
+        {letters.map((l) => (
+          <a href={`/blog/${l.slug}/`} class="ltr-card">
+            <span class="ltr-char" lang="he" aria-hidden="true">{l.letter}</span>
+            <span class="ltr-name">{l.name}</span>
+            <span class="ltr-title">{l.title}</span>
+            <span class="ltr-deck">{l.deck}</span>
+            <span class="ltr-go">Read the Study &#8594;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .tr-wrap { background: linear-gradient(180deg, #0e0904 0%, #1a1208 20%, #160f07 100%); color: #f0e0bf; font-family: 'Crimson Pro', 'Crimson Text', Georgia, serif; min-height: 80vh; }
+  .tr-hero { text-align: center; padding: 3rem 1.5rem 2.25rem; border-bottom: 1px solid #4a3218; background: radial-gradient(ellipse at 50% 0%, rgba(150, 90, 40, 0.18), transparent 70%), linear-gradient(180deg, #0a0602 0%, #1a1208 100%); }
+  .tr-back { display: inline-block; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: #8a6028; text-decoration: none; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .tr-back:hover { color: #c4a46b; }
+  .tr-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 4px; color: #8a6028; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .tr-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; color: #f0e0bf; margin: 0 0 0.9rem; line-height: 1.1; }
+  .tr-sub { font-size: clamp(1rem, 2vw, 1.12rem); color: #c4a46b; font-style: italic; max-width: 620px; margin: 0 auto; line-height: 1.6; }
+  .ltr-grid-wrap { padding: 2.5rem 1.25rem 4rem; }
+  .ltr-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.1rem; }
+  .ltr-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.35rem; padding: 1.4rem 1.1rem 1.2rem; border: 1px solid #6b4a1f; border-radius: 6px; background: rgba(0, 0, 0, 0.25); color: #f0e0bf; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+  .ltr-card:hover { border-color: #c4a46b; background: rgba(0, 0, 0, 0.4); }
+  .ltr-char { font-family: 'SBL Hebrew', 'Times New Roman', serif; font-size: 3rem; line-height: 1.1; color: #E3C46A; }
+  .ltr-name { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #8a6028; }
+  .ltr-title { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+  .ltr-deck { font-style: italic; color: #c4a46b; line-height: 1.45; flex: 1; }
+  .ltr-go { margin-top: 0.4rem; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #b08a4a; }
+</style>

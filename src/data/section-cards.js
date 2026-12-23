@@ -1,4 +1,5 @@
-// section-cards 1216 V1.js
+// section-cards 1223 V2.js
+// V2 (Dutch 1223): One Letter Changes Everything joins the Trinity list (/trinity/letters).
 // V1 (Dutch 1216): the one list of what sits under Torah and under Trinity.
 //
 // Read by the header menu (src/data/nav.js) and checked against the cards on
@@ -21,4 +22,5 @@ export const trinityCards = [
   { label: 'Five Titles, One Christ', href: '/trinity/roles', desc: 'Five titles the church gave to the wrong one.' },
   { label: 'The Bearer', href: '/trinity/bearer', desc: 'The one who carries the Father is not the Father.' },
   { label: 'Trinity History', href: '/trinity/history', desc: 'The historic trail, from Babel to Nicaea and the Reformation.' },
+  { label: 'One Letter Changes Everything', href: '/trinity/letters', desc: 'The Father and the Son, seen in the front letter of a Hebrew word.' },
 ];

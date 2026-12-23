@@ -1,5 +1,7 @@
 ---
-// trinity.astro · 1014 V6 — the two small text links under Trinity Files become two
+// trinity.astro · 1223 V7 — the Spotlight band (What the Trinity Takes Away, beside the
+// Hebrew letter studies with their menu) moves here from the front page, under the hero.
+// V6 · 1014 — the two small text links under Trinity Files become two
 // mini cards (The Foundations, Trinity Problems — count from trinity-problems.js),
 // same family, smaller, side by side; stacked on a phone (Etsy Block 1014 V2).
 // V5 · 1014 — Trinity Problems (/trinity/trinity-problems) listed beside
@@ -22,6 +24,7 @@
 // See Where This Leads?"), then the three intro essays, moved, wording unchanged.
 // V1 — essays first, four equal buttons with hover notes at the foot.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Spotlight from '../components/Spotlight.astro';
 import { trinityFiles } from '../data/trinity-files.js';
 import { BOOK_SHELF } from '../data/books.js';
 import { entries as problemEntries } from '../data/trinity-problems.js';
@@ -66,6 +69,9 @@ const STATIONS = ['Babel', 'Babylon', 'Egypt', 'Greece', 'Rome', 'Nicaea', 'Refo
         The most foundational doctrine in Western Christianity — and one of the least examined.
       </p>
     </section>
+
+    <!-- ── THE FEATURE AND THE LETTERS (1223) ── -->
+    <Spotlight id="letters" more={{ href: '/trinity/letters', label: 'All the letters' }} />
 
     <!-- ── INTRO ── -->
     <section class="tr-section">

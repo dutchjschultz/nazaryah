@@ -1,5 +1,6 @@
 ---
-// src/pages/index.astro · 1219 V35
+// src/pages/index.astro · 1223 V36
+// V36 (Dutch 1223): the Spotlight band leaves the front page; it now lives on /trinity.
 // V35 (Dutch 1219): the game band is taken off the front page; the games live only in the header menu.
 // V34 (Dutch 1216): the game band (game/GameBand.astro) sits between the header
 // and Featured Picks, so a first-time visitor sees the game.
@@ -124,7 +125,6 @@ import RiddleBox from '../components/RiddleBox.astro';
 import { cornerCards } from '../data/corner-cards.js';
 import Symbol from '../components/Symbol.astro';
 import FeastHero from '../components/FeastHero.jsx';
-import Spotlight from '../components/Spotlight.astro';
 import { sortedEntries, KINDS } from '../data/watchmans-desk.js';
 import { latestVideos, CHANNEL_URL } from '../lib/youtube-feed.js';
 import { homePieces, recentGroups, showDate } from '../lib/home-pieces.js';
@@ -186,9 +186,6 @@ const recent = recentGroups(pieces, rotation.fixedCards, rotationNow);
   title="Nazaryah - Biblical Studies with Scholarly Integrity"
   description="Explore Scripture through original languages, fresh perspectives, and rich historical context. A modern biblical studies platform for serious learners."
 >
-  <!-- Special Feature band (1212): from src/data/spotlight.js; nothing outside its window. -->
-  <Spotlight />
-
   <!-- Feast mode (Feast Day Hero Brief 1011 V2): the slim hero, first on the
        page, on a feast day only. On any other day it renders nothing. -->
   <FeastHero client:load variant="slim" />

@@ -1,4 +1,5 @@
-// blog-groups 1223 V112.js
+// blog-groups 1223 V113.js
+// V113 (Letters to the Trinity Page Etsy Package 1223 V1): every-road-leads-to-the-father, like-father-like-son, signed-and-finished join the-root (category The Root). Map total 274 -> 277.
 // V112 (The Eastward Direction Etsy Package 1223 V2): the-eastward-direction joins scripture-unfiltered (category Scripture Unfiltered). Map total 273 -> 274.
 // V111 (The Christian Suit Etsy Package 1220 V1): the-christian-suit joins buried-in-plain-sight (category Buried in Plain Sight). Map total 272 -> 273.
 // V110 (Three Letters Etsy Package 1220 V1): the-hook-between-them, i-will-and-he-shall, in-his-fathers-name join the-root (category The Root). Map total 269 -> 272.
@@ -581,6 +582,9 @@ export const POST_GROUP = {
   'the-hook-between-them': 'the-root',
   'i-will-and-he-shall': 'the-root',
   'in-his-fathers-name': 'the-root',
+  'every-road-leads-to-the-father': 'the-root',
+  'like-father-like-son': 'the-root',
+  'signed-and-finished': 'the-root',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;

@@ -1,4 +1,5 @@
-// spotlight 1220 V7.js
+// spotlight 1223 V8.js
+// V8: the band moves off the front page to /trinity and /trinity/letters. Kaf, Lamed, and Tav added.
 // V7: Waw is the main letter, and it stays. A "Choose a letter" menu in the letter half
 //     lets the reader switch to any other loaded letter. The 3-day turn is retired.
 //     Bet added; the Waw and Aleph wording follows the revised studies.
@@ -54,6 +55,24 @@ export const LETTERS = [
     cta:    "See What Joins Them",
   },
   {
+    key:    "kaf",
+    slug:   "like-father-like-son",
+    letter: "כ",
+    name:   "Kaf",
+    title:  "Like Father, Like Son",
+    deck:   "A son can look just like his father because he is not him.",
+    cta:    "See Whose Image",
+  },
+  {
+    key:    "lamed",
+    slug:   "every-road-leads-to-the-father",
+    letter: "ל",
+    name:   "Lamed",
+    title:  "Every Road Leads to the Father",
+    deck:   "A sign points to the city. It is never the city.",
+    cta:    "See Where It Points",
+  },
+  {
     key:    "mem",
     slug:   "put-an-m-on-it",
     letter: "מ",
@@ -61,5 +80,14 @@ export const LETTERS = [
     title:  "Put an M on It",
     deck:   "The Father is the word. The Son is the letter that carries it.",
     cta:    "See How It Works",
+  },
+  {
+    key:    "tav",
+    slug:   "signed-and-finished",
+    letter: "ת",
+    name:   "Tav",
+    title:  "Signed and Finished",
+    deck:   "The signature is not the man. It says the work is done.",
+    cta:    "See Whose Signature",
   },
 ];

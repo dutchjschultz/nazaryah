@@ -1,6 +1,8 @@
 ---
-// Spotlight.astro · 1220 V4
-// Home-page feature band, driven only by src/data/spotlight.js.
+// Spotlight.astro · 1223 V5
+// Trinity feature band, driven only by src/data/spotlight.js. It sits on /trinity and
+// /trinity/letters; it left the front page in V5. Props: id (an anchor for the band),
+// more (a link under the letter half, e.g. to /trinity/letters).
 // V4: the letter half opens on MAIN_LETTER and carries a "Choose a letter" menu that
 //     swaps in any other loaded letter without leaving the page. The 3-day turn is gone.
 // V3 (1216): one joined panel, the Trinity on the left pointing into the letter on the right.
@@ -14,13 +16,14 @@ import { TRINITY, LETTERS, LETTERS_KICKER, MAIN_LETTER, TZ } from '../data/spotl
 const posts = new Set(
   Object.keys(import.meta.glob('../content/posts/*.{md,mdx}')).map((p) => p.split('/').pop().replace(/\.mdx?$/, ''))
 );
+const { id, more } = Astro.props;
 const day = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const letters = LETTERS.filter((l) => posts.has(l.slug));
 const main = (letters.find((l) => l.key === MAIN_LETTER) || letters[0])?.key;
 const trinity = TRINITY && posts.has(TRINITY.slug) && (!TRINITY.end || day < TRINITY.end) ? TRINITY : null;
 ---
 {(letters.length > 0 || trinity) && (
-  <section class="spot-band" data-tz={TZ} aria-label="Featured studies">
+  <section class="spot-band" id={id} data-tz={TZ} aria-label="Featured studies">
     <div class="spot-inner">
       {trinity && (
         <a href={`/blog/${trinity.slug}/`} class="spot-half spot-card spot-main" data-trinity data-start={trinity.start} data-end={trinity.end}>
@@ -54,6 +57,7 @@ const trinity = TRINITY && posts.has(TRINITY.slug) && (!TRINITY.end || day < TRI
               </span>
             </a>
           ))}
+          {more && <a href={more.href} class="spot-more">{more.label} &rarr;</a>}
         </div>
       )}
     </div>
@@ -134,6 +138,8 @@ const trinity = TRINITY && posts.has(TRINITY.slug) && (!TRINITY.end || day < TRI
     cursor: pointer;
   }
   .spot-pick[hidden] { display: none; }
+  .spot-more { align-self: flex-end; margin: -0.4rem 1.4rem 0.7rem 0; font-size: 0.82rem; letter-spacing: 0.06em; color: #E3C46A; text-decoration: none; }
+  .spot-more:hover { text-decoration: underline; }
   .spot-pick:focus-visible { outline: 2px solid #E3C46A; outline-offset: 2px; }
 
   /* the main idea, with an arrow edge running into the detail */
