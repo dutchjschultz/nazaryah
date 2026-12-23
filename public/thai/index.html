@@ -1918,7 +1918,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 65</p>`;
+ <p class="score">App version 66</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -3391,8 +3391,10 @@ const EXCL=Object.keys(CLOSED).filter(k=>EXV.includes(k));
 const exClShow=k=>k==='o'?'(nothing written)':CLOSED[k][0]+(k==='ua'?'◌':'◌');
 const EXLOOK=['ภถกฤ','ขชฃซ','คศดตฅ','บปษ','พฟผฝฬ','มนฆห','วรจ','ทฑห','อฮยฮ','งจ','ลสฬ','ฎฏ','ธร'];
 // Words from lessons 1-10: Word Examples first, then the practice words; one per Thai spelling.
+// Practice words not in Word Examples, respelled the way Word Examples spell sounds (ก = g), so "kan" never points to ข (Dutch 1222)
+const EXRO={'กัน':'gan','ไกล':'glai','เก็บ':'gep','นก':'nok','หก':'hok','สาม':'saam'};
 const EXWD=(()=>{const out=[],seen=new Set(),add=(th,ro,en)=>{th=String(th).replace(/·/g,'').trim();if(!th||seen.has(th)||/\s/.test(th))return;seen.add(th);out.push({th,ro,en})};
- for(let n=1;n<=10;n++){(WORDEX[n]||[]).forEach(w=>add(w.thai,w.sound,w.meaning));CL[n-1][2].forEach(w=>add(w[0],w[1],w[2]))}return out})();
+ for(let n=1;n<=10;n++){(WORDEX[n]||[]).forEach(w=>add(w.thai,w.sound,w.meaning));CL[n-1][2].forEach(w=>add(w[0],EXRO[w[0]]||w[1],w[2]))}return out})();
 // Where each piece of a taught vowel is written. wrap = one part before the letter and one after.
 const EXPC={aa:[['after','า']],a:[['after','ะ']],ee:[['above','ี']],i:[['above','ิ']],oo:[['below','ู']],ai:[['before','ไ']],ai2:[['before','ใ']],
  aae:[['before','แ']],aaw:[['after','อ']],am:[['after','ำ']],e:[['wrap','เะ']],ao:[['wrap','เา']],uue:[['above','ื'],['after','อ']],
@@ -3416,9 +3418,20 @@ const exVHas=k=>EXV.includes(k);
 const exVowLab=k=>(vOf(k).lab||k);
 const exSame=(a,b)=>a===b||(['ai','ai2'].includes(a)&&['ai','ai2'].includes(b));
 // Spell It: words with no tone mark, built only from taught letters and taught vowel pieces.
-const EXPZ={'เ':'before','แ':'before','โ':'before','ใ':'before','ไ':'before','ั':'above','ิ':'above','ี':'above','ึ':'above','ื':'above','็':'above','ุ':'below','ู':'below','า':'after','ะ':'after','ำ':'after','อ':'after'};
+const EXPZ={'เ':'before','แ':'before','โ':'before','ใ':'before','ไ':'before','ั':'above','ิ':'above','ี':'above','ึ':'above','ื':'above','็':'above','ุ':'below','ู':'below','า':'after','ะ':'after','ำ':'after','อ':'after','ว':'after','ย':'after'};
 const exSpellable=th=>![...th].some(ch=>!(EXL.includes(ch)||EXPZ[ch]))&&!/[่้๊๋์]/.test(th);
 const EXSW=EXWD.filter(w=>exSpellable(w.th));
+// Spell It rows (Dutch 1222). อ, ว and ย are each a letter in some words and a vowel piece in others: every one a word
+// needs is in the row its job belongs to. EXVP = the vowel pieces lessons 1-10 teach, used as decoys.
+const EXVP=[...'เแใไัิีื็ูาะำอวย'], EXSL=[...EXL,'อ'];
+const exVPcs=th=>[...th].filter((ch,i,a)=>ch==='อ'?/[ก-ฮื]/.test(a[i-1]||''):ch==='ว'?a[i-1]==='ั'||i>0&&/[ก-ฮ]/.test(a[i-1])&&/[ก-ฮ]/.test(a[i+1]||''):ch==='ย'?a[i-1]==='ี':EXPZ[ch]);
+function exTray7(th){
+ const ps=[...new Set(exVPcs(th))], cs=[...new Set([...th].filter((ch,i)=>EXSL.includes(ch)&&!(ch==='อ'&&/[ก-ฮื]/.test(th[i-1]||''))))];
+ return {cons:shuffle([...cs,...shuffle(EXSL.filter(c=>!cs.includes(c))).slice(0,3)]),vows:shuffle([...ps,...shuffle(EXVP.filter(p=>!ps.includes(p))).slice(0,3)])}}
+// A run saved with the old rows: rebuild them in place, and credit a miss on a word whose rows lacked a piece.
+function exFix7(S){if(S.v7)return;S.v7=1;S.qs.forEach((q,i)=>{if(q.s!==7)return;const r=S.res[i];
+  if(r&&r.got<r.max&&([...q.th].some(ch=>!q.cons.includes(ch)&&!q.vows.includes(ch))||exVPcs(q.th).some(p=>!q.vows.includes(p)))){r.got=r.max;r.rev=null}
+  if(!r)Object.assign(q,exTray7(q.th))});cSave()}
 // Place the Vowel words: one first letter + one taught vowel, sometimes a final letter (only where the vowel keeps its shape)
 const EXPV=EXWD.flatMap(w=>{for(const v of EXV.filter(k=>EXPC[k]))for(const c of EXL){const b=exSyl(v,c);
   if(w.th===b)return [{th:w.th,v,c,f:''}];
@@ -3464,10 +3477,7 @@ function exBuild(missed,prev){
  const read6=exWPick(EXWD,exCnt(6),w=>'W:'+w.th,missed);read6.forEach((w,i)=>{const others=shuffle(EXWD.filter(x=>x.en!==w.en)).filter((x,j,a)=>a.findIndex(y=>y.en===x.en)===j).slice(0,3);
   qs.push({s:6,th:w.th,self:i%5===4,opts:shuffle([w,...others]).map(x=>x.en),key:'W:'+w.th})});
  // 7 Spell It: tray = the word's letters and pieces plus taught decoys
- exWPick(EXSW,exCnt(7),w=>'W:'+w.th,missed).forEach(w=>{const cs=[...w.th].filter(ch=>EXL.includes(ch)), ps=[...w.th].filter(ch=>EXPZ[ch]&&!EXL.includes(ch));
-  const cons=shuffle([...new Set([...cs,...shuffle(EXL.filter(c=>!cs.includes(c))).slice(0,3)])]);
-  const vows=shuffle([...new Set([...ps,...shuffle(Object.keys(EXPZ).filter(p=>!ps.includes(p)&&p!=='ึ')).slice(0,3)])]);
-  qs.push({s:7,th:w.th,cons,vows,key:'W:'+w.th})});
+ exWPick(EXSW,exCnt(7),w=>'W:'+w.th,missed).forEach(w=>qs.push({s:7,th:w.th,...exTray7(w.th),key:'W:'+w.th}));
  // 8 Name the Letter: see the letter, choose its name; decoys are other taught letters, same-sound letters welcome
  const name8=exWPick(EXL,exCnt(8),c=>'L:'+c,missed);name8.forEach(ch=>{const opts=shuffle([ch,...shuffle(EXL.filter(c=>c!==ch)).slice(0,3)]);qs.push({s:8,ch,opts,key:'L:'+ch})});
  // 9 Find the Letter: see the name, choose the letter from look-alikes
@@ -3496,7 +3506,7 @@ const EX0={st:'idle',qs:[],i:0,res:[],best:null,passed:false,missed:[],pile:[],r
 function exS(){if(!CS.ex1)CS.ex1=JSON.parse(JSON.stringify(EX0));return CS.ex1}
 const exPassed=()=>!!(CS.ex1&&CS.ex1.passed);
 const exOpen=()=>CS.done[10]!=null;
-function exBegin(){const S=exS();S.qs=exBuild(S.missed,(S.qs||[]).map(q=>q.key));S.i=0;S.res=[];S.st='run';S.v=EXVER;cSave();EU={};go('exam')}
+function exBegin(){const S=exS();S.qs=exBuild(S.missed,(S.qs||[]).map(q=>q.key));S.i=0;S.res=[];S.st='run';S.v=EXVER;S.v7=1;cSave();EU={};go('exam')}
 let EU={}; // the question on screen, never saved: picks, steps, tries
 function exAnswer(got,max,rev){const S=exS();S.res[S.i]={s:S.qs[S.i].s,got,max,key:S.qs[S.i].key,rev:got<max?rev:null};cSave();EU.done=true;exDraw();
  setTimeout(()=>exSee('[data-exnext]'),60)} // on a phone the Next button can land under the bottom tabs: bring it up (Dutch 1216)
@@ -3530,6 +3540,7 @@ const exNextBtn=()=>`<button class="next" data-exnext="1">Next</button>`;
 V.exam=()=>{
  const S=exS();
  if(S.st==='run'&&S.v!==EXVER){S.qs=exBuild(S.missed);S.i=0;S.res=[];S.v=EXVER;cSave();EU={}} // older 75-question run: start the new exam
+ if(S.st==='run')exFix7(S);
  if(!exOpen())return `<button class="back" data-go="course">‹ Numbered lessons</button><h1>Group 1 Exam</h1><p>The exam opens when lesson 10 is finished.</p>`;
  if(S.st==='run'&&S.res[S.i]&&!EU.done){S.i++;if(S.i>=S.qs.length)exFinish();cSave()} // resumed after an answer: go on
  if(S.st==='run'&&S.i<S.qs.length)return exQ(S);
@@ -3666,19 +3677,19 @@ function exQ11(q){
 // 7 Spell It: slots of {c, before[], mark[], after[]}; the string is assembled in Thai's stored order
 const exAsm=sl=>sl.map(s=>s.before.join('')+s.c+s.mark.join('')+s.after.join('')).join('');
 function exDiff(want,got){let p=0;while(p<want.length&&want[p]===got[p])p++;let s=0;while(s<want.length-p&&s<got.length-p&&want[want.length-1-s]===got[got.length-1-s])s++;
- let a=p,b=want.length-s;while(a>0&&/[ั-ฺ็-๎]/.test(want[a]))a--;if(b<=a)b=Math.min(want.length,a+1);while(b<want.length&&/[ั-ฺ็-๎]/.test(want[b]))b++;
+ let a=Math.min(p,want.length-1),b=want.length-s;while(a>0&&/[ั-ฺ็-๎]/.test(want[a]))a--;if(b<=a)b=Math.min(want.length,a+1);while(b<want.length&&/[ั-ฺ็-๎]/.test(want[b]))b++;
  return want.slice(0,a)+`<span class="excirc">${want.slice(a,b)}</span>`+want.slice(b)}
 function exQ7(q){
- const w=exW(q.th), sl=EU.sl||(EU.sl=[]), done=EU.done, live=EU.vt!=null&&!done;
+ const w=exW(q.th), sl=EU.sl||(EU.sl=[]), done=EU.done, live=EU.vt!=null&&!done&&sl.length;
  const zb=(i,z)=>live?`<button class="exz sm live" data-exsz="${i}:${z}">${EXZN[z]}</button>`:'';
- return `<p style="margin:0">Build the Thai word. Tap a letter to place it. Tap a vowel piece, then tap where it goes around a placed letter.</p>
+ return `<p style="margin:0">Build the Thai word. Tap a letter to place it. Tap a vowel piece, then tap where it goes around a placed letter. <span lang="th">อ</span>, <span lang="th">ว</span> and <span lang="th">ย</span> can each be a letter or part of a vowel. A word that starts with a vowel sound still needs a letter: <span lang="th">อ</span>.</p>
  <div class="exen"><b>${w.en}</b>${exPlay(q.th,'Hear the Thai','',`<b>${w.ro}</b>`)}</div>
  ${done&&!EU.ok?`<div class="exword">${exBig(exDiff(q.th,exAsm(sl)),' xl')}<span class="score">Correct spelling</span></div>`:''}
  <div class="exline${EU.shake?' shake':''}">${exBig(exAsm(sl)||'&nbsp;',' xl'+(done?(EU.ok?' okc':' noc'):''))}${done&&!EU.ok?'<span class="score">Your word</span>':''}</div>
  ${live?`<div class="exslots">${sl.map((s,i)=>`<div class="exslot">${zb(i,'before')}<div class="exmid">${zb(i,'above')}<span lang="th">${s.c}</span>${zb(i,'below')}</div>${zb(i,'after')}</div>`).join('')}</div>`:''}
  ${done?`<p class="exfb">${EU.ok?'Right.':'Not quite. The circled part is where it differs.'} <span lang="th">${q.th}</span> <b>${w.ro}</b> · "${w.en}"</p>${exNextBtn()}`
- :`<div class="extray">${q.cons.map(c=>`<button class="extile" data-exsc="${c}" lang="th">${c}</button>`).join('')}</div>
- <div class="extray">${q.vows.map((p,i)=>`<button class="extile vw${EU.vt===i?' sel':''}" data-exsv="${i}" lang="th" ${sl.length?'':'disabled'}>${exGlyph(p)}</button>`).join('')}</div>
+ :`<p class="score" style="margin:0">Letters</p><div class="extray">${q.cons.map(c=>`<button class="extile" data-exsc="${c}" lang="th">${c}</button>`).join('')}</div>
+ <p class="score" style="margin:0">Vowel pieces</p><div class="extray">${q.vows.map((p,i)=>`<button class="extile vw${EU.vt===i?' sel':''}" data-exsv="${i}" lang="th">${exGlyph(p)}</button>`).join('')}</div>
  ${EU.note?`<p class="exfb no">${EU.note}</p>`:''}
  <div class="chips"><button class="chip" data-exundo="1" ${sl.length?'':'disabled'}>Undo</button><button class="next" data-exspell="1" ${sl.length?'':'disabled'}>Check</button></div>`}`;
 }
@@ -3726,8 +3737,8 @@ function exTap(d){
  if(d.ext!=null){EU.tile=+d.ext;EU.note='';exDraw();if(EU.con!=null)exSee('.exstage');return true}
  if(d.exz){if(EU.tile==null||EU.con==null)return true;const Z=exVZone(q.v), vt=q.tray[EU.tile];EU.zone=d.exz;say(q.th);
   exAnswer(exSame(vt,q.v)&&d.exz===Z&&EU.con===q.c?1:0,1,{th:q.th,say:q.th,text:`"${exW(q.th).en}": first letter <span lang="th">${q.c}</span>. `+exVNote(q.v)+'.'});return true}
- if(d.exsc){(EU.sl||(EU.sl=[])).push({c:d.exsc,before:[],mark:[],after:[]});(EU.h||(EU.h=[])).push(['c']);EU.vt=null;EU.note='';exDraw();return true}
- if(d.exsv!=null){EU.vt=EU.vt===+d.exsv?null:+d.exsv;EU.note='';exDraw();if(EU.vt!=null)exSee('.exslots');return true}
+ if(d.exsc){(EU.sl||(EU.sl=[])).push({c:d.exsc,before:[],mark:[],after:[]});(EU.h||(EU.h=[])).push(['c']);if(EU.sl.length>1)EU.vt=null;EU.note='';exDraw();if(EU.vt!=null)exSee('.exslots');return true}
+ if(d.exsv!=null){EU.vt=EU.vt===+d.exsv?null:+d.exsv;EU.note=EU.vt!=null&&!(EU.sl||[]).length?'Now tap the letter this vowel goes with.':'';exDraw();if(EU.vt!=null&&(EU.sl||[]).length)exSee('.exslots');return true}
  if(d.exsz){const [i,z]=d.exsz.split(':'), p=q.vows[EU.vt], nat=EXPZ[p];
   if(nat!==z&&!(p==='ำ'&&z==='above')){EU.note=`<span lang="th">${nat==='before'?p+'◌':'◌'+p}</span> ${EXNOTE[nat]}.`;exShake();return true}
   const s=EU.sl[+i];(z==='before'?s.before:z==='after'?s.after:s.mark).push(p);EU.h.push(['v',+i,z]);EU.vt=null;EU.note='';exDraw();return true}
