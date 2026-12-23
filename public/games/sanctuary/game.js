@@ -1,4 +1,5 @@
-// sanctuary-game 1222 V6.js
+// sanctuary-game 1223 V7.js
+// V7 (Dutch 1223): "View the boards" becomes a For viewing only dropdown: pick any of the seven rooms, see its picture (smaller), and read the write-up on each piece (rooms.js and the *-board.jpg pictures). Nothing there is played.
 // V6 (Dutch 1222): the painted Holy Place board (holy-board.jpg) shows twelve loaves, six in each stack (Leviticus 24:6); the bread outline and label sit higher to fit. Keep this picture in the next version.
 // V5: the game opens a second path, the Most Holy Place, on Dutch's painted board (most-board.jpg). Each path keeps its own saved game
 // (nazaryah_sanctuary_game_holy stays the Holy Place key; new paths use nazaryah_sanctuary_game_<path>; nazaryah_sanctuary_game_current remembers where the player stands).
@@ -91,24 +92,31 @@ function render(){
  const nx=nextArt();
  app.innerHTML=pathsRow()+stats()+'<div class="board" id="bd">'+boardSVG()+'</div>'+
  (S.done?'<button class="go" id="seeb">See my badge</button>':'')+(nx?'<button class="go" id="enter">'+(S.seen[nx.id]&&S.seen[nx.id].length?'Return to ':'Walk to ')+esc(nx.name)+'</button>':'')+
- '<button class="go" id="vboards" style="background:#f7f0e1;color:#1F3864;border:1px solid #cdb88f">View the boards</button>'+
+ '<label class="viewsel"><span>For viewing only</span><select id="vboards"><option value="">Look at a room and read its pieces\u2026</option>'+PATHS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select></label>'+
  '<h3>Your shelf</h3>'+shelf()+
  '<p class="note">You stay on this path until you miss. Each visit to a path allows one miss: it costs 1 point, the article is not won, and the lot deals it to you again. A second miss costs 1 point and sends you to the laver to wash, then the lot casts you to another path. Each article deals 1, 2 or 3 questions by lot. One question is a hard one; two or three are easier. You win the article by answering every one it deals.</p>';
  $('enter')&&($('enter').onclick=()=>startArt(nx.id));
  $('seeb')&&($('seeb').onclick=()=>{S.view='badge';save();render();window.scrollTo(0,0)});
  app.querySelectorAll('.spot').forEach(g=>{const f=()=>{const id=g.dataset.id;if(nx&&id===nx.id)startArt(id);else showInfo(id)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
- $('vboards').onclick=showBoards;
+ $('vboards').onchange=e=>{const v=e.target.value;e.target.value='';if(v)showRoom(v)};
  bindShelf();
 }
 // View the boards: look at every path's board; only the cast of lots after a washing changes which one you play.
-function showBoards(){
- sheet.innerHTML='<h2>The seven boards</h2><p class="note">You can look at every board. You play the one you are on until a miss sends you to the laver, and then the lot decides where you walk next.</p>'+
- PATHS.map(p=>'<h3>'+esc(p.name)+(p.id===CUR?' (you are here)':PA[p.id]?' (open)':'')+'</h3>'+(BOARDS[p.id]&&PA[p.id]?'<img src="'+BOARDS[p.id].img+'" alt="'+esc(p.name)+' board" style="width:100%;height:auto;border-radius:4px;border:2px solid #d9b25c">':'<p class="note">This board is still being painted, and its questions are being built.</p>')).join('')+'<button id="shx">Close</button>';
- sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
+// For viewing only (Dutch 12-23): pick any of the seven rooms, see its picture, and read the write-up on each piece. Nothing here is played.
+const ROOMIMG=p=>IMGDIR+p+'-board.jpg';
+function loadRooms(cb){if(window.SSG_ROOMS)return cb();const t=document.createElement('script');t.src=IMGDIR+'rooms.js';t.onload=cb;t.onerror=()=>{sheet.innerHTML='<p class="note">The rooms could not be loaded. Please try again.</p><button id="shx">Close</button>';sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true};document.head.appendChild(t)}
+function showRoom(pid,wid){loadRooms(()=>{const R=window.SSG_ROOMS,P=pathOf(pid),ids=R.rooms[pid];
+ let h='<p class="note viewonly">For viewing only. The questions are played on the path you are walking.</p><select id="roomsel" aria-label="Choose a room">'+PATHS.map(p=>'<option value="'+p.id+'"'+(p.id===pid?' selected':'')+'>'+esc(p.name)+(p.id===CUR?' (you are here)':'')+'</option>').join('')+'</select>'+
+ '<img class="roomimg" src="'+ROOMIMG(pid)+'" alt="'+esc(P.name)+'"><h3>The pieces</h3><div class="roomlist">'+ids.map(id=>'<button data-w="'+id+'"'+(id===wid?' class="on"':'')+'>'+esc(R.w[id][0])+'</button>').join('')+'</div>';
+ if(wid){const w=R.w[wid];h+='<div class="wu" id="wu"><h2>'+esc(w[0])+'</h2>'+w[1]+(w[2]?'':'<p class="note">The full study of this piece is still being written.</p>')+'<button id="wuback">Back to the pieces</button></div>'}
+ h+='<button id="shx">Close</button>';sheet.innerHTML=h;sheet.hidden=false;sheet.classList.add('tall');
+ $('shx').onclick=()=>{sheet.hidden=true;sheet.classList.remove('tall')};$('roomsel').onchange=e=>showRoom(e.target.value);
+ sheet.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>showRoom(pid,b.dataset.w));$('wuback')&&($('wuback').onclick=()=>sheet.querySelector('.roomlist').scrollIntoView({block:'start'}));
+ if(wid)$('wu').scrollIntoView({block:'start'});else{sheet.scrollTop=0;$('roomsel').focus({preventScroll:true})}})}
 const RULES='<h2>How to play</h2><ul class="rules">'+
  '<li><b>Goal:</b> walk every piece on the path and set each one on your shelf. A full shelf earns the path\u2019s badge. Seven paths, seven badges.</li>'+
  '<li><b>The walk:</b> the glowing piece is your next stop. Tap it, or the blue Walk button.</li>'+
- '<li><b>View the boards:</b> look at all seven boards at any time. Only the lot after a washing moves you to another one.</li>'+
+ '<li><b>For viewing only:</b> pick any of the seven rooms to see its picture and read the write-up on each piece. Nothing there is played; only the lot after a washing moves you to another path.</li>'+
  '<li><b>The lot:</b> each piece deals 1, 2 or 3 questions. One question is a hard one (3 to 5 points); two or three are easier (1 to 3 points). Answer every one to win the piece.</li>'+
  '<li><b>Points:</b> shown before you answer. A right answer earns them. A miss costs 1 point.</li>'+
  '<li><b>Free miss:</b> one each time you are on a path. You stay, the piece is not won, and the lot deals it again.</li>'+
@@ -120,11 +128,11 @@ const RULES='<h2>How to play</h2><ul class="rules">'+
  '<li><b>Your shelf:</b> each piece is marked Clean, After a miss, or Washed. Tap a piece to read its study.</li>'+
  '<li><b>Badge grade:</b> points earned out of points dealt. Gold is every answer right, then Fine Linen 92%, Blue 84%, Brass 75%, Silver 65%, Scarlet 50%, and Goats\u2019 Hair below that.</li>'+
  '<li><b>Saving:</b> your place is saved after every answer.</li></ul><button id="shx">Close</button>';
-function showRules(){sheet.innerHTML=RULES;sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
+function showRules(){sheet.innerHTML=RULES;sheet.classList.remove('tall');sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus({preventScroll:true});sheet.scrollTop=0}
 function bindShelf(){app.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>showInfo(b.dataset.shelf))}
 function showInfo(id){const a=ART.find(x=>x.id===id),w=S.won[id],nx=nextArt();
  sheet.innerHTML='<h2>'+esc(a.name)+'</h2><p class="note">'+esc(a.sub)+'</p><p>'+(w?({washed:'Won after washing at the laver.',miss:'Won after your one allowed miss.',clean:'Won clean, no misses.'}[w]):(nx&&nx.id===id?'This is your next stop on the walk.':'Comes later in the walk. '+BOARDS[CUR].walk))+'</p><h3>Read the study</h3><p>'+a.study.map(link).join('<br>')+'</p><button id="shx">Close</button>';
- sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus()}
+ sheet.classList.remove('tall');sheet.hidden=false;$('shx').onclick=()=>sheet.hidden=true;$('shx').focus()}
 
 function startArt(id){sheet.hidden=true;S.redeal=null;const a=ART.find(x=>x.id===id),n=1+Math.floor(Math.random()*3);
  // One question: a hard one (3-5 points). Two or three: easier ones (1-3), now and then one 4.

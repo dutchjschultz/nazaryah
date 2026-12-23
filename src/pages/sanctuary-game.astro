@@ -1,5 +1,6 @@
 ---
-// src/pages/sanctuary-game.astro · 1222 V5
+// src/pages/sanctuary-game.astro · 1223 V6
+// V6: styles for the For viewing only rooms (dropdown, smaller room picture, piece list, write-ups).
 // V5: the Most Holy Place path opens (public/games/sanctuary/most-board.jpg); the page names both open paths.
 // V4: the Holy Place board is a painted picture (public/games/sanctuary/holy-board.jpg); styles for its grey picture, piece outlines and labels.
 // V3: style for the one-wrong-word game (struck-out words after manna).
@@ -173,4 +174,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 #ssg .sheet{z-index:70}
 #ssg footer{padding-bottom:76px}
 #ssg header.top h1{color:#fff7e6;font-weight:700}#ssg header.top p{color:#e6dcc4}
+
+/* 1223 V6: For viewing only rooms */
+#ssg .viewsel{display:block;margin:10px 0 6px}#ssg .viewsel span{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+#ssg .viewsel select,#ssg #roomsel{width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--navy)}
+#ssg .sheet.tall{max-height:80vh}
+#ssg .roomimg{display:block;margin:10px auto;max-width:100%;max-height:42vh;width:auto;height:auto;border:2px solid #d9b25c;border-radius:4px}
+#ssg .roomlist{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+#ssg .roomlist button{font:inherit;font-size:14px;min-height:38px;padding:6px 10px;border:1px solid var(--edge);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer}
+#ssg .roomlist button.on{background:var(--gold);border-color:var(--gold);color:#1b1208;font-weight:700}
+#ssg .wu{border-top:2px solid var(--gold);padding-top:6px;scroll-margin-top:8px}#ssg .wu h2{margin:6px 0 2px}#ssg .wu h3{color:var(--navy);margin:14px 0 4px;font-size:17px}
+#ssg .wu .ref{font-size:14px;color:var(--mute);margin:0 0 6px}
+#ssg .wu .church{background:light-dark(#f3e3c7,#3a2a1a);border-left:4px solid #9a2a1e;padding:4px 12px 8px;border-radius:6px;margin:12px 0}#ssg .wu .church h3{color:#9a2a1e}
+#ssg .viewonly{margin-top:0}
 </style>
