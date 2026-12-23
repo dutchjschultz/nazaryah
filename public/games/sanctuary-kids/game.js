@@ -1,10 +1,16 @@
-// sanctuary-kids game 1222 V1.js
+// sanctuary-kids game 1222 V2.js
+// V2 (Dutch 1222): all seven paths are open, and every piece has its simple description.
 // V1 (Dutch 1222): the kids Sanctuary game, same play as Eden to Patmos Kids. Progress lives in the browser under nazaryah_kids_sanctuary_<path>_1. Never rename a key.
 {const $=i=>document.getElementById('skg-'+i),SITE='https://nazaryah.com/';
-// The open paths. Saved games live under `key`: never rename a key. To open a path, add its question file, its picture in art.js, and a line here, and take it out of COMING.
+// The seven paths, from the edge of the camp to the ark. Saved games live under `key`: never rename a key.
 const PLACES=[
- {id:'holy',name:'The Holy Place',key:'nazaryah_kids_sanctuary_holy_1',qs:HOLY,about:'The lampstand, the bread, the incense, and the priests who served there.',grey:'The Holy Place is waiting for its color'}];
-const COMING=['The Most Holy Place','The Outer Court','The Offerings','The Tent and Its Coverings','The Priesthood','The Camp of the Tribes'];
+ {id:'camp',name:'The Camp of the Tribes',key:'nazaryah_kids_sanctuary_camp_1',qs:CAMP,about:'The twelve tribes, the Levites, and the cloud that led them.',grey:'The camp is waiting for its color'},
+ {id:'court',name:'The Outer Court',key:'nazaryah_kids_sanctuary_court_1',qs:COURT,about:'The gate, the brazen altar, and the laver.',grey:'The court is waiting for its color'},
+ {id:'offer',name:'The Offerings',key:'nazaryah_kids_sanctuary_offer_1',qs:OFFER,about:'The lamb, the goats, the birds, and the flour.',grey:'The offerings are waiting for their color'},
+ {id:'tent',name:'The Tent and Its Coverings',key:'nazaryah_kids_sanctuary_tent_1',qs:TENT,about:'The curtains, the skins, the gold boards, and the silver sockets.',grey:'The tent is waiting for its color'},
+ {id:'holy',name:'The Holy Place',key:'nazaryah_kids_sanctuary_holy_1',qs:HOLY,about:'The lampstand, the bread, the incense, and the priests who served there.',grey:'The Holy Place is waiting for its color'},
+ {id:'most',name:'The Most Holy Place',key:'nazaryah_kids_sanctuary_most_1',qs:MOST,about:'The veil, the ark, and what was kept inside it.',grey:'The Most Holy Place is waiting for its color'},
+ {id:'priest',name:'The Priesthood',key:'nazaryah_kids_sanctuary_priest_1',qs:PRIEST,about:'Aaron, his sons, and the clothes made for glory and for beauty.',grey:'The high priest is waiting for his color'}];
 const SIZE=10,DEAL=[[1,3],[2,4],[3,3]];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const sum=a=>a.reduce((x,y)=>x+y,0),pts=n=>n+(n===1?' point':' points');
@@ -65,6 +71,12 @@ const F={
   return{check(){let ok=true;L.forEach(x=>{if(m[x]===key[x])lock.add(x);else{ok=false;delete m[x]}});on=L.find(x=>!m[x])||null;draw();return ok},show(){L.forEach(x=>{m[x]=key[x];lock.add(x)});on=null;draw()}}}
 };
 function msg(cls,head,parts){const m=$('msg');m.className=cls;m.hidden=false;m.replaceChildren(el('b',null,head),...parts)}
+// The short description of a piece opens in a window of its own. The list of pieces stays off the screen while a question is open.
+const short=id=>PIECES[id][0].replace(/ \(.*\)/,'');
+function about(id){const[n,ref,was,kind,nt,rev,ch]=PIECES[id],d=$('piece'),sec=(t,x,c)=>{if(!x)return;const s=el('section',c);s.append(el('h3',null,t));if(t.startsWith('What it rep'))s.append(el('p','tag',kind==='named'?'The New Testament speaks of this directly.':'The New Testament does not name this piece. The meaning is drawn from related verses.'));const p=el('p');p.innerHTML=x;s.append(p);d.append(s)};
+ d.replaceChildren(el('h2',null,n),el('p','ref',ref));sec('What it was',was);sec('What it represents in the New Testament',nt);sec('In Revelation',rev);sec('Where the church has it wrong',ch,'church');
+ const a=el('div','act');a.append(btn('Close',()=>d.close(),'go'));d.append(a);d.showModal();d.scrollTop=0}
+function shelf(){const s=el('details','shelf'),w=el('div','wrap');s.append(el('summary',null,'Read about the '+WALK[P.id].length+' pieces in '+P.name));w.append(...WALK[P.id].map(id=>btn(short(id),()=>about(id))));s.append(w);return s}
 function screen(id){['start','play','end'].forEach(x=>$(x).hidden=x!==id)}
 function top(){$('pic').parentNode.scrollIntoView({block:'start'})}
 function bar(){$('num').textContent='Question '+(G.i+1)+' of 10';const t=sum(G.res);$('pts').textContent=pts(t);$('manna').textContent='Manna ('+G.manna+' left)';$('manna').disabled=!G.manna||clued}
@@ -75,7 +87,7 @@ let over=null;
 function finish(won){const q=Q(),p=won?(tries===0?2:1):0;ui.show();G.res[G.i]=p;paint(G.res);bar();
  $('check').hidden=$('manna').hidden=true;$('next').hidden=false;$('next').textContent=G.i===SIZE-1?'See my score':'Next question';
  const v=el('p');v.append('“'+q.verse+'” ('+q.ref+(q.part?', part of the verse)':')'));const s=el('p');s.append('Read more: ',study(q,q.s[1]));
- msg(won?'good':'done',won?(p===2?'Right! You colored in '+piece()+'.':'You got it! You colored in '+piece()+'.'):'Not this time. Here is the answer.',[v,el('p',null,q.note),s]);
+ msg(won?'good':'done',won?(p===2?'Right! You colored in '+piece()+'.':'You got it! You colored in '+piece()+'.'):'Not this time. Here is the answer.',[v,el('p',null,q.note),s,btn('About: '+short(q.p),()=>about(q.p),'about')]);
  G.i++;over=null;if(G.i===SIZE){over=G;const r=D.rounds;book(D,P,G,today());over.full=D.rounds>r}save();G.i--;$('next').focus({preventScroll:true});$('msg').scrollIntoView({block:'nearest'})}
 $('check').onclick=()=>{if(ui.check())finish(true);else if(tries===0){tries=1;clued=true;bar();msg('','Not quite. Here is a clue.',[el('p',null,Q().clue),el('p',null,'You have one more try.')]);$('msg').scrollIntoView({block:'nearest'})}else finish(false)};
 $('manna').onclick=()=>{if(clued||!G.manna)return;G.manna--;clued=true;save();bar();msg('','Manna',[el('p',null,Q().clue)])};
@@ -92,16 +104,15 @@ function end(){const g=over;over=null;G=null;screen('end');const miss=g.q.filter
  e.replaceChildren(el('h2',null,n===SIZE?'You brought the whole picture to life':n?'Pieces you brought to life: '+n:'The picture is still waiting for you'),el('p','big',sum(g.res)+' of 20'));
  if(g.full)e.append(el('p','full','You finished all '+P.qs.length+' questions in '+P.name+'! The next game starts over in a new order.'));
  if(miss.length){e.append(el('p',null,'Read these before you play again:'));const u=el('ul');miss.forEach(q=>{const l=el('li');l.append(study(q,q.ref+', '+q.s[1]));u.append(l)});e.append(u)}
- const d=el('div','act');d.append(btn('Play game '+gameNo()+' of '+games(P),newGame,'go'),btn('Choose a path',board));e.append(d,progress())}
+ const d=el('div','act');d.append(btn('Play game '+gameNo()+' of '+games(P),newGame,'go'),btn('Choose a path',board));e.append(d,shelf(),progress())}
 function open(p){P=p;D=load(p);G=D.g;over=null;save();$('board').hidden=true;$('room').hidden=false;$('where').textContent=p.name;$('back').hidden=false;
- const s=$('art');s.innerHTML=drawArt(p.id,'skb-',()=>false);s.setAttribute('aria-label',p.name+'. Each question won colors in one piece.');
- if(G){paint(G.res);ask(true)}else{paint([]);screen('start');$('hi').textContent=p.grey;$('begin').textContent='Play game '+gameNo()+' of '+games(p);$('past').replaceChildren(progress())}top()}
+ const s=$('art'),V=ART[p.id].view;s.setAttribute('viewBox',V);s.style.setProperty('--r',V.split(' ')[2]/V.split(' ')[3]);s.innerHTML=drawArt(p.id,'skb-',()=>false);s.setAttribute('aria-label',p.name+'. Each question won colors in one piece.');
+ if(G){paint(G.res);ask(true)}else{paint([]);screen('start');$('hi').textContent=p.grey;$('begin').textContent='Play game '+gameNo()+' of '+games(p);$('past').replaceChildren(shelf(),progress())}top()}
 $('begin').onclick=newGame;$('back').onclick=()=>board();
-function board(){P=G=null;over=null;$('room').hidden=true;$('board').hidden=false;$('back').hidden=true;const full=PLACES.filter(p=>load(p).rounds).length;$('where').textContent=!COMING.length&&full===PLACES.length?'Every path is complete!':full?full+' of '+(PLACES.length+COMING.length)+' paths complete':'Choose a path';
+function board(){P=G=null;over=null;$('room').hidden=true;$('board').hidden=false;$('back').hidden=true;const full=PLACES.filter(p=>load(p).rounds).length;$('where').textContent=full===PLACES.length?'Every path is complete!':full?full+' of '+PLACES.length+' paths complete':'Choose a path';
  $('places').replaceChildren(...PLACES.map(p=>{const d=load(p),b=btn(null,()=>open(p),'place'),n=Math.floor(d.seen.length/SIZE),last=d.hist[d.hist.length-1],s=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  s.setAttribute('viewBox',VIEW);s.setAttribute('preserveAspectRatio','xMidYMid slice');s.setAttribute('aria-hidden','true');s.innerHTML=drawArt(p.id,'skt-'+p.id+'-',()=>true);const t=el('span','info');t.append(el('strong',null,p.name));
+  s.setAttribute('viewBox',ART[p.id].view);s.setAttribute('preserveAspectRatio',ART[p.id].crop+' slice');s.setAttribute('aria-hidden','true');s.innerHTML=thumb(p.id);const t=el('span','info');t.append(el('strong',null,p.name));
   if(d.rounds)t.append(el('em',null,d.rounds>1?'Complete, '+d.rounds+' times':'Complete'));t.append(el('span',null,p.about));
   t.append(el('span','st',d.hist.length?'Last score '+last.t+', best '+d.best+' of 20':d.best!=null?'Best score '+d.best+' of 20':p.qs.length+' questions, four games of 10'));
-  const dots=el('span','dots');for(let i=0;i<games(p);i++)dots.append(el('i',i<n?'on':''));t.append(dots,el('span','play',d.g?'Keep going, question '+(d.g.i+1)+' of 10':'Play game '+(n+1)+' of '+games(p)));b.append(s,t);return b}));
- $('soon').hidden=!COMING.length;$('soon').textContent='More paths are coming: '+COMING.join(', ')+'.'}
+  const dots=el('span','dots');for(let i=0;i<games(p);i++)dots.append(el('i',i<n?'on':''));t.append(dots,el('span','play',d.g?'Keep going, question '+(d.g.i+1)+' of 10':'Play game '+(n+1)+' of '+games(p)));b.append(s,t);return b}))}
 board();}

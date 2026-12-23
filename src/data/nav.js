@@ -1,4 +1,5 @@
-// nav 1222 V28.js
+// nav 1222 V29.js
+// V29 (Sanctuary Kids 1222 V3): the Kids Game line under Walk the Sanctuary now names all seven paths.
 // V28 (Sanctuary Kids 1222 V1): the Kids Game line under Walk the Sanctuary opens /sanctuary-game-kids.
 // V27 (Eden Kids 1222 V3): the Kids Game line under Eden to Patmos now names all twelve places.
 // V26 (Eden Kids 1221 V2): the Kids Game line under Eden to Patmos now names Eden and The Ark, 40 questions each.
@@ -96,7 +97,7 @@ const gameGroups = [
     label: 'Walk the Sanctuary',
     links: [
       { label: 'The Badge Game', menu: 'Adult Game', href: '/sanctuary-game', desc: 'Walk the seven paths of the sanctuary and earn a badge on each.' },
-      { label: 'Walk the Sanctuary Kids', menu: 'Kids Game', href: '/sanctuary-game-kids', desc: 'Color in the Holy Place, with 40 questions for young readers.' },
+      { label: 'Walk the Sanctuary Kids', menu: 'Kids Game', href: '/sanctuary-game-kids', desc: 'Seven paths to color in, with 280 questions for young readers.' },
     ],
   },
   {
