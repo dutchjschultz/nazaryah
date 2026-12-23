@@ -1,4 +1,5 @@
-// blog-groups 1220 V111.js
+// blog-groups 1223 V112.js
+// V112 (The Eastward Direction Etsy Package 1223 V2): the-eastward-direction joins scripture-unfiltered (category Scripture Unfiltered). Map total 273 -> 274.
 // V111 (The Christian Suit Etsy Package 1220 V1): the-christian-suit joins buried-in-plain-sight (category Buried in Plain Sight). Map total 272 -> 273.
 // V110 (Three Letters Etsy Package 1220 V1): the-hook-between-them, i-will-and-he-shall, in-his-fathers-name join the-root (category The Root). Map total 269 -> 272.
 // V109 (Put an M on It 1216 V1): put-an-m-on-it joins the-root (category The Root). Map total 268 -> 269.
@@ -575,6 +576,7 @@ export const POST_GROUP = {
   'the-heel-grabber-within': 'buried-in-plain-sight',
   'saints-not-sinners': 'buried-in-plain-sight',
   'the-christian-suit': 'buried-in-plain-sight',
+  'the-eastward-direction': 'scripture-unfiltered',
   'put-an-m-on-it': 'the-root',
   'the-hook-between-them': 'the-root',
   'i-will-and-he-shall': 'the-root',
