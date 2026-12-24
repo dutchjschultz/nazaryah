@@ -6,7 +6,7 @@ tone: "ongoing"
 dateline: "The Covenant Land · Ongoing"
 teaser: "The headlines name the missiles. They will not name who is in Jacob's land, by whose authority, or what Scripture says they are doing there."
 studyUrl: "/books/revelation#court-appeal-2"
-studyLabel: "The Woman, the Beast, and the Second Beast"
+studyLabel: "Court Appeal II: Same Players, Same Roles"
 linkText: "Read Court Appeal II"
 ---
 

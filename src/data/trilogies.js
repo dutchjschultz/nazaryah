@@ -1,4 +1,5 @@
-// trilogies 1214 V8.js
+// trilogies 1223 V9.js
+// V9 (Courtroom of Heaven Etsy Package 1223 V2): Court Appeal II named as the finished book names it. One link label, nothing else.
 // V8 (Backward Humility Etsy Package 1214 V1): Backward Humility added first (a-summons-not-a-home, the-heel-grabber-within, saints-not-sinners). Unnumbered. The entry has one line slot: it carries the batch deck; the batch subtitle (Three Christian Sayings That Sound Humble and Stand Backward) has no field.
 // V7 (Mistaken Identity Etsy Package 1206 V1): Mistaken Identity: Wisdom and Mistaken Identity: The Word added first, under one umbrella. New optional fields: accent, kicker, numbered, umbrella.
 // V6 (Deep and the Pit Etsy Package 1206 V1): The Sea, the Deep, and the Dragon added first (the-sea, the-deep-and-the-pit, king-over-the-proud).
@@ -184,7 +185,7 @@ export const TRILOGIES = [
     studies: [
       { href: "/books/revelation#chapter-13", title: "Chapter 13 — False Claims Enforced", deck: "The sea beast rises, receives the dragon's throne, and demands the world's allegiance." },
       { slug: "the-copy-of-the-son", deck: "Seven marks on the beast, every one lifted from the life of Yahushua." },
-      { href: "/books/revelation#court-appeal-2", title: "Court Appeal II — The Woman, the Beast, and the Second Beast", deck: "Rome, the Edomite layer, and the whole system: the court identifies the coalition." },
+      { href: "/books/revelation#court-appeal-2", title: "Court Appeal II — Same Players, Same Roles", deck: "Rome, the Edomite layer, and the whole system: the court identifies the coalition." },
     ],
   },
   {

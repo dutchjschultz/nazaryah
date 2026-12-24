@@ -1,4 +1,5 @@
-// watchmans-desk 1214 V30.js
+// watchmans-desk 1223 V31.js
+// V31 (Courtroom of Heaven Etsy Package 1223 V2): the Court Appeal II link label matched to the finished book. Nothing else.
 // V30: loaded "He That Hasteth to Be Rich" (weekly-letter, week-ending, 14 December, standalone),
 // Watchman's Desk Lesson 1214 V1. Body word for word, ending "nazaryah.com", no section headings.
 // Strapline Proverbs 28:22; law -> new canonical "Not coveting a neighbour's goods" (Exodus 20:17), an EIGHTEENTH string
@@ -420,7 +421,7 @@ export const entries = [
     body: "News cycles will tell you who fired what missile at whom. They will not tell you who is in Jacob's land, by whose authority, or what role Scripture gives them in the closing record of the age.",
     law: "The land is mine",
     source: "linked",
-    companionStudy: { title: "The Woman, the Beast, and the Second Beast", url: "/books/revelation#court-appeal-2" },
+    companionStudy: { title: "Court Appeal II: Same Players, Same Roles", url: "/books/revelation#court-appeal-2" },
   },
 ];
 

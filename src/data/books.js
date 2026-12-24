@@ -1,4 +1,7 @@
-// books.js 1202 V5
+// books.js 1223 V6
+// V6 (Courtroom of Heaven Etsy Package 1223 V2): `courtroom` matched to the finished book: chapter 21's
+// title, ledger and subtitle, and the ledgers of 3 and 22. Added `courtroomExtras` (introduction, exhibits
+// A-E, appeals I and II, author page) for the book's own reader. Nothing else changes.
 // V5 (Front Page Rotation Brief 1202 V1): `courtroom` — The Courtroom of Heaven's
 // 22 chapters, moved here from books/revelation.astro (the page imports it), so
 // the front page's Book Chapters slot reads every book from this one file.
@@ -23,7 +26,7 @@
 export const courtroom = [
   { num: 1,  title: 'Summons to the Court',         templeledger: 'Lampstands Inspected', subtitle: 'The gavel falls; the King calls all.' },
   { num: 2,  title: 'Letters as Indictments',        templeledger: 'Charges Filed',         subtitle: 'Seven charges, no defense counsel.' },
-  { num: 3,  title: 'Witness of the Faithful',       templeledger: 'Altar Blood Entered',   subtitle: 'Blood speaks louder than swords.' },
+  { num: 3,  title: 'Witness of the Faithful',       templeledger: 'Martyr Blood on Altar',   subtitle: 'Blood speaks louder than swords.' },
   { num: 4,  title: 'The Throne Convened',           templeledger: 'Court Assembled',       subtitle: 'Heaven stands; earth trembles.' },
   { num: 5,  title: 'The Lamb Takes Exhibit A',      templeledger: 'Worthiness Confirmed',  subtitle: 'Wounds entered as evidence; the Scroll yields.' },
   { num: 6,  title: 'Seals Break the Case',          templeledger: 'Case Seals Broken',     subtitle: 'Each seal snaps; the case unravels.' },
@@ -41,8 +44,21 @@ export const courtroom = [
   { num: 18, title: 'Merchants\u2019 Court Lament',  templeledger: 'Commerce Condemned',    subtitle: 'Gold weeps when idols burn.' },
   { num: 19, title: 'The Rider\u2019s Verdict',      templeledger: 'King Rides in White',   subtitle: 'Truth takes the stand; falsehood is sentenced.' },
   { num: 20, title: 'The Binding Order',             templeledger: 'Serpent Chained',       subtitle: 'Chained for a season; released for a final test.' },
-  { num: 21, title: 'Great White Sentencing',        templeledger: 'Books Unsealed',        subtitle: 'Books open; hearts exposed.' },
-  { num: 22, title: 'New Creation Decree',           templeledger: 'Holy City Descends',    subtitle: 'Old world ends; new dawn sings.' },
+  { num: 21, title: 'The Dwelling Declared',         templeledger: 'Holy City Descends',    subtitle: 'Old order vacated; every tear wiped.' },
+  { num: 22, title: 'New Creation Decree',           templeledger: 'River of Life Flows',   subtitle: 'Old world ends; new dawn sings.' },
+];
+
+// What stands between the chapters in the book. `after` is the chapter it follows (0 = before chapter 1).
+export const courtroomExtras = [
+  {"after": 0, "id": "introduction", "code": "Intro", "kicker": "", "title": "Introduction", "subtitle": "", "filed": ""},
+  {"after": 2, "id": "court-appeal-1", "code": "I", "kicker": "Court Appeal I", "title": "Jurisdiction Reassigned", "subtitle": "The Nation Is No Longer the Unit", "filed": "Filed Between Chapters 2 and 3"},
+  {"after": 7, "id": "exhibit-a", "code": "A", "kicker": "Court Exhibit A", "title": "The Feast Calendar as Evidence", "subtitle": "Seven Divine Appointments, One Unfolding Story", "filed": "Filed Between Chapters 7 and 8"},
+  {"after": 10, "id": "exhibit-b", "code": "B", "kicker": "Court Exhibit B", "title": "Three Cameras, One Conflict", "subtitle": "Revelation 11, 12, and 13 in Synchronized View", "filed": "Filed Between Chapters 10 and 11"},
+  {"after": 12, "id": "exhibit-c", "code": "C", "kicker": "Court Exhibit C", "title": "One Enemy, Many Views", "subtitle": "Revelation Tells the Same Story More Than Once", "filed": "Filed Between Chapters 12 and 13"},
+  {"after": 15, "id": "exhibit-d", "code": "D", "kicker": "Court Exhibit D", "title": "One War, Three Visions", "subtitle": "The Gathering, the Appearing, and the Execution", "filed": "Filed Between Chapters 15 and 16"},
+  {"after": 16, "id": "exhibit-e", "code": "E", "kicker": "Court Exhibit E", "title": "One Story, Four Angles", "subtitle": "Babylon, the Beast, and the Kingdom", "filed": "Filed Between Chapters 16 and 17"},
+  {"after": 17, "id": "court-appeal-2", "code": "II", "kicker": "Court Appeal II", "title": "Same Players, Same Roles", "subtitle": "The Court Identifies the Coalition", "filed": "Filed Between Chapters 17 and 18"},
+  {"after": 22, "id": "about-the-author", "code": "—", "kicker": "", "title": "About the Author", "subtitle": "", "filed": ""},
 ];
 
 export const fiveTitles = [
