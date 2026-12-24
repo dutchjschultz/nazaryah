@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- Walrus on the Hook 1224 V3 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8c1d4f">
+<meta name="description" content="A silly word guessing game with Walter, the cookie-stealing walrus.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Walrus">
+<style>html{background:#8c1d4f;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Walrus on the hook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--berry:#8c1d4f;--ink:#3d0d26;--snow:#fff;--teal:#087f83;--sun:#ffd34e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffd9d0;color:var(--ink);font:600 17px/1.45 Nunito,system-ui,sans-serif}
+h1{font:400 clamp(26px,5vw,40px)/1.05 Chango,Nunito,sans-serif;margin:0;color:#fff}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;cursor:pointer;font-weight:800;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--berry);color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+header p{margin:0}header b{font-size:22px;color:var(--sun)}
+.tabs{background:#6e1240;padding:8px max(4vw,16px);display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:transparent;color:#fff;padding:0 14px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tabs #snd{margin-left:auto}
+</style>
+<header><h1>Walrus on the hook</h1><p>Cookies saved <b id="wins">0</b> &nbsp; Streak <b id="streak">0</b> &nbsp; Best <b id="best">0</b></p></header>
+<nav class="tabs" aria-label="Game choices">
+<button id="t-kid" data-l="kid">Age 10</button><button id="t-adult" data-l="adult">Grown-up</button><button id="t-secret" data-l="secret">Secret word</button><button id="v-closet" data-v="closet">Closet</button><button id="v-players" data-v="players">Players</button><button id="snd" aria-pressed="true">Sound on</button></nav>
+<style>
+#board{background:var(--sun);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 16px;font-weight:800}
+#board span{padding:4px 14px;border-radius:12px;overflow-wrap:anywhere}#board .up{background:var(--ink);color:#fff}
+</style>
+<div id="board" hidden aria-label="Scoreboard"><span id="b0"></span><span id="b1"></span></div>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1240px;margin:auto}
+#stage{position:relative;overflow:hidden;line-height:0}
+#stage svg{width:100%;height:100%;max-height:78vh;display:block;overflow:visible}
+#say{position:absolute;left:5%;top:3%;max-width:90%;background:#fff;border-radius:16px;padding:8px 14px;line-height:1.3;margin:0;z-index:1}
+#stage.win svg{cursor:crosshair}
+.part{opacity:0;transition:opacity .25s}.part.on{opacity:1}
+#walter{transform-origin:225px 66px;animation:sway 3.6s ease-in-out infinite alternate}
+#walter.gold{animation:spin 1.3s ease-in-out}@keyframes spin{to{transform:rotate(720deg)}}
+.fall{transform:translateY(-80px);animation:fall 1.9s ease-in both}@keyframes fall{from{transform:translateY(-80px)}to{transform:translateY(560px)}}
+#walter.hit{animation:hit .5s ease-out}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes hit{0%{transform:rotate(0)}30%{transform:rotate(13deg)}65%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+.brow{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+.lose .bl{transform:translateY(-7px) rotate(-24deg)}.lose .br{transform:translateY(-7px) rotate(24deg)}
+#cookie{opacity:0}.lose #cookie{opacity:1}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}#stage svg{height:38vh;min-height:270px}header{padding-block:8px;gap:0 20px}h1{font-size:22px}.tabs{gap:2px;padding-block:4px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs #snd{margin:0}.tabs button{font-size:15px;padding:0 6px}#say{font-size:15px;padding:5px 12px}#play{gap:10px;padding-block:10px 24px}}
+</style>
+<main>
+<section id="stage" aria-label="Walter the walrus">
+<p id="say" aria-live="polite"></p>
+<svg viewBox="0 -50 400 490" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e8567c"/><stop offset="1" stop-color="#ffc7a1"/></linearGradient>
+<linearGradient id="fur" x2="1" y2="1"><stop stop-color="#f08a4b"/><stop offset="1" stop-color="#c9572f"/></linearGradient>
+<pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><path fill="#ff7fa8" d="M0 0h18v18H0z"/><circle cx="5" cy="5" r="4" fill="#fff"/><circle cx="14" cy="14" r="4" fill="#fff"/></pattern>
+<linearGradient id="rain" x2="1" y2="0"><stop stop-color="#e8384f"/><stop offset=".25" stop-color="#ff9d2e"/><stop offset=".45" stop-color="#ffe04a"/><stop offset=".65" stop-color="#3bb36b"/><stop offset=".85" stop-color="#3a86e0"/><stop offset="1" stop-color="#8a4fc7"/></linearGradient>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a0"/><stop offset=".5" stop-color="#f3b521"/><stop offset="1" stop-color="#ffdf6b"/></linearGradient>
+<pattern id="str" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h16v16H0z"/><path fill="#087f83" d="M0 0h8v16H0z"/></pattern></defs>
+<path fill="url(#sky)" d="M-300-200h1000v700H-300z"/><circle cx="325" cy="215" r="42" fill="#ffe9a8"/>
+<path fill="#f59aa0" d="M-300 330Q-60 220 90 300T330 280T700 300V500H-300z"/>
+<path fill="#ffdcd6" d="M-300 370Q-40 300 140 350T420 335T700 350V500H-300z"/>
+<g fill="#0a6266"><path d="M345 385l-32 0 20-32h-13l25-44 25 44h-13l20 32z"/><path d="M22 380H-6l17-28H1l21-38 21 38H33l17 28z"/></g>
+<g fill="#6b3326"><path d="M74 52h20v360H74z"/><path d="M62 52h196v18H62z"/><path d="M94 122l58-54h-20L94 102z"/></g>
+<path fill="#4d2119" d="M88 70h6v342h-6zM94 64h164v6H94z"/>
+<path fill="#fff" d="M56 54Q60 38 84 43T140 41T200 42T264 54Q240 60 220 54T170 57T110 55T56 54"/>
+<path fill="#fff" d="M-300 412Q-100 385 80 404T300 400T700 405V500H-300z"/>
+<ellipse cx="225" cy="418" rx="70" ry="8" fill="#f3c5cf"/>
+<g id="walter">
+<path d="M225 66v44" stroke="#f7e3b5" stroke-width="5"/><path d="M225 108v10a9 9 0 1 1-9 9" fill="none" stroke="#5b5566" stroke-width="5" stroke-linecap="round"/>
+<g class="part" data-n="5" fill="#a8431f"><path d="M205 350q-38 8-40 30q22 10 50-4zM245 350q38 8 40 30q-22 10-50-4z"/></g>
+<g class="part" data-n="3"><path fill="#d9683a" d="M172 240q-50 14-58 66q22 8 34-12q12-8 32-14z"/></g>
+<g class="part" data-n="4"><path fill="#b94c28" d="M278 240q50 14 58 66q-22 8-34-12q-12-8-32-14z"/>
+<g id="cookie"><circle cx="322" cy="304" r="22" fill="#d79a4e"/><path d="M340 288a12 12 0 0 1-14-8 22 22 0 0 1 14 8" fill="#f59aa0"/><g fill="#4d2119"><circle cx="314" cy="298" r="3.5"/><circle cx="326" cy="310" r="3.5"/><circle cx="312" cy="314" r="3"/></g></g></g>
+<g class="part" data-n="2"><ellipse cx="225" cy="272" rx="68" ry="62" fill="url(#fur)"/><ellipse cx="215" cy="272" rx="42" ry="44" fill="#ffc28d"/></g>
+<g class="part" data-n="1"><path d="M221 130L186 302M229 130L264 302" stroke="#8c1d4f" stroke-width="8"/>
+<path id="pants" fill="url(#str)" d="M160 296Q225 314 290 296L284 352Q262 362 236 354L225 334L214 354Q188 362 166 352z"/><path d="M160 296Q225 314 290 296v12Q225 326 160 308z" fill="#8c1d4f"/><circle cx="187" cy="309" r="5" fill="#ffd34e"/><circle cx="263" cy="309" r="5" fill="#ffd34e"/><g id="skirt"></g></g>
+<g class="part" data-n="6"><ellipse cx="225" cy="192" rx="56" ry="50" fill="url(#fur)"/>
+<g fill="#fff"><circle cx="205" cy="180" r="11"/><circle cx="245" cy="180" r="11"/></g><g id="eyes" fill="#2b0a1b"><circle cx="207" cy="182" r="5"/><circle cx="243" cy="182" r="5"/></g>
+<path class="brow bl" d="M190 162l25 9" stroke="#4d2119" stroke-width="7" stroke-linecap="round"/><path class="brow br" d="M260 162l-25 9" stroke="#4d2119" stroke-width="7" stroke-linecap="round"/><ellipse cx="225" cy="198" rx="11" ry="7" fill="#4d2119"/><g id="specs"></g></g>
+<g class="part" data-n="7"><path fill="#fffbea" d="M203 216h13l-5 40q-9-12-8-40zM234 216h13q1 28-8 40z"/><path fill="#f7dcae" d="M225 204q-18-8-36 8q-12 12-24 4q8 24 34 18q20-4 26-16q6 12 26 16q26 6 34-18q-12 8-24-4q-18-16-36-8"/>
+<g id="hat"></g></g>
+<g id="splats"></g></g><g id="rainc"></g>
+</svg></section>
+<style>
+#play{background:var(--snow);padding:clamp(16px,3vw,36px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+#play p{margin:0}#cat{font-size:20px;font-weight:800;color:var(--berry)}
+#word{display:flex;flex-wrap:wrap;gap:10px 22px}
+#word div{display:grid;gap:5px;flex:0 1 auto;width:calc(var(--n)*43px);max-width:100%;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+#word i{font:800 clamp(19px,3.2vw,30px)/1.4 Nunito,sans-serif;text-align:center;border-bottom:5px solid var(--ink);height:1.65em}
+#word i.miss{color:#c2183c}
+#keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#keys button{background:var(--sun);font-size:20px}#keys button:hover{background:#ffbe1a}
+#keys .yes{background:var(--teal);color:#fff}#keys .no{background:#eedfe5;color:#7d5a6b;text-decoration:line-through}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button,form button{background:var(--berry);color:#fff;padding:0 18px}.row .alt{background:#ffd9d0;color:var(--ink)}
+form{display:grid;gap:12px}label{display:grid;gap:4px}input{min-height:48px;width:100%;font-size:18px;border:2px solid var(--berry);border-radius:10px;padding:0 12px;background:#fff}
+#end{font-size:18px}
+h2{font:400 26px/1.1 Chango,Nunito,sans-serif;margin:0;color:var(--berry)}.panel{display:grid;gap:14px}.panel h3{margin:10px 0 6px;font-size:17px}
+#racks .row button{background:#ffd9d0;color:var(--ink);padding:6px 14px;line-height:1.2}#racks .row button[aria-pressed=true]{background:var(--teal);color:#fff}#racks .row button:disabled{background:#f3ecef;color:#735565;cursor:default}
+#racks small{display:block;font-size:13px}.small{font-size:14px}
+textarea{font:inherit;color:inherit;font-size:16px;border:2px solid var(--berry);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical;width:100%}
+.tick{display:flex;gap:12px;align-items:center;min-height:44px}.tick input{width:26px;min-height:26px;flex:none;accent-color:var(--teal)}
+</style>
+<section id="play">
+<form id="setup" hidden autocomplete="off"><p id="cat2"><strong>One player types a secret word while the others look away.</strong></p>
+<label>Secret word or phrase<input id="sw" maxlength="28" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc"></label>
+<label>Clue (optional)<input id="sc" maxlength="80"></label><p id="err" role="alert"></p><button>Hide it and play</button></form>
+<div id="game" style="display:contents"><p id="cat"></p><div id="word" role="img"></div><p id="clue"></p><p id="left"></p>
+<div id="keys"></div><p id="end" aria-live="polite"></p>
+<div class="row"><button id="throw" hidden>Throw a snowball</button><button id="next">Skip word</button><button id="hint" class="alt">Give me a clue</button></div></div>
+<div id="closet" class="panel" hidden><h2>Walter's closet</h2><p id="nextup"></p><div id="racks"></div><div class="row"><button data-v="game">Back to the game</button></div></div>
+<form id="players" class="panel" hidden autocomplete="off"><h2>Players and words</h2>
+<label>Player one<input id="p1" maxlength="14"></label>
+<label class="tick"><input id="two" type="checkbox"> Two players, taking turns. First to 5 words wins the match.</label>
+<label id="p2l">Player two<input id="p2" maxlength="14"></label>
+<label>Our own words, one per line. Add a clue after a comma.<textarea id="own" rows="5" placeholder="BISCUIT, The dog who eats socks"></textarea></label>
+<p id="skipped" role="status"></p><p class="small">Names and words stay on this device.</p>
+<div class="row"><button>Save</button><button type="button" class="alt" data-v="game">Cancel</button></div></form>
+</section></main>
+<script>{
+const $=i=>document.getElementById(i),MAX=7;
+// Add words here: WORD|Category|Clue
+const W={kid:`PENGUIN|Animals|A bird in a tuxedo that swims but cannot fly
+OCTOPUS|Animals|Eight arms and three hearts
+GIRAFFE|Animals|It could look into an upstairs window
+HEDGEHOG|Animals|Rolls into a prickly ball
+DOLPHIN|Animals|It lives in the sea but breathes air
+CHEETAH|Animals|The fastest runner on land
+JELLYFISH|Animals|No bones, no brain, and it may sting
+KANGAROO|Animals|Carries its baby in a pocket
+BUTTERFLY|Animals|It used to be a caterpillar
+FLAMINGO|Animals|Pink, and often standing on one leg
+PANCAKES|Food|Flip them, then pour on syrup
+SPAGHETTI|Food|Twirl it on a fork
+POPCORN|Food|It explodes before you eat it
+CUPCAKE|Food|A tiny cake in a paper wrapper
+WATERMELON|Food|Green outside, red inside, lots of seeds
+MARSHMALLOW|Food|Toast it over a campfire
+PRETZEL|Food|A salty snack tied in a knot
+SNOWFLAKE|Winter|It has six sides and falls quietly
+ICICLE|Winter|A frozen spike hanging from the roof
+MITTENS|Winter|Gloves where the fingers share a room
+SLEDDING|Winter|Whoosh down the hill, then trudge back up
+IGLOO|Winter|A house built from blocks of snow
+HOT CHOCOLATE|Winter|A warm mug after playing in the snow
+SNOWBALL FIGHT|Winter|Duck!
+VOLCANO|Nature|A mountain that can blow its top
+RAINBOW|Nature|You need sun and rain together to see it
+TORNADO|Nature|A spinning funnel of wind
+WATERFALL|Nature|A river that goes over a cliff
+EARTHQUAKE|Nature|The ground does the shaking
+ASTRONAUT|Space|This job comes with a helmet and no gravity
+TELESCOPE|Space|It brings the stars closer to your eye
+SATURN|Space|The planet famous for its rings
+TRAMPOLINE|Fun|Bounce, bounce, bounce
+SKATEBOARD|Fun|Four wheels, one board, good balance
+TREEHOUSE|Fun|A clubhouse with leaves for neighbors
+GYMNASTICS|Fun|Cartwheels, beams and backflips
+HIDE AND SEEK|Fun|Ready or not, here I come
+ROLLER COASTER|Fun|Click, click, click, then scream
+PAJAMA PARTY|Fun|Nobody gets much sleep
+BACKPACK|School|It carries your homework, if you did it
+LIBRARY|School|Whisper in here
+SCISSORS|School|Two blades and two finger holes
+PLAYGROUND|School|Where recess happens
+UMBRELLA|Things|You open it when it pours
+TREASURE MAP|Things|X marks the spot
+FLASHLIGHT|Things|Handy when the power goes out`,
+adult:`QUIXOTIC|Describing words|Idealistic to the point of being impractical
+UBIQUITOUS|Describing words|Seemingly everywhere at once
+EPHEMERAL|Describing words|Lasting only a very short time
+CANTANKEROUS|Describing words|Bad-tempered and argumentative, like Walter
+LACKADAISICAL|Describing words|Without energy or enthusiasm
+GREGARIOUS|Describing words|Fond of company
+MELANCHOLY|Moods|A quiet, lingering sadness
+NOSTALGIA|Moods|A longing for the way things were
+EXASPERATION|Moods|What you feel on hold for an hour
+KERFUFFLE|Fun to say|A fuss or commotion
+SHENANIGANS|Fun to say|Mischief and high-spirited tricks
+FLABBERGASTED|Fun to say|Utterly astonished
+CURMUDGEON|Fun to say|A bad-tempered, surly person
+SKULDUGGERY|Fun to say|Underhanded dealing
+BAMBOOZLE|Fun to say|To trick or confuse
+ZEPHYR|Nature|A gentle breeze
+ARCHIPELAGO|Nature|A group of islands
+STALACTITE|Nature|It hangs from the cave ceiling
+PERMAFROST|Nature|Ground that stays frozen year after year
+SOLSTICE|Nature|It brings the longest or shortest day
+BIOLUMINESCENCE|Nature|A firefly's own light
+CHRYSANTHEMUM|Nature|An autumn flower that is hard to spell
+KALEIDOSCOPE|Things|Turn the tube and the pattern changes
+METRONOME|Things|It keeps a musician honest
+SEXTANT|Things|A navigator measures the sky with it
+GYROSCOPE|Things|Its spin keeps it steady
+HIEROGLYPHICS|History|The picture writing of Egypt
+AQUEDUCT|History|How Rome moved its water
+RENAISSANCE|History|The name means rebirth
+PHARAOH|History|He ruled along the Nile
+RHUBARB|Kitchen|A tart stalk often baked with strawberries
+SOURDOUGH|Kitchen|Bread that begins with a starter
+VINAIGRETTE|Kitchen|Oil and vinegar, shaken
+CHARCUTERIE|Kitchen|A fancy board of cured meats
+ONOMATOPOEIA|Language|Buzz, hiss and sizzle
+PALINDROME|Language|Reads the same in both directions
+SYNONYM|Language|Large is one for big
+ELOQUENCE|Language|The gift of speaking well
+WILD GOOSE CHASE|Sayings|A search that was never going to work
+ONCE IN A BLUE MOON|Sayings|Very rarely
+BARKING UP THE WRONG TREE|Sayings|Looking in the wrong place
+RHYTHM|Music|No regular vowels, but you can tap your foot to it
+CRESCENDO|Music|Getting gradually louder
+SACHET|Tricky short ones|A little scented bag
+JINX|Tricky short ones|Bad luck, or two people talking at once
+FJORD|Tricky short ones|A deep inlet between cliffs, as in Norway`};
+const say={start:['Hands off my cookies!','You will never guess this one.','Oh good. You again.','I was napping, you know.'],
+yes:['Lucky guess.','Hmph!','Who told you that?','Stop being clever.','Fine. FINE.'],
+no:['Hey! My trousers!','Watch the belly!','That flipper tickles.','Put me down this minute!','My feet are cold!','Now I can see you!','Ha! All mine!'],
+win:['No, no, NOT the snowballs!','Not in the moustache!'],lose:['Crunch, crunch. Delicious!','I ate your cookie!'],hit:['Oof!','Brrrr!','Right in the whiskers!','I am telling my mother!','Cold! COLD!'],
+gold:['WAAAAH! Not the GOLDEN one!'],wear:['Do I look fancy?','This itches.','Finally, some style.','Nobody take a picture!']};
+// Lines that use the player's name. {n} becomes the name.
+const named={start:['Oh no. Not {n} again.','{n}? I asked for someone easy!','My cookies are hidden from you, {n}.'],
+yes:['Stop that, {n}!','{n}, are you peeking?','Too clever by half, {n}.'],no:['Ha! Is that your thinking face, {n}?','Snails guess faster, {n}!','Keep it up, {n}. I am hungry.'],
+win:['Curse my whiskers, {n} did it!','Be nice, {n}. Put the snow down.'],lose:['Thank you for the cookie, {n}!','Mmm. Tastes like {n} lost.'],hit:['{n}! That was my good eye!','Your aim is rude, {n}.'],gold:['{n}! NOT THE GOLDEN ONE!'],wear:['{n}, I look ridiculous.']};
+// Walter's clothes: need = cookies saved to unlock it
+const ITEMS=[
+{id:'bobble',slot:'hat',name:'Bobble hat',need:0,svg:`<path fill="#087f83" d="M182 158Q186 118 225 118T268 158z"/><path fill="#fff" d="M176 152q49-14 98 0v13q-49-13-98 0z"/><circle cx="225" cy="117" r="11" fill="#ffd34e"/>`},
+{id:'party',slot:'hat',name:'Party hat',need:1,svg:'<path fill="#ff4f87" d="M190 156L225 84L260 156Q225 144 190 156"/><g fill="#ffd34e"><circle cx="222" cy="112" r="5"/><circle cx="210" cy="136" r="5"/><circle cx="238" cy="134" r="5"/></g><path fill="#fff" d="M225 68l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z"/>'},
+{id:'chef',slot:'hat',name:'Chef hat',need:4,svg:'<path fill="#fff" d="M192 158V128Q166 122 176 100Q188 84 204 94Q225 70 246 94Q264 84 274 100Q284 122 258 128V158Q225 148 192 158"/><path d="M208 132v14M225 130v14M242 132v14" stroke="#e3cfd6" stroke-width="4"/>'},
+{id:'propeller',slot:'hat',name:'Propeller cap',need:8,svg:'<path fill="#e8384f" d="M182 158Q186 116 225 116V158z"/><path fill="#3a86e0" d="M268 158Q264 116 225 116V158z"/><path fill="#ffe04a" d="M208 158Q208 124 225 116Q242 124 242 158z"/><path stroke="#3d0d26" stroke-width="4" d="M225 116V98"/><ellipse cx="203" cy="97" rx="22" ry="6" fill="#ffd34e"/><ellipse cx="247" cy="97" rx="22" ry="6" fill="#ff7fa8"/><circle cx="225" cy="97" r="5" fill="#3d0d26"/>'},
+{id:'flowers',slot:'hat',name:'Flower crown',need:13,svg:[[184,160],[204,149],[225,145],[246,149],[266,160]].map(([x,y],i)=>`<g fill="${['#ff4f87','#ffd34e','#fff','#ffd34e','#ff4f87'][i]}">${[0,72,144,216,288].map(a=>`<circle cx="${x+9*Math.cos(a/57.3)}" cy="${y+9*Math.sin(a/57.3)}" r="7"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="5" fill="#8c1d4f"/>`).join('')},
+{id:'crown',slot:'hat',name:'Royal crown',need:20,svg:'<path fill="url(#gold)" d="M182 158L176 104L204 128L225 92L246 128L274 104L268 158Q225 146 182 158"/><g fill="#e8384f"><circle cx="225" cy="136" r="7"/><circle cx="198" cy="142" r="5"/><circle cx="252" cy="142" r="5"/></g>'},
+{id:'stripes',slot:'pants',name:'Stripy trousers',need:0,fill:'str'},
+{id:'dots',slot:'pants',name:'Polka dots',need:2,fill:'dot'},
+{id:'tutu',slot:'pants',name:'Ballet tutu',need:6,fill:'dot',svg:'<path fill="#ff9fc0" d="M158 304Q120 322 122 340Q138 334 146 346Q160 336 172 350Q188 338 200 352Q214 340 226 353Q240 340 252 352Q264 338 280 350Q292 336 306 346Q314 334 328 340Q330 322 292 304Q225 322 158 304"/><path fill="#ffd0e0" d="M160 302Q134 314 136 326Q152 320 164 330Q180 322 194 333Q210 324 226 335Q242 324 258 333Q272 322 288 330Q300 320 314 326Q316 314 290 302Q225 320 160 302"/>'},
+{id:'rainbow',slot:'pants',name:'Rainbow pants',need:10,fill:'rain'},
+{id:'golden',slot:'pants',name:'Golden trousers',need:17,fill:'gold'},
+{id:'none',slot:'specs',name:'No glasses',need:0,svg:''},
+{id:'round',slot:'specs',name:'Professor specs',need:3,svg:'<g fill="none" stroke="#3d0d26" stroke-width="4"><circle cx="204" cy="181" r="17"/><circle cx="246" cy="181" r="17"/><path d="M221 178q4-4 8 0"/></g>'},
+{id:'hearts',slot:'specs',name:'Heart shades',need:7,svg:[204,246].map(x=>`<path fill="#ff2e6e" d="M${x} 202Q${x-32} 178 ${x-15} 166Q${x-4} 162 ${x} 173Q${x+4} 162 ${x+15} 166Q${x+32} 178 ${x} 202"/><path d="M${x-11} 174l7-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`).join('')},
+{id:'patch',slot:'specs',name:'Eye patch',need:15,svg:'<path d="M172 172L275 164" stroke="#2b0a1b" stroke-width="5"/><path fill="#2b0a1b" d="M229 166h34q2 30-17 32q-19-2-17-32"/>'}];
+const pick=a=>a[Math.random()*a.length|0];
+const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,pts:[0,0],turn:0,own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true};
+let s={lvl:'kid',w:null,g:[],over:'',clue:false,balls:0,gold:false,msg:'',note:'',view:'game',...structuredClone(fields)},deck={},ownList=[];
+const merge=o=>{for(const k in fields)if(o?.[k]!==undefined&&typeof o[k]===typeof fields[k])s[k]=o[k];s.wear={...fields.wear,...s.wear}};
+try{merge(JSON.parse(localStorage.getItem('walrus-hook')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('walrus-hook',JSON.stringify(Object.fromEntries(Object.keys(fields).map(k=>[k,s[k]]))))}catch{}};
+const who=i=>s.names[i]||'Player '+(i?'two':'one');
+const talk=(k,alt)=>{const n=s.names[s.turn];s.msg=n&&Math.random()<.5?pick(named[k]).replace('{n}',n):alt||pick(say[k])};
+let ac;const beep=(...n)=>{if(!s.sound)return;try{ac??=new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch{}};
+const ok1=w=>/^[A-Z]+( [A-Z]+)*$/.test(w)&&w.length<=28&&!w.split(' ').some(x=>x.length>15);
+const clean=w=>w.toUpperCase().trim().replace(/\s+/g,' ');
+function readOwn(){const bad=[];ownList=[];for(const l of s.own.split('\n')){if(!l.trim())continue;const [a,...c]=l.split(','),w=clean(a);ok1(w)?ownList.push([w,'Our own words',c.join(',').trim()]):bad.push(a.trim())}return bad}
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const misses=()=>s.w?s.g.filter(c=>!s.w[0].includes(c)).length:0;
+$('keys').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button data-c="${c}">${c}</button>`).join('');
+function fresh(){
+  if(s.over&&s.two){if(Math.max(...s.pts)>=5)s.pts=[0,0];s.turn^=1}
+  else if(!s.over&&s.g.length)s.st[s.turn]=0;
+  s.g=[];s.over=s.note='';s.clue=s.gold=false;s.balls=0;s.view='game';$('splats').innerHTML='';
+  if(s.lvl==='secret')s.w=null;
+  else{const k=ownList.length&&Math.random()<.34?'own':s.lvl; // about one word in three is a family word
+    if(!deck[k]?.length)deck[k]=shuf(k==='own'?ownList:W[k].split('\n').map(x=>x.split('|')));s.w=deck[k].pop()}
+  talk('start');save();draw();
+}
+function dress(){
+  const it=k=>ITEMS.find(x=>x.slot===k&&x.id===s.wear[k])||ITEMS.find(x=>x.slot===k);
+  $('hat').innerHTML=it('hat').svg;$('specs').innerHTML=it('specs').svg;$('skirt').innerHTML=it('pants').svg||'';$('pants').setAttribute('fill',`url(#${it('pants').fill})`);
+}
+function draw(){
+  const m=misses(),v=s.view,set=!s.w,won=s.over==='win';
+  document.querySelectorAll('.tabs [data-l]').forEach(b=>b.setAttribute('aria-pressed',v==='game'&&b.dataset.l===s.lvl));
+  document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  $('snd').textContent=s.sound?'Sound on':'Sound off';$('snd').removeAttribute('aria-pressed');
+  $('wins').textContent=s.wins;$('best').textContent=s.best;$('streak').textContent=s.st[s.turn];
+  $('board').hidden=!s.two;for(const i of[0,1]){$('b'+i).textContent=`${who(i)}: ${s.pts[i]}`;$('b'+i).className=i===s.turn?'up':''}
+  $('setup').hidden=v!=='game'||!set;$('game').hidden=v!=='game'||set;$('closet').hidden=v!=='closet';$('players').hidden=v!=='players';
+  $('say').textContent=s.msg;$('stage').className=s.over;dress();
+  document.querySelectorAll('.part').forEach(p=>p.classList.toggle('on',won||v==='closet'||+p.dataset.n<=m));
+  const nx=ITEMS.filter(x=>x.need>s.wins).sort((a,b)=>a.need-b.need)[0];
+  if(v==='closet'){
+    $('nextup').textContent=nx?`Save ${nx.need-s.wins} more ${nx.need-s.wins===1?'cookie':'cookies'} to unlock: ${nx.name}.`:'You unlocked everything Walter owns!';
+    $('racks').innerHTML=[['hat','Hats'],['pants','Trousers'],['specs','Glasses']].map(([k,t])=>`<h3>${t}</h3><div class="row">${ITEMS.filter(x=>x.slot===k).map(x=>`<button data-wear="${x.id}" data-slot="${k}" aria-pressed="${s.wear[k]===x.id}" ${x.need>s.wins?'disabled':''}>${x.name}${x.need>s.wins?`<small>${x.need} cookies</small>`:''}</button>`).join('')}</div>`).join('');
+  }
+  $('cat2').firstChild.textContent=s.two?`${who(1-s.turn)} types a secret word. ${who(s.turn)}, look away!`:'One player types a secret word while the others look away.';
+  if(set)return;
+  $('cat').textContent=(s.two?who(s.turn)+"'s turn: ":'')+s.w[1];
+  $('word').replaceChildren(...s.w[0].split(' ').map(x=>{const d=document.createElement('div');d.style.setProperty('--n',x.length);
+    for(const c of x){const i=document.createElement('i'),ok=s.g.includes(c);i.textContent=ok||s.over?c:'';if(!ok&&s.over)i.className='miss';d.append(i)}return d}));
+  $('word').setAttribute('aria-label',[...s.w[0]].map(c=>c===' '?'space':s.g.includes(c)||s.over?c:'blank').join(', '));
+  $('clue').textContent=(s.clue||s.over)&&s.w[2]?'Clue: '+s.w[2]:'';
+  $('hint').hidden=s.clue||!!s.over||!s.w[2];
+  const l=MAX-m;$('left').textContent=s.over?s.note:l===1?'Last chance! One wrong guess left.':l+' wrong guesses left';
+  $('keys').hidden=!!s.over;
+  document.querySelectorAll('#keys button').forEach(b=>{const c=b.dataset.c,u=s.g.includes(c);b.disabled=u;b.className=u?(s.w[0].includes(c)?'yes':'no'):''});
+  $('end').textContent=won?(s.gold?'Five in a row! You earned the GOLDEN snowball. Tap Walter!':s.balls?`You got it! Tap Walter to throw. Snowballs left: ${s.balls}`:'Cookie saved. Ready for another?'):s.over?'Walter got the cookie this time. Get him on the next one!':'';
+  $('throw').hidden=!won||!s.balls;$('throw').textContent=s.gold?'Throw the golden snowball':'Throw a snowball';
+  $('throw').style.cssText=s.gold?'background:var(--sun);color:var(--ink)':'';
+  $('next').textContent=s.over?(s.two&&Math.max(...s.pts)>=5?'New match':'Next word'):s.lvl==='secret'?'New secret word':'Skip word';
+}
+function earn(n){const was=s.wins;s.wins+=n;const got=ITEMS.filter(x=>x.need>was&&x.need<=s.wins).map(x=>x.name);if(got.length)s.note=(s.note+' New in the closet: '+got.join(', ')+'!').trim()}
+function guess(c){
+  if(s.view!=='game'||!s.w||s.over||s.g.includes(c))return;
+  s.g.push(c);const ok=s.w[0].includes(c),m=misses(),t=s.turn;
+  if(!ok&&m>=MAX){s.over='lose';s.st[t]=0;talk('lose');beep(300,240,180)}
+  else if(ok&&[...s.w[0]].every(x=>x===' '||s.g.includes(x))){
+    s.over='win';s.st[t]++;s.best=Math.max(s.best,s.st[t]);s.gold=s.st[t]%5===0;s.balls=s.gold?6:5;
+    if(s.two&&++s.pts[t]>=5)s.note=who(t)+' wins the match!';
+    earn(1);talk('win');beep(523,659,784,1047)}
+  else{ok?talk('yes'):talk('no',say.no[m-1]);beep(ok?660:190)}
+  save();draw();
+}
+function toss(x,y){
+  if(s.view!=='game'||s.over!=='win'||!s.balls)return;
+  const w=$('walter'),p=new DOMPoint(x,y).matrixTransform(w.getScreenCTM().inverse()),g=document.createElementNS('http://www.w3.org/2000/svg','g'),G=s.gold;
+  g.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${G?2:1})`);
+  g.innerHTML=`<path fill="${G?'url(#gold)':'#fff'}" d="M0-20Q7-12 17-14Q13-3 21 4Q10 6 9 18Q0 11-9 18Q-9 7-20 5Q-13-3-17-13Q-6-11 0-20"/><circle cx="3" cy="3" r="8" fill="${G?'#fff6c9':'#dcecf2'}"/>`;
+  $('splats').append(g);s.balls--;s.gold=false;
+  w.classList.remove('hit','gold');w.getBoundingClientRect();
+  if(G){earn(3);s.note='Golden hit! Three bonus cookies. '+s.note.replace(/^Golden hit.*?cookies\. /,'');talk('gold');w.classList.add('gold');beep(1047,1319,1568,2093);
+    $('rainc').innerHTML=Array.from({length:16},(_,i)=>`<g class="fall" style="animation-delay:${i%5*.18}s"><g transform="translate(${10+i*25} ${-(i*37%60)})"><circle r="13" fill="#d79a4e"/><g fill="#4d2119"><circle cx="-4" cy="-4" r="2.5"/><circle cx="5" cy="1" r="2.5"/><circle cx="-3" cy="6" r="2.5"/></g></g></g>`).join('');setTimeout(()=>$('rainc').innerHTML='',2800)}
+  else{talk('hit');w.classList.add('hit');beep(140,90)}
+  save();draw();
+}
+function view(v){if(v==='players'){$('p1').value=s.names[0];$('p2').value=s.names[1];$('two').checked=s.two;$('own').value=s.own;$('p2l').hidden=!s.two;$('skipped').textContent=''}s.view=v;if(v==='closet')talk('wear');draw()}
+$('walter').addEventListener('animationend',()=>$('walter').classList.remove('hit','gold'));
+$('stage').addEventListener('click',e=>toss(e.clientX,e.clientY));
+$('throw').addEventListener('click',()=>{const m=$('walter').getScreenCTM(),p=new DOMPoint(185+Math.random()*80,170+Math.random()*150).matrixTransform(m);toss(p.x,p.y)});
+$('keys').addEventListener('click',e=>{const c=e.target.dataset.c;if(c)guess(c)});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key))guess(e.key.toUpperCase())});
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v)view(v)});
+document.querySelector('.tabs').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;if(l===s.lvl&&s.view!=='game')view('game');else{s.lvl=l;fresh()}});
+$('racks').addEventListener('click',e=>{const b=e.target.closest('[data-wear]');if(!b||b.disabled)return;const id=b.dataset.wear;s.wear[b.dataset.slot]=id;talk('wear');beep(660,880);save();draw();document.querySelector(`[data-wear="${id}"]`)?.focus()});
+$('two').addEventListener('change',()=>{$('p2l').hidden=!$('two').checked});
+$('players').addEventListener('submit',e=>{e.preventDefault();
+  const two=$('two').checked,changed=two!==s.two;
+  s.names=[$('p1').value.trim(),$('p2').value.trim()];s.own=$('own').value;s.two=two;delete deck.own;const bad=readOwn();
+  if(changed){s.pts=[0,0];s.st=[0,0];s.turn=0;s.over='';s.g=[]}
+  save();
+  if(bad.length){if(changed)fresh();s.view='players';draw();$('skipped').textContent='Saved, but these need letters and spaces only, 15 letters a word at most: '+bad.join('; ');return}
+  if(changed||!s.g.length)fresh();else view('game')});
+$('snd').addEventListener('click',()=>{s.sound=!s.sound;save();draw()});
+$('next').addEventListener('click',fresh);
+$('hint').addEventListener('click',()=>{s.clue=true;draw()});
+$('setup').addEventListener('submit',e=>{e.preventDefault();
+  const w=clean($('sw').value);
+  if(!ok1(w)){$('err').textContent='Use letters and spaces only, with no word longer than 15 letters.';return}
+  s.w=[w,'Secret word',$('sc').value.trim()];$('sw').value=$('sc').value=$('err').textContent='';document.activeElement.blur();draw()});
+const start=d=>{readOwn();if(!d?.lvl)return fresh();
+  const {draft,streak,...o}=d;merge(o);for(const k of['lvl','w','g','over','clue','balls','gold','msg','note','view'])if(o[k]!==undefined)s[k]=o[k];
+  if(typeof streak==='number')s.st=[streak,0];readOwn();
+  if(draft&&s.view==='players'){view('players');$('p1').value=draft[0];$('p2').value=draft[1];$('own').value=draft[2];$('two').checked=draft[3];$('p2l').hidden=!draft[3]}else draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({...s,draft:s.view==='players'?[$('p1').value,$('p2').value,$('own').value,$('two').checked]:null}));
+h?.ready?h.ready(start):start(h?.data);
+}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body></html>

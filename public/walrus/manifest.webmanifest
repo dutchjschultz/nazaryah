@@ -1,0 +1,14 @@
+{
+  "name": "Walrus on the Hook",
+  "short_name": "Walrus",
+  "description": "A silly word guessing game with Walter, the cookie-stealing walrus.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#8c1d4f",
+  "theme_color": "#8c1d4f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
