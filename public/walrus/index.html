@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<!-- Walrus on the Hook 1225 V6 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Walrus on the Hook 1225 V7 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8c1d4f">
 <meta name="description" content="A silly word guessing game with Walter, the cookie-stealing walrus.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -260,11 +260,14 @@ const ITEMS=[
 const VAL=Object.fromEntries('AEIOULNSTR1 DG2 BCMP3 FHVWY4 K5 JX8 QZ10'.split(' ').flatMap(x=>{const [,l,v]=x.match(/([A-Z]+)(\d+)/);return [...l].map(c=>[c,+v])}));
 const worth=w=>[...w].reduce((t,c)=>t+(VAL[c]||0),0),ROUNDS=5;
 const pick=a=>a[Math.random()*a.length|0];
-const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,score:[0,0],played:[0,0],turn:0,win:'points',redo:[0,0],used:[],own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true,lvl:'kid',ended:false};
+const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,score:[0,0],played:[0,0],turn:0,win:'points',redo:[0,0],used:[],own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true,lvl:'kid',ended:false,live:null};
 let s={lvl:'kid',w:null,g:[],over:'',clue:false,balls:0,gold:false,msg:'',note:'',view:'game',...structuredClone(fields)},deck={},ownList=[];
 const merge=o=>{for(const k in fields)if(o?.[k]!==undefined&&typeof o[k]===typeof fields[k])s[k]=o[k];s.wear={...fields.wear,...s.wear}};
 try{merge(JSON.parse(localStorage.getItem('walrus-hook')||'{}'))}catch{}
-const save=()=>{s.ended=!!s.over;try{localStorage.setItem('walrus-hook',JSON.stringify(Object.fromEntries(Object.keys(fields).map(k=>[k,s[k]]))))}catch{}};
+// Do over: only after losing a word the other player picked, once per player per match
+const canRedo=()=>s.two&&s.lvl==='secret'&&s.over==='lose'&&s.g.length>0&&misses()>=MAX&&!s.redo[s.turn];
+// live = the two-player word on the board, kept so that closing the game cannot dodge a miss or lose a do over
+const save=()=>{s.ended=!!s.over;s.live=s.two&&s.w&&(!s.over||canRedo())?{w:s.w,g:s.g,over:s.over,clue:s.clue,note:s.note}:null;try{localStorage.setItem('walrus-hook',JSON.stringify(Object.fromEntries(Object.keys(fields).map(k=>[k,s[k]]))))}catch{}};
 const who=i=>s.names[i]||'Player '+(i?'two':'one');
 const talk=(k,alt)=>{const n=s.names[s.turn];s.msg=n&&Math.random()<.5?pick(named[k]).replace('{n}',n):alt||pick(say[k])};
 let ac;const beep=(...n)=>{if(!s.sound)return;try{ac??=new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch{}};
@@ -321,7 +324,7 @@ function draw(){
   $('keys').hidden=!!s.over;
   document.querySelectorAll('#keys button').forEach(b=>{const c=b.dataset.c,u=s.g.includes(c);b.disabled=u;b.className=u?(s.w[0].includes(c)?'yes':'no'):''});
   $('end').textContent=won?(s.gold?'Five in a row! You earned the GOLDEN snowball. Tap Walter!':s.balls?`You got it! Tap Walter to throw. Snowballs left: ${s.balls}`:'Cookie saved. Ready for another?'):s.over?'Walter got the cookie this time. Get him on the next one!':'';
-  $('redo').hidden=!(s.two&&s.lvl==='secret'&&s.over==='lose'&&s.g.length&&misses()>=MAX&&!s.redo[s.turn]);
+  $('redo').hidden=!canRedo();
   $('throw').hidden=!won||!s.balls;$('throw').textContent=s.gold?'Throw the golden snowball':'Throw a snowball';
   $('throw').style.cssText=s.gold?'background:var(--sun);color:var(--ink)':'';
   $('next').textContent=s.over?(done()?'New match':'Next word'):s.two&&s.g.length?'Give up word':s.lvl==='secret'?'New secret word':'Skip word';
@@ -388,10 +391,12 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!ok1(w)){$('err').textContent='Use letters and spaces only, with no word longer than 15 letters.';return}
   if(!rules()){$('err').textContent='Almost! Check the rules that have no ✓ yet.';return}
   if(s.two)s.used.push(w);
-  s.w=[w,'Secret word',$('sc').value.trim()];$('sw').value=$('sc').value=$('err').textContent='';document.activeElement.blur();draw()});
-// Reopened: finish the hand-over that Next word or New match would have done. Solo games still open on Age 10.
-const reopen=()=>{if(!s.two){s.lvl='kid';return}if(s.ended||done()){if(done())newMatch();s.turn^=1}};
-const start=d=>{readOwn();if(!d?.lvl){reopen();return fresh()}
+  s.w=[w,'Secret word',$('sc').value.trim()];$('sw').value=$('sc').value=$('err').textContent='';document.activeElement.blur();save();draw()});
+// Reopened: put back the word in play, or finish the hand-over that Next word or New match would have done. Solo games still open on Age 10.
+const reopen=()=>{if(!s.two){s.lvl='kid';return fresh()}
+  const L=s.live;if(Array.isArray(L?.w)&&Array.isArray(L.g)){for(const k of['w','g','over','clue','note'])s[k]=L[k];talk(s.over||'start');return draw()}
+  if(s.ended||done()){if(done())newMatch();s.turn^=1}fresh()};
+const start=d=>{readOwn();if(!d?.lvl)return reopen();
   const {draft,streak,...o}=d;merge(o);for(const k of['lvl','w','g','over','clue','balls','gold','msg','note','view'])if(o[k]!==undefined)s[k]=o[k];
   if(typeof streak==='number')s.st=[streak,0];readOwn();
   if(draft&&s.view==='players'){view('players');$('p1').value=draft[0];$('p2').value=draft[1];$('own').value=draft[2];$('two').checked=draft[3];$(draft[4]?'w-words':'w-points').checked=true;$(draft[5]?'k-player':'k-comp').checked=true;$('duo').hidden=!draft[3]}else draw()};
