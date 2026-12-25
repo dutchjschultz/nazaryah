@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<!-- Walrus on the Hook 1224 V3 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Walrus on the Hook 1225 V4 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8c1d4f">
 <meta name="description" content="A silly word guessing game with Walter, the cookie-stealing walrus.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -37,7 +37,7 @@ header p{margin:0}header b{font-size:22px;color:var(--sun)}
 #board{background:var(--sun);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 16px;font-weight:800}
 #board span{padding:4px 14px;border-radius:12px;overflow-wrap:anywhere}#board .up{background:var(--ink);color:#fff}
 </style>
-<div id="board" hidden aria-label="Scoreboard"><span id="b0"></span><span id="b1"></span></div>
+<div id="board" hidden aria-label="Scoreboard"><span id="b0"></span><span id="b1"></span><small id="rd"></small></div>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1240px;margin:auto}
 #stage{position:relative;overflow:hidden;line-height:0}
@@ -100,6 +100,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:12
 #word i.miss{color:#c2183c}
 #keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 #keys button{background:var(--sun);font-size:20px}#keys button:hover{background:#ffbe1a}
+#keys sub{display:none;font-size:13px;margin-left:2px;vertical-align:-3px;line-height:0}#keys.pts sub{display:inline}
 #keys .yes{background:var(--teal);color:#fff}#keys .no{background:#eedfe5;color:#7d5a6b;text-decoration:line-through}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row button,form button{background:var(--berry);color:#fff;padding:0 18px}.row .alt{background:#ffd9d0;color:var(--ink)}
 form{display:grid;gap:12px}label{display:grid;gap:4px}input{min-height:48px;width:100%;font-size:18px;border:2px solid var(--berry);border-radius:10px;padding:0 12px;background:#fff}
@@ -112,7 +113,7 @@ textarea{font:inherit;color:inherit;font-size:16px;border:2px solid var(--berry)
 </style>
 <section id="play">
 <form id="setup" hidden autocomplete="off"><p id="cat2"><strong>One player types a secret word while the others look away.</strong></p>
-<label>Secret word or phrase<input id="sw" maxlength="28" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc"></label>
+<label>Secret word or phrase<input id="sw" maxlength="28" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <label>Clue (optional)<input id="sc" maxlength="80"></label><p id="err" role="alert"></p><button>Hide it and play</button></form>
 <div id="game" style="display:contents"><p id="cat"></p><div id="word" role="img"></div><p id="clue"></p><p id="left"></p>
 <div id="keys"></div><p id="end" aria-live="polite"></p>
@@ -120,10 +121,10 @@ textarea{font:inherit;color:inherit;font-size:16px;border:2px solid var(--berry)
 <div id="closet" class="panel" hidden><h2>Walter's closet</h2><p id="nextup"></p><div id="racks"></div><div class="row"><button data-v="game">Back to the game</button></div></div>
 <form id="players" class="panel" hidden autocomplete="off"><h2>Players and words</h2>
 <label>Player one<input id="p1" maxlength="14"></label>
-<label class="tick"><input id="two" type="checkbox"> Two players, taking turns. First to 5 words wins the match.</label>
+<label class="tick"><input id="two" type="checkbox"> Two players, taking turns. Five words each, and the highest score wins.</label>
 <label id="p2l">Player two<input id="p2" maxlength="14"></label>
 <label>Our own words, one per line. Add a clue after a comma.<textarea id="own" rows="5" placeholder="BISCUIT, The dog who eats socks"></textarea></label>
-<p id="skipped" role="status"></p><p class="small">Names and words stay on this device.</p>
+<p class="small" id="how">Scoring: add up the letter points in the word, then multiply by the wrong guesses you have left. A missed word scores zero.</p><p id="skipped" role="status"></p><p class="small">Names and words stay on this device.</p>
 <div class="row"><button>Save</button><button type="button" class="alt" data-v="game">Cancel</button></div></form>
 </section></main>
 <script>{
@@ -247,8 +248,11 @@ const ITEMS=[
 {id:'round',slot:'specs',name:'Professor specs',need:3,svg:'<g fill="none" stroke="#3d0d26" stroke-width="4"><circle cx="204" cy="181" r="17"/><circle cx="246" cy="181" r="17"/><path d="M221 178q4-4 8 0"/></g>'},
 {id:'hearts',slot:'specs',name:'Heart shades',need:7,svg:[204,246].map(x=>`<path fill="#ff2e6e" d="M${x} 202Q${x-32} 178 ${x-15} 166Q${x-4} 162 ${x} 173Q${x+4} 162 ${x+15} 166Q${x+32} 178 ${x} 202"/><path d="M${x-11} 174l7-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`).join('')},
 {id:'patch',slot:'specs',name:'Eye patch',need:15,svg:'<path d="M172 172L275 164" stroke="#2b0a1b" stroke-width="5"/><path fill="#2b0a1b" d="M229 166h34q2 30-17 32q-19-2-17-32"/>'}];
+// Letter points for two-player games
+const VAL=Object.fromEntries('AEIOULNSTR1 DG2 BCMP3 FHVWY4 K5 JX8 QZ10'.split(' ').flatMap(x=>{const [,l,v]=x.match(/([A-Z]+)(\d+)/);return [...l].map(c=>[c,+v])}));
+const worth=w=>[...w].reduce((t,c)=>t+(VAL[c]||0),0),ROUNDS=5;
 const pick=a=>a[Math.random()*a.length|0];
-const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,pts:[0,0],turn:0,own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true};
+const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,score:[0,0],played:[0,0],turn:0,own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true};
 let s={lvl:'kid',w:null,g:[],over:'',clue:false,balls:0,gold:false,msg:'',note:'',view:'game',...structuredClone(fields)},deck={},ownList=[];
 const merge=o=>{for(const k in fields)if(o?.[k]!==undefined&&typeof o[k]===typeof fields[k])s[k]=o[k];s.wear={...fields.wear,...s.wear}};
 try{merge(JSON.parse(localStorage.getItem('walrus-hook')||'{}'))}catch{}
@@ -260,11 +264,14 @@ const ok1=w=>/^[A-Z]+( [A-Z]+)*$/.test(w)&&w.length<=28&&!w.split(' ').some(x=>x
 const clean=w=>w.toUpperCase().trim().replace(/\s+/g,' ');
 function readOwn(){const bad=[];ownList=[];for(const l of s.own.split('\n')){if(!l.trim())continue;const [a,...c]=l.split(','),w=clean(a);ok1(w)?ownList.push([w,'Our own words',c.join(',').trim()]):bad.push(a.trim())}return bad}
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const done=()=>s.two&&s.played.every(n=>n>=ROUNDS);
+const result=()=>{const [a,b]=s.score;return a===b?`The match is a tie, ${a} to ${b}!`:`${who(a>b?0:1)} wins the match, ${Math.max(a,b)} to ${Math.min(a,b)}!`};
 const misses=()=>s.w?s.g.filter(c=>!s.w[0].includes(c)).length:0;
-$('keys').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button data-c="${c}">${c}</button>`).join('');
+$('keys').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button data-c="${c}" aria-label="${c}">${c}<sub>${VAL[c]}</sub></button>`).join('');
 function fresh(){
-  if(s.over&&s.two){if(Math.max(...s.pts)>=5)s.pts=[0,0];s.turn^=1}
-  else if(!s.over&&s.g.length)s.st[s.turn]=0;
+  const quit=!s.over&&s.g.length; // leaving a word after guessing at it counts as a miss
+  if(quit){s.st[s.turn]=0;if(s.two)s.played[s.turn]++}
+  if(s.two&&(s.over||quit)){if(done()){if(quit){s.g=[];s.over='lose';s.balls=0;s.note=result();s.view='game';save();draw();return}s.score=[0,0];s.played=[0,0]}s.turn^=1}
   s.g=[];s.over=s.note='';s.clue=s.gold=false;s.balls=0;s.view='game';$('splats').innerHTML='';
   if(s.lvl==='secret')s.w=null;
   else{const k=ownList.length&&Math.random()<.34?'own':s.lvl; // about one word in three is a family word
@@ -281,7 +288,8 @@ function draw(){
   document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   $('snd').textContent=s.sound?'Sound on':'Sound off';$('snd').removeAttribute('aria-pressed');
   $('wins').textContent=s.wins;$('best').textContent=s.best;$('streak').textContent=s.st[s.turn];
-  $('board').hidden=!s.two;for(const i of[0,1]){$('b'+i).textContent=`${who(i)}: ${s.pts[i]}`;$('b'+i).className=i===s.turn?'up':''}
+  $('board').hidden=!s.two;for(const i of[0,1]){$('b'+i).textContent=`${who(i)}: ${s.score[i]}`;$('b'+i).className=i===s.turn?'up':''}
+  $('rd').textContent=`Word ${Math.min(ROUNDS,s.played[s.turn]+(s.over?0:1))} of ${ROUNDS}`;$('keys').classList.toggle('pts',s.two);
   $('setup').hidden=v!=='game'||!set;$('game').hidden=v!=='game'||set;$('closet').hidden=v!=='closet';$('players').hidden=v!=='players';
   $('say').textContent=s.msg;$('stage').className=s.over;dress();
   document.querySelectorAll('.part').forEach(p=>p.classList.toggle('on',won||v==='closet'||+p.dataset.n<=m));
@@ -299,21 +307,22 @@ function draw(){
   $('clue').textContent=(s.clue||s.over)&&s.w[2]?'Clue: '+s.w[2]:'';
   $('hint').hidden=s.clue||!!s.over||!s.w[2];
   const l=MAX-m;$('left').textContent=s.over?s.note:l===1?'Last chance! One wrong guess left.':l+' wrong guesses left';
+  if(s.two&&!s.over)$('left').textContent+=`${l===1?'':'.'} Solve it now for letter points × ${l}.`;
   $('keys').hidden=!!s.over;
   document.querySelectorAll('#keys button').forEach(b=>{const c=b.dataset.c,u=s.g.includes(c);b.disabled=u;b.className=u?(s.w[0].includes(c)?'yes':'no'):''});
   $('end').textContent=won?(s.gold?'Five in a row! You earned the GOLDEN snowball. Tap Walter!':s.balls?`You got it! Tap Walter to throw. Snowballs left: ${s.balls}`:'Cookie saved. Ready for another?'):s.over?'Walter got the cookie this time. Get him on the next one!':'';
   $('throw').hidden=!won||!s.balls;$('throw').textContent=s.gold?'Throw the golden snowball':'Throw a snowball';
   $('throw').style.cssText=s.gold?'background:var(--sun);color:var(--ink)':'';
-  $('next').textContent=s.over?(s.two&&Math.max(...s.pts)>=5?'New match':'Next word'):s.lvl==='secret'?'New secret word':'Skip word';
+  $('next').textContent=s.over?(done()?'New match':'Next word'):s.two&&s.g.length?'Give up word':s.lvl==='secret'?'New secret word':'Skip word';
 }
 function earn(n){const was=s.wins;s.wins+=n;const got=ITEMS.filter(x=>x.need>was&&x.need<=s.wins).map(x=>x.name);if(got.length)s.note=(s.note+' New in the closet: '+got.join(', ')+'!').trim()}
 function guess(c){
   if(s.view!=='game'||!s.w||s.over||s.g.includes(c))return;
   s.g.push(c);const ok=s.w[0].includes(c),m=misses(),t=s.turn;
-  if(!ok&&m>=MAX){s.over='lose';s.st[t]=0;talk('lose');beep(300,240,180)}
+  if(!ok&&m>=MAX){s.over='lose';s.st[t]=0;if(s.two){s.played[t]++;s.note='No points this time.'+(done()?' '+result():'')}talk('lose');beep(300,240,180)}
   else if(ok&&[...s.w[0]].every(x=>x===' '||s.g.includes(x))){
     s.over='win';s.st[t]++;s.best=Math.max(s.best,s.st[t]);s.gold=s.st[t]%5===0;s.balls=s.gold?6:5;
-    if(s.two&&++s.pts[t]>=5)s.note=who(t)+' wins the match!';
+    if(s.two){const p=worth(s.w[0]),l=MAX-m;s.score[t]+=p*l;s.played[t]++;s.note=`${p} letter points × ${l} wrong ${l===1?'guess':'guesses'} left = ${p*l} points!`+(done()?' '+result():'')}
     earn(1);talk('win');beep(523,659,784,1047)}
   else{ok?talk('yes'):talk('no',say.no[m-1]);beep(ok?660:190)}
   save();draw();
@@ -334,7 +343,7 @@ function view(v){if(v==='players'){$('p1').value=s.names[0];$('p2').value=s.name
 $('walter').addEventListener('animationend',()=>$('walter').classList.remove('hit','gold'));
 $('stage').addEventListener('click',e=>toss(e.clientX,e.clientY));
 $('throw').addEventListener('click',()=>{const m=$('walter').getScreenCTM(),p=new DOMPoint(185+Math.random()*80,170+Math.random()*150).matrixTransform(m);toss(p.x,p.y)});
-$('keys').addEventListener('click',e=>{const c=e.target.dataset.c;if(c)guess(c)});
+$('keys').addEventListener('click',e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c)guess(c)});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key))guess(e.key.toUpperCase())});
 document.addEventListener('click',e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v)view(v)});
 document.querySelector('.tabs').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;if(l===s.lvl&&s.view!=='game')view('game');else{s.lvl=l;fresh()}});
@@ -343,7 +352,7 @@ $('two').addEventListener('change',()=>{$('p2l').hidden=!$('two').checked});
 $('players').addEventListener('submit',e=>{e.preventDefault();
   const two=$('two').checked,changed=two!==s.two;
   s.names=[$('p1').value.trim(),$('p2').value.trim()];s.own=$('own').value;s.two=two;delete deck.own;const bad=readOwn();
-  if(changed){s.pts=[0,0];s.st=[0,0];s.turn=0;s.over='';s.g=[]}
+  if(changed){s.score=[0,0];s.played=[0,0];s.st=[0,0];s.turn=0;s.over='';s.g=[]}
   save();
   if(bad.length){if(changed)fresh();s.view='players';draw();$('skipped').textContent='Saved, but these need letters and spaces only, 15 letters a word at most: '+bad.join('; ');return}
   if(changed||!s.g.length)fresh();else view('game')});
