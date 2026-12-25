@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<!-- Walrus on the Hook 1225 V5 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Walrus on the Hook 1225 V6 : site build, installable, works offline --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8c1d4f">
 <meta name="description" content="A silly word guessing game with Walter, the cookie-stealing walrus.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -260,11 +260,11 @@ const ITEMS=[
 const VAL=Object.fromEntries('AEIOULNSTR1 DG2 BCMP3 FHVWY4 K5 JX8 QZ10'.split(' ').flatMap(x=>{const [,l,v]=x.match(/([A-Z]+)(\d+)/);return [...l].map(c=>[c,+v])}));
 const worth=w=>[...w].reduce((t,c)=>t+(VAL[c]||0),0),ROUNDS=5;
 const pick=a=>a[Math.random()*a.length|0];
-const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,score:[0,0],played:[0,0],turn:0,win:'points',redo:[0,0],used:[],own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true};
+const fields={wins:0,best:0,st:[0,0],names:['',''],two:false,score:[0,0],played:[0,0],turn:0,win:'points',redo:[0,0],used:[],own:'',wear:{hat:'bobble',pants:'stripes',specs:'none'},sound:true,lvl:'kid',ended:false};
 let s={lvl:'kid',w:null,g:[],over:'',clue:false,balls:0,gold:false,msg:'',note:'',view:'game',...structuredClone(fields)},deck={},ownList=[];
 const merge=o=>{for(const k in fields)if(o?.[k]!==undefined&&typeof o[k]===typeof fields[k])s[k]=o[k];s.wear={...fields.wear,...s.wear}};
 try{merge(JSON.parse(localStorage.getItem('walrus-hook')||'{}'))}catch{}
-const save=()=>{try{localStorage.setItem('walrus-hook',JSON.stringify(Object.fromEntries(Object.keys(fields).map(k=>[k,s[k]]))))}catch{}};
+const save=()=>{s.ended=!!s.over;try{localStorage.setItem('walrus-hook',JSON.stringify(Object.fromEntries(Object.keys(fields).map(k=>[k,s[k]]))))}catch{}};
 const who=i=>s.names[i]||'Player '+(i?'two':'one');
 const talk=(k,alt)=>{const n=s.names[s.turn];s.msg=n&&Math.random()<.5?pick(named[k]).replace('{n}',n):alt||pick(say[k])};
 let ac;const beep=(...n)=>{if(!s.sound)return;try{ac??=new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch{}};
@@ -389,7 +389,9 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!rules()){$('err').textContent='Almost! Check the rules that have no ✓ yet.';return}
   if(s.two)s.used.push(w);
   s.w=[w,'Secret word',$('sc').value.trim()];$('sw').value=$('sc').value=$('err').textContent='';document.activeElement.blur();draw()});
-const start=d=>{readOwn();if(!d?.lvl)return fresh();
+// Reopened: finish the hand-over that Next word or New match would have done. Solo games still open on Age 10.
+const reopen=()=>{if(!s.two){s.lvl='kid';return}if(s.ended||done()){if(done())newMatch();s.turn^=1}};
+const start=d=>{readOwn();if(!d?.lvl){reopen();return fresh()}
   const {draft,streak,...o}=d;merge(o);for(const k of['lvl','w','g','over','clue','balls','gold','msg','note','view'])if(o[k]!==undefined)s[k]=o[k];
   if(typeof streak==='number')s.st=[streak,0];readOwn();
   if(draft&&s.view==='players'){view('players');$('p1').value=draft[0];$('p2').value=draft[1];$('own').value=draft[2];$('two').checked=draft[3];$(draft[4]?'w-words':'w-points').checked=true;$(draft[5]?'k-player':'k-comp').checked=true;$('duo').hidden=!draft[3]}else draw()};
