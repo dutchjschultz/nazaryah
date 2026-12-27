@@ -1,4 +1,5 @@
-// sanctuary-game 1223 V7.js
+// sanctuary-game 1227 V8.js
+// V8 (1227): the Outer Court path opens on Dutch's painted board (court-board.jpg): gate, hangings, pillars, pins and cords, altar, horns, fire, vessels, laver (nazaryah_sanctuary_game_court).
 // V7 (Dutch 1223): "View the boards" becomes a For viewing only dropdown: pick any of the seven rooms, see its picture (smaller), and read the write-up on each piece (rooms.js and the *-board.jpg pictures). Nothing there is played.
 // V6 (Dutch 1222): the painted Holy Place board (holy-board.jpg) shows twelve loaves, six in each stack (Leviticus 24:6); the bread outline and label sit higher to fit. Keep this picture in the next version.
 // V5: the game opens a second path, the Most Holy Place, on Dutch's painted board (most-board.jpg). Each path keeps its own saved game
@@ -67,7 +68,15 @@ const BOARDS={holy:{img:BOARDIMG,w:1447,h:1087,ply:PLY,lbl:LBL0,walk:'The walk r
    staves:'28,758 205,758 205,852 28,852|895,758 1092,758 1092,852 895,852',tables:'280,450 506,450 506,615 280,615',
    manna:'514,488 680,488 680,615 514,615',rod:'684,382 832,382 832,612 684,612'},
   lbl:{veil:[560,1000],ark:[550,720],mercyseat:[560,352],cherubim:[560,60],staves:[116,742],tables:[393,440],manna:[597,478],rod:[770,412]},
-  fs:40,short:{veil:'Inner Veil',ark:'Ark',mercyseat:'Mercy Seat',cherubim:'Cherubims',staves:'Staves',tables:'Two Tables',manna:'Pot of Manna',rod:'Aaron\u2019s Rod'}}};
+  fs:40,short:{veil:'Inner Veil',ark:'Ark',mercyseat:'Mercy Seat',cherubim:'Cherubims',staves:'Staves',tables:'Two Tables',manna:'Pot of Manna',rod:'Aaron\u2019s Rod'}},
+ court:{img:IMGDIR+'court-board.jpg',w:1122,h:1402,walk:'The walk runs from the gate to the laver.',
+  ply:{gate:'140,795 1000,795 1000,1032 140,1032',hangings:'262,185 298,185 292,330 45,805 0,805 0,560|0,826 140,826 140,1028 0,1028|1000,826 1122,826 1122,1028 1000,1028',
+   posts:'838,160 885,160 1122,440 1122,720 1075,720 848,330',cords:'330,68 350,98 70,482 0,482 0,385',
+   altar:'345,632 860,632 860,700 905,700 905,735 805,735 805,808 415,808 415,735 315,735 315,700 345,700',
+   horns:'412,492 472,492 472,552 412,552|724,492 778,492 778,548 724,548|404,576 462,576 462,632 404,632|756,572 812,572 812,632 756,632',
+   fire:'472,496 724,496 724,568 754,568 754,630 464,630 464,574 472,574',tools:'135,548 335,548 335,772 135,772',laver:'462,366 658,366 658,496 462,496'},
+  lbl:{gate:[570,1075],hangings:[112,690],posts:[1040,300],cords:[150,250],altar:[610,770],horns:[870,520],fire:[600,600],tools:[235,815],laver:[560,350]},
+  fs:34,short:{gate:'Gate',hangings:'Hangings',posts:'Pillars',cords:'Pins & Cords',altar:'Altar',horns:'Horns',fire:'Fire',tools:'Vessels',laver:'Laver'}}};
 function boardSVG(){const B=BOARDS[CUR],PLY=B.ply,LBL=B.lbl,P=pathOf(CUR);
  const nx=nextArt(),allWon=!nx,won=ART.filter(a=>S.won[a.id]);
  const poly=id=>PLY[id].split('|').map(p=>'<polygon points="'+p+'"/>').join('');
