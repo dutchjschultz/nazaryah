@@ -3,7 +3,7 @@ title: "Every Knee"
 reference: "Philippians 2:10-11"
 deck: "The Son is Master by the Father's gift."
 topic: "One God"
-keyVerse: "And that every tongue should confess that Yahushua Messiah is Lord, to the glory of God the Father."
+keyVerse: "And that every tongue should confess that Yahushua Messiah is Master, to the glory of God the Father."
 keyVerseRef: "Philippians 2:11"
 verses: "Philippians 2:10-11 · Isaiah 45:23 · Philippians 2:9 · John 5:23"
 date: 2026-12-27

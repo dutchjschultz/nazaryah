@@ -3,7 +3,7 @@ title: "Flourished Again"
 reference: "Philippians 4:10"
 deck: "Love that looks asleep is not always dead."
 topic: "Scripture"
-keyVerse: "But I rejoiced in the Lord greatly, that now at the last your care of me hath flourished again; wherein ye were also careful, but ye lacked opportunity."
+keyVerse: "But I rejoiced in the Master greatly, that now at the last your care of me hath flourished again; wherein ye were also careful, but ye lacked opportunity."
 keyVerseRef: "Philippians 4:10"
 verses: "Philippians 4:10 · Hosea 14:5 · Psalm 92:12"
 date: 2026-12-27

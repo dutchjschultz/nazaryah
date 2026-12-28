@@ -3,7 +3,7 @@ title: "The House of Onesiphorus"
 reference: "2 Timothy 1:16-18"
 deck: "Paul prays that he will find that same mercy at that day."
 topic: "Scripture"
-keyVerse: "The Lord grant unto him that he may find mercy of the Lord in that day: and in how many things he ministered unto me at Ephesus, thou knowest very well."
+keyVerse: "The Master grant unto him that he may find mercy of the Master in that day: and in how many things he ministered unto me at Ephesus, thou knowest very well."
 keyVerseRef: "2 Timothy 1:18"
 verses: "2 Timothy 1:16 · 2 Timothy 1:17 · Matthew 25:36 · Proverbs 11:25 · 2 Timothy 1:18"
 date: 2026-12-24

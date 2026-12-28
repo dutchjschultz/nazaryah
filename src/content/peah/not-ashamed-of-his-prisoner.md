@@ -3,7 +3,7 @@ title: "Not Ashamed of His Prisoner"
 reference: "2 Timothy 1:8"
 deck: "Shame is not the answer to chains."
 topic: "Law"
-keyVerse: "Be not thou therefore ashamed of the testimony of our Lord, nor of me his prisoner: but be thou partaker of the afflictions of the gospel according to the power of God;"
+keyVerse: "Be not thou therefore ashamed of the testimony of our Master, nor of me his prisoner: but be thou partaker of the afflictions of the gospel according to the power of God;"
 keyVerseRef: "2 Timothy 1:8"
 verses: "2 Timothy 1:8 · Psalm 119:46 · Mark 8:38"
 date: 2026-12-24

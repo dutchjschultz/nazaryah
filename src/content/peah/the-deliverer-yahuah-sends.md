@@ -3,7 +3,7 @@ title: "The Deliverer Yahuah Sends"
 reference: "Philippians 3:20"
 deck: "Yahuah saves, and the Son is the deliverer He sent."
 topic: "One God"
-keyVerse: "For our conversation is in heaven; from whence also we look for the Saviour, the Lord Yahushua Messiah:"
+keyVerse: "For our conversation is in heaven; from whence also we look for the Saviour, the Master Yahushua Messiah:"
 keyVerseRef: "Philippians 3:20"
 verses: "Philippians 3:20 · Isaiah 43:11 · Judges 3:9 · Nehemiah 9:27 · John 3:17"
 date: 2026-12-27

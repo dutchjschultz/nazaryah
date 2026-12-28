@@ -3,7 +3,7 @@ title: "Fulfil Thy Ministry"
 reference: "Colossians 4:17"
 deck: "A task given is meant to be finished, not left half done."
 topic: "Scripture"
-keyVerse: "And say to Archippus, Take heed to the ministry which thou hast received in the Lord, that thou fulfil it."
+keyVerse: "And say to Archippus, Take heed to the ministry which thou hast received in the Master, that thou fulfil it."
 keyVerseRef: "Colossians 4:17"
 verses: "Colossians 4:17 · Philemon 1:2 · Colossians 1:25 · 1 Chronicles 28:20 · 1 Corinthians 4:2"
 date: 2026-12-26

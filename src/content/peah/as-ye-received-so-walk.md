@@ -3,7 +3,7 @@ title: "As Ye Received, So Walk"
 reference: "Colossians 2:6-7"
 deck: "A man who received a Master lives under that Master."
 topic: "Law"
-keyVerse: "As ye have therefore received Messiah Yahushua the Lord, so walk ye in him:"
+keyVerse: "As ye have therefore received Messiah Yahushua the Master, so walk ye in him:"
 keyVerseRef: "Colossians 2:6"
 verses: "Colossians 2:6-7 · Jeremiah 17:8 · Jeremiah 6:16"
 date: 2026-12-26

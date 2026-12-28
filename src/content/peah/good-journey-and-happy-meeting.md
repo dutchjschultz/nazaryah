@@ -3,7 +3,7 @@ title: "Good Journey and Happy Meeting"
 reference: "Philippians 4:2"
 deck: "It is settled when both bow to the same Master."
 topic: "Scripture"
-keyVerse: "I beseech Euodias, and beseech Syntyche, that they be of the same mind in the Lord."
+keyVerse: "I beseech Euodias, and beseech Syntyche, that they be of the same mind in the Master."
 keyVerseRef: "Philippians 4:2"
 verses: "Philippians 4:2 · Philippians 4:3 · Amos 3:3 · Matthew 5:24"
 date: 2026-12-27

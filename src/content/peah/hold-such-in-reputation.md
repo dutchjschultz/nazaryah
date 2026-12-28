@@ -3,7 +3,7 @@ title: "Hold Such in Reputation"
 reference: "Philippians 2:28-29"
 deck: "The honor goes to faithfulness, not position."
 topic: "Law"
-keyVerse: "Receive him therefore in the Lord with all gladness; and hold such in reputation:"
+keyVerse: "Receive him therefore in the Master with all gladness; and hold such in reputation:"
 keyVerseRef: "Philippians 2:29"
 verses: "Philippians 2:28-29 · 1 Peter 2:6 · Deuteronomy 12:19 · 1 Thessalonians 5:13"
 date: 2026-12-27

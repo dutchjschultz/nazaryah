@@ -3,7 +3,7 @@ title: "I Trust in the Master"
 reference: "Philippians 2:23-24"
 deck: "A believer plans with an open hand."
 topic: "Scripture"
-keyVerse: "But I trust in the Lord that I also myself shall come shortly."
+keyVerse: "But I trust in the Master that I also myself shall come shortly."
 keyVerseRef: "Philippians 2:24"
 verses: "Philippians 2:23-24 · James 4:15 · Proverbs 19:21 · 1 Timothy 1:3"
 date: 2026-12-27

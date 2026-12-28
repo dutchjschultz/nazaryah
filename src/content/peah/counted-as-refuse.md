@@ -3,7 +3,7 @@ title: "Counted as Refuse"
 reference: "Philippians 3:8"
 deck: "Paul counted his own record as refuse."
 topic: "Law"
-keyVerse: "Yea doubtless, and I count all things but loss for the excellency of the knowledge of Messiah Yahushua my Lord: for whom I have suffered the loss of all things, and do count them but dung, that I may win Messiah,"
+keyVerse: "Yea doubtless, and I count all things but loss for the excellency of the knowledge of Messiah Yahushua my Master: for whom I have suffered the loss of all things, and do count them but dung, that I may win Messiah,"
 keyVerseRef: "Philippians 3:8"
 verses: "Philippians 3:8 · Philippians 3:5-6 · Romans 7:12 · Romans 7:22 · Psalm 20:7"
 date: 2026-12-27

@@ -3,7 +3,7 @@ title: "The First Commandment with Promise"
 reference: "Colossians 3:20"
 deck: "The Law was not written for Israel's children only."
 topic: "Law"
-keyVerse: "Children, obey your parents in all things: for this is well pleasing unto the Lord."
+keyVerse: "Children, obey your parents in all things: for this is well pleasing unto the Master."
 keyVerseRef: "Colossians 3:20"
 verses: "Colossians 3:20 · Exodus 20:12 · Ephesians 6:2"
 date: 2026-12-26

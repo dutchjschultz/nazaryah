@@ -3,7 +3,7 @@ title: "Walk Worthy"
 reference: "Colossians 1:10"
 deck: "The walk follows the calling."
 topic: "Law"
-keyVerse: "That ye might walk worthy of the Lord unto all pleasing, being fruitful in every good work, and increasing in the knowledge of God;"
+keyVerse: "That ye might walk worthy of the Master unto all pleasing, being fruitful in every good work, and increasing in the knowledge of God;"
 keyVerseRef: "Colossians 1:10"
 verses: "Colossians 1:10 · Proverbs 16:11 · Daniel 5:27 · Colossians 1:2 · Micah 6:8 · Genesis 5:24"
 date: 2026-12-26

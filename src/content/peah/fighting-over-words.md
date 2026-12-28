@@ -3,7 +3,7 @@ title: "Fighting Over Words"
 reference: "2 Timothy 2:14"
 deck: "Arguing over words for the sake of winning pulls the house down on the hearers."
 topic: "Scripture"
-keyVerse: "Of these things put them in remembrance, charging them before the Lord that they strive not about words to no profit, but to the subverting of the hearers."
+keyVerse: "Of these things put them in remembrance, charging them before the Master that they strive not about words to no profit, but to the subverting of the hearers."
 keyVerseRef: "2 Timothy 2:14"
 verses: "2 Timothy 2:14 · 2 Peter 2:6 · Proverbs 17:14"
 date: 2026-12-24

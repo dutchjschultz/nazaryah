@@ -3,7 +3,7 @@ title: "The Same Things Again"
 reference: "Philippians 3:1"
 deck: "Old truth, said again, keeps the feet firm."
 topic: "Law"
-keyVerse: "Finally, my brethren, rejoice in the Lord. To write the same things to you, to me indeed is not grievous, but for you it is safe."
+keyVerse: "Finally, my brethren, rejoice in the Master. To write the same things to you, to me indeed is not grievous, but for you it is safe."
 keyVerseRef: "Philippians 3:1"
 verses: "Philippians 3:1 · Deuteronomy 6:7 · 2 Peter 1:12"
 date: 2026-12-27

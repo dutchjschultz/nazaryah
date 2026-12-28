@@ -3,7 +3,7 @@ title: "Overseers and Servants"
 reference: "Philippians 1:1-2"
 deck: "Leaders in Yahuah's house are servants who watch over the flock, not lords who rule it."
 topic: "Scripture"
-keyVerse: "Grace be unto you, and peace, from God our Father, and from the Lord Yahushua Messiah."
+keyVerse: "Grace be unto you, and peace, from God our Father, and from the Master Yahushua Messiah."
 keyVerseRef: "Philippians 1:2"
 verses: "Philippians 1:1 · Acts 20:17 · Acts 20:28 · Philippians 1:2 · Numbers 6:26"
 date: 2026-12-27

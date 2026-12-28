@@ -3,7 +3,7 @@ title: "A Servant Who Inherits"
 reference: "Colossians 3:24"
 deck: "No one is too low to inherit in Yahuah's house."
 topic: "Prophecy"
-keyVerse: "Knowing that of the Lord ye shall receive the reward of the inheritance: for ye serve the Lord Messiah."
+keyVerse: "Knowing that of the Master ye shall receive the reward of the inheritance: for ye serve the Master Messiah."
 keyVerseRef: "Colossians 3:24"
 verses: "Colossians 3:24 · Proverbs 17:2 · Galatians 4:7"
 date: 2026-12-26

@@ -3,7 +3,7 @@ title: "Commanded to Rejoice"
 reference: "Philippians 4:4"
 deck: "Joy that is commanded is joy that is chosen."
 topic: "Calendar and Feasts"
-keyVerse: "Rejoice in the Lord alway: and again I say, Rejoice."
+keyVerse: "Rejoice in the Master alway: and again I say, Rejoice."
 keyVerseRef: "Philippians 4:4"
 verses: "Philippians 4:4 · Deuteronomy 16:15 · Habakkuk 3:17-18"
 date: 2026-12-27

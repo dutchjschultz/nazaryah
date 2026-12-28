@@ -3,7 +3,7 @@ title: "The Servant Must Not Strive"
 reference: "2 Timothy 2:24"
 deck: "A servant who is gentle makes disciples."
 topic: "Prophecy"
-keyVerse: "And the servant of the Lord must not strive; but be gentle unto all men, apt to teach, patient,"
+keyVerse: "And the servant of the Master must not strive; but be gentle unto all men, apt to teach, patient,"
 keyVerseRef: "2 Timothy 2:24"
 verses: "2 Timothy 2:24 · Joshua 1:1 · Isaiah 42:2-3 · Matthew 12:17-20 · 1 Thessalonians 2:7"
 date: 2026-12-24

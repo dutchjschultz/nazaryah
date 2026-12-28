@@ -3,7 +3,7 @@ title: "Saints at Colosse"
 reference: "Colossians 1:1-2"
 deck: "A saint is a living believer whom Yahuah has set apart for Himself."
 topic: "Scripture"
-keyVerse: "To the saints and faithful brethren in Messiah which are at Colosse: Grace be unto you, and peace, from God our Father and the Lord Yahushua Messiah."
+keyVerse: "To the saints and faithful brethren in Messiah which are at Colosse: Grace be unto you, and peace, from God our Father and the Master Yahushua Messiah."
 keyVerseRef: "Colossians 1:2"
 verses: "Colossians 1:2 · Colossians 1:1 · Exodus 19:6 · Deuteronomy 7:6 · 1 Corinthians 8:6"
 date: 2026-12-26

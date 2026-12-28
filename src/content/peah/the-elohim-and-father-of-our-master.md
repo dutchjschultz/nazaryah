@@ -3,7 +3,7 @@ title: "The Elohim and Father of Our Master"
 reference: "Colossians 1:3"
 deck: "The one who has a God is not that God."
 topic: "One God"
-keyVerse: "We give thanks to God and the Father of our Lord Yahushua Messiah, praying always for you,"
+keyVerse: "We give thanks to God and the Father of our Master Yahushua Messiah, praying always for you,"
 keyVerseRef: "Colossians 1:3"
 verses: "Colossians 1:3 · John 20:17 · Micah 5:4"
 date: 2026-12-26

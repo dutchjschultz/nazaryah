@@ -3,7 +3,7 @@ title: "Psalms in the Heart"
 reference: "Colossians 3:16"
 deck: "A believer who sings the Psalms carries the word wherever he goes."
 topic: "Scripture"
-keyVerse: "Let the word of Messiah dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord."
+keyVerse: "Let the word of Messiah dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Master."
 keyVerseRef: "Colossians 3:16"
 verses: "Colossians 3:16 · Matthew 26:30 · Psalm 1:2 · Psalm 119:54 · Deuteronomy 31:19"
 date: 2026-12-26

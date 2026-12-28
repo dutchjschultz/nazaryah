@@ -3,7 +3,7 @@ title: "As It Is Fit"
 reference: "Colossians 3:18"
 deck: "The order of the home is not a man's idea."
 topic: "Law"
-keyVerse: "Wives, submit yourselves unto your own husbands, as it is fit in the Lord."
+keyVerse: "Wives, submit yourselves unto your own husbands, as it is fit in the Master."
 keyVerseRef: "Colossians 3:18"
 verses: "Colossians 3:18 · Genesis 2:18 · Proverbs 31:11-12"
 date: 2026-12-26

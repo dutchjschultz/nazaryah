@@ -3,7 +3,7 @@ title: "In Word or Deed"
 reference: "Colossians 3:17"
 deck: "The Son is the way the thanks travel. The Father is the One who receives them."
 topic: "One God"
-keyVerse: "And whatsoever ye do in word or deed, do all in the name of the Lord Yahushua, giving thanks to God and the Father by him."
+keyVerse: "And whatsoever ye do in word or deed, do all in the name of the Master Yahushua, giving thanks to God and the Father by him."
 keyVerseRef: "Colossians 3:17"
 verses: "Colossians 3:17 · Deuteronomy 6:8"
 date: 2026-12-26

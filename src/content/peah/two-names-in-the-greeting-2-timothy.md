@@ -3,7 +3,7 @@ title: "Two Names in the Greeting"
 reference: "2 Timothy 1:2"
 deck: "One Elohim, the Father."
 topic: "One God"
-keyVerse: "To Timothy, my dearly beloved son: Grace, mercy, and peace, from God the Father and Messiah Yahushua our Lord."
+keyVerse: "To Timothy, my dearly beloved son: Grace, mercy, and peace, from God the Father and Messiah Yahushua our Master."
 keyVerseRef: "2 Timothy 1:2"
 verses: "2 Timothy 1:2 · Acts 16:1 · 1 Corinthians 8:6"
 date: 2026-12-24

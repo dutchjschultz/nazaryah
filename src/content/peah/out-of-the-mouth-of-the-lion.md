@@ -3,7 +3,7 @@ title: "Out of the Mouth of the Lion"
 reference: "2 Timothy 4:17"
 deck: "But he also knew no lion could take him one day before Yahuah allowed it."
 topic: "Scripture"
-keyVerse: "Notwithstanding the Lord stood with me, and strengthened me; that by me the preaching might be fully known, and that all the Gentiles might hear: and I was delivered out of the mouth of the lion."
+keyVerse: "Notwithstanding the Master stood with me, and strengthened me; that by me the preaching might be fully known, and that all the Gentiles might hear: and I was delivered out of the mouth of the lion."
 keyVerseRef: "2 Timothy 4:17"
 verses: "2 Timothy 4:17 · Psalm 22:21 · Daniel 6:22 · 2 Timothy 4:6"
 date: 2026-12-24

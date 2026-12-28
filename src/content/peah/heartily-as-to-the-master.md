@@ -3,7 +3,7 @@ title: "Heartily, as to the Master"
 reference: "Colossians 3:23"
 deck: "Work becomes worship when it is done from the soul for the Master."
 topic: "Law"
-keyVerse: "And whatsoever ye do, do it heartily, as to the Lord, and not unto men;"
+keyVerse: "And whatsoever ye do, do it heartily, as to the Master, and not unto men;"
 keyVerseRef: "Colossians 3:23"
 verses: "Colossians 3:23 · Deuteronomy 6:5 · Ecclesiastes 9:10 · Proverbs 22:29"
 date: 2026-12-26

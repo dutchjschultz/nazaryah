@@ -3,7 +3,7 @@ title: "Flee and Follow"
 reference: "2 Timothy 2:22"
 deck: "Flee what pulls a man down."
 topic: "Law"
-keyVerse: "Flee also youthful lusts: but follow righteousness, faith, charity, peace, with them that call on the Lord out of a pure heart."
+keyVerse: "Flee also youthful lusts: but follow righteousness, faith, charity, peace, with them that call on the Master out of a pure heart."
 keyVerseRef: "2 Timothy 2:22"
 verses: "2 Timothy 2:22 · Genesis 39:12 · Psalm 34:14 · Psalm 24:4"
 date: 2026-12-24

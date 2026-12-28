@@ -3,7 +3,7 @@ title: "The Faithful Messenger"
 reference: "Colossians 4:7-8"
 deck: "Yahuah's work needs carriers as much as writers."
 topic: "Scripture"
-keyVerse: "All my state shall Tychicus declare unto you, who is a beloved brother, and a faithful minister and fellowservant in the Lord:"
+keyVerse: "All my state shall Tychicus declare unto you, who is a beloved brother, and a faithful minister and fellowservant in the Master:"
 keyVerseRef: "Colossians 4:7"
 verses: "Colossians 4:7-8 · Acts 20:4 · Ephesians 6:21-22 · Proverbs 25:13 · Proverbs 25:25"
 date: 2026-12-26

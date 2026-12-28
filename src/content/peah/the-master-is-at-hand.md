@@ -3,7 +3,7 @@ title: "The Master Is at Hand"
 reference: "Philippians 4:5"
 deck: "Only a man who trusts the Judge can afford to be gentle."
 topic: "Prophecy"
-keyVerse: "Let your moderation be known unto all men. The Lord is at hand."
+keyVerse: "Let your moderation be known unto all men. The Master is at hand."
 keyVerseRef: "Philippians 4:5"
 verses: "Philippians 4:5 · Psalm 37:1 · Psalm 37:11 · James 5:8"
 date: 2026-12-27

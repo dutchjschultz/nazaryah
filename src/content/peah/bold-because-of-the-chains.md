@@ -3,7 +3,7 @@ title: "Bold Because of the Chains"
 reference: "Philippians 1:14"
 deck: "A believer who stands firm in trouble preaches without saying a word."
 topic: "Scripture"
-keyVerse: "And many of the brethren in the Lord, waxing confident by my bonds, are much more bold to speak the word without fear."
+keyVerse: "And many of the brethren in the Master, waxing confident by my bonds, are much more bold to speak the word without fear."
 keyVerseRef: "Philippians 1:14"
 verses: "Philippians 1:14 · Acts 4:13 · Joshua 1:9"
 date: 2026-12-27

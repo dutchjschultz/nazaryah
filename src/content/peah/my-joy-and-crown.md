@@ -3,7 +3,7 @@ title: "My Joy and Crown"
 reference: "Philippians 4:1"
 deck: "A teacher's crown is not a title or a building."
 topic: "Prophecy"
-keyVerse: "Therefore, my brethren dearly beloved and longed for, my joy and crown, so stand fast in the Lord, my dearly beloved."
+keyVerse: "Therefore, my brethren dearly beloved and longed for, my joy and crown, so stand fast in the Master, my dearly beloved."
 keyVerseRef: "Philippians 4:1"
 verses: "Philippians 4:1 · 1 Thessalonians 2:19 · Proverbs 11:30"
 date: 2026-12-27

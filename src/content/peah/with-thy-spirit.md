@@ -3,7 +3,7 @@ title: "With Thy Spirit"
 reference: "2 Timothy 4:22"
 deck: "But it closes on favor, the same favor that met him on the road to Damascus."
 topic: "Scripture"
-keyVerse: "The Lord Yahushua Messiah be with thy spirit. Grace be with you. Amen."
+keyVerse: "The Master Yahushua Messiah be with thy spirit. Grace be with you. Amen."
 keyVerseRef: "2 Timothy 4:22"
 verses: "2 Timothy 4:22 · Numbers 6:25-26"
 date: 2026-12-24

@@ -3,7 +3,7 @@ title: "The Seal on the Foundation"
 reference: "2 Timothy 2:19"
 deck: "To name the name of Messiah and stay in wrongdoing is to stand by Korah's tent."
 topic: "Law"
-keyVerse: "Nevertheless the foundation of God standeth sure, having this seal, The Lord knoweth them that are his. And, Let every one that nameth the name of Messiah depart from iniquity."
+keyVerse: "Nevertheless the foundation of God standeth sure, having this seal, Yahuah knoweth them that are his. And, Let every one that nameth the name of Messiah depart from iniquity."
 keyVerseRef: "2 Timothy 2:19"
 verses: "2 Timothy 2:19 · Numbers 16:5 · Numbers 16:26"
 date: 2026-12-24
