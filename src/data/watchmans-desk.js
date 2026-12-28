@@ -1,4 +1,8 @@
-// watchmans-desk 1223 V31.js
+// watchmans-desk 1228 V32.js
+// V32: loaded "An High Wall in His Own Conceit" (weekly-letter, week-ending, 28 December, standalone),
+// Etsy Watchman's Desk Load 1228 V1. Body word for word from Watchman's Desk Lesson 1228 V2, ending "nazaryah.com", no section headings.
+// Strapline Proverbs 18:10-11; law -> new canonical "Leaving no manna till morning" (Exodus 16:19).
+// Card at public/og/watchmans-desk/an-high-wall-in-his-own-conceit.png (resolved by BaseLayout, no ogImage). Thumb not committed.
 // V31 (Courtroom of Heaven Etsy Package 1223 V2): the Court Appeal II link label matched to the finished book. Nothing else.
 // V30: loaded "He That Hasteth to Be Rich" (weekly-letter, week-ending, 14 December, standalone),
 // Watchman's Desk Lesson 1214 V1. Body word for word, ending "nazaryah.com", no section headings.
@@ -102,6 +106,7 @@
 //   Defrauding a neighbour  (added V28)
 //   Proclaiming peace first  (added V29)
 //   Not coveting a neighbour's goods  (added V30)
+//   Leaving no manna till morning  (added V32)
 // V11: The Wedge Is Quiet gets law "False witness". Every entry already carried
 // an ISO sortDate driving the sort; display dates ("May 25", "Ongoing") are shown
 // verbatim and never parsed.
@@ -162,6 +167,18 @@ export const STATUSES = {
 // string (a calendar date, or a phrase like "Ongoing") and is shown verbatim;
 // it is never parsed or sorted on. Give every new entry a sortDate.
 export const entries = [
+  {
+    slug: "an-high-wall-in-his-own-conceit",
+    kind: "weekly-letter", status: "week-ending", date: "28 December 2026",
+    sortDate: "2026-12-28",
+    eyebrow: "",
+    title: "An High Wall in His Own Conceit",
+    deck: "The world says build a higher wall, store more, and get ready to hide. Yahuah says the rich man's wall stands only in his own conceit, and His Name is the only tower that keeps a man safe.",
+    body: "Cenk Uygur looked at Sam Altman's Napa ranch and asked, \"What do they know that we don't know?\" The California Post reports the OpenAI chief has spent at least $30 million fortifying it, blast doors and all. His company calls any doomsday link \"pure speculation.\" Of course. Nothing says relax like a blast door. One of his venture-capital friends told the Post he fears \"a French revolution\" and is buying ammo. Sean Hannity told viewers to stock food, water, and cash, then raised the bid: \"a month, at least.\" The Ingraham Angle reported an AI cyberattack on unemployment systems in 31 states. Tucker Carlson read an ad asking who is protecting your family. \"Oh, no one.\" Then it sold you the gear. Cenk and Hannity agree on almost nothing. This week they agreed on one thing: get behind a wall.",
+    strapline: "\"The name of Yahuah is a strong tower: the righteous runneth into it, and is safe. The rich man's wealth is his strong city, and as an high wall in his own conceit.\" (Proverbs 18:10-11)",
+    law: "Leaving no manna till morning",
+    source: "standalone",
+  },
   {
     slug: "he-that-hasteth-to-be-rich",
     kind: "weekly-letter", status: "week-ending", date: "14 December 2026",
