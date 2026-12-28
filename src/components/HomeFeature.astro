@@ -1,0 +1,84 @@
+---
+// HomeFeature.astro · 1228 V1
+// Front-page Special Feature: one study on the left, pointing into a trilogy on the right.
+// Same look as Spotlight.astro (the Trinity band), which is separate and untouched.
+// Driven only by src/data/home-feature.js. It turns itself off twice over: the build skips
+// it from the end date on, and the script removes it in the browser with no new deploy.
+import { getEntry } from 'astro:content';
+import { HOME_FEATURE as f } from '../data/home-feature.js';
+import { READING_SETS } from '../data/reading-sets.js';
+import { postHref } from '../lib/post-href.js';
+
+const day = new Intl.DateTimeFormat('en-CA', { timeZone: f.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const post = day < f.end ? await getEntry('posts', f.slug) : null;
+const set = READING_SETS.find((s) => s.key === f.trilogy);
+const readings = post && set
+  ? (await Promise.all(set.readings.map(async (r) => {
+      const e = r.slug ? await getEntry('posts', r.slug) : null;
+      return e ? { title: r.title ?? e.data.title, href: `${postHref(e)}?set=${set.key}` } : null;
+    }))).filter(Boolean)
+  : [];
+---
+{post && (
+  <section class="hf-band" data-start={f.start} data-end={f.end} data-tz={f.tz} aria-label="Special feature">
+    <div class="hf-inner">
+      <a href={postHref(post)} class:list={['hf-main', { 'hf-arrow': readings.length > 0 }]}>
+        <span class="hf-kicker">{f.kicker}</span>
+        <span class="hf-title" role="heading" aria-level="2">{f.title}</span>
+        <span class="hf-deck">{f.deck}</span>
+        <span class="hf-go">{f.cta} &rarr;</span>
+      </a>
+      {readings.length > 0 && (
+        <div class="hf-side">
+          <span class="hf-kicker">{f.trilogyKicker}</span>
+          <span class="hf-set" role="heading" aria-level="2">{set.title}</span>
+          <ul>
+            {readings.map((r) => <li><a href={r.href}>{r.title}{' '}<span aria-hidden="true">&rarr;</span></a></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+    <script is:inline>
+      (function () {
+        var b = document.currentScript && document.currentScript.parentElement;
+        if (!b) return;
+        try {
+          var d = new Intl.DateTimeFormat('en-CA', { timeZone: b.dataset.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+          if (d < b.dataset.start || d >= b.dataset.end) b.remove();
+        } catch (e) {}
+      })();
+    </script>
+  </section>
+)}
+
+<style>
+  .hf-band { background: #1F3864; color: #fff; width: 100%; padding: 0.9rem 1.25rem; border-bottom: 3px solid #C9A227; font-family: Georgia, 'Times New Roman', serif; }
+  .hf-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; border: 1px solid #C9A227; border-radius: 4px; overflow: hidden; background: #16294b; }
+  .hf-main { flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 1rem 1.4rem; background: #0b0b0b; color: #fff; text-decoration: none; }
+  .hf-main:hover { background: #1a1a1a; }
+  .hf-main:focus-visible, .hf-side a:focus-visible { outline: 2px solid #E3C46A; outline-offset: -4px; }
+  .hf-arrow { position: relative; z-index: 1; padding-right: 3.4rem; margin-right: -1px; clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 50%, calc(100% - 2rem) 100%, 0 100%); }
+  .hf-arrow::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2rem; background: #C9A227; clip-path: polygon(0 0, 3px 0, 100% 50%, 3px 100%, 0 100%, calc(100% - 4px) 50%); }
+  .hf-side { flex: 1 1 0; min-width: 0; padding: 1rem 1.4rem; }
+  .hf-kicker { display: block; font-size: 0.72rem; letter-spacing: 0.16em; color: #E3C46A; margin-bottom: 0.2rem; }
+  .hf-title { display: block; font-size: 1.75rem; line-height: 1.15; font-weight: 700; margin-bottom: 0.2rem; }
+  .hf-deck { display: block; font-style: italic; font-size: 1rem; line-height: 1.35; color: #E8ECF4; }
+  .hf-go { display: inline-block; margin-top: 0.35rem; font-size: 0.92rem; font-weight: 700; color: #E3C46A; }
+  .hf-main:hover .hf-go { text-decoration: underline; }
+  .hf-set { display: block; font-size: 1.35rem; line-height: 1.15; font-weight: 700; margin-bottom: 0.35rem; }
+  .hf-side ul { list-style: none; margin: 0; padding: 0; }
+  .hf-side li { margin: 0; }
+  .hf-side li a { display: block; padding: 0.22rem 0; font-size: 1rem; line-height: 1.35; color: #E3C46A; text-decoration: none; }
+  .hf-side li a:hover { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .hf-band { padding: 0.75rem; }
+    .hf-inner { flex-direction: column; }
+    .hf-title { font-size: 1.4rem; }
+    .hf-set { font-size: 1.2rem; }
+    .hf-side { padding: 0.8rem 1rem; }
+    .hf-side li a { padding: 0.45rem 0; }
+    .hf-main { padding: 0.8rem 1rem; }
+    .hf-arrow { padding-bottom: 1.9rem; margin: 0 0 -1px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1rem), 50% 100%, 0 calc(100% - 1.1rem)); }
+    .hf-arrow::after { inset: auto 0 0 0; width: auto; height: 1.1rem; clip-path: polygon(0 0, 50% calc(100% - 3px), 100% 0, 100% 3px, 50% 100%, 0 3px); }
+  }
+</style>

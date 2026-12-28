@@ -1,5 +1,8 @@
 ---
-// src/pages/index.astro · 1223 V36
+// src/pages/index.astro · 1228 V37
+// V37 (The Dragon and the Seed Etsy Package 1228 V2): the one-week Special Feature band
+// (HomeFeature.astro, from src/data/home-feature.js) sits first on the page. It renders
+// nothing outside its window; every other slot is untouched.
 // V36 (Dutch 1223): the Spotlight band leaves the front page; it now lives on /trinity.
 // V35 (Dutch 1219): the game band is taken off the front page; the games live only in the header menu.
 // V34 (Dutch 1216): the game band (game/GameBand.astro) sits between the header
@@ -125,6 +128,7 @@ import RiddleBox from '../components/RiddleBox.astro';
 import { cornerCards } from '../data/corner-cards.js';
 import Symbol from '../components/Symbol.astro';
 import FeastHero from '../components/FeastHero.jsx';
+import HomeFeature from '../components/HomeFeature.astro';
 import { sortedEntries, KINDS } from '../data/watchmans-desk.js';
 import { latestVideos, CHANNEL_URL } from '../lib/youtube-feed.js';
 import { homePieces, recentGroups, showDate } from '../lib/home-pieces.js';
@@ -186,6 +190,9 @@ const recent = recentGroups(pieces, rotation.fixedCards, rotationNow);
   title="Nazaryah - Biblical Studies with Scholarly Integrity"
   description="Explore Scripture through original languages, fresh perspectives, and rich historical context. A modern biblical studies platform for serious learners."
 >
+  <!-- Special Feature: one study pointing into a trilogy, for its window only. -->
+  <HomeFeature />
+
   <!-- Feast mode (Feast Day Hero Brief 1011 V2): the slim hero, first on the
        page, on a feast day only. On any other day it renders nothing. -->
   <FeastHero client:load variant="slim" />

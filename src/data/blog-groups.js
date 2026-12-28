@@ -1,4 +1,5 @@
-// blog-groups 1223 V113.js
+// blog-groups 1228 V114.js
+// V114 (The Dragon and the Seed Etsy Package 1228 V2): the-dragon-and-the-seed joins the-counterfeit-throne (category The Counterfeit Throne). Map total 277 -> 278.
 // V113 (Letters to the Trinity Page Etsy Package 1223 V1): every-road-leads-to-the-father, like-father-like-son, signed-and-finished join the-root (category The Root). Map total 274 -> 277.
 // V112 (The Eastward Direction Etsy Package 1223 V2): the-eastward-direction joins scripture-unfiltered (category Scripture Unfiltered). Map total 273 -> 274.
 // V111 (The Christian Suit Etsy Package 1220 V1): the-christian-suit joins buried-in-plain-sight (category Buried in Plain Sight). Map total 272 -> 273.
@@ -299,6 +300,7 @@ export const POST_GROUP = {
   'the-copy-of-the-son': 'the-counterfeit-throne',
   'one-raiser-not-three': 'the-counterfeit-throne',
   'what-the-trinity-takes-away': 'the-counterfeit-throne',
+  'the-dragon-and-the-seed': 'the-counterfeit-throne',
 
   // ── The Root (24) ──
   // Volume V's seven word chapters. They sit beside What the Pulpit Buried's
