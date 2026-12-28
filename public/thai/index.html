@@ -486,6 +486,25 @@ details[open] > summary { margin-bottom: 10px; }
 .thz:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .zv-v { color: var(--t-l); }
 .zv-s { color: var(--t-f); }
+.zv-h { color: var(--hl); }
+/* Open | Closed split tile on the vowel cards (Vowel Split Tiles 1228 V1): two halves, always side by side. */
+.vsplit { background: var(--bg); border-radius: 6px; padding: 8px 0; }
+.vsplit .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vsplit .half { min-width: 0; padding: 0 6px; display: grid; gap: 2px; justify-items: center; align-content: start; text-align: center; }
+.vsplit .half + .half { border-left: 1px solid var(--line); }
+.vsplit .lab { font: 600 12px/1.3 var(--f-phon); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.vsplit .shape { font: 500 clamp(30px, 10vw, 44px)/1.5 var(--f-thai); white-space: nowrap; }
+.vsplit .none { min-height: 1.3em; font-size: 13px; line-height: 1.3; color: var(--hl); }
+.vsplit .vex { background: none; border: 0; border-radius: 4px; padding: 4px 2px; max-width: 100%; min-height: 44px; display: grid; gap: 2px; justify-items: center; }
+.vsplit .vex:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.vsplit .exl { display: inline-flex; align-items: center; gap: 6px; }
+.vsplit .exl svg { width: 18px; height: 18px; fill: var(--lac); flex: none; }
+:root[data-theme="dark"] .vsplit .exl svg { fill: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vsplit .exl svg { fill: var(--ink); } }
+.vsplit .ex { font: 500 clamp(24px, 7.5vw, 32px)/1.5 var(--f-thai); }
+.vsplit .en { color: var(--soft); font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.vsplit .vnote { margin: 6px 10px 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; color: var(--soft); }
+.vsplit .vnote button { background: none; border: 0; padding: 6px 2px; color: var(--ink); text-decoration: underline dotted; text-underline-offset: 3px; }
 .sil, .zsil { color: var(--soft); }
 .silnote { color: var(--soft); font-size: 15px; line-height: 1.35; }
 .silnote [lang="th"] { font-family: var(--f-thai); font-size: 18px; }
@@ -2057,6 +2076,20 @@ const CLOSED={a:['◌ั','the ะ turns into a small curved mark on top',['ก�
  er:['เ◌ิ','the อ and ะ drop off and a mark goes on top',null],
  aw:['◌็อ','the เ and ะ drop off, and a small loop goes on top of อ',null],
  ua:['◌ว','the mark on top drops off and only ว stays',null]};
+// Open | Closed split tile (Vowel Split Tiles 1228 V1): vowels written another way when a letter follows.
+// Each half: [shape, characters shown in the highlight color, [example, sound, meaning]]. Words checked 12-28.
+const VSPLIT={
+ a:[['◌ะ','ะ',['กะ','kà','to estimate']],['◌ั◌','ั',['กัน','kan','together']]],
+ e:[['เ◌ะ','ะ',['เตะ','tè','to kick']],['เ◌็◌','็',['เล็ก','lék','small']]],
+ ae:[['แ◌ะ','ะ',['และ','láe','and']],['แ◌็◌','็',['แข็ง','khǎeng','hard']]],
+ o:[['โ◌ะ','โะ',['โต๊ะ','tó','table']],['◌◌','',['นก','nók','bird']]],
+ aw:[['เ◌าะ','เาะ',['เกาะ','kàw','island']],['◌็อ◌','็อ',['ล็อก','láwk','lock']]],
+ ua:[['◌ัว','ั',['ตัว','tua','body']],['◌ว◌','ว',['ลวด','lûat','wire']]],
+ err:[['เ◌อ','อ',['เธอ','therr','you']],['เ◌ิ◌','ิ',['เดิน','derrn','to walk']],['เลย','loei','at all']]};
+function vSplit(k){const d=VSPLIT[k]; if(!d)return '';
+ const half=([sh,hl,w],name)=>`<div class="half"><span class="lab">${name}</span><span class="shape" lang="th">${colorTh(sh,1,(ch,i)=>hl.includes(ch[i])?'h':'')}</span>${k==='o'?`<span class="none">${hl?'':'no vowel written'}</span>`:''}<button class="vex" data-say="${w[0]}" aria-label="Hear ${w[0]}, ${w[1]}, ${w[2]}"><span class="exl"><span class="ex" lang="th">${w[0]}</span>${SP}</span>${ph(w[1])}<span class="en">${w[2]}</span></button></div>`;
+ const y=d[2];
+ return `<div class="vsplit" data-split="${k}"><div class="halves">${half(d[0],'Open')}${half(d[1],'Closed')}</div>${y?`<p class="vnote">Before <span lang="th">ย</span> the <span lang="th">อ</span> just drops, with no <span lang="th">◌ิ</span>: <button data-say="${y[0]}" aria-label="Hear ${y[0]}, ${y[1]}, ${y[2]}"><span lang="th">${y[0]}</span> ${y[1]}</button> "${y[2]}."</p>`:''}</div>`}
 const VCH=/[ะ-ฺเ-ไ็]/;
 function vowelForm(v,th){
  const op=[...v.th.replace('ก','')];
@@ -2136,6 +2169,7 @@ V.letters=()=>{
  <section class="card" id="vdetail">
   <div class="lhead"><div class="bigl" lang="th">${dv(v.th)}</div><div>
    <div style="font:700 26px var(--f-phon)">${v.k}</div><div class="plain" style="font-size:17px">Say: ${plain(v.k)}</div></div>${sayBtn(hearV,v.k)}</div>
+  ${vSplit(v.k)}
   <p class="asin">${ASIN[v.k]}</p>${sameLine(v)}${VWK[v.k]?`<button class="wlink" data-written="${VWK[v.k]}" style="justify-self:start">See how it's written →</button>`:''}${CLOSED[v.k]?`<p style="color:var(--soft)">This vowel changes shape inside some words. Step 1 shows how.</p>`:''}
   ${SMILE.includes(v.k)?`<p class="smile">${SMI}<span>Smile on this sound. Wide lips help it come out right.</span></p>`:''}
   <div class="stack" style="gap:8px">
@@ -2889,8 +2923,8 @@ function zKind(ch,i,o){const c=ch[i],prev=ch[i-1]||'';
  if(ZSHORT.includes(c))return 's'; if(ZVOW.includes(c))return 'v';
  if(o&&c==='อ'&&i>0&&(isC(prev)||ZVOW.includes(prev)||ZSHORT.includes(prev)||TONEM.includes(prev)||prev==='◌'))return 'v';
  return '';}
-function colorTh(th,o){
- const ch=[...th], SL=silIdx(th), all=ch.map((c,i)=>[c,SL.has(i)?'':zKind(ch,i,o)]);
+function colorTh(th,o,kf){ // kf: another way to pick the colored characters (the split tiles)
+ const ch=[...th], SL=silIdx(th), all=ch.map((c,i)=>[c,SL.has(i)?'':(kf||zKind)(ch,i,o)]);
  let base='',run=''; all.forEach(([c,k],i)=>{if(SL.has(i)){run+=c;return}if(run){base+=`<span class="zsil">${run}</span>`;run=''}base+=k&&!ZCOMB.test(c)?`<span class="zv-${k}">${c}</span>`:c}); if(run)base+=`<span class="zsil">${run}</span>`;
  if(!all.some(([c,k])=>k&&ZCOMB.test(c)))return base;
  const nt=all.filter(([c])=>!ZTONE.test(c)); let mid='',top='';
