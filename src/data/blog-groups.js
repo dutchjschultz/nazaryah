@@ -1,4 +1,5 @@
-// blog-groups 1229 V115.js
+// blog-groups 1229 V116.js
+// V116 (The Bow and the Perfect Light Etsy Package 1229 V1): the-bow-and-the-perfect-light joins buried-in-plain-sight (category Buried in Plain Sight). Map total 279 -> 280.
 // V115 (Nobody Is in Hell Yet Etsy Package 1229 V1): nobody-is-in-hell-yet joins buried-in-plain-sight (category Buried in Plain Sight). Map total 278 -> 279.
 // V114 (The Dragon and the Seed Etsy Package 1228 V2): the-dragon-and-the-seed joins the-counterfeit-throne (category The Counterfeit Throne). Map total 277 -> 278.
 // V113 (Letters to the Trinity Page Etsy Package 1223 V1): every-road-leads-to-the-father, like-father-like-son, signed-and-finished join the-root (category The Root). Map total 274 -> 277.
@@ -580,6 +581,7 @@ export const POST_GROUP = {
   'the-heel-grabber-within': 'buried-in-plain-sight',
   'saints-not-sinners': 'buried-in-plain-sight',
   'the-christian-suit': 'buried-in-plain-sight',
+  'the-bow-and-the-perfect-light': 'buried-in-plain-sight',
   'nobody-is-in-hell-yet': 'buried-in-plain-sight',
   'the-eastward-direction': 'scripture-unfiltered',
   'put-an-m-on-it': 'the-root',
