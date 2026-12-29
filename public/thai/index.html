@@ -223,6 +223,10 @@ button.glab { cursor: pointer; }
 .big3 p { margin: 0; }
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
 .vgrid .lt .g { font-size: 30px; }
+/* The closed form on a grid tile (Vowel Split Tiles 1229 V2). Every paired tile keeps the row; empty = one form only. */
+.vgrid .cf { display: flex; align-items: center; justify-content: center; gap: 5px; height: 26px; margin-top: -2px; }
+.vgrid .cf .cl { font-size: 11px; line-height: 1.1; color: var(--soft); }
+.vgrid .cf .cs { font: 500 18px/26px var(--f-thai); color: var(--gold); white-space: nowrap; }
 .asin { font: 600 18px/1.35 var(--f-body); color: var(--ink); }
 .marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .mk-item { background: var(--leaf); border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -763,6 +767,11 @@ const XV = [
  {k:'am',lab:'am',kind:'Short vowel',th:'กำ',like:'Short a plus m, like the "um" in drum. The "m" is built in, so no ม is written.',card:'Short a plus m, like the "um" in drum.',w:['ทำ','tham','to do'],m:['a','labn'],f:['Low in the center for the a, then takes no part.','Well apart, then slightly apart.','Open, then close and stay closed for the m.','A short a, then the voice hums through the nose.']},
  {k:'ai2',lab:'ai',kind:'Two-part vowel',th:'ใก',like:'Same sound as ไ◌. Used in only about 20 common words.',card:'Same sound as ไ — used in about 20 common words (ใจ heart, ใน in)',w:['ใจ','jai','heart'],m:['a','i'],f:['Glides from low center to high front.','Close from apart to nearly shut.','Open, then spread.','One smooth breath.']}
 ];
+// Short ua (Vowel Split Tiles 1229 V2): on the Letters page only, paired with long ua. Kept out of VOW so the exams,
+// lessons and footnote numbers stay as they were. Keyed uas, shown as ua.
+const UAS={k:'uas',lab:'ua',th:'กัวะ',like:'"Oo-ah" as one beat, cut short.',w:['ยัวะ','yúa','to be angry (casual)'],m:['u','a'],f:['Moves from high back down to low center.','Open from nearly shut.','Round, then open.','One quick breath, cut off at the end.']};
+const VGRID=[...VOW,UAS,GLD.find(v=>v.k==='ua')], vLab=v=>v.lab||v.k; // the paired grid: short, long, short, long
+const vPair=v=>{const i=VGRID.indexOf(v);return i<0?null:VGRID[i^1]}, vShort=v=>{const i=VGRID.indexOf(v);return i>=0&&i%2===0};
 const END = [
  {k:'-k',th:'ก ข ค ฆ',like:'The k in "back" with the last click held in. Cut off silently.',w:['นก','nók','bird'],m:'vel',f:['Back of the tongue rises to the soft roof and stays there.','Stay still.','Stay open.','Air stops and is not released. No puff follows.']},
  {k:'-t',th:'ด ต ท จ ช ส and others',like:'The t in "hot" with the tongue left in place. Cut off silently.',w:['เจ็ด','jèt','seven'],m:'alv',f:['Tip rises to the ridge behind the upper teeth and stays there.','Stay still.','Stay open.','Air stops and is not released. Many letters end this way, including ส, which is an s only at the start of a syllable.']},
@@ -1882,7 +1891,7 @@ let toastT; function toast(m){const t=document.getElementById('toast');t.textCon
 
 /* ---------- footnote numbers run through every sound in the app ---------- */
 let fnNo=0; const ALL=[...CONS,...VOW,...GLD,...END,...CLU,...TONES]; ALL.forEach(s=>s.n=++fnNo);
-XV[0].n=++fnNo; XV[1].n=GLD.find(g=>g.k==='ai').n;
+XV[0].n=++fnNo; UAS.n=++fnNo; XV[1].n=GLD.find(g=>g.k==='ai').n;
 const initialOf={}; CONS.forEach(c=>initialOf[c.k]=c);
 
 const SMILE=['i','ee','ue','uue','e','ay','ae','aae','ai','aai','aawy','ui','-y'];
@@ -2042,7 +2051,7 @@ const ASIN={a:'ah · like the a in father, cut short, like the "ha" in a laugh',
  ue:'No English word has this sound. The closest is the oo in "good" said with a wide smile, lips flat. Short.',uue:'The same smiling oo as in "good," held long. No English word has it.',
  u:'oo, as in "put." Short.',oo:'oo, as in "food." Long.',e:'e · like the ay in say, cut off before the end (the short form of ay)',ay:'ay · like the ay in say, day, held long',ae:'a, as in "cat." Short.',aae:'a, as in "bad," drawn out. Long.',
  o:'oh, as in "go," cut short.',oh:'oh, as in "go," held still. Long.',aw:'aw, as in "saw," cut short.',aaw:'aw, as in "saw." Long.',er:'er, as in "her," with no r. Short.',err:'er, as in "her," with no r, held long.',
- ai:'eye, as in "my."',aai:'eye, as in "my," with the ah drawn out.',ao:'ow, as in "cow."',aao:'ow, as in "how," with the ah drawn out.',ia:'ee-ah, as in the name "Mia."',ua:'oo-ah, as in the end of "Joshua."',
+ ai:'eye, as in "my."',aai:'eye, as in "my," with the ah drawn out.',ao:'ow, as in "cow."',aao:'ow, as in "how," with the ah drawn out.',ia:'ee-ah, as in the name "Mia."',ua:'oo-ah, as in the end of "Joshua."',uas:'oo-ah, like the "ua" in "dual," cut short.',
  uea:'No English word has it. The smiling oo of "good" sliding into "ah."',iu:'ee-oo, close to "few."',aaeo:'The a in "bad" sliding into oo, close to "meow." The Thai word for cat is said just that way.',aawy:'oy, as in "boy."',ui:'oo-ee, as in "gooey."',
  am:'a plus m, like the "um" in drum. Short. The m is built in, so no ม is written.',ai2:'eye, as in "my." Same sound as ไ◌, used in about 20 common words.'};
 // Vowel tile hints: English examples spelled with the same letters as the sound spelling (Dutch 1123).
@@ -2054,18 +2063,19 @@ const VHINT={a:'like the a in father, cut short, like the "ha" in a laugh',aa:'l
  o:'like the o in obey, photo',oh:'like the oh in oh, ohm',aw:'like the aw in saw, said quick',aaw:'like the aw in saw, law',
  er:'like the er in her, said quick, no r',err:'like the er in her, fern, held long, no r',
  ai:'like the ai in Thai, aisle',aai:'like the ai in aisle, held long',ao:'like the ao in ciao, Mao',aao:'like the ao in ciao, held long',
- ia:'like the ia in Mia, via',ua:'like the ua in Joshua',uea:'no English match: smile oo, then a',iu:'like the ew in few',
+ ia:'like the ia in Mia, via',ua:'like the ua in Joshua',uas:'like the ua in the word "dual," said quick',uea:'no English match: smile oo, then a',iu:'like the ew in few',
  aaeo:'like the eow in meow',aawy:'like the oy in boy',ui:'like the ooey in gooey',
  am:'like the um in drum, said quick',ai2:'like the ai in Thai, aisle'};
 const VLONGONLY=['ia','ua','uea'];
-function vTile(x){const vi=VOW.indexOf(x);
- if(vi>=0){const sh=vi%2===0; return `<span>${x.k} · <b>${sh?'SHORT':'LONG'}</b></span><span>${VHINT[x.k]}</span>`}
+function vTile(x,paired){
+ if(paired){const c=VSPLIT[x.k];
+  return `<span class="cf">${c?`<span class="cl">${x.k==='o'?'closed ·<br>hidden':'closed'}</span><span class="cs" lang="th">${c[1][0]}</span>`:''}</span><span>${vLab(x)} · <b>${vShort(x)?'SHORT':'LONG'}</b></span><span>${x.k==='ua'?'oo-ah run together, held long':VHINT[x.k]}</span>`}
  const hint=VHINT[x.k];
  return VLONGONLY.includes(x.k)?`<span>${x.k} · <b>LONG</b></span><span>${hint}</span>`:`<span>${x.k} · ${hint}</span>`}
-function sameLine(v){const vi=VOW.indexOf(v);if(vi<0)return '';const p=VOW[vi^1];
- return `<p class="sameln">Same sound as <span lang="th">${dv(p.th)}</span> ${p.k}; the only difference is how long you hold it. In Thai, length can change the meaning of the word.</p>`}
+function sameLine(v){const p=vPair(v);if(!p)return '';
+ return `<p class="sameln">Same sound as <span lang="th">${dv(p.th)}</span> ${vLab(p)}; the only difference is how long you hold it. In Thai, length can change the meaning of the word.</p>`}
 const GW={a:'father',aa:'father',i:'feet',ee:'see',ue:'smile oo',uue:'smile oo',u:'put',oo:'food',e:'say',ay:'say',ae:'cat',aae:'bad',o:'go',oh:'go',aw:'saw',aaw:'saw',er:'her',err:'her',ai:'my',aai:'my',ao:'cow',aao:'how',ia:'Mia',ua:'Joshua',uea:'smile oo-ah',iu:'few',aaeo:'meow',aawy:'boy',ui:'gooey'};
-const VPOS2={ai:'before the letter',aai:'after the letter, as า then ย',ao:'around it: เ before, า after',aao:'after the letter, as า then ว',ia:'around it: เ before, ี on top, ย after',ua:'on top and after: ั on top, ว after',uea:'around it: เ before, ื on top, อ after',iu:'on top and after: ิ on top, ว after',aaeo:'around it: แ before, ว after',aawy:'after the letter, as อ then ย',ui:'under and after: ุ under, ย after'};
+const VPOS2={ai:'before the letter',aai:'after the letter, as า then ย',ao:'around it: เ before, า after',aao:'after the letter, as า then ว',ia:'around it: เ before, ี on top, ย after',ua:'on top and after: ั on top, ว after',uas:'on top and after: ั on top, วะ after',uea:'around it: เ before, ื on top, อ after',iu:'on top and after: ิ on top, ว after',aaeo:'around it: แ before, ว after',aawy:'after the letter, as อ then ย',ui:'under and after: ุ under, ย after'};
 const ONSET=['khr','khl','khw','phr','phl','kr','kl','kw','pr','pl','tr','ph','th','kh','ng','ch','k','p','t','j','b','d','f','h','l','m','n','r','s','w','y',''];
 const CLOSED={a:['◌ั','the ะ turns into a small curved mark on top',['กับ','kàp','with']],
  e:['เ◌็','the ะ drops off and a small loop goes on top',['เจ็ด','jèt','seven']],
@@ -2125,7 +2135,7 @@ function vowelWordsHTML(v){
  const tot=g.open.length+g.closed.length+g.other.length;
  const sec=(list,head)=>list.length?`<h3 style="margin:14px 0 0">${head}</h3>${list.map(w=>wordRow(mark(w),w.ph,w.en,toneNote(w.th))).join('')}`:'';
  const cl=CLOSED[v.k];
- return `<p>${tot} words with this vowel. Say each one out loud. In longer words the syllable with the vowel is shown in red.</p>
+ return `<p>${tot===1?'One word with this vowel. It is rare. Say it out loud.':`${tot} words with this vowel. Say each one out loud. In longer words the syllable with the vowel is shown in red.`}</p>
   ${sec(g.open,`Full form ${dv(v.th)}`)}
   ${cl?sec(g.closed,v.k==='o'?'No mark written: the short o is hidden':`Short form ${cl[0]}, used when an ending sound follows`):''}
   ${sec(g.other,'Written another way, said the same')}`;
@@ -2140,8 +2150,8 @@ function vowelWords(v){
  return out;
 }
 function onTwo(v){
- const short=SHORTV.includes(v.k), gl=!VOW.includes(v);
- const tone=(ch,cls)=>{const acc=gl||!short?'':cls==='M'?'\u0300':'\u0301';return v.k.replace(/[aeiou]/,x=>(x+acc).normalize('NFC'))};
+ const short=vShort(v), gl=!VOW.includes(v)&&v!==UAS;
+ const tone=(ch,cls)=>{const acc=gl||!short?'':cls==='M'?'\u0300':'\u0301';return vLab(v).replace(/[aeiou]/,x=>(x+acc).normalize('NFC'))};
  return [['ป','p','M'],['ม','m','L']].map(([c,o,cls])=>({th:v.th.replace('ก',c),ph:o+tone(c,cls)}));
 }
 V.letters=()=>{
@@ -2153,8 +2163,8 @@ V.letters=()=>{
  const second=l[0]==='ห'?'oo':'ee';
  const syls=[vowelSyl(l,'aa'),vowelSyl(l,second)];
  const vinfo={aa:['า','sits after the letter','the a in "father," held long'],ee:['ี','sits on top of the letter','the ee in "see," held long'],oo:['ู','hangs under the letter','the oo in "food," held long']};
- const vl=vowelSet==='Single'?VOW:GLD, v=[...VOW,...GLD].find(x=>x.k===vowelSel)||VOW[1];
- const vi=VOW.indexOf(v), partner=vi>=0?VOW[vi^1]:null, hearV=v.th.replace('ก','อ');
+ const vl=vowelSet==='Single'?VGRID:GLD, v=[...VOW,UAS,...GLD].find(x=>x.k===vowelSel)||VOW[1];
+ const partner=vPair(v), hearV=v.th.replace('ก','อ');
  return `<h1>Vowels and Letters</h1>
  <section class="card big3"><h2>The big picture</h2>
   <p>Every Thai syllable is built the same way: a letter starts it, a vowel carries it, and sometimes an ending sound closes it. The vowel is the heart of the syllable. It sets how long the sound lasts, and the tone rides on it.</p>
@@ -2168,7 +2178,7 @@ V.letters=()=>{
  <h2 style="margin-bottom:0">Vowels</h2>
  <section class="card" id="vdetail">
   <div class="lhead"><div class="bigl" lang="th">${dv(v.th)}</div><div>
-   <div style="font:700 26px var(--f-phon)">${v.k}</div><div class="plain" style="font-size:17px">Say: ${plain(v.k)}</div></div>${sayBtn(hearV,v.k)}</div>
+   <div style="font:700 26px var(--f-phon)">${vLab(v)}</div><div class="plain" style="font-size:17px">Say: ${plain(vLab(v))}</div></div>${sayBtn(hearV,vLab(v))}</div>
   ${vSplit(v.k)}
   <p class="asin">${ASIN[v.k]}</p>${sameLine(v)}${VWK[v.k]?`<button class="wlink" data-written="${VWK[v.k]}" style="justify-self:start">See how it's written →</button>`:''}${CLOSED[v.k]?`<p style="color:var(--soft)">This vowel changes shape inside some words. Step 1 shows how.</p>`:''}
   ${SMILE.includes(v.k)?`<p class="smile">${SMI}<span>Smile on this sound. Wide lips help it come out right.</span></p>`:''}
@@ -2177,13 +2187,13 @@ V.letters=()=>{
   ${lv('vt',2,'Hear it on two letters',`<p>The same vowel on ป (p) and on ม (m). Only the letter changes.</p>${onTwo(v).map(y=>`<div class="syl2"><span class="tw" lang="th">${y.th}</span><div style="font-size:19px">${ph(y.ph,y.th)}</div>${sayBtn(y.th,y.ph)}</div>`).join('')}`)}
   ${lv('vw',3,'See it in words',vowelWordsHTML(v))}
   ${lv('vm',4,'How the mouth makes it',footnote(v))}
-  ${partner?lv('vq',5,SHORTV.includes(v.k)?'Its long partner':'Its short partner',`<p>Thai pairs most vowels: the same sound, short and long. The long one is held about twice as long, and the difference can change the word.</p>
-   <button class="other" data-vowel="${partner.k}"><span class="tw" lang="th">${dv(partner.th)}</span><span class="en"><b>${partner.k}</b> · ${ASIN[partner.k]}</span></button>`):''}
+  ${partner?lv('vq',5,vShort(v)?'Its long partner':'Its short partner',`<p>Thai pairs most vowels: the same sound, short and long. The long one is held about twice as long, and the difference can change the word.</p>
+   <button class="other" data-vowel="${partner.k}"><span class="tw" lang="th">${dv(partner.th)}</span><span class="en"><b>${vLab(partner)}</b> · ${ASIN[partner.k]}</span></button>`):''}
   ${lv('vh',partner?6:5,'How to write it',hwPanel('V:'+v.th,`This vowel sits ${VPOS[v.k]?VPOS[v.k]+' the letter':VPOS2[v.k]}. The gray ก stands for any letter.`))}
   </div></section>
- <div class="chips"><button class="chip" data-vset="Single" aria-pressed="${vowelSet==='Single'}">Single vowels: 18</button><button class="chip" data-vset="Two-part" aria-pressed="${vowelSet!=='Single'}">Two-part vowels: 11</button></div>
+ <div class="chips"><button class="chip" data-vset="Single" aria-pressed="${vowelSet==='Single'}">Single vowels: 20</button><button class="chip" data-vset="Two-part" aria-pressed="${vowelSet!=='Single'}">Two-part vowels: 11</button></div>
  ${vowelSet==='Single'?'<p class="lede">Shown in pairs, short then long.</p>':'<p class="lede">These slide from one vowel into another inside one beat, like "eye" or "cow" in English.</p>'}
- <div class="vgrid">${vl.map(x=>`<button class="lt" data-vowel="${x.k}" aria-pressed="${x.k===v.k}"><span class="g" lang="th">${dv(x.th)}</span>${vTile(x)}</button>`).join('')}</div>
+ <div class="vgrid">${vl.map(x=>`<button class="lt" data-vowel="${x.k}" aria-pressed="${x.k===v.k}"><span class="g" lang="th">${dv(x.th)}</span>${vTile(x,vowelSet==='Single')}</button>`).join('')}</div>
  <h2 style="margin-bottom:0">Letters</h2>
  <section class="card" id="ldetail">${(LN.n=0,'')}
   <div class="lhead"><div class="bigl" lang="th">${l[0]}</div><div>
