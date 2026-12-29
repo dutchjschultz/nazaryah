@@ -1,26 +1,30 @@
 ---
-// HomeFeature.astro · 1228 V1
+// HomeFeature.astro · 1229 V2
+// V2: reads a list (HOME_FEATURES). Each entry shows only between its own start and end; an entry
+// loaded early is built hidden and the script shows it on its start day, with no new deploy.
 // Front-page Special Feature: one study on the left, pointing into a trilogy on the right.
 // Same look as Spotlight.astro (the Trinity band), which is separate and untouched.
-// Driven only by src/data/home-feature.js. It turns itself off twice over: the build skips
-// it from the end date on, and the script removes it in the browser with no new deploy.
 import { getEntry } from 'astro:content';
-import { HOME_FEATURE as f } from '../data/home-feature.js';
+import { HOME_FEATURES } from '../data/home-feature.js';
 import { READING_SETS } from '../data/reading-sets.js';
 import { postHref } from '../lib/post-href.js';
 
-const day = new Intl.DateTimeFormat('en-CA', { timeZone: f.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-const post = day < f.end ? await getEntry('posts', f.slug) : null;
-const set = READING_SETS.find((s) => s.key === f.trilogy);
-const readings = post && set
-  ? (await Promise.all(set.readings.map(async (r) => {
-      const e = r.slug ? await getEntry('posts', r.slug) : null;
-      return e ? { title: r.title ?? e.data.title, href: `${postHref(e)}?set=${set.key}` } : null;
-    }))).filter(Boolean)
-  : [];
+const bands = (await Promise.all(HOME_FEATURES.map(async (f) => {
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: f.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const post = day < f.end ? await getEntry('posts', f.slug) : null;
+  if (!post) return null;
+  const set = READING_SETS.find((s) => s.key === f.trilogy);
+  const readings = set
+    ? (await Promise.all(set.readings.map(async (r) => {
+        const e = r.slug ? await getEntry('posts', r.slug) : null;
+        return e ? { title: r.title ?? e.data.title, href: `${postHref(e)}?set=${set.key}` } : null;
+      }))).filter(Boolean)
+    : [];
+  return { f, post, set, readings, early: day < f.start };
+}))).filter(Boolean);
 ---
-{post && (
-  <section class="hf-band" data-start={f.start} data-end={f.end} data-tz={f.tz} aria-label="Special feature">
+{bands.map(({ f, post, set, readings, early }) => (
+  <section class="hf-band" hidden={early} data-start={f.start} data-end={f.end} data-tz={f.tz} aria-label="Special feature">
     <div class="hf-inner">
       <a href={postHref(post)} class:list={['hf-main', { 'hf-arrow': readings.length > 0 }]}>
         <span class="hf-kicker">{f.kicker}</span>
@@ -44,14 +48,15 @@ const readings = post && set
         if (!b) return;
         try {
           var d = new Intl.DateTimeFormat('en-CA', { timeZone: b.dataset.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-          if (d < b.dataset.start || d >= b.dataset.end) b.remove();
+          if (d < b.dataset.start || d >= b.dataset.end) b.remove(); else b.hidden = false;
         } catch (e) {}
       })();
     </script>
   </section>
-)}
+))}
 
 <style>
+  .hf-band[hidden] { display: none; }
   .hf-band { background: #1F3864; color: #fff; width: 100%; padding: 0.9rem 1.25rem; border-bottom: 3px solid #C9A227; font-family: Georgia, 'Times New Roman', serif; }
   .hf-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; border: 1px solid #C9A227; border-radius: 4px; overflow: hidden; background: #16294b; }
   .hf-main { flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 1rem 1.4rem; background: #0b0b0b; color: #fff; text-decoration: none; }
@@ -82,3 +87,4 @@ const readings = post && set
     .hf-arrow::after { inset: auto 0 0 0; width: auto; height: 1.1rem; clip-path: polygon(0 0, 50% calc(100% - 3px), 100% 0, 100% 3px, 50% 100%, 0 3px); }
   }
 </style>
+

@@ -1,4 +1,5 @@
-// trilogies 1223 V9.js
+// trilogies 1229 V10.js
+// V10 (Nobody Is in Hell Yet Etsy Package 1229 V1): Asleep Until the Trumpet added first (nobody-is-in-hell-yet, two-passages-against-four-doctrines, one-raiser-not-three). Unnumbered.
 // V9 (Courtroom of Heaven Etsy Package 1223 V2): Court Appeal II named as the finished book names it. One link label, nothing else.
 // V8 (Backward Humility Etsy Package 1214 V1): Backward Humility added first (a-summons-not-a-home, the-heel-grabber-within, saints-not-sinners). Unnumbered. The entry has one line slot: it carries the batch deck; the batch subtitle (Three Christian Sayings That Sound Humble and Stand Backward) has no field.
 // V7 (Mistaken Identity Etsy Package 1206 V1): Mistaken Identity: Wisdom and Mistaken Identity: The Word added first, under one umbrella. New optional fields: accent, kicker, numbered, umbrella.
@@ -39,6 +40,16 @@
 // study, and on a trilogy without exactly three studies (src/lib/trilogies.js).
 
 export const TRILOGIES = [
+  {
+    id: "asleep-until-the-trumpet",
+    title: "Asleep Until the Trumpet",
+    line: "Where the dead are, when they rise, and who raises them.",
+    studies: [
+      { slug: "nobody-is-in-hell-yet", deck: "Nobody is in heaven either. The dead are asleep, waiting for a voice." },
+      { slug: "two-passages-against-four-doctrines", deck: "John 5 and 1 Corinthians 15: one hour, one coming, everyone raised." },
+      { slug: "one-raiser-not-three", deck: "A dead man does not raise himself. The Father raised His Son." },
+    ],
+  },
   {
     id: "backward-humility",
     title: "Backward Humility",
