@@ -2094,10 +2094,12 @@ const VSPLIT={
  ae:[['แ◌ะ','ะ',['และ','láe','and']],['แ◌็◌','็',['แข็ง','khǎeng','hard']]],
  o:[['โ◌ะ','โะ',['โต๊ะ','tó','table']],['◌◌','',['นก','nók','bird']]],
  aw:[['เ◌าะ','เาะ',['เกาะ','kàw','island']],['◌็อ◌','็อ',['ล็อก','láwk','lock']]],
+ uue:[['◌ือ','อ',['มือ','muue','hand']],['◌ื◌','',['ยืน','yuuen','to stand']]],
  ua:[['◌ัว','ั',['ตัว','tua','body']],['◌ว◌','ว',['ลวด','lûat','wire']]],
  err:[['เ◌อ','อ',['เธอ','therr','you']],['เ◌ิ◌','ิ',['เดิน','derrn','to walk']],['เลย','loei','at all']]};
+const VGONE={o:'no vowel written',uue:'อ drops'}; // the closed half when the changing part is simply gone
 function vSplit(k){const d=VSPLIT[k]; if(!d)return '';
- const half=([sh,hl,w],name)=>`<div class="half"><span class="lab">${name}</span><span class="shape" lang="th">${colorTh(sh,1,(ch,i)=>hl.includes(ch[i])?'h':'')}</span>${k==='o'?`<span class="none">${hl?'':'no vowel written'}</span>`:''}<button class="vex" data-say="${w[0]}" aria-label="Hear ${w[0]}, ${w[1]}, ${w[2]}"><span class="exl"><span class="ex" lang="th">${w[0]}</span>${SP}</span>${ph(w[1])}<span class="en">${w[2]}</span></button></div>`;
+ const half=([sh,hl,w],name)=>`<div class="half"><span class="lab">${name}</span><span class="shape" lang="th">${colorTh(sh,1,(ch,i)=>hl.includes(ch[i])?'h':'')}</span>${VGONE[k]?`<span class="none">${hl?'':VGONE[k]}</span>`:''}<button class="vex" data-say="${w[0]}" aria-label="Hear ${w[0]}, ${w[1]}, ${w[2]}"><span class="exl"><span class="ex" lang="th">${w[0]}</span>${SP}</span>${ph(w[1])}<span class="en">${w[2]}</span></button></div>`;
  const y=d[2];
  return `<div class="vsplit" data-split="${k}"><div class="halves">${half(d[0],'Open')}${half(d[1],'Closed')}</div>${y?`<p class="vnote">Before <span lang="th">ย</span> the <span lang="th">อ</span> just drops, with no <span lang="th">◌ิ</span>: <button data-say="${y[0]}" aria-label="Hear ${y[0]}, ${y[1]}, ${y[2]}"><span lang="th">${y[0]}</span> ${y[1]}</button> "${y[2]}."</p>`:''}</div>`}
 const VCH=/[ะ-ฺเ-ไ็]/;
