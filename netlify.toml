@@ -45,6 +45,13 @@
   to = "/og/watchmans-desk/the-words-came-first-thumb.png"
   status = 301
 
+# Short address for the game Unicorn Beanstalk Giant (Dutch 1230). It must land on
+# the full address with index.html, because the game loads its files relative to it.
+[[redirects]]
+  from = "/unicorn"
+  to = "/unicorn-beanstalk-giant/index.html"
+  status = 301
+
 # Renamed 0908, hours after publishing: the study went live as
 # "The Appointed Times", which collided with the the-moedim cluster label of
 # the same name in src/data/associations.js. The study was the cheap end to
