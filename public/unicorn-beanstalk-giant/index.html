@@ -2,6 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unicorn Beanstalk Giant</title>
+<meta name="description" content="Gallop up the beanstalk, spell the word, beat the giants and free the prisoners.">
+<meta name="theme-color" content="#4a3322">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Unicorn">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Nunito:wght@600;800&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -653,4 +659,5 @@ function boot(s){let l=1;try{l=+localStorage.getItem('ubg-level')||1}catch(e){}r
  card($('ttl').textContent,$('msg').textContent,'Back to level '+round,null,!s?.castle);if(!s?.castle)pick(round);requestAnimationFrame(loop)}
 hot?.ready?hot.ready(boot):boot(hot?.data);
 })();
-</script></body></html>
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})}</script></body></html>
