@@ -1,4 +1,5 @@
-// blog-groups 1229 V117.js
+// blog-groups 1231 V118.js
+// V118 (The Scarlet Line Etsy Package 1231 V1): the-scarlet-line joins the-root (category The Root). Map total 281 -> 282.
 // V117 (No More Sea Etsy Package 1229 V1): no-more-sea joins the-root (category The Root). Map total 280 -> 281.
 // V116 (The Bow and the Perfect Light Etsy Package 1229 V1): the-bow-and-the-perfect-light joins buried-in-plain-sight (category Buried in Plain Sight). Map total 279 -> 280.
 // V115 (Nobody Is in Hell Yet Etsy Package 1229 V1): nobody-is-in-hell-yet joins buried-in-plain-sight (category Buried in Plain Sight). Map total 278 -> 279.
@@ -593,6 +594,7 @@ export const POST_GROUP = {
   'like-father-like-son': 'the-root',
   'signed-and-finished': 'the-root',
   'no-more-sea': 'the-root',
+  'the-scarlet-line': 'the-root',
 };
 
 export const groupOf = (slug) => POST_GROUP[slug] || null;
