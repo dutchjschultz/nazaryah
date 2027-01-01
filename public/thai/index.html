@@ -213,6 +213,19 @@ button.glab { cursor: pointer; }
 .lvl > summary { font: 700 17px/1.4 var(--f-body); color: var(--gold); }
 .lvl .lvn { display: inline-block; min-width: 22px; height: 22px; border-radius: 11px; background: var(--lac); color: var(--on-lac); text-align: center; font: 700 13px/22px var(--f-phon); margin-right: 8px; }
 .hl { color: var(--hl); }
+/* A test for every Phrases category (0101 V1) */
+.ptb1 { color: var(--soft); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; } .chip[aria-pressed="true"] .ptb1 { color: inherit; opacity: .75; }
+.pthd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; } .pthd h1 { margin: 0; } .pt { display: grid; gap: 16px; } .pt p { margin: 0; } .pt > .next { justify-self: start; } .pt .next:disabled { opacity: .4; }
+.ptq { font-size: 18px; } .ptw { color: var(--gold); font-size: 22px; } .ptb { display: grid; gap: 16px; } .ptb > div { display: grid; gap: 14px; align-content: start; min-width: 0; }
+@media (min-width: 700px) { .ptb { grid-template-columns: 1fr 1fr; } }
+.ptline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 72px; padding: 8px 10px; border: 1.5px dashed var(--line); border-radius: 8px; } .ptline.ok { border: 2px solid var(--good); } .ptline.ok .pttile { color: var(--good); } .ptline.no { border: 2px solid var(--bad); }
+.pttiles { display: flex; flex-wrap: wrap; gap: 10px; } .pttile { display: inline-grid; place-items: center; min-height: 52px; min-width: 52px; padding: 4px 14px; background: var(--leaf); color: var(--ink); border: 1.5px solid var(--lac); border-radius: 8px; font: 500 26px/1.5 var(--f-thai); } .pttile.out { opacity: .2; }
+.pttile.ok, .pten.ok { border-color: var(--good); box-shadow: inset 0 0 0 2px var(--good); } .pttile.no, .pten.no { border-color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.ptens { gap: 8px !important; } .pten { min-height: 48px; padding: 8px 12px; text-align: left; background: var(--leaf); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; font: 500 17px/1.3 var(--f-body); } .pten.sel, .pten.lit { border-color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); } .pten.lit { color: var(--gold); }
+.ptsent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; } .ptplay { display: grid; justify-items: center; } .ptopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ptopts .pttile { min-height: 72px; font-size: 22px; padding: 6px 8px; }
+.pthint { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; background: none; border: 1.5px solid var(--line); border-radius: 4px; color: var(--gold); font-size: 16px; } .pthint svg { width: 20px; height: 20px; fill: currentColor; } .pth { color: var(--gold); font-size: 18px; }
+.ptfb { display: grid; gap: 12px; justify-items: start; } .ptfb .okt { color: var(--good); } .ptfb .not { color: var(--bad); } .ptans { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; } .ptans .tw { font: 500 26px/1.4 var(--f-thai); } .ptans .en { color: var(--soft); }
+.ptscore { font-size: 40px; font-weight: 700; margin: 0; } .ptacts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 /* Question Words and Little Words (1231 V1) */
 .lwh { color: var(--hl); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .28em; }
 .lww { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 4px 12px; border-bottom: 1px solid var(--line); padding-block: 10px; } .lwe { padding-top: 5px; } .lwf { display: grid; gap: 10px; min-width: 0; }
@@ -1950,7 +1963,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 72</p>`;
+ <p class="score">App version 73</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -2234,17 +2247,19 @@ V.letters=()=>{
   <div class="rule"><div class="mk">—</div><div><h3>No mark</h3><p>Usually a level, middle tone on mid and low letters, and a rising tone on high letters. Words ending in k, t or p follow further rules.</p></div></div></details>`;
 };
 V.phrases=()=>{
+ if(PT)return ptView();
  const pol=speaker==='m'?{s:['ครับ','khráp'],q:['ครับ','khráp']}:{s:['ค่ะ','khâ'],q:['คะ','khá']};
  const I=speaker==='m'?['ผม','phǒm']:['ฉัน','chǎn'];
  return `<h1>Phrases</h1><p class="lede">${LW[phraseTab]?'The words come first, then short sentences. The polite ending is left off here.':'The polite ending is added automatically. Thai changes it by who is speaking.'}</p>
  <div class="chips" role="group" aria-label="Speaker"><button class="chip" data-speaker="m" aria-pressed="${speaker==='m'}">Man speaking</button><button class="chip" data-speaker="f" aria-pressed="${speaker==='f'}">Woman speaking</button></div>
- <div class="chips">${phraseTabs().map(k=>`<button class="chip" data-phrasetab="${k}" aria-pressed="${k===phraseTab}">${k}</button>`).join('')}</div>
+ <div class="chips">${phraseTabs().map(k=>`<button class="chip" data-phrasetab="${k}" aria-pressed="${k===phraseTab}">${k}${ptBest(k)?` <span class="ptb1">${ptBest(k)}</span>`:''}</button>`).join('')}</div>
  ${LW[phraseTab]?lwView(LW[phraseTab]):''}
  <div>${(PHRASES[phraseTab]||[]).map(p=>{
    const tail=p[3]?pol[p[3]]:['',''];
    const th=p[0].replace('{I}',I[0]), sp=p[1].replace('{I}',I[1]);
    const full=th+tail[0], spoken=sp+(tail[1]?' '+tail[1]:'');
-   return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(full,spoken)}</span><span style="font-size:18px">${ph(spoken,full)}</span><span class="en">${p[2]}</span>${silNote(full,spoken)}</div><div class="acts"><button class="wlink" data-open="${p[0]}">${/^\d/.test(p[2])?'Letters':'Word by word'}</button>${sayBtn(full,p[2])}</div></div>`}).join('')}</div>`;
+   return `<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(full,spoken)}</span><span style="font-size:18px">${ph(spoken,full)}</span><span class="en">${p[2]}</span>${silNote(full,spoken)}</div><div class="acts"><button class="wlink" data-open="${p[0]}">${/^\d/.test(p[2])?'Letters':'Word by word'}</button>${sayBtn(full,p[2])}</div></div>`}).join('')}</div>
+ <button class="next" data-ptgo="${phraseTab}" style="justify-self:start">Test this category</button>`;
 };
 V.practice=()=>{
  if(!q)newQ();
@@ -3042,6 +3057,130 @@ const lwView=c=>`<h2>The words</h2><div class="lwl">${c.words.map(lwWord).join('
  const Q='Question Words',L='Little Words',s=(k,...G)=>G.map(g=>g.map(i=>S(k,i)));
  DRILLS[Q]=[[0,1,2,3].map(i=>W(Q,i)),[4,5,6].map(i=>W(Q,i)),[7,8,9].map(i=>W(Q,i)),...s(Q,[0,2,11,12],[1,4,5,14],[3,6,7,8],[9,10,13])];
  DRILLS[L]=[[W(L,0),W(L,0,1),W(L,0,2)],[W(L,1),W(L,1,1),W(L,2),W(L,3)],[4,5,6].map(i=>W(L,i)),[7,8,9].map(i=>W(L,i)),...s(L,[0,1,2,3],[4,5,7],[6,8,9],[10,11,12])]}
+
+/* ---------- A test for every Phrases category (0101 V1) ----------
+   Ten questions, drawn fresh each time: B builds the phrase from its word tiles and picks its English, S finds a word in
+   a new sentence, H picks what was heard. A category's kind is read from what it holds, so one added later gets a test
+   too. SPOT holds the new sentences for S: [English, the Thai word, [[Thai, sound, English] x3]], spaces part the tiles.
+   No item is used twice in a test; a category too small for that is filled with the single words inside its phrases. */
+const SPOT={
+"Question Words":[
+ ["what", "อะไร", [["เขา กิน อะไร", "kháo kin à-rai", "What is she eating?"], ["คุณ ชอบ อะไร", "khun châawp à-rai", "What do you like?"], ["แม่ ซื้อ อะไร", "mâae súue à-rai", "What did Mother buy?"]]],
+ ["who", "ใคร", [["ใคร อยู่ บ้าน", "khrai yòo bâan", "Who is at home?"], ["ใคร ชอบ แมว", "khrai châawp maaeo", "Who likes cats?"], ["คุณ รอ ใคร", "khun raaw khrai", "Who are you waiting for?"]]],
+ ["where", "ที่ไหน", [["แม่ อยู่ ที่ไหน", "mâae yòo thêe-nǎi", "Where is Mother?"], ["คุณ ทำงาน ที่ไหน", "khun tham-ngaan thêe-nǎi", "Where do you work?"], ["เรา กิน ข้าว ที่ไหน", "rao kin khâao thêe-nǎi", "Where do we eat?"]]],
+ ["where", "ไหน", [["พ่อ ไป ไหน", "phâaw pai nǎi", "Where did Father go?"], ["แมว ไป ไหน", "maaeo pai nǎi", "Where did the cat go?"], ["พรุ่งนี้ คุณ ไป ไหน", "phrûng-née khun pai nǎi", "Where are you going tomorrow?"]]],
+ ["when", "เมื่อไหร่", [["แม่ จะ มา เมื่อไหร่", "mâae jà maa mûea-rài", "When will Mother come?"], ["คุณ กลับ บ้าน เมื่อไหร่", "khun klàp bâan mûea-rài", "When do you go home?"], ["ร้าน เปิด เมื่อไหร่", "ráan pèrt mûea-rài", "When does the shop open?"]]],
+ ["why", "ทำไม", [["ทำไม คุณ ไม่ กิน", "tham-mai khun mâi kin", "Why aren't you eating?"], ["ทำไม เขา ไม่ มา", "tham-mai kháo mâi maa", "Why didn't she come?"], ["ทำไม เขา เหนื่อย", "tham-mai kháo nùeay", "Why is she tired?"]]],
+ ["how", "ยังไง", [["คุณ มา ยังไง", "khun maa yang-ngai", "How did you get here?"], ["อัน นี้ กิน ยังไง", "an née kin yang-ngai", "How do you eat this?"], ["คำ นี้ อ่าน ยังไง", "kham née àan yang-ngai", "How do you read this word?"]]],
+ ["how much", "เท่าไหร่", [["ปลา เท่าไหร่", "plaa thâo-rài", "How much is the fish?"], ["กาแฟ เท่าไหร่", "kaa-faae thâo-rài", "How much is the coffee?"], ["เสื้อ ตัว นี้ เท่าไหร่", "sûea tua née thâo-rài", "How much is this shirt?"]]],
+ ["how many", "กี่", [["คุณ มี แมว กี่ ตัว", "khun mee maaeo kèe tua", "How many cats do you have?"], ["เขา มี ลูก กี่ คน", "kháo mee lôok kèe khon", "How many children does she have?"], ["บ้าน คุณ มี กี่ คน", "bâan khun mee kèe khon", "How many people are in your home?"]]],
+ ["which", "ไหน", [["คุณ ชอบ สี ไหน", "khun châawp sěe nǎi", "Which color do you like?"], ["คน ไหน เป็น ครู", "khon nǎi pen khroo", "Which person is the teacher?"], ["เอา เสื้อ ตัว ไหน", "ao sûea tua nǎi", "Which shirt do you want?"]]],
+ ["what time", "กี่โมง", [["ร้าน เปิด กี่โมง", "ráan pèrt kèe-mohng", "What time does the shop open?"], ["คุณ ตื่น กี่โมง", "khun tùuen kèe-mohng", "What time do you wake up?"], ["เรา เจอ กัน กี่โมง", "rao jerr kan kèe-mohng", "What time do we meet?"]]]],
+"Little Words":[
+ ["is", "เป็น", [["แม่ เป็น หมอ", "mâae pen mǎaw", "Mother is a doctor."], ["เขา เป็น เพื่อน {I}", "kháo pen phûean {I}", "She is my friend."], ["พ่อ เป็น คน ไทย", "phâaw pen khon thai", "Father is Thai."]]],
+ ["is", "อยู่", [["แมว อยู่ ใน บ้าน", "maaeo yòo nai bâan", "The cat is in the house."], ["พ่อ อยู่ ที่ ตลาด", "phâaw yòo thêe tà-làat", "Father is at the market."], ["เขา อยู่ โรงแรม", "kháo yòo rohng-raaem", "She is at the hotel."]]],
+ ["is", "คือ", [["นี่ คือ แม่ {I}", "nêe khuue mâae {I}", "This is my mother."], ["นี่ คือ เพื่อน {I}", "nêe khuue phûean {I}", "This is my friend."], ["นั่น คือ โรงเรียน", "nân khuue rohng-rian", "That is a school."]]],
+ ["and", "กับ", [["หมา กับ แมว", "mǎa kàp maaeo", "A dog and a cat."], ["น้ำ กับ กาแฟ", "náam kàp kaa-faae", "Water and coffee."], ["หมู กับ ไก่", "mǒo kàp kài", "Pork and chicken."]]],
+ ["and", "และ", [["สี แดง และ สี ขาว", "sěe daaeng láe sěe khǎao", "Red and white."], ["เขา สวย และ ใจดี", "kháo sǔay láe jai-dee", "She is pretty and kind."], ["ผัก และ ผลไม้", "phàk láe phǒn-lá-máai", "Vegetables and fruit."]]],
+ ["or", "หรือ", [["หมู หรือ ไก่", "mǒo rǔue kài", "Pork or chicken?"], ["วันนี้ หรือ พรุ่งนี้", "wan-née rǔue phrûng-née", "Today or tomorrow?"], ["ร้อน หรือ เย็น", "ráawn rǔue yen", "Hot or cold?"]]],
+ ["but", "แต่", [["แพง แต่ สวย", "phaaeng tàae sǔay", "Expensive but pretty."], ["เล็ก แต่ ดี", "lék tàae dee", "Small but good."], ["เหนื่อย แต่ สนุก", "nùeay tàae sà-nùk", "Tiring but fun."]]],
+ ["then", "แล้ว", [["อาบน้ำ แล้ว นอน", "àap-náam láaeo naawn", "Bathe, then sleep."], ["กิน แล้ว ไป", "kin láaeo pai", "Eat, then go."], ["เลี้ยว ซ้าย แล้ว ตรง ไป", "líao sáai láaeo trong pai", "Turn left, then go straight."]]],
+ ["if", "ถ้า", [["ถ้า แพง ไม่ ซื้อ", "thâa phaaeng mâi súue", "If it's expensive, I won't buy it."], ["ถ้า ว่าง มา บ้าน {I}", "thâa wâang maa bâan {I}", "If you're free, come to my house."], ["ถ้า หิว กิน เลย", "thâa hǐu kin loei", "If you're hungry, go ahead and eat."]]],
+ ["because", "เพราะ", [["ไม่ กิน เพราะ เผ็ด", "mâi kin phráw phèt", "Not eating because it's spicy."], ["ไม่ ซื้อ เพราะ แพง", "mâi súue phráw phaaeng", "Not buying because it's expensive."], ["มา สาย เพราะ รถ ติด", "maa sǎai phráw rót tìt", "Late because of traffic."]]],
+ ["not", "ไม่", [["วันนี้ ไม่ ร้อน", "wan-née mâi ráawn", "Today is not hot."], ["แมว ไม่ กิน ผัก", "maaeo mâi kin phàk", "The cat does not eat vegetables."], ["{I} ไม่ หิว", "{I} mâi hǐu", "I am not hungry."]]],
+ ["very", "มาก", [["แมว น่ารัก มาก", "maaeo nâa-rák mâak", "The cat is very cute."], ["กาแฟ ร้อน มาก", "kaa-faae ráawn mâak", "The coffee is very hot."], ["บ้าน หลัง นี้ สวย มาก", "bâan lǎng née sǔay mâak", "This house is very pretty."]]],
+ ["too, also", "ด้วย", [["แม่ ชอบ ด้วย", "mâae châawp dûay", "Mother likes it too."], ["{I} หิว ด้วย", "{I} hǐu dûay", "I am hungry too."], ["เขา มา ด้วย", "kháo maa dûay", "She came too."]]]],
+"Numbers":[
+ ["0", "ศูนย์", [["วันนี้ ศูนย์ องศา", "wan-née sǒon ong-sǎa", "Today it is zero degrees."], ["เขา ได้ ศูนย์ คะแนน", "kháo dâai sǒon khá-naaen", "She got zero points."], ["เริ่ม จาก ศูนย์", "rêrm jàak sǒon", "Start from zero."]]],
+ ["1", "หนึ่ง", [["แมว หนึ่ง ตัว", "maaeo nùeng tua", "One cat."], ["ขอ กาแฟ หนึ่ง แก้ว", "khǎaw kaa-faae nùeng kâaeo", "One coffee, please."], ["เขา มี ลูก หนึ่ง คน", "kháo mee lôok nùeng khon", "She has one child."]]],
+ ["2", "สอง", [["หมา สอง ตัว", "mǎa sǎawng tua", "Two dogs."], ["น้ำ สอง ขวด", "náam sǎawng khùat", "Two bottles of water."], ["{I} มี พี่ สอง คน", "{I} mee phêe sǎawng khon", "I have two older siblings."]]],
+ ["3", "สาม", [["ปลา สาม ตัว", "plaa sǎam tua", "Three fish."], ["เขา กิน ไข่ สาม ฟอง", "kháo kin khài sǎam faawng", "She ate three eggs."], ["เรา อยู่ สาม วัน", "rao yòo sǎam wan", "We are staying three days."]]],
+ ["4", "สี่", [["รถ สี่ คัน", "rót sèe khan", "Four cars."], ["บ้าน นี้ มี สี่ คน", "bâan née mee sèe khon", "This house has four people."], ["รอ สี่ วัน", "raaw sèe wan", "Wait four days."]]],
+ ["5", "ห้า", [["ส้ม ห้า ลูก", "sôm hâa lôok", "Five oranges."], ["รอ ห้า นาที", "raaw hâa naa-thee", "Wait five minutes."], ["เสื้อ ห้า ตัว", "sûea hâa tua", "Five shirts."]]],
+ ["6", "หก", [["ไข่ หก ฟอง", "khài hòk faawng", "Six eggs."], ["นอน หก ชั่วโมง", "naawn hòk chûa-mohng", "Sleep six hours."], ["นักเรียน หก คน", "nák-rian hòk khon", "Six students."]]],
+ ["7", "เจ็ด", [["ไป เที่ยว เจ็ด วัน", "pai thîao jèt wan", "Travel for seven days."], ["ไก่ เจ็ด ตัว", "kài jèt tua", "Seven chickens."], ["หนังสือ เจ็ด เล่ม", "nǎng-sǔue jèt lêm", "Seven books."]]],
+ ["8", "แปด", [["ทำงาน แปด ชั่วโมง", "tham-ngaan pàaet chûa-mohng", "Work eight hours."], ["เก้าอี้ แปด ตัว", "kâo-êe pàaet tua", "Eight chairs."], ["{I} มี เพื่อน แปด คน", "{I} mee phûean pàaet khon", "I have eight friends."]]],
+ ["9", "เก้า", [["นก เก้า ตัว", "nók kâao tua", "Nine birds."], ["ส้ม เก้า ลูก", "sôm kâao lôok", "Nine oranges."], ["รอ เก้า เดือน", "raaw kâao duean", "Wait nine months."]]],
+ ["10", "สิบ", [["อัน นี้ สิบ บาท", "an née sìp bàat", "This one is ten baht."], ["รอ สิบ นาที", "raaw sìp naa-thee", "Wait ten minutes."], ["ไข่ สิบ ฟอง", "khài sìp faawng", "Ten eggs."]]],
+ ["11", "สิบเอ็ด", [["เด็ก สิบเอ็ด คน", "dèk sìp-èt khon", "Eleven children."], ["อีก สิบเอ็ด วัน", "èek sìp-èt wan", "Eleven more days."], ["ไก่ สิบเอ็ด ตัว", "kài sìp-èt tua", "Eleven chickens."]]],
+ ["20", "ยี่สิบ", [["กาแฟ ยี่สิบ บาท", "kaa-faae yêe-sìp bàat", "The coffee is twenty baht."], ["อีก ยี่สิบ นาที", "èek yêe-sìp naa-thee", "Twenty more minutes."], ["เขา อายุ ยี่สิบ ปี", "kháo aa-yú yêe-sìp pee", "She is twenty years old."]]],
+ ["100", "หนึ่งร้อย", [["เสื้อ ตัว นี้ หนึ่งร้อย บาท", "sûea tua née nùeng-ráawy bàat", "This shirt is one hundred baht."], ["{I} มี หนึ่งร้อย บาท", "{I} mee nùeng-ráawy bàat", "I have one hundred baht."], ["ผัด ไทย หนึ่งร้อย บาท", "phàt thai nùeng-ráawy bàat", "The pad thai is one hundred baht."]]],
+ ["1,000", "หนึ่งพัน", [["ห้อง นี้ หนึ่งพัน บาท", "hâwng née nùeng-phan bàat", "This room is one thousand baht."], ["รองเท้า หนึ่งพัน บาท", "raawng-tháao nùeng-phan bàat", "The shoes are one thousand baht."], ["ขอ ยืม หนึ่งพัน บาท", "khǎaw yuuem nùeng-phan bàat", "Can I borrow one thousand baht?"]]]]};
+const PTALT={'พรุ่งนี้เจอกัน':'เจอกันพรุ่งนี้','พรุ่งนี้ว่างไหม':'ว่างไหมพรุ่งนี้','ทำไมมาสาย':'มาสายทำไม','ถ้าฝนตกอย่าไป':'อย่าไปถ้าฝนตก','เราจะไปเมื่อไหร่':'เมื่อไหร่เราจะไป','วันนี้ร้อนมาก':'ร้อนมากวันนี้'}; // other orders that are also good Thai
+// Never the extra tile: small words that could sit in the phrase and still make good Thai
+const PTNOEX='ผม ฉัน คุณ เขา เรา ด้วย หน่อย นิดหน่อย มาก แล้ว เลย นี้ นี่ อันนี้ ตรงนี้ จะ อยู่ ที่ ของ เป็น คือ ไป มา ขอ อัน ได้ ไหม เหรอ หรือ ยัง หรือยัง ไม่ วันนี้ พรุ่งนี้ ตอนนี้ มี กัน ให้ และ กับ ตัวเอง อีกครั้ง'.split(' ');
+let PT=null;
+function ptItems(cat){ // {ph: phrases with their word tiles, w: single words}
+ const I=speakerI(), ph=[], w=[], seen=new Set(), word=(th,r,en)=>{if(/[ก-๏]/.test(th)&&!seen.has(th)){seen.add(th);w.push({th,r,en})}};
+ const add=(t,en)=>{const e=entryByTh(t); if(!e)return; const c=mkWord(e.thSplit,e.ph,e.en,e.means).comps.filter(x=>/[ก-๏]/.test(x.th));
+  ph.push({th:c.map(x=>x.th).join(''),r:c.map(x=>x.ph).join(' '),en,c})};
+ if(LW[cat]){LW[cat].sents.forEach(s=>add(s[0].replace(/\*|_ /g,''),s[2]));LW[cat].words.forEach(x=>x[1].forEach(f=>word(f[0].replace(/[· ]/g,''),f[1],x[0])))}
+ else (PHRASES[cat]||[]).forEach(p=>add(p[0],p[2]));
+ const single=!LW[cat]&&ph.filter(p=>p.c.length<2).length>ph.length/2;
+ if(!LW[cat]){if(single)ph.splice(0).forEach(p=>word(p.th,p.r,p.en));
+  else{ph.forEach(p=>seen.add(p.th));ph.forEach(p=>p.c.forEach(c=>{if(c.th!==I[0]&&!/^polite/.test(c.mean))word(c.th,c.ph,c.mean)}))}}
+ return {ph,w,kind:LW[cat]?'both':single?'words':'phrases'}}
+function ptMake(cat){
+ const {ph,w,kind}=ptItems(cat), I=speakerI(), used=new Set(), qs=[], [nb,ns]=kind==='both'?[4,4]:kind==='words'?[0,7]:[7,0];
+ shuffle(ph.filter(p=>p.c.length>1)).slice(0,nb).forEach(p=>{used.add(p.th);qs.push({t:'B',...p})});
+ const labs=new Set();
+ shuffle(SPOT[cat]||[]).forEach(s=>{if(labs.size>=ns||labs.has(s[0])||used.has(s[1]))return;labs.add(s[0]);used.add(s[1]);
+  const x=s[2][Math.floor(Math.random()*s[2].length)], tiles=x[0].split(' ').map(t=>t==='{I}'?I[0]:t);
+  qs.push({t:'S',key:s[1],lab:s[0],tiles,th:tiles.join(''),r:x[1].replace('{I}',I[1]),en:x[2]})});
+ const near=(a,L)=>shuffle(L.filter(x=>x.th!==a.th&&x.r!==a.r&&x.en!==a.en)).filter((x,i,A)=>A.findIndex(y=>y.r===x.r)===i).slice(0,3);
+ for(const L of [shuffle(ph),shuffle(w)])for(const p of L){if(qs.length>=10)break;if(used.has(p.th))continue;const o=near(p,L);if(o.length<3)continue;
+  used.add(p.th);qs.push({t:'H',th:p.th,r:p.r,en:p.en,opts:shuffle([p.th,...o.map(x=>x.th)])})}
+ let Q=shuffle(qs); for(let n=0;n<50&&nb&&!Q.slice(5).some(x=>x.t==='B');n++)Q=shuffle(qs);
+ const words=ph.flatMap(p=>p.c.map(c=>c.th));
+ Q.forEach((x,i)=>{if(x.t!=='B')return;
+  const own=x.c.map(c=>c.th), all=[...own];
+  if(i>=5){const ok=shuffle([...new Set(words)]).filter(t=>!PTNOEX.includes(t)&&!own.some(o=>o.includes(t)||t.includes(o))&&!x.th.includes(t));if(ok.length){x.extra=ok[0];all.push(ok[0])}}
+  let T=shuffle(all);for(let n=0;n<20&&T.join('').startsWith(x.th);n++)T=shuffle(all);
+  x.tiles=T;x.line=[];x.opts=shuffle([x.en,...shuffle([...new Set(ph.map(p=>p.en))].filter(e=>e!==x.en)).slice(0,3)])});
+ return Q}
+const ptBest=c=>{const v=store.get('pt.'+c,'');return /^\d+\/\d+$/.test(v)?v:''};
+const PTBULB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM8.5 18.5h7V20h-7zM10 21h4v1.2h-4z"/></svg>';
+const ptSay=x=>ph(x.r,x.th).replace(/<span class="gl">.*?<\/span><\/span>/,'');
+function ptStart(cat){PT={cat,qs:ptMake(cat),i:0};ptHear()}
+function ptHear(){const x=PT.qs[PT.i];if(x&&x.t==='H')say(x.th)}
+function ptDone(x,ok){x.done=1;x.ok=ok;if(!ok)say(x.th);
+ if(PT.i===PT.qs.length-1){const n=PT.qs.filter(y=>y.ok).length,b=ptBest(PT.cat);if(!b||n/PT.qs.length>ptFrac(b))store.set('pt.'+PT.cat,n+'/'+PT.qs.length)}}
+const ptFrac=b=>{const [a,c]=b.split('/');return a/c};
+function ptView(){
+ const top=`<button class="back" data-ptback="1">‹ ${PT.cat}</button>`, x=PT.qs[PT.i], n=PT.qs.length;
+ if(!x){const miss=PT.qs.filter(y=>!y.ok), h=PT.qs.filter(y=>y.hint).length;
+  return `${top}<h1>${PT.cat} test</h1><p class="ptscore">${n-miss.length} of ${n}</p><p class="score" style="margin:0">hints used: ${h}</p>
+  <div class="ptacts"><button class="next" data-ptgo="${PT.cat}">Try again</button><button class="chip" data-ptback="1">Back to category</button></div>
+  ${miss.length?`<h2>Review</h2><div>${miss.map(y=>`<div class="phr"><div class="body"><span class="tw" lang="th">${y.th}</span><span style="font-size:18px">${ptSay(y)}</span><span class="en">${y.en}</span>${y.t==='S'?`<span class="en"><b>${y.lab}</b> is <span lang="th">${y.key}</span></span>`:''}</div><div class="acts">${sayBtn(y.th,'it')}</div></div>`).join('')}</div>`:''}`}
+ const d=x.done, hint=`<button class="pthint" data-pthint="1" aria-pressed="${!!x.hint}" ${d||x.hint?'disabled':''}>${PTBULB}${x.hint?'hint used':'Hint'}</button>`;
+ const fb=d?`<div class="ptfb"><p class="${x.ok?'okt':'not'}"><b>${x.ok?'Right.':'Not quite.'}</b></p><div class="ptans"><div><span class="tw" lang="th">${x.th}</span><div style="font-size:18px">${ptSay(x)}</div><span class="en">${x.en}</span></div>${sayBtn(x.th,'it')}</div><button class="next" data-ptnext="1">${PT.i===n-1?'See the score':'Next'}</button></div>`:'';
+ let b='';
+ if(x.t==='B'){const ln=x.line.map(k=>x.tiles[k]);
+  b=`<p class="ptq">Put the Thai in order, then tap its English.${x.extra?' One tile does not belong.':''}</p><div class="ptb"><div>
+   <div class="ptline${d?(x.lok?' ok':' no'):''}" aria-label="Your line">${ln.map((t,j)=>`<button class="pttile" lang="th" data-ptline="${j}" ${d?'disabled':''}>${t}</button>`).join('')||'<span class="score">Tap the tiles in order</span>'}</div>
+   ${d&&!x.lok?`<div class="ptline ok" aria-label="The correct order">${x.c.map(c=>`<span class="pttile" lang="th">${c.th}</span>`).join('')}</div>`:''}
+   ${d?'':`<div class="pttiles">${x.tiles.map((t,k)=>`<button class="pttile${x.line.includes(k)?' out':''}" lang="th" data-pttile="${k}" ${x.line.includes(k)?'disabled':''}>${t}</button>`).join('')}</div>`}</div>
+   <div class="ptens">${x.opts.map((e,k)=>`<button class="pten${d?(e===x.en?' ok':k===x.pick?' no':''):(k===x.pick?' sel':'')+(x.hint&&e===x.en?' lit':'')}" data-pten="${k}" ${d?'disabled':''}>${e}</button>`).join('')}</div></div>
+   ${d?'':`<button class="next" data-ptcheck="1" ${x.line.length&&x.pick!=null?'':'disabled'}>Check</button>`}`}
+ else if(x.t==='S')b=`<p class="ptq">Tap the word that means <b class="ptw">${x.lab}</b>.</p><div class="ptsent">${sayBtn(x.th,'the sentence')}<div class="pttiles">${x.tiles.map((t,k)=>`<button class="pttile${d?(t===x.key?' ok':k===x.pick?' no':''):''}" lang="th" data-ptspot="${k}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>${x.hint&&!d?`<p class="pth">${x.en}</p>`:''}`;
+ else{const silent=voiceState==='none'||voiceState==='nothai';
+  b=`<p class="ptq">${silent?'No Thai voice is available here, so read the sound and':'Listen, then'} tap the Thai you ${silent?'read':'heard'}.</p><div class="ptplay">${silent?ptSay(x):sayBtn(x.th,'it again')}</div>${x.hint&&!d?`<p class="pth">${x.en}</p>`:''}<div class="ptopts">${x.opts.map((t,k)=>`<button class="pttile${d?(t===x.th?' ok':k===x.pick?' no':''):''}" lang="th" data-pthear="${k}" ${d?'disabled':''}>${t}</button>`).join('')}</div>`}
+ return `${top}<div class="pthd"><h1>${PT.cat} test</h1><span class="score">${PT.i+1} of ${n}</span></div><section class="pt">${b}${fb}${hint}</section>`}
+function ptTap(d){
+ if(d.ptgo){ptStart(d.ptgo);render();return true}
+ if(d.ptback){PT=null;render();return true}
+ const x=PT&&PT.qs[PT.i]; if(!x)return false;
+ if(d.ptnext){PT.i++;render();ptHear();return true}
+ if(x.done)return false;
+ if(d.pthint)x.hint=1;
+ else if(d.pttile!=null){if(!x.line.includes(+d.pttile))x.line.push(+d.pttile)}
+ else if(d.ptline!=null)x.line.splice(+d.ptline,1);
+ else if(d.pten!=null)x.pick=+d.pten;
+ else if(d.ptcheck){const t=x.line.map(k=>x.tiles[k]).join('');x.lok=t===x.th||t===PTALT[x.th];ptDone(x,x.lok&&x.opts[x.pick]===x.en)}
+ else if(d.ptspot!=null){x.pick=+d.ptspot;ptDone(x,x.tiles[x.pick]===x.key)}
+ else if(d.pthear!=null){x.pick=+d.pthear;ptDone(x,x.opts[x.pick]===x.th)}
+ else return false;
+ render(true);return true}
 let findSel=null;
 function findOut(){
  if(findSel){const e=entryByTh(findSel); if(e)return entryCard(e)}
@@ -4628,6 +4767,7 @@ document.addEventListener('click',e=>{
  if(d.go){if(d.go==='course')C=null;go(d.go);return}
  if(d.speaker){speaker=d.speaker;store.set('speaker',speaker);render(true);return}
  if(d.soundtab){soundTab=d.soundtab;render(true);return}
+ if(view==='phrases'&&ptTap(d))return;
  if(d.phrasetab){phraseTab=d.phrasetab;render(true);return}
  if(d.lfilter){letterFilter=d.lfilter;render(true);return}
  if(d.vset){vowelSet=d.vset;vowelSel=d.vset==='Single'?'aa':'ai';render(true);return}
