@@ -82,6 +82,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
   display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;
 }
 .top strong { font: 700 18px/1.2 var(--f-thai); margin-right: auto; }
+.backb { display: none; align-items: center; gap: 2px; min-height: 44px; margin: -3px auto -3px -8px; padding: 0 10px 0 4px; background: none; border: 0; color: var(--on-lac); font-size: 18px; font-weight: 700; }
+.backb svg { width: 26px; height: 26px; fill: none; stroke: #F2B632; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hasback .backb { display: inline-flex; } @media (min-width: 620px) { .hasback .backb { margin-right: 6px; } } @media (max-width: 619px) { .hasback .top strong { display: none; } }
 .findbtn { background: none; border: 1px solid var(--on-lac); border-radius: 4px; color: var(--on-lac); width: 44px; height: 38px; display: grid; place-items: center; flex: none; }
 .findbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .speed { display: flex; border: 1px solid var(--on-lac); border-radius: 4px; overflow: hidden; flex: none; }
@@ -586,6 +589,7 @@ details[open] > summary { margin-bottom: 10px; }
 </style>
 
 <div class="top">
+  <button class="backb" id="backb" aria-label="Back to where you were"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>Back</button>
   <strong>Say It in Thai<small style="display:block;font:800 11px/1.3 sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2B632">Dutch Talks Thai · say it Dutch style</small></strong>
   <button class="findbtn" data-go="find" aria-label="Find a word"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <div class="speed" role="group" aria-label="Voice speed">
@@ -1963,7 +1967,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 73</p>`;
+ <p class="score">App version 74</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -2294,7 +2298,7 @@ V.lessons=()=>{
 };
 function learnView(){
  const l=lesson, s=ALL.find(x=>x.k===l.tip), u=fill(l.use);
- return `<button class="back" data-lback="1">‹ All lessons</button><h1>${l.title}</h1><p class="lede">${l.note}</p>
+ return `<h1>${l.title}</h1><p class="lede">${l.note}</p>
  <div>${l.w.map(w=>`<div class="phr"><div class="body"><span class="tw" lang="th">${tsy(w[0],w[1])}</span><span style="font-size:18px">${ph(w[1],w[0])}</span>${endNote(w[0],w[1])}<span class="en">${w[2]}</span>${silNote(w[0],w[1])}</div><div class="acts">${spBtn(w[0],w[1],w[2])}<button class="wlink" data-open="${w[0]}">Letters</button>${sayBtn(w[0],w[2])}</div></div>`).join('')}</div>
  <section class="card"><h3>Use it in a sentence</h3><div class="word"><span class="tw" lang="th">${tsy(u[0],u[1])}</span></div><div class="staffed">${sayBtn(u[0],l.use[2])}<span style="font-size:18px">${ph(u[1],u[0])}</span><button class="wlink" data-open="${l.use[0]}">Word by word</button></div><p style="color:var(--soft)">${l.use[2]}</p></section>
  <section class="card"><h3>Sound to watch: ${s.k}</h3><p class="like">${s.like}</p>${footnote(s)}</section>
@@ -2305,10 +2309,10 @@ function testOpts(){const w=T.order[T.i];T.opts=shuffle([w,...shuffle(lesson.w.f
 function testView(){
  const l=lesson;
  if(T.i>=T.order.length){
-  return `<button class="back" data-lback="1">‹ All lessons</button><section class="drill"><h1>${T.right} of ${T.order.length}</h1><p>${l.title} is finished. ${T.right===T.order.length?'Every word was correct.':'Another run tests every word again.'}</p><button class="next" data-ltest="1">Test again</button><button class="back" data-lreview="1">Review the words</button></section>`;
+  return `<section class="drill"><h1>${T.right} of ${T.order.length}</h1><p>${l.title} is finished. ${T.right===T.order.length?'Every word was correct.':'Another run tests every word again.'}</p><button class="next" data-ltest="1">Test again</button><button class="back" data-lreview="1">Review the words</button></section>`;
  }
  const w=T.order[T.i], done=T.picked!=null;
- return `<button class="back" data-lreview="1">‹ ${l.title}</button><section class="drill"><p class="score">Word ${T.i+1} of ${T.order.length}</p>
+ return `<section class="drill"><p class="score">Word ${T.i+1} of ${T.order.length}</p>
  <div class="bigl" lang="th" style="font-size:52px">${tsy(w[0],w[1])}</div><div style="font-size:21px">${ph(w[1],w[0])}</div>${sayBtn(w[0],'the word')}
  <div class="opts">${T.opts.map((o,i)=>{let c='';if(done){if(o===w)c=' right';else if(i===T.picked)c=' wrong'}return `<button class="opt${c}" data-lpick="${i}" ${done?'disabled':''}><span>${o[2]}</span></button>`}).join('')}</div>
  ${done?`<button class="next" data-lnext="1">${T.i+1<T.order.length?'Next word':'See the result'}</button>`:''}</section>`;
@@ -3147,7 +3151,7 @@ function ptDone(x,ok){x.done=1;x.ok=ok;if(!ok)say(x.th);
  if(PT.i===PT.qs.length-1){const n=PT.qs.filter(y=>y.ok).length,b=ptBest(PT.cat);if(!b||n/PT.qs.length>ptFrac(b))store.set('pt.'+PT.cat,n+'/'+PT.qs.length)}}
 const ptFrac=b=>{const [a,c]=b.split('/');return a/c};
 function ptView(){
- const top=`<button class="back" data-ptback="1">‹ ${PT.cat}</button>`, x=PT.qs[PT.i], n=PT.qs.length;
+ const top=``, x=PT.qs[PT.i], n=PT.qs.length;
  if(!x){const miss=PT.qs.filter(y=>!y.ok), h=PT.qs.filter(y=>y.hint).length;
   return `${top}<h1>${PT.cat} test</h1><p class="ptscore">${n-miss.length} of ${n}</p><p class="score" style="margin:0">hints used: ${h}</p>
   <div class="ptacts"><button class="next" data-ptgo="${PT.cat}">Try again</button><button class="chip" data-ptback="1">Back to category</button></div>
@@ -3275,7 +3279,7 @@ const WMARKS=[['ะ','สระอะ','sara a','Short sign. Comes after the let
  ['แ','สระแอ','sara ae','Written before the letter, said after it.'],
  ['โ','สระโอ','sara o','Written before the letter, said after it.'],
  ['◌์','ทัณฑฆาต','thanthakhat','Silence mark — not a vowel. The letter under it is not said. Example: <span lang="th">ศูนย์</span> sǒon "zero", <span lang="th">อาทิตย์</span> aa-thít "sun".']];
-V.written=()=>`<button class="back" data-wback="1">← Vowels and Letters</button>
+V.written=()=>`
  <h1>How It's Written</h1>
  <p class="lede">Speaking comes first. This page is for reading: each vowel drawn large, with its marks in color. The dotted circle stands for any letter. Tap any Thai to see it bigger still.</p>
  ${ZLEG}
@@ -3285,7 +3289,7 @@ V.written=()=>`<button class="back" data-wback="1">← Vowels and Letters</butto
   <div class="wforms">${b.forms.map(f=>`<div class="wform"><span class="lab">${WL[f[0]]}${f[3]?' · '+f[3]:''}</span><span class="g" lang="th" data-o="1">${colorTh(f[1],1)}</span><span class="ex" lang="th" data-o="1">${colorTh(f[2][0],1)}</span><span style="font-size:18px">${ph(f[2][1])}</span><span class="en">${f[2][2]}</span>${sayBtn(f[2][0],f[2][2])}</div>`).join('')}</div>
   <p class="wnote">${thx(b.note)}</p>${b.box?`<p class="wbox">${thx(b.box)}</p>`:''}${b.extra?`<p class="wnote" style="color:var(--soft)">${thx(b.extra)}</p>`:''}
  </section>`).join('')}
- <button class="back" data-wback="1">← Vowels and Letters</button>`;
+ `;
 /* ---------- Numbered lessons: 50 lessons in order, each opens when the one before is finished ----------
    1-20  letters and vowels (15 vowels and 22 letters in 1-10, the other 14 and 22 in 11-20), most useful first,
          each with 4 practice words built only from letters and vowels already learned
@@ -3573,7 +3577,7 @@ function cLearnView(){
   body=`<p class="lede">${L.l.note}</p><div>${L.l.w.map(w=>cColorRow(w[0],w[1],w[2])).join('')}</div>
   <h2>One phrase</h2><div>${cPhraseRow(L.l.use)}</div>`}
  else body=`<p class="lede">Say each phrase out loud, then check yourself.</p><div>${PHRASES[L.k].map(cPhraseRow).join('')}</div>`;
- return `<button class="back" data-cback="1">‹ Numbered lessons</button><h1>Lesson ${L.n}</h1><p class="lede">${L.title}</p>
+ return `<h1>Lesson ${L.n}</h1><p class="lede">${L.title}</p>
  ${body}<button class="next" data-cquiz="1" style="justify-self:start">Check what you learned</button>`;
 }
 function cQuizView(){
@@ -3584,7 +3588,7 @@ function cQuizView(){
  else{const p=it.t==='W'?it.w:fill(it.p);prompt=it.t==='W'?'What does this word mean?':'What does this phrase mean?';
   show=`<div class="bigl" lang="th" style="font-size:${it.t==='W'?52:34}px;overflow-wrap:anywhere">${tsy(p[0],p[1])}</div><div style="font-size:21px">${ph(p[1],p[0])}</div>${sayBtn(p[0],'it')}`}
  const head=C.stage==='review'?`Quick review · ${C.i+1} of ${C.q.length}`:L.kind==='t'?`Test · ${C.i+1} of ${C.q.length} · pass mark ${CPASS}%`:`Check · ${C.i+1} of ${C.q.length}`;
- return `<button class="back" data-cback="1">‹ Numbered lessons</button><h1>Lesson ${L.n}</h1>
+ return `<h1>Lesson ${L.n}</h1>
  <section class="drill"><p class="score">${head}</p>${show}<p style="margin:0">${prompt}</p>
  <div class="opts">${C.opts.map((o,i)=>{let c='';if(done){if(o===it.ans)c=' right';else if(i===C.picked)c=' wrong'}return `<button class="opt${c}" data-cpick="${i}" ${done?'disabled':''}><span>${o}</span></button>`}).join('')}</div>
  ${done?`<button class="next" data-cnext="1">${C.i+1<C.q.length?'Next':C.stage==='review'?'On to the new lesson':'See the result'}</button>`:''}</section>`;
@@ -3592,7 +3596,7 @@ function cQuizView(){
 function cEndView(){
  const L=C.L, pass=L.kind!=='t'||C.pct>=CPASS, last=C.n===50;
  const miss=C.miss.map(k=>{const it=cix()[k];return it.t==='L'?it.l[0]:it.t==='V'?dv(it.v.th):it.t==='W'?it.w[0]:fill(it.p)[0]});
- return `<button class="back" data-cback="1">‹ Numbered lessons</button>
+ return `
  <section class="drill"><h1>${C.right} of ${C.q.length}</h1>
  <p>${pass?(last?'All 50 lessons are finished.':L.n===10&&!exPassed()?'Lesson 10 is finished. The Group 1 Exam is open; passing it opens lesson 11.':`Lesson ${L.n} is finished. Lesson ${L.n+1} is open.`):`The pass mark is ${CPASS}%. This run scored ${C.pct}%. Take the test again to open lesson ${L.n+1}.`}</p>
  ${miss.length?`<p style="margin:0">Missed, and back in review more often: <span lang="th">${miss.join('</span>, <span lang="th">')}</span></p>`:''}
@@ -3932,7 +3936,7 @@ function exLost(S){const M=S.qs.reduce((a,q)=>a+(q.s===6&&q.self?.5:1),0), lost=
 function exWrongBar(S){const {n,allow,out}=exLost(S);
  return `<p class="exwrong${out?' out':n?' some':''}"><b>Wrong so far: ${n}</b> · a pass allows ${allow}${out?'. A pass is no longer possible on this run: use Start over for a fresh exam.':''}</p>`}
 const exHead=(S,q)=>{const sec=EXSEC.find(x=>x[0]===q.s), inSec=S.qs.filter(x=>x.s===q.s), k=inSec.indexOf(q)+1;
- return `<button class="back" data-go="course">‹ Numbered lessons</button>
+ return `
  <p class="score">Group 1 Exam · question ${S.i+1} of ${S.qs.length} · progress saves after every answer</p>${exVerTag(S.ver)}
  ${exWrongBar(S)}
  ${EU.reset?`<div class="card exreset"><p style="margin:0"><b>Start the exam over?</b> Your answers so far will not count, and you get a new set of questions from question 1.</p><div class="chips"><button class="next" data-exresetyes="1">Yes, start over</button><button class="chip" data-exresetno="1">Keep going</button></div></div>`
@@ -3947,7 +3951,7 @@ V.exam=()=>{
  const S=exS();
  if(S.st==='run'&&S.v!==EXVER){S.qs=exMake(S);S.i=0;S.res=[];S.v=EXVER;cSave();EU={}} // older 75-question run: start the new exam
  if(S.st==='run')exFix7(S);
- if(!exOpen())return `<button class="back" data-go="course">‹ Numbered lessons</button><h1>Group 1 Exam</h1><p>The exam opens when lesson 10 is finished.</p>`;
+ if(!exOpen())return `<h1>Group 1 Exam</h1><p>The exam opens when lesson 10 is finished.</p>`;
  if(S.st==='run'&&S.res[S.i]&&!EU.done){S.i++;if(S.i>=S.qs.length)exFinish();cSave()} // resumed after an answer: go on
  if(S.st==='run'&&S.i<S.qs.length)return exQ(S);
  if(S.st==='review')return exReview(S);
@@ -3955,7 +3959,7 @@ V.exam=()=>{
  return exIntro(S);
 };
 function exIntro(S){
- return `<button class="back" data-go="course">‹ Numbered lessons</button><h1>Group 1 Exam</h1>${exVerTag(S.ver)}
+ return `<h1>Group 1 Exam</h1>${exVerTag(S.ver)}
  <p class="lede">Lessons 1 to 10: letters, vowels and words. 100 questions in eleven sections: reading letters, vowels and words first, then a short listening part at the end. The top of each question shows how many you have wrong so far. There are three versions, A, B and C. After two failed attempts on one, the next attempt moves to the next; a run started over once a pass is out of reach counts as failed. There is no clock; progress saves after every answer, so the exam can be closed and picked up at the same question.</p>
  <section class="card"><h2>The eleven sections</h2><ol class="exsec">${EXSEC.map(([s,n,c])=>`<li><b>${n}</b> · ${c} questions</li>`).join('')}</ol>
  <p style="margin:0">Pass mark ${EXPASS}%. A pass opens lesson 11. A self-marked Read It question counts half.</p></section>
@@ -3963,7 +3967,7 @@ function exIntro(S){
 }
 function exResults(S){
  const L=S.last, pass=L.pct>=EXPASS;
- return `<button class="back" data-go="course">‹ Numbered lessons</button><h1>Group 1 Exam · ${L.pct}%</h1>${exVerTag(L.ver||'A')}
+ return `<h1>Group 1 Exam · ${L.pct}%</h1>${exVerTag(L.ver||'A')}
  <p class="lede">${pass?'Passed. Lesson 11 is open.':`The pass mark is ${EXPASS}%.`} Best score: ${S.best}%.${pass?'':` The next attempt is Version ${S.ver}.`}</p>
  <section class="card"><h2>Score by section</h2><div class="exby">${L.by.map(([s,n,p,g,m])=>`<div class="exbyr${p<EXPASS?' weak':''}"><span>${exSecN(s)}. ${n}</span><span class="exbar"><i style="width:${p}%"></i></span><b>${p}%</b></div>`).join('')}</div>
  ${pass?'':'<p style="margin:0">Red rows are below the pass mark: that is where to practise.</p>'}</section>
@@ -3972,7 +3976,7 @@ function exResults(S){
 function exReview(S){
  const it=S.pile[S.ri];
  if(!it){S.st='done';cSave();return exResults(S)}
- return `<button class="back" data-go="course">‹ Numbered lessons</button><h1>Review Pile</h1>
+ return `<h1>Review Pile</h1>
  <p class="lede">Before the retake opens, go through each missed item once: hear it, see it, read why. ${S.ri+1} of ${S.pile.length}.</p>
  <section class="card exrev">${exBig(it.th,' xl')}${it.say?exPlay(it.say,'Hear it'):''}<p style="margin:0">${it.text}</p></section>
  <button class="next" data-exrev="1" style="justify-self:start">${S.ri+1<S.pile.length?'Next':'Finish the review'}</button>`;
@@ -4281,7 +4285,7 @@ function shSection(n){
 const shPick=cur=>`<label class="shpick"><span>Cheat sheets</span><select data-shpick="1">${cur?'':'<option value="">Choose a cheat sheet…</option>'}${['Letters','Words','Phrases','Reading'].map(g=>`<optgroup label="${g}">${Object.entries(SHEETS).filter(([id])=>SHKIND[id]===g).map(([id,[a,b]])=>`<option value="${id}"${id===cur?' selected':''}>Cheat Sheet ${id} · Lessons ${a}–${b}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
 function V_sheet(id){
  const [a,b]=SHEETS[id], ns=Array.from({length:b-a+1},(_,i)=>a+i);
- return `<div class="shbar"><button class="back" data-go="course">‹ Numbered Lessons</button>
+ return `<div class="shbar">
   <div class="chips"><button class="chip" data-shprint="1">Print</button><button class="chip" data-shprint="pdf">Save as PDF</button></div></div>
  ${shPick(id)}
  <article class="sheet"><h1>Cheat Sheet ${id} · Lessons ${a}–${b} · ${SHKIND[id]}</h1>
@@ -4296,7 +4300,7 @@ function exCard(){
 V.course=()=>{
  if(C){if(C.stage==='learn')return cLearnView();if(C.stage==='end')return cEndView();return cQuizView()}
  const n=Object.keys(CS.done).length, next=Array.from({length:50},(_,i)=>i+1).find(i=>CS.done[i]==null);
- return `<button class="back" data-go="lessons">‹ Lessons</button><h1>Numbered Lessons</h1>
+ return `<h1>Numbered Lessons</h1>
  <p class="lede">50 lessons in order, from the first letters to full phrases. Each lesson opens when the one before it is finished. Every lesson starts with a short review, and anything missed comes back more often.</p>
  <p class="score">Finished: ${n} of 50</p>
  ${next&&next>=11&&!exPassed()?`<button class="next" data-go="exam" style="justify-self:start">${exS().st==='run'?'Resume':'Take'} the Group 1 Exam</button>`:next?`<button class="next" data-cgo="${next}" style="justify-self:start">${n?'Continue with':'Start'} lesson ${next}</button>`:''}
@@ -4692,7 +4696,7 @@ V.google=()=>{
   return `<div class="gpr"><span class="gbig" lang="th-Latn">${gRom(t)}</span><button class="chip" data-gpi="${i}" style="justify-self:start">Show how to say it</button>
    <div class="gpa" hidden><span class="tw" lang="th">${tsy(w.th,w.ph)}</span><span class="sl" style="font-size:18px"><span class="glab sy">Say it</span>${ph(w.ph)}</span><span class="en">${e.en}</span><div>${sayBtn(w.th,e.en)}</div></div></div>`}).join('')}</section></div>`;
 };
-V.endings=()=>`<button class="back" data-go="letters">‹ Vowels and Letters</button><h1>Ending Sounds</h1><section class="card">${endChart()}</section>`;
+V.endings=()=>`<h1>Ending Sounds</h1><section class="card">${endChart()}</section>`;
 // the note under a word's Say line, when its last letter sounds different at the end than at the start
 function endNote(th,phs){
  th=(th||'').replace(/<[^>]+>/g,''); if(!th||!phs||/\s/.test(th.trim()))return '';
@@ -4716,8 +4720,9 @@ function render(keep){
  app.innerHTML=V[view](); markTh(app);
  document.getElementById('tabs').innerHTML=NAV.map(n=>`<button data-go="${n[0]}"${n[0]===(view==='course'||view==='exam'?'lessons':view==='endings'?'letters':view)?' aria-current="page"':''}><span class="g" lang="th">${n[1]}</span><span>${n[2]}</span></button>`).join('');
  if(!keep)window.scrollTo(0,0);
+ hShow();
 }
-function go(v){view=v;store.set('view',v);try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}render()}
+function go(v){view=v;store.set('view',v);try{history.replaceState(history.state,'','#'+v)}catch(e){location.hash=v}render()}
 document.addEventListener('click',e=>{
  const zv=document.getElementById('zoomv');
  if(!zv.hidden&&e.target===zv){closeZoom();return}
@@ -4764,7 +4769,7 @@ document.addEventListener('click',e=>{
  if(d.cnext){cNext();render();return}
  if(d.cbackup){cBackup();return}
  if(d.crestore){document.getElementById('c-file').click();return}
- if(d.go){if(d.go==='course')C=null;go(d.go);return}
+ if(d.go){if(d.go==='course')C=null;if(b.closest('#tabs')){PT=null;lesson=null;T=null}go(d.go);return}
  if(d.speaker){speaker=d.speaker;store.set('speaker',speaker);render(true);return}
  if(d.soundtab){soundTab=d.soundtab;render(true);return}
  if(view==='phrases'&&ptTap(d))return;
@@ -4784,6 +4789,54 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeZoom();return}
 document.addEventListener('change',e=>{if(e.target.id==='c-file'&&e.target.files[0])cRestore(e.target.files[0]);if(e.target.dataset.shpick&&e.target.value)go('sheet'+e.target.value)});
 document.addEventListener('input',e=>{if(e.target.id==='find-q'){findQ=e.target.value;findSel=null;{const fo=document.getElementById('find-out');fo.innerHTML=findOut();markTh(fo)}}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==view){view=h;render()}});
+
+/* ---------- One Back for every screen (0101) ----------
+   Each time a tap opens another screen or card, the one being left is kept: its state, its scroll spot, which folds were
+   open and any card lying over it. Back (the header button, or the phone's own back swipe or key) puts it back as it was.
+   H holds the kept screens by position in the browser's history; hp is the position now. Choosing a tab or chip inside a
+   page is not a new screen. A letter or vowel tapped in a grid jumps down to its detail, so Back returns to the grid. */
+const HSID=Date.now()+'.'+Math.random(), HROOT=NAV.map(n=>n[0]), HUP={course:'lessons',exam:'course',written:'letters',endings:'letters'};
+let H=[], hp=0, hPre=null;
+const hEl=i=>document.getElementById(i);
+const hBase=()=>view+(view==='lessons'&&lesson?':'+lesson.id+(T?':test':''):view==='course'&&C?':lesson':view==='phrases'&&PT?':test':view==='find'?':'+(findSel||'?'+findQ):'');
+const hOver=()=>(hEl('bigv').hidden?'':hEl('bigv').querySelector('.back[data-wx]')?'+entry':'+card')+(hEl('zoomv').hidden?'':'+zoom');
+function hSnap(){const b=hEl('bigv'),z=hEl('zoomv');
+ return {base:hBase(),over:hOver(),y:window.scrollY,view,st:{findQ,findSel,lesson,T,C,PT,soundTab,phraseTab,letterSel,letterFilter,vowelSel,vowelSet,drillSet,q},WQ,wxCur,
+  folds:[...app.querySelectorAll('details')].map(x=>x.open),big:b.hidden?null:[b.innerHTML,b.scrollTop],zoom:z.hidden?null:[z.innerHTML,z.querySelector('.zin')?.scrollTop||0]}}
+function hPut(s){
+ if(hBase()!==s.base||s.pick){
+  ({findQ,findSel,lesson,T,C,PT,soundTab,phraseTab,letterSel,letterFilter,vowelSel,vowelSet,drillSet,q}=s.st);
+  view=s.view;store.set('view',view);render(true);
+  const f=[...app.querySelectorAll('details')];if(f.length===s.folds.length)f.forEach((x,i)=>{if(x.open!==s.folds[i])x.open=s.folds[i]})}
+ WQ=s.WQ;wxCur=s.wxCur;
+ const b=hEl('bigv'),z=hEl('zoomv');
+ b.hidden=!s.big;if(s.big){b.innerHTML=s.big[0];b.scrollTop=s.big[1]}
+ z.hidden=!s.zoom;z.innerHTML=s.zoom?s.zoom[0]:'';if(s.zoom&&z.querySelector('.zin'))z.querySelector('.zin').scrollTop=s.zoom[1];
+ window.scrollTo(0,s.y);setTimeout(()=>{if(Math.abs(window.scrollY-s.y)<400)window.scrollTo(0,s.y)},80); // again once opened folds have drawn
+ hHash();hShow()}
+const hHash=()=>{try{history.replaceState(history.state,'','#'+view)}catch(e){}};
+function hShow(){document.body.classList.toggle('hasback',hp>0||!HROOT.includes(view))}
+function hKeep(s){H[hp]=s;hp++;H.length=hp;try{history.pushState({hp,sid:HSID},'','#'+view)}catch(e){}hShow()}
+function hTo(n){const old=hp;H[old]=hSnap();hp=n;hPut(H[n]);try{history.go(n-old)}catch(e){}}
+function hBack(){if(hp>0){hTo(hp-1);return}
+ hEl('bigv').hidden=true;closeZoom();go(HUP[view]||(/^sheet/.test(view)?'course':'start'))}
+function hAfter(e){const s=hPre;hPre=null;if(!s)return;
+ const b=e.target.closest?.('button'), base=hBase(), over=hOver();
+ if(b&&b.id==='backb')return;
+ if(base===s.base&&over===s.over){
+  if(b&&(b.dataset.letter||b.dataset.vowel)&&Math.abs(window.scrollY-s.y)>120){s.pick=1;if(H[hp-1]?.pick&&H[hp-1].base===base)H[hp-1]=s;else hKeep(s)}
+  return}
+ const closing=base===s.base&&over.length<s.over.length, back=b&&b.matches('.back,[data-ptback]');
+ if(closing||back){for(let i=hp-1;i>=0;i--)if(H[i].base===base&&H[i].over===over){const old=hp;H[old]=s;hp=i;hPut(H[i]);try{history.go(i-old)}catch(x){}return}
+  return}
+ hKeep(s)}
+['click','change','keydown'].forEach(t=>{document.addEventListener(t,()=>{hPre=hSnap()},true);document.addEventListener(t,hAfter)});
+hEl('backb').onclick=hBack;
+window.addEventListener('popstate',e=>{const st=e.state;
+ if(!st||st.sid!==HSID){const h=location.hash.slice(1);H=[];hp=0;try{history.replaceState({hp:0,sid:HSID},'')}catch(x){}if(V[h]&&h!==view){view=h;render()}hShow();return} // an entry from before a reload
+ if(st.hp===hp){hHash();return}
+ H[hp]=hSnap();hp=st.hp;if(H[hp])hPut(H[hp]);else hShow()});
+try{history.scrollRestoration='manual';history.replaceState({hp:0,sid:HSID},'')}catch(e){}
 if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{loadVoice();const n=document.getElementById('voice-note');if(n)n.textContent=voiceNote()});
 setRate(rate); view=current(); render();
 </script>
