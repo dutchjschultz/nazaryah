@@ -1,4 +1,5 @@
-// blog-groups 1231 V118.js
+// blog-groups 1231 V119.js
+// V119 (Four Beasts Etsy Package 1231 V1): four-beasts-one-body joins buried-in-plain-sight (category Buried in Plain Sight). Map total 282 -> 283.
 // V118 (The Scarlet Line Etsy Package 1231 V1): the-scarlet-line joins the-root (category The Root). Map total 281 -> 282.
 // V117 (No More Sea Etsy Package 1229 V1): no-more-sea joins the-root (category The Root). Map total 280 -> 281.
 // V116 (The Bow and the Perfect Light Etsy Package 1229 V1): the-bow-and-the-perfect-light joins buried-in-plain-sight (category Buried in Plain Sight). Map total 279 -> 280.
@@ -584,6 +585,7 @@ export const POST_GROUP = {
   'saints-not-sinners': 'buried-in-plain-sight',
   'the-christian-suit': 'buried-in-plain-sight',
   'the-bow-and-the-perfect-light': 'buried-in-plain-sight',
+  'four-beasts-one-body': 'buried-in-plain-sight',
   'nobody-is-in-hell-yet': 'buried-in-plain-sight',
   'the-eastward-direction': 'scripture-unfiltered',
   'put-an-m-on-it': 'the-root',
