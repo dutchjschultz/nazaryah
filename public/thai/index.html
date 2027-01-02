@@ -228,6 +228,7 @@ button.glab { cursor: pointer; }
 .ptsent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; } .ptplay { display: grid; justify-items: center; } .ptopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ptopts .pttile { min-height: 72px; font-size: 22px; padding: 6px 8px; }
 .pthint { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; background: none; border: 1.5px solid var(--line); border-radius: 4px; color: var(--gold); font-size: 16px; } .pthint svg { width: 20px; height: 20px; fill: currentColor; } .pth { color: var(--gold); font-size: 18px; }
 .ptfb { display: grid; gap: 12px; justify-items: start; } .ptfb .okt { color: var(--good); } .ptfb .not { color: var(--bad); } .ptans { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; } .ptans .tw { font: 500 26px/1.4 var(--f-thai); } .ptans .en { color: var(--soft); }
+.ptbrk { display: grid; gap: 12px; width: 100%; min-width: 0; } .phr > .ptbrk { margin-top: 8px; grid-column: 1 / -1; flex-basis: 100%; }
 .ptscore { font-size: 40px; font-weight: 700; margin: 0; } .ptacts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 /* Question Words and Little Words (1231 V1) */
 .lwh { color: var(--hl); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .28em; }
@@ -926,8 +927,8 @@ Sorry, or excuse me|ขอ โทษ|khǎaw-thôht|ask for;blame|sorry, excuse m
 No problem, never mind|ไม่ เป็น ไร|mâi pen rai|not;be;anything|no problem, never mind, you are welcome|s
 What is your name?|คุณ ชื่อ อะ·ไร|khun chûue à-rai|you;name;what|name|q
 My name is|{I} ชื่อ|{I} chûue|I;name is|my name|s
-This is my older brother|นี่ พี่ ชาย ของ {I}|nêe phêe-chaai khǎawng {I}|this;older brother;of;me|my brother|s
-How many brothers and sisters do you have?|คุณ มี พี่ น้อง กี่ คน|khun mee phêe-náawng kèe khon|you;have;siblings;how many;person|siblings, how many siblings|q
+This is my older brother|นี่ พี่ ชาย ของ {I}|nêe phêe-chaai khǎawng {I}|this;older sibling;male;of;me|my brother|s
+How many brothers and sisters do you have?|คุณ มี พี่ น้อง กี่ คน|khun mee phêe-náawng kèe khon|you;have;older sibling;younger sibling;how many;person|siblings, how many siblings|q
 I have two children|{I} มี ลูก สอง คน|{I} mee lôok sǎawng khon|I;have;child;two;person|my kids, two kids|s
 I am an only child|{I} เป็น ลูก คน เดียว|{I} pen lôok khon diao|I;be;child;person;single|only child|s
 Are you married?|คุณ แต่ง งาน หรือ ยัง|khun tàaeng-ngaan rǔue yang|you;arrange;event;or;yet|married|q
@@ -1967,7 +1968,7 @@ V.start=()=>{
  </section>
  <section class="note"><h3>Street signs mislead</h3><p>Thai road signs write the puff with h too. Phuket is said "poo-ket." Thailand starts with a t. The ph is never f, and the th is never the sound in "the."</p></section>
  <section class="card"><h3>Sound on this device</h3><p id="voice-note">${voiceNote()}</p></section>
- <p class="score">App version 74</p>`;
+ <p class="score">App version 75</p>`;
 };
 function voiceNote(){
   if(voiceState==='ready')return `Thai voice ready: ${voice.name}. The speaker buttons read each word aloud, and the Slow switch at the top slows them down.`;
@@ -3110,19 +3111,33 @@ const SPOT={
  ["20", "ยี่สิบ", [["กาแฟ ยี่สิบ บาท", "kaa-faae yêe-sìp bàat", "The coffee is twenty baht."], ["อีก ยี่สิบ นาที", "èek yêe-sìp naa-thee", "Twenty more minutes."], ["เขา อายุ ยี่สิบ ปี", "kháo aa-yú yêe-sìp pee", "She is twenty years old."]]],
  ["100", "หนึ่งร้อย", [["เสื้อ ตัว นี้ หนึ่งร้อย บาท", "sûea tua née nùeng-ráawy bàat", "This shirt is one hundred baht."], ["{I} มี หนึ่งร้อย บาท", "{I} mee nùeng-ráawy bàat", "I have one hundred baht."], ["ผัด ไทย หนึ่งร้อย บาท", "phàt thai nùeng-ráawy bàat", "The pad thai is one hundred baht."]]],
  ["1,000", "หนึ่งพัน", [["ห้อง นี้ หนึ่งพัน บาท", "hâwng née nùeng-phan bàat", "This room is one thousand baht."], ["รองเท้า หนึ่งพัน บาท", "raawng-tháao nùeng-phan bàat", "The shoes are one thousand baht."], ["ขอ ยืม หนึ่งพัน บาท", "khǎaw yuuem nùeng-phan bàat", "Can I borrow one thousand baht?"]]]]};
+// What each word in the SPOT sentences means, for the breakdown under the answer. The word asked about takes the
+// question's own English. 'word@sentence' is a meaning for that one sentence. PTSYL: syllables of words not in the word list.
+const PTG=Object.fromEntries(`เขา he, she|กิน eat|อะไร what|คุณ you|ชอบ like|แม่ mother|ซื้อ buy|ใคร who|อยู่ be at|อยู่@เราอยู่สามวัน stay|บ้าน house, home|แมว cat|รอ wait|ที่ไหน where|ทำงาน work|เรา we|ข้าว rice, a meal|พ่อ father|ไป go|ไหน which|พรุ่งนี้ tomorrow|จะ will|มา come|เมื่อไหร่ when|กลับ return|ร้าน shop|เปิด open|ทำไม why|ไม่ not|เหนื่อย tired|ยังไง how|อัน thing|นี้ this|คำ word|อ่าน read|ปลา fish|เท่าไหร่ how much|กาแฟ coffee|เสื้อ shirt|ตัว counting word|มี have|กี่ how many|ลูก child|ลูก@ส้มห้าลูก counting word|ลูก@ส้มเก้าลูก counting word|คน person|สี color|เป็น is|ครู teacher|เอา take, want|กี่โมง what time|ตื่น wake up|เจอ meet|กัน each other|หมอ doctor|เพื่อน friend|ไทย Thai|ใน in|ที่ at|ตลาด market|โรงแรม hotel|นี่ this|คือ is|นั่น that|โรงเรียน school|หมา dog|กับ and|น้ำ water|หมู pork|ไก่ chicken|แดง red|และ and|ขาว white|สวย pretty|ใจดี kind|ผัก vegetables|ผลไม้ fruit|หรือ or|วันนี้ today|ร้อน hot|เย็น cool, cold|แพง expensive|แต่ but|เล็ก small|ดี good|สนุก fun|อาบน้ำ bathe|แล้ว then|นอน sleep|เลี้ยว turn|ซ้าย left|ตรง straight|ถ้า if|ว่าง free|หิว hungry|เลย go ahead|เพราะ because|เผ็ด spicy|สาย late|รถ car|ติด stuck|น่ารัก cute|มาก very|หลัง counting word|ด้วย too|ศูนย์ zero|องศา degrees|ได้ get|คะแนน points|เริ่ม start|จาก from|หนึ่ง one|ขอ ask for|ขอ@ขอยืมหนึ่งพันบาท ask to|แก้ว glass, cup|สอง two|ขวด bottle|พี่ older sibling|สาม three|ไข่ egg|ฟอง counting word|วัน day|สี่ four|คัน counting word|ส้ม orange|ห้า five|นาที minute|หก six|ชั่วโมง hour|นักเรียน student|เที่ยว travel|เจ็ด seven|หนังสือ book|เล่ม counting word|แปด eight|เก้าอี้ chair|นก bird|เก้า nine|เดือน month|สิบ ten|บาท baht|เด็ก child|สิบเอ็ด eleven|อีก more|ยี่สิบ twenty|อายุ age|ปี year|หนึ่งร้อย one hundred|ผัด stir-fried|ห้อง room|หนึ่งพัน one thousand|รองเท้า shoes|ยืม borrow`.split('|').map(x=>{const i=x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]}));
+const PTSYL={'องศา':'อง·ศา','คะแนน':'คะ·แนน','นักเรียน':'นัก·เรียน','อายุ':'อา·ยุ'};
+// every word of a SPOT sentence: its Thai, sound, meaning and letters
+const ptComps=(t,r,key,lab)=>{const T=t.split(' '),R=r.split(' '),full=T.join('');return T.map((w,i)=>{
+ if(w==='{I}')return mkWord(w,w,'I').comps[0];
+ const e=entryByTh(w);return mkWord(PTSYL[w]||(e?e.thSplit.replace(/ /g,'·'):w),R[i],w===key?lab:PTG[w+'@'+full]||PTG[w]||'').comps[0]})};
+// the breakdown shown under an answer: every word side by side, then the letters of each
+function ptBrk(x){let c=x.c; if(!c){const e=entryByTh(x.th);c=x.c=e?mkWord(e.thSplit,e.ph,e.en,e.means).comps.filter(y=>/[ก-๏]/.test(y.th)):[]}
+ if(!c.length)return '';
+ const many=c.length>1;
+ return `<div class="ptbrk">${many?`<div class="wbw">${c.map((y,n)=>`<div class="wcol w${n%4}"><span class="tw" lang="th">${y.th}</span><span class="wc">${ptSay({r:y.ph,th:y.th})}</span><span class="mean">${y.mean}</span></div>`).join('')}</div>`:''}
+ <details class="brk"><summary>${many?'Break each word into its letters':'Break it into letters'}</summary><div class="brk">${LEGEND}${c.map((y,n)=>compCard(y,n,many)).join('')}</div></details></div>`}
 const PTALT={'พรุ่งนี้เจอกัน':'เจอกันพรุ่งนี้','พรุ่งนี้ว่างไหม':'ว่างไหมพรุ่งนี้','ทำไมมาสาย':'มาสายทำไม','ถ้าฝนตกอย่าไป':'อย่าไปถ้าฝนตก','เราจะไปเมื่อไหร่':'เมื่อไหร่เราจะไป','วันนี้ร้อนมาก':'ร้อนมากวันนี้'}; // other orders that are also good Thai
 // Never the extra tile: small words that could sit in the phrase and still make good Thai
 const PTNOEX='ผม ฉัน คุณ เขา เรา ด้วย หน่อย นิดหน่อย มาก แล้ว เลย นี้ นี่ อันนี้ ตรงนี้ จะ อยู่ ที่ ของ เป็น คือ ไป มา ขอ อัน ได้ ไหม เหรอ หรือ ยัง หรือยัง ไม่ วันนี้ พรุ่งนี้ ตอนนี้ มี กัน ให้ และ กับ ตัวเอง อีกครั้ง'.split(' ');
 let PT=null;
 function ptItems(cat){ // {ph: phrases with their word tiles, w: single words}
- const I=speakerI(), ph=[], w=[], seen=new Set(), word=(th,r,en)=>{if(/[ก-๏]/.test(th)&&!seen.has(th)){seen.add(th);w.push({th,r,en})}};
+ const I=speakerI(), ph=[], w=[], seen=new Set(), word=(th,r,en,c)=>{if(/[ก-๏]/.test(th)&&!seen.has(th)){seen.add(th);w.push({th,r,en,c})}};
  const add=(t,en)=>{const e=entryByTh(t); if(!e)return; const c=mkWord(e.thSplit,e.ph,e.en,e.means).comps.filter(x=>/[ก-๏]/.test(x.th));
   ph.push({th:c.map(x=>x.th).join(''),r:c.map(x=>x.ph).join(' '),en,c})};
  if(LW[cat]){LW[cat].sents.forEach(s=>add(s[0].replace(/\*|_ /g,''),s[2]));LW[cat].words.forEach(x=>x[1].forEach(f=>word(f[0].replace(/[· ]/g,''),f[1],x[0])))}
  else (PHRASES[cat]||[]).forEach(p=>add(p[0],p[2]));
  const single=!LW[cat]&&ph.filter(p=>p.c.length<2).length>ph.length/2;
- if(!LW[cat]){if(single)ph.splice(0).forEach(p=>word(p.th,p.r,p.en));
-  else{ph.forEach(p=>seen.add(p.th));ph.forEach(p=>p.c.forEach(c=>{if(c.th!==I[0]&&!/^polite/.test(c.mean))word(c.th,c.ph,c.mean)}))}}
+ if(!LW[cat]){if(single)ph.splice(0).forEach(p=>word(p.th,p.r,p.en,p.c));
+  else{ph.forEach(p=>seen.add(p.th));ph.forEach(p=>p.c.forEach(c=>{if(c.th!==I[0]&&!/^polite/.test(c.mean))word(c.th,c.ph,c.mean,[c])}))}}
  return {ph,w,kind:LW[cat]?'both':single?'words':'phrases'}}
 function ptMake(cat){
  const {ph,w,kind}=ptItems(cat), I=speakerI(), used=new Set(), qs=[], [nb,ns]=kind==='both'?[4,4]:kind==='words'?[0,7]:[7,0];
@@ -3130,10 +3145,10 @@ function ptMake(cat){
  const labs=new Set();
  shuffle(SPOT[cat]||[]).forEach(s=>{if(labs.size>=ns||labs.has(s[0])||used.has(s[1]))return;labs.add(s[0]);used.add(s[1]);
   const x=s[2][Math.floor(Math.random()*s[2].length)], tiles=x[0].split(' ').map(t=>t==='{I}'?I[0]:t);
-  qs.push({t:'S',key:s[1],lab:s[0],tiles,th:tiles.join(''),r:x[1].replace('{I}',I[1]),en:x[2]})});
+  qs.push({t:'S',key:s[1],lab:s[0],tiles,c:ptComps(x[0],x[1],s[1],s[0]),th:tiles.join(''),r:x[1].replace('{I}',I[1]),en:x[2]})});
  const near=(a,L)=>shuffle(L.filter(x=>x.th!==a.th&&x.r!==a.r&&x.en!==a.en)).filter((x,i,A)=>A.findIndex(y=>y.r===x.r)===i).slice(0,3);
  for(const L of [shuffle(ph),shuffle(w)])for(const p of L){if(qs.length>=10)break;if(used.has(p.th))continue;const o=near(p,L);if(o.length<3)continue;
-  used.add(p.th);qs.push({t:'H',th:p.th,r:p.r,en:p.en,opts:shuffle([p.th,...o.map(x=>x.th)])})}
+  used.add(p.th);qs.push({t:'H',th:p.th,r:p.r,en:p.en,c:p.c,opts:shuffle([p.th,...o.map(x=>x.th)])})}
  let Q=shuffle(qs); for(let n=0;n<50&&nb&&!Q.slice(5).some(x=>x.t==='B');n++)Q=shuffle(qs);
  const words=ph.flatMap(p=>p.c.map(c=>c.th));
  Q.forEach((x,i)=>{if(x.t!=='B')return;
@@ -3151,13 +3166,13 @@ function ptDone(x,ok){x.done=1;x.ok=ok;if(!ok)say(x.th);
  if(PT.i===PT.qs.length-1){const n=PT.qs.filter(y=>y.ok).length,b=ptBest(PT.cat);if(!b||n/PT.qs.length>ptFrac(b))store.set('pt.'+PT.cat,n+'/'+PT.qs.length)}}
 const ptFrac=b=>{const [a,c]=b.split('/');return a/c};
 function ptView(){
- const top=``, x=PT.qs[PT.i], n=PT.qs.length;
+ const x=PT.qs[PT.i], n=PT.qs.length;
  if(!x){const miss=PT.qs.filter(y=>!y.ok), h=PT.qs.filter(y=>y.hint).length;
-  return `${top}<h1>${PT.cat} test</h1><p class="ptscore">${n-miss.length} of ${n}</p><p class="score" style="margin:0">hints used: ${h}</p>
+  return `<h1>${PT.cat} test</h1><p class="ptscore">${n-miss.length} of ${n}</p><p class="score" style="margin:0">hints used: ${h}</p>
   <div class="ptacts"><button class="next" data-ptgo="${PT.cat}">Try again</button><button class="chip" data-ptback="1">Back to category</button></div>
-  ${miss.length?`<h2>Review</h2><div>${miss.map(y=>`<div class="phr"><div class="body"><span class="tw" lang="th">${y.th}</span><span style="font-size:18px">${ptSay(y)}</span><span class="en">${y.en}</span>${y.t==='S'?`<span class="en"><b>${y.lab}</b> is <span lang="th">${y.key}</span></span>`:''}</div><div class="acts">${sayBtn(y.th,'it')}</div></div>`).join('')}</div>`:''}`}
+  ${miss.length?`<h2>Review</h2><div>${miss.map(y=>`<div class="phr"><div class="body"><span class="tw" lang="th">${y.th}</span><span style="font-size:18px">${ptSay(y)}</span><span class="en">${y.en}</span>${y.t==='S'?`<span class="en"><b>${y.lab}</b> is <span lang="th">${y.key}</span></span>`:''}</div><div class="acts">${sayBtn(y.th,'it')}</div>${ptBrk(y)}</div>`).join('')}</div>`:''}`}
  const d=x.done, hint=`<button class="pthint" data-pthint="1" aria-pressed="${!!x.hint}" ${d||x.hint?'disabled':''}>${PTBULB}${x.hint?'hint used':'Hint'}</button>`;
- const fb=d?`<div class="ptfb"><p class="${x.ok?'okt':'not'}"><b>${x.ok?'Right.':'Not quite.'}</b></p><div class="ptans"><div><span class="tw" lang="th">${x.th}</span><div style="font-size:18px">${ptSay(x)}</div><span class="en">${x.en}</span></div>${sayBtn(x.th,'it')}</div><button class="next" data-ptnext="1">${PT.i===n-1?'See the score':'Next'}</button></div>`:'';
+ const fb=d?`<div class="ptfb"><p class="${x.ok?'okt':'not'}"><b>${x.ok?'Right.':'Not quite.'}</b></p><div class="ptans"><div><span class="tw" lang="th">${x.th}</span><div style="font-size:18px">${ptSay(x)}</div><span class="en">${x.en}</span></div>${sayBtn(x.th,'it')}</div>${ptBrk(x)}<button class="next" data-ptnext="1">${PT.i===n-1?'See the score':'Next'}</button></div>`:'';
  let b='';
  if(x.t==='B'){const ln=x.line.map(k=>x.tiles[k]);
   b=`<p class="ptq">Put the Thai in order, then tap its English.${x.extra?' One tile does not belong.':''}</p><div class="ptb"><div>
@@ -3169,7 +3184,7 @@ function ptView(){
  else if(x.t==='S')b=`<p class="ptq">Tap the word that means <b class="ptw">${x.lab}</b>.</p><div class="ptsent">${sayBtn(x.th,'the sentence')}<div class="pttiles">${x.tiles.map((t,k)=>`<button class="pttile${d?(t===x.key?' ok':k===x.pick?' no':''):''}" lang="th" data-ptspot="${k}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>${x.hint&&!d?`<p class="pth">${x.en}</p>`:''}`;
  else{const silent=voiceState==='none'||voiceState==='nothai';
   b=`<p class="ptq">${silent?'No Thai voice is available here, so read the sound and':'Listen, then'} tap the Thai you ${silent?'read':'heard'}.</p><div class="ptplay">${silent?ptSay(x):sayBtn(x.th,'it again')}</div>${x.hint&&!d?`<p class="pth">${x.en}</p>`:''}<div class="ptopts">${x.opts.map((t,k)=>`<button class="pttile${d?(t===x.th?' ok':k===x.pick?' no':''):''}" lang="th" data-pthear="${k}" ${d?'disabled':''}>${t}</button>`).join('')}</div>`}
- return `${top}<div class="pthd"><h1>${PT.cat} test</h1><span class="score">${PT.i+1} of ${n}</span></div><section class="pt">${b}${fb}${hint}</section>`}
+ return `<div class="pthd"><h1>${PT.cat} test</h1><span class="score">${PT.i+1} of ${n}</span></div><section class="pt">${b}${fb}${hint}</section>`}
 function ptTap(d){
  if(d.ptgo){ptStart(d.ptgo);render();return true}
  if(d.ptback){PT=null;render();return true}
