@@ -1,4 +1,5 @@
-// blog-groups 1231 V119.js
+// blog-groups 0101 V120.js
+// V120 (It Is Not the New Year Etsy Package 0101 V1): it-is-not-the-new-year joins the-law-and-the-feasts (category The Law & The Feasts). Map total 283 -> 284.
 // V119 (Four Beasts Etsy Package 1231 V1): four-beasts-one-body joins buried-in-plain-sight (category Buried in Plain Sight). Map total 282 -> 283.
 // V118 (The Scarlet Line Etsy Package 1231 V1): the-scarlet-line joins the-root (category The Root). Map total 281 -> 282.
 // V117 (No More Sea Etsy Package 1229 V1): no-more-sea joins the-root (category The Root). Map total 280 -> 281.
@@ -550,6 +551,7 @@ export const POST_GROUP = {
   'tree-of-knowledge-of-good-and-evil': 'scripture-unfiltered',
   'the-stolen-seat': 'scripture-unfiltered',
   'the-year-of-liberty': 'the-law-and-the-feasts',
+  'it-is-not-the-new-year': 'the-law-and-the-feasts',
   'still-waiting-for-shavuot': 'scripture-unfiltered',
   'filled-but-not-indwelt': 'scripture-unfiltered',
   'two-mountains': 'scripture-unfiltered',
