@@ -20,6 +20,6 @@ The Law forbade this. "The wages of him that is hired shall not abide with thee 
 
 This takes the reader back to Abel. "The voice of thy brother's blood crieth unto me from the ground" (Genesis 4:10). Stolen wages cry out the same way.
 
-"And the cries of them which have reaped are entered into the ears of Yahuah of hosts." "Sabaoth" is the Hebrew *tsebaoth*, armies. It is Yahuah of hosts, the commander of heaven's armies. Isaiah used this name in a woe on the rich who added field to field: "In mine ears said Yahuah of hosts" (Isaiah 5:9).
+"And the cries of them which have reaped are entered into the ears of Yahuah of hosts." "Hosts" is the Hebrew *tsebaoth*, armies. It is Yahuah of hosts, the commander of heaven's armies. Isaiah used this name in a woe on the rich who added field to field: "In mine ears said Yahuah of hosts" (Isaiah 5:9).
 
 The workers have no power. But their cry reaches the One who commands the armies of heaven.
