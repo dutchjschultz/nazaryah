@@ -1,4 +1,5 @@
-// sanctuary-game 1227 V8.js
+// sanctuary-game 0101 V9.js
+// V9 (0101): the Offerings path opens on Dutch's painted board (offer-board.jpg): lamb, bullock, ram, sin-offering goat, scapegoat, red heifer, doves, meal offering, flocks, clean place outside the camp (nazaryah_sanctuary_game_offer).
 // V8 (1227): the Outer Court path opens on Dutch's painted board (court-board.jpg): gate, hangings, pillars, pins and cords, altar, horns, fire, vessels, laver (nazaryah_sanctuary_game_court).
 // V7 (Dutch 1223): "View the boards" becomes a For viewing only dropdown: pick any of the seven rooms, see its picture (smaller), and read the write-up on each piece (rooms.js and the *-board.jpg pictures). Nothing there is played.
 // V6 (Dutch 1222): the painted Holy Place board (holy-board.jpg) shows twelve loaves, six in each stack (Leviticus 24:6); the bread outline and label sit higher to fit. Keep this picture in the next version.
@@ -76,7 +77,13 @@ const BOARDS={holy:{img:BOARDIMG,w:1447,h:1087,ply:PLY,lbl:LBL0,walk:'The walk r
    horns:'412,492 472,492 472,552 412,552|724,492 778,492 778,548 724,548|404,576 462,576 462,632 404,632|756,572 812,572 812,632 756,632',
    fire:'472,496 724,496 724,568 754,568 754,630 464,630 464,574 472,574',tools:'135,548 335,548 335,772 135,772',laver:'462,366 658,366 658,496 462,496'},
   lbl:{gate:[570,1075],hangings:[112,690],posts:[1040,300],cords:[150,250],altar:[610,770],horns:[870,520],fire:[600,600],tools:[235,815],laver:[560,350]},
-  fs:34,short:{gate:'Gate',hangings:'Hangings',posts:'Pillars',cords:'Pins & Cords',altar:'Altar',horns:'Horns',fire:'Fire',tools:'Vessels',laver:'Laver'}}};
+  fs:34,short:{gate:'Gate',hangings:'Hangings',posts:'Pillars',cords:'Pins & Cords',altar:'Altar',horns:'Horns',fire:'Fire',tools:'Vessels',laver:'Laver'}},
+ offer:{img:IMGDIR+'offer-board.jpg',w:1122,h:1402,walk:'The walk runs from the lamb to the clean place outside the camp.',
+  ply:{lamb:'60,868 300,868 300,1080 60,1080',bullock:'15,625 375,625 375,690 318,700 318,865 15,865',ram:'320,690 592,690 592,935 320,935',
+   goat:'598,665 852,665 852,920 598,920',scapegoat:'955,92 1090,92 1090,205 955,205',heifer:'232,92 375,92 375,215 232,215',
+   doves:'858,705 1105,705 1105,882 858,882',flour:'700,886 1065,886 1065,1058 700,1058',flock:'675,58 905,58 905,182 675,182',ashes:'0,38 228,38 228,212 0,212'},
+  lbl:{lamb:[180,1102],bullock:[200,612],ram:[456,958],goat:[724,946],scapegoat:[1012,232],heifer:[318,84],doves:[982,690],flour:[880,1088],flock:[790,208],ashes:[128,240]},
+  fs:32,short:{lamb:'Lamb',bullock:'Bullock',ram:'Ram',goat:'Sin Goat',scapegoat:'Scapegoat',heifer:'Red Heifer',doves:'Doves',flour:'Meal',flock:'Flocks',ashes:'Clean Place'}}};
 function boardSVG(){const B=BOARDS[CUR],PLY=B.ply,LBL=B.lbl,P=pathOf(CUR);
  const nx=nextArt(),allWon=!nx,won=ART.filter(a=>S.won[a.id]);
  const poly=id=>PLY[id].split('|').map(p=>'<polygon points="'+p+'"/>').join('');
