@@ -3,14 +3,14 @@ title: "The Prophets as an Example"
 reference: "James 5:10"
 deck: "He is walking where the prophets walked."
 topic: "Scripture"
-keyVerse: "Take, my brethren, the prophets, who have spoken in the name of the Lord, for an example of suffering affliction, and of patience."
+keyVerse: "Take, my brethren, the prophets, who have spoken in the name of Yahuah, for an example of suffering affliction, and of patience."
 keyVerseRef: "James 5:10"
 verses: "James 5:10 · Jeremiah 20:2 · Jeremiah 38:6 · 2 Chronicles 36:16 · Matthew 5:12"
 date: 2026-12-30
 added: 2027-01-02T01:21:00Z
 ---
 
-"Take, my brethren, the prophets, who have spoken in the name of the Lord, for an example of suffering affliction, and of patience" (James 5:10).
+"Take, my brethren, the prophets, who have spoken in the name of Yahuah, for an example of suffering affliction, and of patience" (James 5:10).
 
 "Example" is *hupodeigma*. It means a pattern to copy, like a drawing a student traces. James says, look at the prophets. Trace their lines.
 

@@ -3,14 +3,14 @@ title: "The Early and the Latter Rain"
 reference: "James 5:7"
 deck: "Scripture ties the rain to teaching and to the Law."
 topic: "Law"
-keyVerse: "Be patient therefore, brethren, unto the coming of the Lord. Behold, the husbandman waiteth for the precious fruit of the earth, and hath long patience for it, until he receive the early and latter rain."
+keyVerse: "Be patient therefore, brethren, unto the coming of the Master. Behold, the husbandman waiteth for the precious fruit of the earth, and hath long patience for it, until he receive the early and latter rain."
 keyVerseRef: "James 5:7"
 verses: "James 5:7 · Deuteronomy 11:13-14 · Deuteronomy 32:2 · Hosea 6:3"
 date: 2026-12-30
 added: 2027-01-02T01:21:00Z
 ---
 
-"Be patient therefore, brethren, unto the coming of the Lord. Behold, the husbandman waiteth for the precious fruit of the earth, and hath long patience for it, until he receive the early and latter rain" (James 5:7).
+"Be patient therefore, brethren, unto the coming of the Master. Behold, the husbandman waiteth for the precious fruit of the earth, and hath long patience for it, until he receive the early and latter rain" (James 5:7).
 
 "Be patient" is *makrothumeo*, to be long of temper. James turns from the rich to the poor who suffer. Wait, he says. Look at the farmer.
 

@@ -3,7 +3,7 @@ title: "The Wages That Cry Out"
 reference: "James 5:4"
 deck: "But their cry reaches the One who commands the armies of heaven."
 topic: "Law"
-keyVerse: "Behold, the hire of the labourers who have reaped down your fields, which is of you kept back by fraud, crieth: and the cries of them which have reaped are entered into the ears of the Lord of sabaoth."
+keyVerse: "Behold, the hire of the labourers who have reaped down your fields, which is of you kept back by fraud, crieth: and the cries of them which have reaped are entered into the ears of Yahuah of hosts."
 keyVerseRef: "James 5:4"
 verses: "James 5:4 · Leviticus 19:13 · Deuteronomy 24:15 · Genesis 4:10 · Isaiah 5:9"
 date: 2026-12-30
@@ -20,6 +20,6 @@ The Law forbade this. "The wages of him that is hired shall not abide with thee 
 
 This takes the reader back to Abel. "The voice of thy brother's blood crieth unto me from the ground" (Genesis 4:10). Stolen wages cry out the same way.
 
-"And the cries of them which have reaped are entered into the ears of the Lord of sabaoth." "Sabaoth" is the Hebrew *tsebaoth*, armies. It is Yahuah of hosts, the commander of heaven's armies. Isaiah used this name in a woe on the rich who added field to field: "In mine ears said Yahuah of hosts" (Isaiah 5:9).
+"And the cries of them which have reaped are entered into the ears of Yahuah of hosts." "Sabaoth" is the Hebrew *tsebaoth*, armies. It is Yahuah of hosts, the commander of heaven's armies. Isaiah used this name in a woe on the rich who added field to field: "In mine ears said Yahuah of hosts" (Isaiah 5:9).
 
 The workers have no power. But their cry reaches the One who commands the armies of heaven.

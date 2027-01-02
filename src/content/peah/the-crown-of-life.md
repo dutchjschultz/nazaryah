@@ -3,14 +3,14 @@ title: "The Crown of Life"
 reference: "James 1:12"
 deck: "The crown is given to those who walk on in love and keep His commandments."
 topic: "Law"
-keyVerse: "Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him."
+keyVerse: "Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which Yahuah hath promised to them that love him."
 keyVerseRef: "James 1:12"
 verses: "James 1:12 · Exodus 20:6 · John 14:15 · Matthew 24:13 · Revelation 2:10"
 date: 2026-12-30
 added: 2027-01-02T01:21:00Z
 ---
 
-"Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him" (James 1:12).
+"Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which Yahuah hath promised to them that love him" (James 1:12).
 
 "Crown" is *stephanos*. It was not a king's crown of gold. It was a wreath of leaves, given to the runner who finished the race. Picture a man crossing the line, worn out and sweating, and someone sets the green wreath on his head.
 

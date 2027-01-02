@@ -3,7 +3,7 @@ title: "Laughter Turned to Mourning"
 reference: "James 4:9-10"
 deck: "The man who mourns over it is lifted up."
 topic: "Scripture"
-keyVerse: "Humble yourselves in the sight of the Lord, and he shall lift you up."
+keyVerse: "Humble yourselves in the sight of Yahuah, and he shall lift you up."
 keyVerseRef: "James 4:10"
 verses: "James 4:9 · Joel 2:12-13 · Matthew 5:4 · James 4:10 · Psalm 147:6"
 date: 2026-12-30
@@ -20,7 +20,7 @@ Picture a man in sackcloth, sitting in the dust with his head down. That is how 
 
 Yahushua said, "Blessed are they that mourn: for they shall be comforted" (Matthew 5:4).
 
-Then James gives the promise. "Humble yourselves in the sight of the Lord, and he shall lift you up" (James 4:10).
+Then James gives the promise. "Humble yourselves in the sight of Yahuah, and he shall lift you up" (James 4:10).
 
 "Humble" is *tapeinoo*, to make low. "Lift you up" is *hupsoo*, to raise high. A man bows to the ground. Then a hand reaches down and raises him.
 
