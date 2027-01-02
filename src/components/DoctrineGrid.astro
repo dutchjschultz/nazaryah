@@ -1,5 +1,6 @@
 ---
-// src/components/DoctrineGrid.astro · 1021 V7
+// src/components/DoctrineGrid.astro · 0101 V8
+// V8 (Doctrine Links Etsy Package 0101 V1): a card may carry `full` (src/lib/doctrine-full.js); passed straight through to DoctrineCard.
 // V7 (Riddle Cards brief 1021 V2): the Revelation chevrons are gone; the
 // "Revelation · n of 3" line carries the grouping alone. New optional
 // `layout="five"` (the Old Paths grid): banner cards (DoctrineCard V6), five
@@ -29,7 +30,7 @@ import BorrowedWords from './BorrowedWords.astro';
 import BorrowedWordsIntro from './BorrowedWordsIntro.astro';
 interface Props {
   eyebrow: string; title: string; subtitle: string;
-  cards: { n: string; title: string; deck: string; tag?: string; href: string; slug?: string; riddles?: { href: string; number: number }[]; group?: string }[];
+  cards: { n: string; title: string; deck: string; tag?: string; href: string; slug?: string; riddles?: { href: string; number: number }[]; group?: string; full?: any }[];
   borrowed?: 'old-paths' | 'departure';
   layout?: 'five';
 }
@@ -65,12 +66,12 @@ const groupOf = cards.map((c, i) => {
   <div class:list={['doctrine-grid', borrowed && 'has-borrowed', five && 'is-five']}>
     {cards.map((c, i) => borrowed ? (
       <div class="doctrine-cell">
-        <DoctrineCard n={c.n} title={c.title} deck={c.deck} tag={c.tag} href={c.href} riddles={c.riddles} groupLabel={groupOf[i]?.label} banner={five} />
+        <DoctrineCard n={c.n} title={c.title} deck={c.deck} tag={c.tag} href={c.href} riddles={c.riddles} groupLabel={groupOf[i]?.label} banner={five} full={c.full} />
         <BorrowedWords slug={c.slug} page={borrowed} />
       </div>
     ) : (
       <div class="doctrine-item">
-        <DoctrineCard n={c.n} title={c.title} deck={c.deck} tag={c.tag} href={c.href} riddles={c.riddles} groupLabel={groupOf[i]?.label} banner={five} />
+        <DoctrineCard n={c.n} title={c.title} deck={c.deck} tag={c.tag} href={c.href} riddles={c.riddles} groupLabel={groupOf[i]?.label} banner={five} full={c.full} />
       </div>
     ))}
   </div>

@@ -1,0 +1,31 @@
+---
+// src/components/DoctrineFull.astro · 0101 V1
+// V1: the two links from a doctrine to its full treatment: the study and the video.
+// Filled from src/data/doctrine-full-studies.js through src/lib/doctrine-full.js.
+//   place="card"  a slim row at the foot of a doctrine card (a sibling of the card's link)
+//   place="page"  two buttons under the subtitle on both of the doctrine's pages
+// No video yet: the study link stands alone.
+interface Props { full: { studyHref: string; studyTitle: string; videoHref: string | null }; place?: 'card' | 'page'; }
+const { full, place = 'card' } = Astro.props;
+---
+<div class:list={['df', `df-${place}`]}>
+  <a href={full.studyHref} aria-label={`Read the full study: ${full.studyTitle}`}>{place === 'page' ? 'Read the Full Study' : 'Full Study'} <span aria-hidden="true">&rarr;</span></a>
+  {full.videoHref && (
+    <a href={full.videoHref} target="_blank" rel="noopener noreferrer" aria-label={`Watch the video on YouTube: ${full.studyTitle}`}><span class="df-play" aria-hidden="true">&#9654;</span> {place === 'page' ? 'Watch the Video' : 'Video'}</a>
+  )}
+</div>
+
+<style>
+  .df { display: flex; flex-wrap: wrap; align-items: center; }
+  .df a { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; text-decoration: none; transition: color 0.2s, background 0.2s, border-color 0.2s; }
+  .df-play { font-size: 0.8em; }
+
+  .df-card { justify-content: space-between; gap: 0.4rem 0.9rem; margin: 0 14px; padding: 10px 0 12px; border-top: 1px solid rgba(201,162,94,0.28); }
+  .df-card a { font-size: 0.72rem; letter-spacing: 0.12em; line-height: 1.3; color: #e0a54a; padding: 0.2rem 0; }
+  .df-card a:hover, .df-card a:focus-visible { color: #e8e2d4; text-decoration: underline; text-underline-offset: 4px; }
+
+  .df-page { gap: 0.7rem; margin: 1.3rem 0 0; }
+  .df-page a { font-size: 0.78rem; letter-spacing: 0.12em; line-height: 1.3; color: #d8b06a; padding: 0.7rem 1.1rem; border: 1px solid rgba(186,117,23,0.55); border-radius: 8px; background: rgba(186,117,23,0.08); }
+  .df-page a:hover, .df-page a:focus-visible { color: #e8e2d4; border-color: #BA7517; background: rgba(186,117,23,0.18); }
+  .df a:focus-visible { outline: 1px solid #BA7517; outline-offset: 3px; }
+</style>

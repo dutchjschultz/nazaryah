@@ -1,5 +1,6 @@
 ---
-// src/pages/doctrines/old-paths.astro · 1021 V8
+// src/pages/doctrines/old-paths.astro · 0101 V9
+// V9 (Doctrine Links Etsy Package 0101 V1): each card carries `full`, its Full Study and Video links.
 // V8 (Riddle Cards brief 1021 V2): the doctrine grid takes layout="five" — banner cards, five across.
 // 1021 V7 (Etsy Riddles Revelation Split 1021 V1): each card carries `group` (06–08, Revelation) for the grid connector.
 // V6 (Etsy Doctrine Riddles 1019 V4): cards carry `riddles` — every riddle of the pair
@@ -24,10 +25,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DoctrineGrid from '../../components/DoctrineGrid.astro';
 import DoctrineCard from '../../components/DoctrineCard.astro';
 import { doctrines } from '../../data/doctrines.data.js';
+import { fullLinks } from '../../lib/doctrine-full.js';
 import { foundations } from '../../data/foundations.data.js';
 import { riddlesForDoctrine } from '../../data/riddles.js';
 
-const cards = doctrines.map((d) => ({
+const cards = await Promise.all(doctrines.map(async (d) => ({
   n: d.n,
   title: d.oldPaths.title,
   deck: d.oldPaths.deck,
@@ -36,7 +38,8 @@ const cards = doctrines.map((d) => ({
   slug: d.oldPaths.slug,
   riddles: riddlesForDoctrine(d.n),
   group: d.group,
-}));
+  full: await fullLinks(d.departure.slug),
+})));
 
 // TIER TWO — the order of Hebrews 6:1-2, as the data file is written. Render it
 // as it comes; the sequence is the verse's and is set in foundations.data.js.

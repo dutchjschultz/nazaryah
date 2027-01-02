@@ -1,5 +1,9 @@
 ---
-// src/components/DoctrineCard.astro · 1021 V6
+// src/components/DoctrineCard.astro · 0101 V7
+// V7 (Doctrine Links Etsy Package 0101 V1): optional `full` — the Full Study / Video row
+// (DoctrineFull). On banner cards it sits above the riddle; on a plain card (The
+// Departure) the wrap takes the card's frame and the row sits inside it. Without
+// `full` every card renders exactly as V6.
 // V6 (Riddle Cards brief 1021 V2): optional `banner`. The doctrine (the `tag`) moves
 // from the card's foot to a banner across its top — large gold small caps, the
 // number small and muted at its right end, a faint gold wash and a gold-dim
@@ -27,8 +31,9 @@
 // V1: The one card used by BOTH doctrine grids (Old Paths + The Departure). Gold
 // top rule, number in small gold caps, title, italic deck. The WHOLE card is the
 // link — no hover panel, no body text on the card.
-interface Props { n: string; title: string; deck: string; tag?: string; href: string; riddles?: { href: string; number: number }[]; groupLabel?: string; banner?: boolean; }
-const { n, title, deck, tag, href, riddles = [], groupLabel, banner = false } = Astro.props;
+import DoctrineFull from './DoctrineFull.astro';
+interface Props { n: string; title: string; deck: string; tag?: string; href: string; riddles?: { href: string; number: number }[]; groupLabel?: string; banner?: boolean; full?: any; }
+const { n, title, deck, tag, href, riddles = [], groupLabel, banner = false, full = null } = Astro.props;
 const riddle = riddles[0];
 const several = riddles.length > 1;
 ---
@@ -46,6 +51,7 @@ const several = riddles.length > 1;
         <span class="doctrine-deck">{deck}</span>
       </span>
     </a>
+    {full && <DoctrineFull full={full} />}
     {riddle && (several ? (
       <div class="doctrine-riddle">
         <a class="dr-line1" href={riddle.href} aria-label={`Solve the riddles for ${title}`}>Solve the Riddles in 3 Verses</a>
@@ -82,6 +88,17 @@ const several = riddles.length > 1;
         <span class="dr-line2">You can crack it &rarr;</span>
       </a>
     )}
+  </div>
+) : full ? (
+  <div class="doctrine-card-wrap is-framed">
+    <a class="doctrine-card" href={href}>
+      <span class="doctrine-num">{n}</span>
+      {groupLabel && <span class="doctrine-group">{groupLabel}</span>}
+      <p class="doctrine-cat">{title}</p>
+      <p class="doctrine-deck">{deck}</p>
+      {tag && <p class="doctrine-tag">{tag}</p>}
+    </a>
+    <DoctrineFull full={full} />
   </div>
 ) : (
   <a class="doctrine-card" href={href}>
@@ -224,4 +241,18 @@ const several = riddles.length > 1;
   }
   .is-banner .dr-line1 { font-size: 0.68rem; letter-spacing: 0.15em; }
   .is-banner .dr-line2 { font-size: 0.98rem; }
+
+  /* Framed mode (V7) — a plain card with a Full Study / Video row inside its frame. */
+  .doctrine-card-wrap.is-framed {
+    display: flex; flex-direction: column; padding-bottom: 0.3rem;
+    background: #161512; border: 0.5px solid rgba(255,255,255,0.07); border-top: 3px solid #BA7517; border-radius: 12px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .doctrine-card-wrap.is-framed:hover, .doctrine-card-wrap.is-framed:focus-within {
+    background: #1c1a16; border-color: rgba(186,117,23,0.45); transform: translateY(-2px);
+  }
+  .is-framed .doctrine-card { flex: 1; background: none; border: 0; border-radius: 0; transform: none; padding-bottom: 1.1rem; }
+  .is-framed .doctrine-card:hover, .is-framed .doctrine-card:focus-visible { background: none; transform: none; }
+  .is-framed .doctrine-card:focus-visible { outline: 1px solid #BA7517; outline-offset: -3px; }
+  .is-framed :global(.df-card) { margin: 0 1.8rem; }
 </style>
